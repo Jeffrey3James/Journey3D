@@ -1383,6 +1383,10 @@
       <Project>{27A303D4-B563-5103-2969-205E6554F638}</Project>
       <Name>UnityEditor.UI.Analytics</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Save.Core.csproj">
+      <Project>{387C77CA-B943-E955-34D4-B9C8437F2122}</Project>
+      <Name>JadedBelles.Save.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.TextMeshPro.csproj">
       <Project>{4E524106-BE1B-E364-2A53-AA3A7C1A0D9C}</Project>
       <Name>Unity.TextMeshPro</Name>
@@ -1530,6 +1534,10 @@
     <ProjectReference Include="JadedBelles.Game.Interaction.csproj">
       <Project>{8DB14A34-6D56-77A4-9351-11B840251C3A}</Project>
       <Name>JadedBelles.Game.Interaction</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Save.Unity.csproj">
+      <Project>{1CC5EF80-022E-F075-9654-FA0103C89FCB}</Project>
+      <Name>JadedBelles.Save.Unity</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.csproj">
       <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>

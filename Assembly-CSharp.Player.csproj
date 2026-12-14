@@ -947,6 +947,10 @@
       <Project>{1E780977-5A0C-AA8A-CF07-DA7A9CF1FB1D}</Project>
       <Name>JadedBelles.Game.Quests.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Save.Core.Player.csproj">
+      <Project>{98F5E9DC-5706-0873-DD56-8875C20EA878}</Project>
+      <Name>JadedBelles.Save.Core.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.TextMeshPro.Player.csproj">
       <Project>{A19ED3B2-BD63-738C-496C-A45E3F9E2FD1}</Project>
       <Name>Unity.TextMeshPro.Player</Name>
@@ -1026,6 +1030,10 @@
     <ProjectReference Include="JadedBelles.Game.Interaction.Player.csproj">
       <Project>{DCFC1CE1-4513-4B21-C7BF-FCB1B2270CE9}</Project>
       <Name>JadedBelles.Game.Interaction.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Save.Unity.Player.csproj">
+      <Project>{52C3D9E5-E22C-2253-4BE7-25C4A8EE989A}</Project>
+      <Name>JadedBelles.Save.Unity.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.Player.csproj">
       <Project>{7AC73CB0-C24D-5DAE-21C4-E72B6F9B8ECF}</Project>
