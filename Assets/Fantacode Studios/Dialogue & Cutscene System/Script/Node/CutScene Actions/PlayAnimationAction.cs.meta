@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 3092d95658956f14c9f4297edb3e99d0
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Script/Node/CutScene
+    Actions/PlayAnimationAction.cs
+  uploadId: 739633

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 79e297cc93ab675429229f9de514b92d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Animation/Dialogue
+    TextBG.controller
+  uploadId: 739633

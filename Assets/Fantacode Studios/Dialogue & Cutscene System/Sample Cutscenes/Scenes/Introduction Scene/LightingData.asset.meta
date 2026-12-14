@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 4a31724a7e2ac624393dfd2f042327ed
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Sample Cutscenes/Scenes/Introduction
+    Scene/LightingData.asset
+  uploadId: 739633

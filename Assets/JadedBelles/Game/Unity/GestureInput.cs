@@ -37,7 +37,7 @@ namespace GameUnity
         public void BeginStroke(Vector2 screenPos)
         {
             var e = EngineBootstrap.Engine;
-            if (e == null || e.Conversation.Active || e.UiBlocking) return;
+            if (e == null || e.Conversation.Active || e.UiBlocking || e.InteractionBusy) return;
             if (screenPos.x < Screen.width * drawZoneMinX) return;
             drawing = true;
             stroke.Clear();

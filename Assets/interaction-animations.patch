@@ -1,0 +1,608 @@
+diff --git a/Assets/JadedBelles/Docs/Interaction-Animations.md b/Assets/JadedBelles/Docs/Interaction-Animations.md
+new file mode 100644
+index 0000000..f0a0772
+--- /dev/null
++++ b/Assets/JadedBelles/Docs/Interaction-Animations.md
+@@ -0,0 +1,68 @@
++# Interaction animations (Playables)
++
++Lets an interaction (pick up, lever, chest) play an animation before its action happens.
++Objects you don't set up behave as before: the action runs as soon as you press interact.
++
++## Apply the patch
++
++From the repository root:
++
++```
++git apply --check interaction-animations.patch
++git apply interaction-animations.patch
++```
++
++If you already merged these changes from the `interaction-animations` branch, don't apply the patch.
++
++## What's in it
++
++| File | Job |
++|---|---|
++| `Game/Engine/GameEngine.Presentation.cs` | Holds the action until the animation reaches contact |
++| `Game/Unity/InteractionAnimationPlayer.cs` | On the Player. Plays the clips with Playables |
++| `Game/Unity/InteractionAnimation.cs` | On each object. Says what to play |
++
++It also locks player input while acting, adds engine self-tests and leaves a Fantacode TODO.
++
++## Setup
++
++1. The character needs an `Animator` and a clip that matches its rig.
++2. Add `InteractionAnimationPlayer` to the Player (the object with `PlayerController3D`).
++3. On an object that already has an interactable (`PickAuthoring`, `UseAuthoring`, `OpeningAuthoring`...), add `InteractionAnimation`.
++4. Fill it in:
++
++| Field | Meaning |
++|---|---|
++| Player Clip | What the player does. Required |
++| Contact Time | Seconds into the clip when the action happens |
++| Blend Seconds | Fade in and out over the Animator Controller |
++| Stand Point | Optional. The player is moved here and faces its blue axis |
++| Object Animator, Object Clip | Optional. A lid or lever moving. Stays on its last frame |
++| Object Delay | Seconds before the object starts |
++
++Set the object clip to not loop.
++
++## How it behaves
++
++- Press interact, the player clip starts, the action runs at Contact Time, control returns when the clip ends.
++- Input is locked while acting. The world keeps running.
++- A hit or death cancels. Before contact, nothing is granted or used up.
++- The action runs at once, with no clip, if the player is in mid-air, a door is locked and can't be opened, the bag is full, or there is nothing to draw.
++- Cutscenes and dialogue interruptions wait for the clip to finish.
++- 3D controller only. Doors opened by typing a passcode are not acted out.
++
++## First test
++
++Put an idle clip on a lever with Contact Time around 1 second.
++
++- [ ] Project compiles
++- [ ] Player locks, clip plays, the lever's action fires, control returns
++- [ ] Get hit before 1 second: nothing happens and the lever still works
++
++The new Unity components were only simulated outside Unity, so treat this as their first real run.
++
++## Not done: Fantacode cutscenes
++
++Nothing for Fantacode is in this patch. Do it after importing the package; the notes are in
++`Game/Unity/EngineCutsceneBridge.cs`. In short: a second bridge plays the cutscene on
++`CutsceneRequested` and calls `CutsceneFinished` when it ends or is skipped.
+diff --git a/Assets/JadedBelles/Game/Engine/EngineSelfTest.cs b/Assets/JadedBelles/Game/Engine/EngineSelfTest.cs
+index b66c990..de3e306 100644
+--- a/Assets/JadedBelles/Game/Engine/EngineSelfTest.cs
++++ b/Assets/JadedBelles/Game/Engine/EngineSelfTest.cs
+@@ -64,6 +64,7 @@ namespace GameCore
+             ShopTest();
+             CutsceneHookTest();
+             InteractableLifetimeTest();
++            InteractionPresentationTest();
+             OpeningTest();
+             FlagRewardAndIdTest();
+             ContentValidationTest();
+@@ -829,6 +830,49 @@ namespace GameCore
+             Check(loaded.AddInteractable(new Interactable("gate") { Action = InteractionAction.Use(), Once = true }).Used, "after loading, the scene that arrives later still sees it as used");
+         }
+ 
++        static void InteractionPresentationTest()
++        {
++            log.AppendLine("interactions acted out before they happen");
++            var e = new GameEngine(new QuestNodeDef("root", "Game"));
++            int ran = 0, asked = 0;
++            var lever = e.AddInteractable(new Interactable("lever") { Action = InteractionAction.Custom(delegate { ran++; }), Once = true });
++            e.InteractionPresenter = delegate { asked++; return true; };
++            e.Tick(0.016f, 0f, 0f);
++
++            e.Interact();
++            Check(asked == 1 && ran == 0 && e.InteractionBusy && !lever.Used, "a presenter holds the action back");
++            Check(e.Interact() && asked == 1, "a second press is ignored while busy");
++            e.CancelInteraction();
++            Check(ran == 0 && !e.InteractionBusy && !lever.Used, "interrupted before contact: nothing happens");
++
++            e.Interact();
++            e.InteractionContact();
++            e.InteractionContact();
++            Check(ran == 1 && lever.Used && e.InteractionBusy, "contact runs the action once");
++            e.CancelInteraction();
++            Check(ran == 1 && lever.Used, "interrupted after contact: it stays done");
++
++            var bell = e.AddInteractable(new Interactable("bell") { Action = InteractionAction.Custom(delegate { ran++; }), Once = true });
++            e.Tick(0.016f, 0f, 0f);
++            e.Interact();
++            e.InteractionFinished();
++            Check(ran == 2 && bell.Used && !e.InteractionBusy, "finishing without a contact still runs the action");
++
++            var shut = new Opening().StartsLocked();
++            e.AddInteractable(new Interactable("chest") { Action = InteractionAction.Operate(shut) });
++            e.Tick(0.016f, 0f, 0f);
++            int before = asked;
++            e.Interact();
++            Check(asked == before && !e.InteractionBusy, "a locked one is refused at once, not acted out");
++
++            e.RemoveInteractable("chest");
++            var rope = e.AddInteractable(new Interactable("rope") { Action = InteractionAction.Custom(delegate { ran++; }), Once = true });
++            e.InteractionPresenter = delegate { return false; };
++            e.Tick(0.016f, 0f, 0f);
++            e.Interact();
++            Check(ran == 3 && rope.Used && !e.InteractionBusy, "a presenter that passes lets it run at once");
++        }
++
+         static GameEngine OpeningEngine(Opening opening, Interactable it, out string[] lastToast)
+         {
+             var toast = new string[1];
+diff --git a/Assets/JadedBelles/Game/Engine/GameEngine.Interrupts.cs b/Assets/JadedBelles/Game/Engine/GameEngine.Interrupts.cs
+index 7588230..eed5cf8 100644
+--- a/Assets/JadedBelles/Game/Engine/GameEngine.Interrupts.cs
++++ b/Assets/JadedBelles/Game/Engine/GameEngine.Interrupts.cs
+@@ -162,7 +162,7 @@ namespace GameCore
+ 
+         void PumpInterrupts()
+         {
+-            if (interruptQueue.Count == 0 || Conversation.Active || CutsceneBusy || uiBlocking) return;
++            if (interruptQueue.Count == 0 || Conversation.Active || CutsceneBusy || uiBlocking || InteractionBusy) return;
+ 
+             var request = interruptQueue.Dequeue();
+             if (!HasConversation(request.Conversation))
+diff --git a/Assets/JadedBelles/Game/Engine/GameEngine.Presentation.cs b/Assets/JadedBelles/Game/Engine/GameEngine.Presentation.cs
+new file mode 100644
+index 0000000..49a5417
+--- /dev/null
++++ b/Assets/JadedBelles/Game/Engine/GameEngine.Presentation.cs
+@@ -0,0 +1,92 @@
++using System;
++using Interactions;
++
++namespace GameCore
++{
++    // Lets the view layer act an interaction out (reach for the item, pull the lever) before its action happens.
++    //
++    //   press interact      ->  InteractionPresenter(it)          true = "I'll play it", false = run it now
++    //   the hand connects   ->  InteractionContact()              the action runs
++    //   the clip is over    ->  InteractionFinished()             the player is free again
++    //   hit, unplugged...   ->  CancelInteraction()               nothing happens if contact was not reached
++    //
++    // With no presenter every action runs the moment the button is pressed, as before.
++    public partial class GameEngine
++    {
++        /// <summary>Set by the view layer. Return true to take the interaction, then report contact and finish.</summary>
++        public Func<Interactable, bool> InteractionPresenter;
++
++        Interactable presenting;
++        bool contactMade;
++
++        /// <summary>
++        /// True while an interaction is being acted out: the player's input is locked. The world is not frozen
++        /// (that is UiBlocking), so enemies can still interrupt.
++        /// </summary>
++        public bool InteractionBusy { get { return presenting != null; } }
++
++        bool TryPresent(Interactable it)
++        {
++            if (InteractionPresenter == null || !WouldSucceed(it)) return false;
++
++            presenting = it;
++            contactMade = false;
++            // Not used up until contact, so it stays visible, and a save or an interruption mid-reach loses nothing.
++            if (it.Once) it.Used = false;
++            if (InteractionPresenter(it)) return true;
++
++            presenting = null;
++            if (it.Once) it.Used = true;
++            return false;
++        }
++
++        // Refusals (locked, bag full, nothing to draw) run at once, so the player gets the usual toast or rattle
++        // instead of a success animation.
++        bool WouldSucceed(Interactable it)
++        {
++            switch (it.Action)
++            {
++                case null:
++                    return false;
++                case PickAction pick:
++                    return Facts.CanGive(pick.Item, 1);
++                case OpeningAction door:
++                    var o = door.Opening;
++                    if (o.IsOpen) return false;
++                    return !o.IsLocked || (o.NeedsKey && !o.NeedsPasscode && Facts.Count(o.Key) > 0);
++                case DrawAction draw:
++                    CraftingSystem.Cooking.Liquids.LiquidSupply supply;
++                    var canister = ActiveCanister;
++                    return canister != null
++                        && Supplies.TryGetValue(draw.SupplyId ?? it.Id, out supply) && !supply.IsEmpty
++                        && canister.CanFill(supply.Liquid, supply.Quality) == CraftingSystem.Cooking.Liquids.FillCheck.Ok;
++                default:
++                    return true;
++            }
++        }
++
++        /// <summary>The moment the animation touches the thing: run the action.</summary>
++        public void InteractionContact()
++        {
++            if (presenting == null || contactMade) return;
++            var it = presenting;
++            if (Interactions.Get(it.Id) != it) { CancelInteraction(); return; }   // its scene unloaded mid-reach
++            contactMade = true;
++            if (it.Once) it.Used = true;
++            RunAction(it);
++        }
++
++        /// <summary>The animation is over. Runs the action first if contact was never reported, so it can't be lost.</summary>
++        public void InteractionFinished()
++        {
++            InteractionContact();
++            presenting = null;
++        }
++
++        /// <summary>Interrupted. Before contact nothing has happened; after it, the action stands.</summary>
++        public void CancelInteraction()
++        {
++            presenting = null;
++        }
++    }
++}
+diff --git a/Assets/JadedBelles/Game/Engine/GameEngine.cs b/Assets/JadedBelles/Game/Engine/GameEngine.cs
+index 56ef756..fb8c1ea 100644
+--- a/Assets/JadedBelles/Game/Engine/GameEngine.cs
++++ b/Assets/JadedBelles/Game/Engine/GameEngine.cs
+@@ -199,6 +199,7 @@ namespace GameCore
+         public bool Interact()
+         {
+             if (Conversation.Active) { Conversation.Advance(); return true; }
++            if (InteractionBusy) return true;   // one at a time
+             return Interactions.Interact();
+         }
+ 
+@@ -343,7 +344,7 @@ namespace GameCore
+ 
+         void PumpCutscenes()
+         {
+-            if (CutsceneActive || cutsceneQueue.Count == 0 || Conversation.Active) return;
++            if (CutsceneActive || cutsceneQueue.Count == 0 || Conversation.Active || InteractionBusy) return;
+             string id = cutsceneQueue.Dequeue();
+             CutsceneActive = true;
+             currentCutscene = id;
+@@ -680,6 +681,7 @@ namespace GameCore
+         public void Load(EngineSave s)
+         {
+             if (s == null) return;
++            CancelInteraction();
+             SkippedOnLoad.Clear();
+             Quests.Load(s.Quests);
+             Facts.Clear();
+@@ -758,6 +760,11 @@ namespace GameCore
+         // ------------------------------------------------------------------ internals
+ 
+         void OnInteracted(Interactable it)
++        {
++            if (!TryPresent(it)) RunAction(it);
++        }
++
++        void RunAction(Interactable it)
+         {
+             var action = it.Action;
+             if (action == null) return;
+diff --git a/Assets/JadedBelles/Game/Unity/BagHud.cs b/Assets/JadedBelles/Game/Unity/BagHud.cs
+index 8afb29a..43f4e36 100644
+--- a/Assets/JadedBelles/Game/Unity/BagHud.cs
++++ b/Assets/JadedBelles/Game/Unity/BagHud.cs
+@@ -39,7 +39,7 @@ namespace GameUnity
+         void TryOpen(GameEngine e)
+         {
+             // Never open on top of a conversation, shop, stove menu or cutscene.
+-            if (e.UiBlocking || e.Conversation.Active) return;
++            if (e.UiBlocking || e.InteractionBusy || e.Conversation.Active) return;
+             open = true;
+             message = null;
+             e.UiBlocking = true;        // freezes player input, same as the stove and shop panels
+diff --git a/Assets/JadedBelles/Game/Unity/EngineCutsceneBridge.cs b/Assets/JadedBelles/Game/Unity/EngineCutsceneBridge.cs
+index f2a9f8b..e698f15 100644
+--- a/Assets/JadedBelles/Game/Unity/EngineCutsceneBridge.cs
++++ b/Assets/JadedBelles/Game/Unity/EngineCutsceneBridge.cs
+@@ -21,6 +21,12 @@ namespace GameUnity
+     /// Triggers, no code needed: an interactable (CutsceneAuthoring), the Quest Triggers list below.
+     /// Triggers, in code: engine.PlayCutscene(id), Effect.PlayCutscene(id) inside a conversation, InteractionAction.Cutscene(id).
+     /// </summary>
++    // TODO(fantacode): once the Fantacode Studios cutscene package is imported, add a sibling bridge for it.
++    //   - On engine.CutsceneRequested(id), play the matching Fantacode cutscene (CutsceneManager.PlayCutscene).
++    //   - Call engine.CutsceneFinished(id, skipped) when it ends or is skipped, or the player stays locked.
++    //     Their docs showed no end event on the pages checked, so it may need adding to their source.
++    //   - Start cutscenes through the engine, not Fantacode's trigger components, so quests and "seen" flags update.
++    //   - Use one bridge per scene, not both. Decide which system owns dialogue and input.
+     public sealed class EngineCutsceneBridge : MonoBehaviour
+     {
+         [Serializable]
+diff --git a/Assets/JadedBelles/Game/Unity/GestureInput.cs b/Assets/JadedBelles/Game/Unity/GestureInput.cs
+index c5efb8a..56f2815 100644
+--- a/Assets/JadedBelles/Game/Unity/GestureInput.cs
++++ b/Assets/JadedBelles/Game/Unity/GestureInput.cs
+@@ -37,7 +37,7 @@ namespace GameUnity
+         public void BeginStroke(Vector2 screenPos)
+         {
+             var e = EngineBootstrap.Engine;
+-            if (e == null || e.Conversation.Active || e.UiBlocking) return;
++            if (e == null || e.Conversation.Active || e.UiBlocking || e.InteractionBusy) return;
+             if (screenPos.x < Screen.width * drawZoneMinX) return;
+             drawing = true;
+             stroke.Clear();
+diff --git a/Assets/JadedBelles/Game/Unity/InteractionAnimation.cs b/Assets/JadedBelles/Game/Unity/InteractionAnimation.cs
+new file mode 100644
+index 0000000..7b5344a
+--- /dev/null
++++ b/Assets/JadedBelles/Game/Unity/InteractionAnimation.cs
+@@ -0,0 +1,83 @@
++using System.Collections.Generic;
++using UnityEngine;
++using UnityEngine.Animations;
++using UnityEngine.Playables;
++
++namespace GameUnity
++{
++    /// <summary>
++    /// Put this next to an interactable (PickAuthoring, UseAuthoring, OpeningAuthoring...) that should be acted out.
++    /// It holds what to play; InteractionAnimationPlayer on the player does the playing. An interactable without one
++    /// runs its action the moment the button is pressed.
++    /// </summary>
++    [RequireComponent(typeof(InteractableAuthoring))]
++    [DisallowMultipleComponent]
++    public sealed class InteractionAnimation : MonoBehaviour
++    {
++        [Header("Player")]
++        public AnimationClip playerClip;
++        [Tooltip("Seconds into the clip where the hand connects. The action (item granted, lever thrown) happens here.")]
++        [Min(0f)] public float contactTime = 0.5f;
++        [Min(0f)] public float blendSeconds = 0.15f;
++        [Tooltip("Optional. The player is moved here and faces its forward (blue) axis. Empty = stay put and face this object.")]
++        public Transform standPoint;
++
++        [Header("This object (optional)")]
++        public Animator objectAnimator;
++        [Tooltip("A lid opening, a lever swinging. Not looped; it stays on its last frame.")]
++        public AnimationClip objectClip;
++        [Tooltip("Seconds after the player starts before the object does.")]
++        [Min(0f)] public float objectDelay;
++
++        static readonly List<InteractionAnimation> all = new List<InteractionAnimation>();
++
++        InteractableAuthoring authoring;
++        PlayableGraph graph;
++        AnimationClipPlayable playable;
++
++        public static InteractionAnimation Find(string id)
++        {
++            for (int i = 0; i < all.Count; i++)
++                if (all[i].authoring.id == id) return all[i];
++            return null;
++        }
++
++        void Awake() { authoring = GetComponent<InteractableAuthoring>(); }
++        void OnEnable() { all.Add(this); }
++        void OnDisable() { all.Remove(this); }
++        void OnDestroy() { ResetObject(); }
++
++        // A one-shot that was already used (scene reload, loaded save) is shown in its finished pose.
++        void Update()
++        {
++            if (graph.IsValid() || objectAnimator == null || objectClip == null) return;
++            var engine = EngineBootstrap.Engine;
++            var it = engine == null ? null : engine.Interactions.Get(authoring.id);
++            if (it == null || !it.Once || !it.Used) return;
++            PlayObject();
++            playable.SetTime(objectClip.length);
++        }
++
++        /// <summary>Starts the object's clip; "since" is how long ago the player's clip started, minus objectDelay.</summary>
++        public void PlayObject(float since = 0f)
++        {
++            if (objectAnimator == null || objectClip == null) return;
++            ResetObject();
++            graph = PlayableGraph.Create("Interaction object " + name);
++            graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
++            var output = AnimationPlayableOutput.Create(graph, "Object", objectAnimator);
++            playable = AnimationClipPlayable.Create(graph, objectClip);
++            playable.SetTime(Mathf.Max(0f, since));
++            output.SetSourcePlayable(playable);
++            graph.Play();
++        }
++
++        public bool ObjectPlaying { get { return graph.IsValid(); } }
++
++        /// <summary>Lets go of the object: its Animator goes back to whatever it was doing.</summary>
++        public void ResetObject()
++        {
++            if (graph.IsValid()) graph.Destroy();
++        }
++    }
++}
+diff --git a/Assets/JadedBelles/Game/Unity/InteractionAnimationPlayer.cs b/Assets/JadedBelles/Game/Unity/InteractionAnimationPlayer.cs
+new file mode 100644
+index 0000000..95ff34a
+--- /dev/null
++++ b/Assets/JadedBelles/Game/Unity/InteractionAnimationPlayer.cs
+@@ -0,0 +1,147 @@
++using Characters;
++using GameCore;
++using Interactions;
++using UnityEngine;
++using UnityEngine.Animations;
++using UnityEngine.Playables;
++
++namespace GameUnity
++{
++    /// <summary>
++    /// Acts interactions out with Playables. Add it to the Player (the object with PlayerController3D).
++    /// The clip is blended over whatever the Animator Controller is doing and blended back out afterwards,
++    /// so the controller needs no state per chest or lever. Being hit or killed cancels it; nothing is granted
++    /// unless the contact time was reached.
++    /// </summary>
++    [RequireComponent(typeof(PlayerController3D))]
++    [DisallowMultipleComponent]
++    public sealed class InteractionAnimationPlayer : MonoBehaviour
++    {
++        [Tooltip("Empty = the first Animator found on this object or below.")]
++        [SerializeField] Animator animator;
++
++        PlayerController3D player;
++        GameEngine engine;
++
++        PlayableGraph graph;
++        AnimationPlayableOutput output;
++        InteractionAnimation current;
++        float time;
++        bool contacted, objectStarted, hadRootMotion;
++        Vector3 facing;
++
++        void Awake()
++        {
++            player = GetComponent<PlayerController3D>();
++            if (animator == null) animator = GetComponentInChildren<Animator>();
++        }
++
++        void OnEnable() { player.Core.StateChanged += OnPlayerState; }
++
++        void OnDisable()
++        {
++            player.Core.StateChanged -= OnPlayerState;
++            Interrupt();
++            if (engine != null && engine.InteractionPresenter == Present) engine.InteractionPresenter = null;
++            engine = null;
++        }
++
++        void Update()
++        {
++            // The engine is replaced on scene and save loads, so keep checking which one we are plugged into.
++            var latest = EngineBootstrap.Engine;
++            if (latest != engine)
++            {
++                Stop();
++                engine = latest;
++                if (engine != null) engine.InteractionPresenter = Present;
++            }
++
++            if (current == null) return;
++            if (!engine.InteractionBusy) { Stop(); return; }   // cancelled from the engine side (a save was loaded)
++
++            time += Time.deltaTime;
++            float length = current.playerClip.length;
++            player.Core.FaceToward(facing.x, facing.z);
++
++            float blend = Mathf.Max(0.001f, current.blendSeconds);
++            output.SetWeight(Mathf.Clamp01(Mathf.Min(time, length - time) / blend));
++
++            if (!objectStarted && time >= current.objectDelay) StartObject();
++
++            if (!contacted && time >= Mathf.Min(current.contactTime, length))
++            {
++                contacted = true;
++                engine.InteractionContact();
++                if (current == null) return;   // the action took us somewhere else
++            }
++
++            if (time >= length)
++            {
++                var done = engine;
++                Stop();
++                done.InteractionFinished();
++            }
++        }
++
++        bool Present(Interactable it)
++        {
++            var next = InteractionAnimation.Find(it.Id);
++            if (next == null || next.playerClip == null || animator == null) return false;
++            if (!player.Core.Grounded) return false;   // no reaching in mid-air: the action just happens
++
++            Stop();
++            current = next;
++            time = 0f;
++            contacted = objectStarted = false;
++
++            var stand = current.standPoint;
++            if (stand != null)
++            {
++                var p = stand.position;
++                player.Warp(new Vector3(p.x, transform.position.y, p.z));
++                facing = stand.forward;
++            }
++            else facing = current.transform.position - transform.position;
++
++            hadRootMotion = animator.applyRootMotion;
++            animator.applyRootMotion = false;   // the CharacterController owns the player's position
++
++            graph = PlayableGraph.Create("Interaction " + it.Id);
++            graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
++            output = AnimationPlayableOutput.Create(graph, "Player", animator);
++            output.SetSourcePlayable(AnimationClipPlayable.Create(graph, current.playerClip));
++            output.SetWeight(0f);
++            graph.Play();
++            return true;
++        }
++
++        void StartObject()
++        {
++            objectStarted = true;
++            current.PlayObject(time - current.objectDelay);
++        }
++
++        void OnPlayerState(PlayerState from, PlayerState to)
++        {
++            if (to == PlayerState.Hurt || to == PlayerState.Dead) Interrupt();
++        }
++
++        void Interrupt()
++        {
++            if (current == null) return;
++            if (!contacted) current.ResetObject();   // the lid closes again
++            Stop();
++            if (engine != null) engine.CancelInteraction();
++        }
++
++        // Ends the player's clip only; the engine is told separately.
++        void Stop()
++        {
++            if (graph.IsValid()) graph.Destroy();
++            if (current == null) return;
++            current = null;
++            if (animator != null) animator.applyRootMotion = hadRootMotion;
++        }
++    }
++}
+diff --git a/Assets/JadedBelles/Game/Unity/PlayerController3D.cs b/Assets/JadedBelles/Game/Unity/PlayerController3D.cs
+index 5b628c1..dbbd230 100644
+--- a/Assets/JadedBelles/Game/Unity/PlayerController3D.cs
++++ b/Assets/JadedBelles/Game/Unity/PlayerController3D.cs
+@@ -79,7 +79,7 @@ namespace GameUnity
+         void Update()
+         {
+             var engine = EngineBootstrap.Engine;
+-            Core.Locked = engine != null && (engine.Conversation.Active || engine.UiBlocking);
++            Core.Locked = engine != null && (engine.Conversation.Active || engine.UiBlocking || engine.InteractionBusy);
+ 
+             // A dialogue interruption: look at whoever is talking (only when they are close; far away it is just a voice).
+             // The ground plane is (x, z) in 3D, which is what the core's FaceToward expects.
+@@ -104,7 +104,7 @@ namespace GameUnity
+ 
+             modelRoot.rotation = Quaternion.Euler(0f, Core.YawDegrees, 0f);
+ 
+-            if (input != null && input.ConsumeInteract() && engine != null && !engine.UiBlocking)
++            if (input != null && input.ConsumeInteract() && engine != null && !engine.UiBlocking && !engine.InteractionBusy)
+                 engine.Interact();
+ 
+             UpdateAnimator();
+diff --git a/Assets/JadedBelles/Game/Unity/Ui/UiBootstrap.cs b/Assets/JadedBelles/Game/Unity/Ui/UiBootstrap.cs
+index 5a5a4a0..f4a32d9 100644
+--- a/Assets/JadedBelles/Game/Unity/Ui/UiBootstrap.cs
++++ b/Assets/JadedBelles/Game/Unity/Ui/UiBootstrap.cs
+@@ -58,7 +58,7 @@ namespace GameUnity.Ui
+             else if (Input.GetKeyDown(KeyCode.Escape)) router.CloseTop();
+ 
+             // Out in the world: pick which canister liquids go into (the loadout itself is only swapped at the stash).
+-            if (e != null && !router.AnyOpen && !MapsUnity.MinimapHud.FullMapOpen && !e.UiBlocking && !e.Conversation.Active && !e.CutsceneActive)
++            if (e != null && !router.AnyOpen && !MapsUnity.MinimapHud.FullMapOpen && !e.UiBlocking && !e.InteractionBusy && !e.Conversation.Active && !e.CutsceneActive)
+             {
+                 if (Input.GetKeyDown(cycleCanisterKey)) e.CycleCanister();
+                 else if (Input.GetKeyDown(KeyCode.Alpha1)) e.SelectCanister(0);

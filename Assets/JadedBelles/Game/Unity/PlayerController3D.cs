@@ -79,7 +79,7 @@ namespace GameUnity
         void Update()
         {
             var engine = EngineBootstrap.Engine;
-            Core.Locked = engine != null && (engine.Conversation.Active || engine.UiBlocking);
+            Core.Locked = engine != null && (engine.Conversation.Active || engine.UiBlocking || engine.InteractionBusy);
 
             // A dialogue interruption: look at whoever is talking (only when they are close; far away it is just a voice).
             // The ground plane is (x, z) in 3D, which is what the core's FaceToward expects.
@@ -104,7 +104,7 @@ namespace GameUnity
 
             modelRoot.rotation = Quaternion.Euler(0f, Core.YawDegrees, 0f);
 
-            if (input != null && input.ConsumeInteract() && engine != null && !engine.UiBlocking)
+            if (input != null && input.ConsumeInteract() && engine != null && !engine.UiBlocking && !engine.InteractionBusy)
                 engine.Interact();
 
             UpdateAnimator();

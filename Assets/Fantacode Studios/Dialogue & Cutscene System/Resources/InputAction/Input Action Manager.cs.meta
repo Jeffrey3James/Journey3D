@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 1b112e21108ff824f83f1eb4dab58f29
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Resources/InputAction/Input
+    Action Manager.cs
+  uploadId: 739633

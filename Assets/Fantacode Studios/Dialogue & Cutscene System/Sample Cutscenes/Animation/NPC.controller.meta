@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d8c8a1c7ccc3eba4fbfc999885539d2c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Sample Cutscenes/Animation/NPC.controller
+  uploadId: 739633

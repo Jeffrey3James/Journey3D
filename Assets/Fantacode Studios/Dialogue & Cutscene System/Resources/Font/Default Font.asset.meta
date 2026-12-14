@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 60067b79efb44774999ce3664ecacb34
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Resources/Font/Default
+    Font.asset
+  uploadId: 739633

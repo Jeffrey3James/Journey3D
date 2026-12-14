@@ -199,6 +199,7 @@ namespace GameCore
         public bool Interact()
         {
             if (Conversation.Active) { Conversation.Advance(); return true; }
+            if (InteractionBusy) return true;   // one at a time
             return Interactions.Interact();
         }
 
@@ -343,7 +344,7 @@ namespace GameCore
 
         void PumpCutscenes()
         {
-            if (CutsceneActive || cutsceneQueue.Count == 0 || Conversation.Active) return;
+            if (CutsceneActive || cutsceneQueue.Count == 0 || Conversation.Active || InteractionBusy) return;
             string id = cutsceneQueue.Dequeue();
             CutsceneActive = true;
             currentCutscene = id;
@@ -680,6 +681,7 @@ namespace GameCore
         public void Load(EngineSave s)
         {
             if (s == null) return;
+            CancelInteraction();
             SkippedOnLoad.Clear();
             Quests.Load(s.Quests);
             Facts.Clear();
@@ -758,6 +760,11 @@ namespace GameCore
         // ------------------------------------------------------------------ internals
 
         void OnInteracted(Interactable it)
+        {
+            if (!TryPresent(it)) RunAction(it);
+        }
+
+        void RunAction(Interactable it)
         {
             var action = it.Action;
             if (action == null) return;

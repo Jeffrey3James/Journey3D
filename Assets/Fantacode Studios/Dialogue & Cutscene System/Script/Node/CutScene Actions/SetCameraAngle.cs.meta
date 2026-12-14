@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 6a7510f79fce838488d51864a6059e3a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Script/Node/CutScene
+    Actions/SetCameraAngle.cs
+  uploadId: 739633
