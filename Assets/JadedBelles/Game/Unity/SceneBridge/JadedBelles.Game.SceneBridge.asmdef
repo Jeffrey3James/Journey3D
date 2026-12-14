@@ -1,0 +1,22 @@
+{
+    "name": "JadedBelles.Game.SceneBridge",
+    "rootNamespace": "GameUnity",
+    "references": [
+        "JadedBelles.Game.Engine",
+        "JadedBelles.Game.Unity",
+        "JadedBelles.Game.Interaction",
+        "JadedBelles.Game.Model",
+        "JadedBelles.Game.Quests",
+        "JadedBelles.Scenes.Flow",
+        "JadedBelles.Scenes.Flow.Unity"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

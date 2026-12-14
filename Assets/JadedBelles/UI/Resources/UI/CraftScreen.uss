@@ -1,0 +1,455 @@
+/* The crafting screen, in the classic blocky look. Everything is scoped under .craft-window so it can't leak into the
+   other screens. A table's layout (CraftLayout_*.uxml) reuses these classes, so a new table needs no new USS. */
+
+.craft-scrim {
+    flex-grow: 1;
+    background-color: rgba(0, 0, 0, 0.55);
+    align-items: center;
+    justify-content: center;
+}
+
+.craft-window {
+    width: 94%;
+    max-width: 880px;
+    background-color: rgb(198, 198, 198);
+    border-width: 4px;
+    border-top-color: rgb(255, 255, 255);
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(85, 85, 85);
+    border-bottom-color: rgb(85, 85, 85);
+    border-radius: 0;
+    padding: 12px;
+    color: rgb(64, 64, 64);
+}
+
+.mc-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.mc-title {
+    flex-grow: 1;
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(64, 64, 64);
+}
+
+.mc-label {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(64, 64, 64);
+    margin: 6px 0 3px 2px;
+}
+
+.craft-body {
+    flex-direction: row;
+}
+
+.craft-side {
+    flex-shrink: 0;
+}
+
+/* left: the player's inventory (6 columns of slots) */
+.craft-inventory {
+    width: 348px;
+    margin-right: 14px;
+}
+
+/* right: the table */
+.craft-station {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.mc-tip {
+    margin: 6px 2px 0 2px;
+    white-space: normal;
+}
+
+/* ---- slots: the inset square every item sits in ---- */
+
+.mc-slot {
+    width: 54px;
+    height: 54px;
+    margin: 1px;
+    background-color: rgb(139, 139, 139);
+    border-width: 3px;
+    border-top-color: rgb(55, 55, 55);
+    border-left-color: rgb(55, 55, 55);
+    border-right-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    align-items: center;
+    justify-content: center;
+}
+
+.mc-slot:hover {
+    background-color: rgb(172, 172, 172);
+}
+
+.mc-output {
+    width: 78px;
+    height: 78px;
+}
+
+.mc-output.ready {
+    background-color: rgb(130, 190, 120);
+}
+
+.mc-output.blocked {
+    background-color: rgb(196, 134, 124);
+}
+
+.mc-icon {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(250, 250, 250);
+    text-shadow: 1px 1px 0 rgb(40, 40, 40);
+}
+
+.mc-sprite {
+    width: 38px;
+    height: 38px;
+}
+
+.mc-count {
+    position: absolute;
+    right: 2px;
+    bottom: 0;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    text-shadow: 1px 1px 0 rgb(40, 40, 40);
+}
+
+.mc-hint {
+    font-size: 10px;
+    color: rgb(100, 100, 100);
+}
+
+.mc-slot.dim .mc-icon,
+.mc-slot.dim .mc-sprite {
+    opacity: 0.35;
+}
+
+/* ---- layouts ---- */
+
+.craft-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+}
+
+.mc-row {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.mc-column {
+    align-items: center;
+}
+
+.mc-arrow {
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(90, 90, 90);
+    margin: 0 18px;
+}
+
+.mc-note {
+    font-size: 12px;
+    color: rgb(70, 70, 70);
+    margin: 4px 6px;
+}
+
+.mc-controls {
+    margin-top: 2px;
+}
+
+.craft-layout.alchemy .mc-output {
+    background-color: rgb(150, 130, 170);
+}
+
+.craft-layout.alchemy .mc-output.ready {
+    background-color: rgb(170, 140, 210);
+}
+
+/* ---- the inventory grid ---- */
+
+.inv-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 340px;           /* 6 slots x 56px (54 + 1px margin each side) */
+    padding: 2px;
+    background-color: rgb(139, 139, 139);
+    border-width: 3px;
+    border-top-color: rgb(55, 55, 55);
+    border-left-color: rgb(55, 55, 55);
+    border-right-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+/* ---- recipe book (under the table) ---- */
+
+.mc-well {
+    height: 120px;
+    background-color: rgb(139, 139, 139);
+    border-width: 3px;
+    border-top-color: rgb(55, 55, 55);
+    border-left-color: rgb(55, 55, 55);
+    border-right-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    padding: 2px;
+}
+
+.book-row {
+    padding: 4px 6px;
+    margin-bottom: 2px;
+    background-color: rgb(166, 166, 166);
+    border-left-width: 5px;
+    border-left-color: rgb(120, 120, 120);
+}
+
+.book-row:hover {
+    background-color: rgb(190, 190, 190);
+}
+
+.book-row.ready { border-left-color: rgb(70, 170, 70); }
+.book-row.missing { border-left-color: rgb(200, 150, 60); }
+.book-row.locked { border-left-color: rgb(170, 70, 70); opacity: 0.6; }
+.book-row.info { border-left-color: rgb(80, 130, 200); }
+
+.book-name {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(40, 40, 40);
+}
+
+.book-detail {
+    font-size: 11px;
+    color: rgb(70, 70, 70);
+    white-space: normal;
+}
+
+/* ---- buttons, gauge, text ---- */
+
+.mc-button {
+    background-color: rgb(160, 160, 160);
+    color: rgb(40, 40, 40);
+    border-width: 2px;
+    border-top-color: rgb(255, 255, 255);
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(70, 70, 70);
+    border-bottom-color: rgb(70, 70, 70);
+    border-radius: 0;
+    padding: 3px 12px;
+    margin: 3px;
+}
+
+.mc-button:hover {
+    background-color: rgb(185, 195, 230);
+}
+
+.mc-button:active {
+    border-top-color: rgb(70, 70, 70);
+    border-left-color: rgb(70, 70, 70);
+    border-right-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.mc-button:disabled {
+    opacity: 0.45;
+}
+
+.mc-button.active {
+    background-color: rgb(240, 170, 70);
+}
+
+.mc-close {
+    padding: 1px 9px;
+}
+
+.mc-progress {
+    width: 240px;
+    margin-top: 6px;
+}
+
+.mc-progress .unity-progress-bar__progress {
+    background-color: rgb(80, 190, 90);
+}
+
+.mc-progress .unity-progress-bar__background {
+    background-color: rgb(90, 90, 90);
+}
+
+.mc-progress .unity-progress-bar__title {
+    color: rgb(255, 255, 255);
+    font-size: 12px;
+}
+
+.mc-info {
+    min-height: 18px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: rgb(64, 64, 64);
+}
+
+.mc-message {
+    min-height: 18px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(150, 80, 20);
+}
+
+/* =====================================================================
+   THE STOVE (CraftLayout_Cooking.uxml). Only the stove uses these.
+   ===================================================================== */
+
+.craft-layout.stove {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0;
+    background-color: rgb(92, 92, 98);
+    border-width: 4px;
+    border-top-color: rgb(150, 150, 158);
+    border-left-color: rgb(150, 150, 158);
+    border-right-color: rgb(40, 40, 46);
+    border-bottom-color: rgb(40, 40, 46);
+}
+
+/* burner plate: cast iron with the three ingredient slots */
+.stove-top {
+    align-items: center;
+    background-color: rgb(52, 52, 58);
+    padding: 6px 8px 8px 8px;
+    border-bottom-width: 3px;
+    border-bottom-color: rgb(30, 30, 34);
+}
+
+.stove-knobs {
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.stove-knob {
+    width: 14px;
+    height: 14px;
+    margin: 0 10px;
+    border-radius: 7px;
+    background-color: rgb(170, 170, 176);
+    border-width: 2px;
+    border-color: rgb(30, 30, 34);
+}
+
+.stove-label {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: rgb(190, 190, 198);
+    margin-bottom: 2px;
+}
+
+/* the pot sits under the plate: liquid name and the cook gauge live inside it */
+.stove-pot {
+    align-items: center;
+    background-color: rgb(70, 72, 80);
+    margin: 6px 22px 0 22px;
+    padding: 6px 8px 8px 8px;
+    border-width: 3px;
+    border-top-color: rgb(110, 112, 122);
+    border-left-color: rgb(110, 112, 122);
+    border-right-color: rgb(30, 30, 36);
+    border-bottom-color: rgb(30, 30, 36);
+    border-radius: 4px 4px 14px 14px;
+}
+
+.pot-liquid {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: rgb(150, 205, 255);
+    margin-bottom: 2px;
+}
+
+.stove-pot .mc-progress {
+    width: 100%;
+    margin-top: 2px;
+}
+
+/* the flame under the pot: dim until the stove is lit (the presenter adds .lit) */
+.stove-flames {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-end;
+    height: 22px;
+    margin: 2px 0 2px 0;
+    opacity: 0.18;
+}
+
+.flame {
+    width: 12px;
+    margin: 0 3px;
+    background-color: rgb(235, 110, 30);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+.flame.f1 { height: 10px; }
+.flame.f2 { height: 16px; background-color: rgb(245, 150, 40); }
+.flame.f3 { height: 22px; background-color: rgb(250, 205, 70); }
+
+.lit .stove-flames {
+    opacity: 1;
+}
+
+.lit .stove-pot {
+    border-bottom-color: rgb(210, 100, 40);
+}
+
+/* oven door: buttons on one side, the output in a little window on the other */
+.stove-oven {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgb(78, 78, 84);
+    padding: 8px 10px;
+    border-top-width: 3px;
+    border-top-color: rgb(40, 40, 46);
+}
+
+.oven-controls {
+    flex-grow: 1;
+    align-items: flex-start;
+}
+
+.oven-controls .mc-button {
+    min-width: 96px;
+}
+
+.oven-note {
+    color: rgb(215, 215, 222);
+    margin: 0 2px 2px 3px;
+    font-size: 11px;
+}
+
+.mc-flame.active {
+    background-color: rgb(240, 150, 60);
+}
+
+.stove-oven .mc-arrow {
+    color: rgb(200, 200, 208);
+    margin: 0 8px;
+}
+
+.oven-window {
+    padding: 6px;
+    background-color: rgb(30, 30, 34);
+    border-width: 3px;
+    border-top-color: rgb(20, 20, 24);
+    border-left-color: rgb(20, 20, 24);
+    border-right-color: rgb(120, 120, 128);
+    border-bottom-color: rgb(120, 120, 128);
+}

@@ -1,0 +1,303 @@
+diff --git a/Assets/JadedBelles/Controllers/Controller2D/PlayerCore.cs b/Assets/JadedBelles/Controllers/Controller2D/PlayerCore.cs
+index e93fd43..f2fb661 100644
+--- a/Assets/JadedBelles/Controllers/Controller2D/PlayerCore.cs
++++ b/Assets/JadedBelles/Controllers/Controller2D/PlayerCore.cs
+@@ -33,12 +33,14 @@ namespace Characters
+         public event Action<PlayerState, PlayerState> StateChanged;
+         /// <summary>The game turns this off while nothing is wielded: no swing, no animation, no cooldown.</summary>
+         public bool CanAttack = true;
++        /// <summary>Attack was pressed (not held) while CanAttack is off. The game can show a hint.</summary>
++        public event Action AttackBlocked;
+         public event Action<float, float> AttackStarted;    // facing
+         public event Action AttackHit;                      // mid-swing: do your hit check now
+         public event Action<float, float> RollStarted;      // direction
+ 
+         float attackLeft, rollLeft, hurtLeft, attackCd, rollCd, rollDx, rollDy;
+-        bool hitFired;
++        bool hitFired, attackHeld;
+ 
+         public PlayerCore()
+         {
+@@ -76,11 +78,16 @@ namespace Characters
+                 return;
+             }
+ 
++            bool attackPressed = input.Attack && !attackHeld;
++            attackHeld = input.Attack;
++
+             // Roll can cancel an attack; attack cannot interrupt a roll.
+             if (input.Roll && rollCd <= 0f && State != PlayerState.Roll)
+                 StartRoll(moving ? mx / mag : FacingX, moving ? my / mag : FacingY);
+             else if (input.Attack && CanAttack && attackCd <= 0f && State != PlayerState.Roll && State != PlayerState.Attack)
+                 StartAttack();
++            else if (attackPressed && !CanAttack && State != PlayerState.Roll && AttackBlocked != null)
++                AttackBlocked();
+ 
+             float speed = MoveSpeed * SpeedScale;
+             switch (State)
+diff --git a/Assets/JadedBelles/Controllers/Controller3D/PlayerCore3D.cs b/Assets/JadedBelles/Controllers/Controller3D/PlayerCore3D.cs
+index 2670506..81df1f9 100644
+--- a/Assets/JadedBelles/Controllers/Controller3D/PlayerCore3D.cs
++++ b/Assets/JadedBelles/Controllers/Controller3D/PlayerCore3D.cs
+@@ -60,6 +60,8 @@ namespace Characters
+         public event Action<PlayerState, PlayerState> StateChanged;
+         /// <summary>The game turns this off while nothing is wielded: no swing, no animation, no cooldown.</summary>
+         public bool CanAttack = true;
++        /// <summary>Attack was pressed (not held) while CanAttack is off. The game can show a hint.</summary>
++        public event Action AttackBlocked;
+         public event Action<float, float> AttackStarted;    // facing (x, z)
+         public event Action AttackHit;                      // mid-swing: do your hit check now
+         public event Action<float, float> RollStarted;      // direction (x, z)
+@@ -72,7 +74,7 @@ namespace Characters
+         float attackLeft, rollLeft, hurtLeft, attackCd, rollCd, rollDx, rollDz;
+         float coyote, jumpBuffer, fallPeak;
+         int airJumpsLeft;
+-        bool hitFired, wasGrounded, jumpCut;
++        bool hitFired, wasGrounded, jumpCut, attackHeld;
+ 
+         public PlayerCore3D()
+         {
+@@ -153,11 +155,16 @@ namespace Characters
+             float dirX = moving ? wx / mag : FacingX;
+             float dirZ = moving ? wz / mag : FacingY;
+ 
++            bool attackPressed = input.Attack && !attackHeld;
++            attackHeld = input.Attack;
++
+             // Roll can cancel an attack; attack cannot interrupt a roll. Both need the ground.
+             if (input.Roll && Grounded && rollCd <= 0f && State != PlayerState.Roll)
+                 StartRoll(dirX, dirZ);
+             else if (input.Attack && CanAttack && Grounded && attackCd <= 0f && State != PlayerState.Roll && State != PlayerState.Attack)
+                 StartAttack();
++            else if (attackPressed && !CanAttack && State != PlayerState.Roll && AttackBlocked != null)
++                AttackBlocked();
+ 
+             // Jump: buffered press, coyote time, optional air jumps. Not during a roll or swing.
+             bool busy = State == PlayerState.Roll || State == PlayerState.Attack;
+diff --git a/Assets/JadedBelles/Game/Engine/EngineSelfTest.cs b/Assets/JadedBelles/Game/Engine/EngineSelfTest.cs
+index 4fee93a..075b626 100644
+--- a/Assets/JadedBelles/Game/Engine/EngineSelfTest.cs
++++ b/Assets/JadedBelles/Game/Engine/EngineSelfTest.cs
+@@ -46,6 +46,7 @@ namespace GameCore
+             InteractableKindTest();
+             InventoryBridgeTest();
+             WeaponLinkTest();
++            EquipBeforeSwingTest();
+             GoldAndArmorSaveTest();
+             CanisterTest();
+             CraftTableTest();
+@@ -902,6 +903,85 @@ namespace GameCore
+             Check(pay.Inventory.Gold == 25, "a Gold quest reward lands in the player's gold");
+         }
+ 
++        static void EquipBeforeSwingTest()
++        {
++            log.AppendLine("equip a weapon before you can swing");
++
++            // 2D and 3D cores: with attacking switched off there is no swing, and one hint per press.
++            var p = new PlayerCore { CanAttack = false };
++            int swings2 = 0, hints2 = 0;
++            p.AttackStarted += delegate { swings2++; };
++            p.AttackBlocked += delegate { hints2++; };
++            p.Update(0.016f, new PlayerInput { Attack = true });
++            Check(swings2 == 0 && p.State != PlayerState.Attack && hints2 == 1, "2D: nothing wielded means no swing, and a hint");
++            p.Update(0.016f, new PlayerInput { Attack = true });
++            Check(hints2 == 1, "2D: holding attack does not repeat the hint");
++            p.Update(0.016f, new PlayerInput());
++            p.Update(0.016f, new PlayerInput { Attack = true });
++            Check(hints2 == 2 && swings2 == 0, "2D: a new press hints again");
++            p.CanAttack = true;
++            p.Update(0.016f, new PlayerInput());
++            p.Update(0.016f, new PlayerInput { Attack = true });
++            Check(swings2 == 1 && p.State == PlayerState.Attack, "2D: once a weapon is wielded the swing starts");
++
++            var q = new PlayerCore3D { CanAttack = false, Grounded = true };
++            int swings3 = 0, hints3 = 0;
++            q.AttackStarted += delegate { swings3++; };
++            q.AttackBlocked += delegate { hints3++; };
++            q.Update(0.016f, new PlayerInput { Attack = true });
++            Check(swings3 == 0 && q.State != PlayerState.Attack && hints3 == 1, "3D: nothing wielded means no swing, and a hint");
++            q.Update(0.016f, new PlayerInput { Attack = true });
++            Check(hints3 == 1, "3D: holding attack does not repeat the hint");
++            q.CanAttack = true;
++            q.Update(0.016f, new PlayerInput());
++            q.Update(0.016f, new PlayerInput { Attack = true });
++            Check(swings3 == 1 && q.State == PlayerState.Attack, "3D: once a weapon is wielded the swing starts");
++
++            // The bag screen: equip into the main hand, see it worn, take it off.
++            var sword = new Item("old_sword");
++            var g = new GameEngine(new QuestNodeDef("root", "Game"));
++            g.StartGame();
++            var c = new GW.WeaponController(new TestWielder(), new GW.WeaponServices());
++            int changed = 0;
++            c.WeaponChanged += delegate { changed++; };
++            g.Gear.Player = c;
++            g.Facts.Give(sword, 1);
++            var screen = new GameCore.Ui.InventoryScreenModel(g, false);
++
++            GameCore.Ui.ItemRow row = null;
++            foreach (var r in screen.Bag()) if (r.Id == "old_sword") row = r;
++            Check(row != null && row.IsWeapon, "a weapon in the bag is offered for equipping");
++            screen.EquipWeapon(row.Index);
++            Check(c.Weapon != null && changed == 1, "equipping puts the weapon in the controller");
++            Check(g.Inventory.Equipment.MainHand == "old_sword" && g.Facts.Count(sword) == 0, "the main-hand slot shows it and the bag lost it");
++            GameCore.Ui.ItemRow worn = null;
++            foreach (var r in screen.Worn()) if (r.IsWeapon) worn = r;
++            Check(worn != null && worn.Id == "old_sword" && worn.ArmorSlot == InventorySystem.ArmorSlot.MainHand && !worn.IsArmor, "the worn list shows the weapon in the main hand");
++
++            var saved = g.Save();
++            var h = new GameEngine(new QuestNodeDef("root", "Game"));
++            var c2 = new GW.WeaponController(new TestWielder(), new GW.WeaponServices());
++            int changed2 = 0;
++            c2.WeaponChanged += delegate { changed2++; };
++            h.Gear.Player = c2;
++            h.Load(saved);
++            Check(c2.Weapon != null && changed2 > 0 && h.Inventory.Equipment.MainHand == "old_sword", "a loaded game holds the weapon again, and tells the controller");
++            Check(h.Facts.Count(sword) == 0, "loading does not duplicate the held weapon in the bag");
++
++            screen.TakeOff(InventorySystem.ArmorSlot.MainHand);
++            Check(c.Weapon == null && g.Inventory.Equipment.MainHand == null && g.Facts.Count(sword) == 1 && changed == 2, "taking it off empties the hand and returns it to the bag");
++
++            // No controller to equip into (nothing wired up): refused, nothing lost.
++            var bare = new GameEngine(new QuestNodeDef("root", "Game"));
++            bare.StartGame();
++            bare.Facts.Give(sword, 1);
++            var bareScreen = new GameCore.Ui.InventoryScreenModel(bare, false);
++            int slot = -1;
++            foreach (var r in bareScreen.Bag()) if (r.Id == "old_sword") slot = r.Index;
++            bareScreen.EquipWeapon(slot);
++            Check(bareScreen.Message == "Can't equip that." && bare.Facts.Count(sword) == 1, "with no weapon controller the equip is refused and the weapon stays in the bag");
++        }
++
+         static void GoldAndArmorSaveTest()
+         {
+             log.AppendLine("gold and armor save");
+diff --git a/Assets/JadedBelles/Game/Unity/PlayerCombat.cs b/Assets/JadedBelles/Game/Unity/PlayerCombat.cs
+index e66417f..d7358e9 100644
+--- a/Assets/JadedBelles/Game/Unity/PlayerCombat.cs
++++ b/Assets/JadedBelles/Game/Unity/PlayerCombat.cs
+@@ -57,6 +57,7 @@ namespace GameUnity
+             // No weapon in the main hand, no attack.
+             Weapon.WeaponChanged += (oldWeapon, newWeapon) => player.Core.CanAttack = newWeapon != null;
+             player.Core.CanAttack = false;
++            player.Core.AttackBlocked += OnAttackBlocked;
+ 
+             var engine = EngineBootstrap.Engine;
+             if (engine != null)
+@@ -99,6 +100,12 @@ namespace GameUnity
+             if (IsDead && Time.time >= respawnAt) Respawn();
+         }
+ 
++        void OnAttackBlocked()
++        {
++            var engine = EngineBootstrap.Engine;
++            if (engine != null) engine.ShowToast("Equip a weapon first. Open your bag.");
++        }
++
+         void OnSwingStarted(float facingX, float facingY)
+         {
+             // PlayerController's swing animation starts now; the weapon resolves the hit after its own wind-up.
+diff --git a/Assets/JadedBelles/Game/Unity/PlayerCombat3D.cs b/Assets/JadedBelles/Game/Unity/PlayerCombat3D.cs
+new file mode 100644
+index 0000000..ab894a0
+--- /dev/null
++++ b/Assets/JadedBelles/Game/Unity/PlayerCombat3D.cs
+@@ -0,0 +1,84 @@
++using Game.Combat;
++using Game.Core;
++using Game.Weapons;
++using UnityEngine;
++
++namespace GameUnity
++{
++    /// <summary>
++    /// The 3D player's side of the weapon system, the sibling of PlayerCombat. PlayerController3D adds it by itself.
++    /// It gives the engine a WeaponController (engine.Gear.Player), so the bag screen can equip a weapon, the held weapon is
++    /// saved, and the main-hand slot shows it. Until a weapon is held, the player cannot swing: no animation, no cooldown, only a hint.
++    ///
++    /// What it does NOT do yet: weapon damage. The weapon system finds targets with 2D physics, so in 3D the swing still hits
++    /// through PlayerController3D's cone check (useSimpleSword) on enemies that are IHittable.
++    /// </summary>
++    [RequireComponent(typeof(PlayerController3D))]
++    public sealed class PlayerCombat3D : MonoBehaviour
++    {
++        [Header("Start")]
++        [Tooltip("Weapon id from the WeaponDatabase to start holding. 0 = start unarmed.")]
++        public int startingWeaponId = 0;
++        [Tooltip("When nothing is held, equip the first weapon found in the bag (a quest reward, a pickup).")]
++        public bool autoEquipFromBag = false;
++
++        public WeaponController Weapon { get; private set; }
++
++        PlayerController3D player;
++        bool started;
++
++        void Awake()
++        {
++            player = GetComponent<PlayerController3D>();
++            Weapon = new WeaponController(new Wielder(player), CombatWorld.Services ?? new WeaponServices());
++
++            // No weapon in the main hand, no swing.
++            Weapon.WeaponChanged += (oldWeapon, newWeapon) => player.Core.CanAttack = newWeapon != null;
++            player.Core.CanAttack = false;
++            player.Core.AttackBlocked += OnAttackBlocked;
++        }
++
++        // OnEnable, not Awake: when the game switches between the 2D and 3D player, whichever one is active owns the weapon slot.
++        void OnEnable()
++        {
++            var engine = EngineBootstrap.Engine;
++            if (engine == null) return;
++            engine.Gear.Player = Weapon;   // saves keep the equipped weapon, and the bag screen can equip into it
++            if (started) return;
++            started = true;
++            if (startingWeaponId != 0)
++            {
++                var w = engine.Gear.Give(startingWeaponId);
++                if (w != null) engine.Gear.EquipFromBag(Weapon, w);
++            }
++        }
++
++        void Update()
++        {
++            var engine = EngineBootstrap.Engine;
++            if (!autoEquipFromBag || engine == null || Weapon.Weapon != null) return;
++            foreach (var w in engine.Gear.AllInBag)   // AllInBag is a copy, so equipping inside the loop is safe
++            {
++                engine.Gear.EquipFromBag(Weapon, w);
++                break;
++            }
++        }
++
++        void OnAttackBlocked()
++        {
++            var engine = EngineBootstrap.Engine;
++            if (engine != null) engine.ShowToast("Equip a weapon first. Open your bag.");
++        }
++
++        /// <summary>The 3D player as a wielder: level and stats from CombatantBase, position on the ground plane (x, z).</summary>
++        sealed class Wielder : CombatantBase
++        {
++            readonly PlayerController3D owner;
++
++            public Wielder(PlayerController3D owner) : base(1, CombatWorld.TeamPlayer) { this.owner = owner; }
++
++            public override Vec2 Position { get { return new Vec2(owner.transform.position.x, owner.transform.position.z); } }
++            public override Vec2 Facing { get { return new Vec2(owner.Core.FacingX, owner.Core.FacingY); } }
++        }
++    }
++}
+diff --git a/Assets/JadedBelles/Game/Unity/PlayerController3D.cs b/Assets/JadedBelles/Game/Unity/PlayerController3D.cs
+index 6584b00..b5bbf14 100644
+--- a/Assets/JadedBelles/Game/Unity/PlayerController3D.cs
++++ b/Assets/JadedBelles/Game/Unity/PlayerController3D.cs
+@@ -70,6 +70,9 @@ namespace GameUnity
+             Core.StateChanged += OnState;
+             Core.Jumped += delegate { Trigger("Jump"); };
+ 
++            // The weapon side: nothing swings until a weapon is equipped from the bag. Added here so no scene has to remember it.
++            if (GetComponent<PlayerCombat3D>() == null) gameObject.AddComponent<PlayerCombat3D>();
++
+             lastPos = transform.position;
+         }
+ 

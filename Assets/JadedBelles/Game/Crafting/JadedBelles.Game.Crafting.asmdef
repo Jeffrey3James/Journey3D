@@ -1,0 +1,16 @@
+{
+    "name": "JadedBelles.Game.Crafting",
+    "rootNamespace": "CraftingSystem",
+    "references": [
+        "JadedBelles.Game.Model"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

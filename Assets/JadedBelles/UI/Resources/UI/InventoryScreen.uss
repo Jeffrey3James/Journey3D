@@ -1,0 +1,205 @@
+/* Layout and look of the Bag / Stash screen only. Colours come from Theme.uss. */
+
+.scrim {
+    flex-grow: 1;
+    background-color: var(--c-scrim);
+    align-items: center;
+    justify-content: center;
+}
+
+.window {
+    width: 92%;
+    max-width: 1100px;
+    height: 84%;
+    max-height: 660px;
+    background-color: var(--c-panel);
+    border-width: 1px;
+    border-color: var(--c-line);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.window-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.window-title {
+    flex-grow: 1;
+    font-size: 22px;
+    -unity-font-style: bold;
+}
+
+.gold {
+    color: var(--c-gold);
+    margin-right: 12px;
+}
+
+.columns {
+    flex-grow: 1;
+    flex-direction: row;
+    min-height: 0;
+}
+
+.column {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-right: 6px;
+    margin-left: 6px;
+}
+
+/* The stash column only exists at the stash. */
+.stash-only {
+    display: none;
+}
+
+.at-stash .stash-only {
+    display: flex;
+}
+
+.section-title {
+    color: var(--c-muted);
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin: 6px 0 4px 0;
+}
+
+.list {
+    flex-grow: 1;
+    background-color: rgba(0, 0, 0, 0.18);
+    border-radius: 6px;
+    padding: 4px;
+    min-height: 60px;
+}
+
+.slots {
+    margin-bottom: 8px;
+}
+
+/* ---- canister slots ---- */
+
+.slot {
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--c-panel-2);
+    border-width: 1px;
+    border-color: var(--c-line);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 6px;
+}
+
+.slot.locked {
+    background-color: rgba(0, 0, 0, 0.25);
+    border-color: transparent;
+}
+
+.slot.locked .item-name {
+    color: var(--c-locked);
+}
+
+.slot.empty .item-name {
+    color: var(--c-muted);
+}
+
+.slot.target {
+    border-color: var(--c-accent);
+}
+
+.slot.active {
+    border-color: var(--c-gold);
+    border-width: 2px;
+}
+
+.slot-number {
+    width: 26px;
+    height: 26px;
+    margin-right: 10px;
+    -unity-text-align: middle-center;
+    background-color: var(--c-line);
+    border-radius: 13px;
+    -unity-font-style: bold;
+}
+
+.slot.filled .slot-number {
+    background-color: var(--c-accent);
+    color: rgb(12, 14, 22);
+}
+
+/* ---- rows ---- */
+
+.item-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 5px 6px;
+    border-radius: 6px;
+}
+
+.item-row:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.item-row.selected {
+    background-color: var(--c-accent-dim);
+}
+
+.item-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.item-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-detail {
+    color: var(--c-muted);
+    font-size: 12px;
+}
+
+.item-qty {
+    color: var(--c-muted);
+    margin-right: 6px;
+}
+
+.message {
+    color: var(--c-gold);
+    margin-top: 8px;
+    min-height: 18px;
+}
+
+/* ---- tabs (Bag / Food). Hidden at the stash. ---- */
+
+.tabs {
+    flex-direction: row;
+    margin-bottom: 8px;
+}
+
+.tab {
+    background-color: var(--c-panel-2);
+    color: var(--c-muted);
+    border-width: 1px;
+    border-color: var(--c-line);
+    border-radius: 6px;
+    padding: 4px 18px;
+    margin: 0 6px 0 0;
+}
+
+.tab:hover {
+    background-color: var(--c-accent-dim);
+}
+
+.tab.active {
+    background-color: var(--c-accent-dim);
+    color: var(--c-text);
+    border-color: var(--c-accent);
+    -unity-font-style: bold;
+}
+
+.at-stash .tabs {
+    display: none;
+}

@@ -1,0 +1,64 @@
+/* Shared look for every screen in the game. Loaded once by UiToolkitBackend onto the UIDocument root.
+   Change a colour here and every menu on every level follows. Screen-specific rules live in that screen's own .uss. */
+
+:root {
+    --c-scrim: rgba(8, 10, 18, 0.72);
+    --c-panel: rgb(28, 31, 44);
+    --c-panel-2: rgb(40, 44, 62);
+    --c-line: rgb(70, 76, 104);
+    --c-text: rgb(232, 234, 242);
+    --c-muted: rgb(150, 156, 182);
+    --c-accent: rgb(110, 170, 255);
+    --c-accent-dim: rgba(110, 170, 255, 0.18);
+    --c-gold: rgb(240, 200, 100);
+    --c-locked: rgb(92, 96, 118);
+}
+
+TemplateContainer {
+    flex-shrink: 0;
+}
+
+.ui-layer {
+    color: var(--c-text);
+    font-size: 16px;
+}
+
+.hidden {
+    display: none;
+}
+
+.hint {
+    color: var(--c-muted);
+    font-size: 13px;
+    white-space: normal;
+    margin-bottom: 6px;
+}
+
+.btn {
+    background-color: var(--c-panel-2);
+    color: var(--c-text);
+    border-width: 1px;
+    border-color: var(--c-line);
+    border-radius: 6px;
+    padding: 4px 12px;
+    margin: 0 0 0 6px;
+}
+
+.btn:hover {
+    background-color: var(--c-accent-dim);
+    border-color: var(--c-accent);
+}
+
+.btn:active {
+    background-color: var(--c-accent);
+    color: rgb(12, 14, 22);
+}
+
+.btn:focus {
+    border-color: var(--c-accent);
+}
+
+.btn-small {
+    font-size: 13px;
+    padding: 2px 8px;
+}

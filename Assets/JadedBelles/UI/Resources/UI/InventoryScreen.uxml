@@ -1,0 +1,42 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <!-- One screen for both the Bag and the Stash. The presenter adds the class "at-stash" to this root for the stash version. -->
+    <ui:VisualElement name="scrim" class="scrim">
+        <ui:VisualElement name="window" class="window">
+
+            <ui:VisualElement class="window-header">
+                <ui:Label name="title" text="Bag" class="window-title" />
+                <ui:Label name="gold" text="0 g" class="gold" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="tabs" class="tabs">
+                <ui:Button name="tab-bag" text="Bag" class="tab active" />
+                <ui:Button name="tab-food" text="Food" class="tab " />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="columns">
+
+                <ui:VisualElement name="column-loadout" class="column">
+                    <ui:Label text="Canisters" class="section-title" />
+                    <ui:Label name="slots-hint" text="" class="hint" />
+                    <ui:VisualElement name="slots" class="slots" />
+                    <ui:Label text="Worn" class="section-title" />
+                    <ui:ScrollView name="worn" class="list" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="column-stash" class="column stash-only">
+                    <ui:Label text="Stash" class="section-title" />
+                    <ui:ScrollView name="stash" class="list" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="column-bag" class="column">
+                    <ui:Label text="Bag" class="section-title" />
+                    <ui:ScrollView name="bag" class="list" />
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+            <ui:Label name="message" text="" class="message hidden" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

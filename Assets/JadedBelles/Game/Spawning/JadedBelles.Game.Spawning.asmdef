@@ -1,0 +1,16 @@
+{
+    "name": "JadedBelles.Game.Spawning",
+    "rootNamespace": "Game.Spawning",
+    "references": [
+        "JadedBelles.Game.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

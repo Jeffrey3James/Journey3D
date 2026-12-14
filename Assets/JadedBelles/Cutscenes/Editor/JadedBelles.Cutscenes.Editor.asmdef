@@ -1,0 +1,14 @@
+{
+    "name": "JadedBelles.Cutscenes.Editor",
+    "rootNamespace": "Cutscenes.EditorTools",
+    "references": [
+        "JadedBelles.Cutscenes.Core",
+        "JadedBelles.Cutscenes.Runtime",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

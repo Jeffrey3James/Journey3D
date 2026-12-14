@@ -1,0 +1,7 @@
+{
+    "name": "JadedBelles.Cutscenes.Core",
+    "rootNamespace": "Cutscenes.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <!-- The food screen. Window, header and list styling come from InventoryScreen.uss (loaded with it); FoodScreen.uss adds the little that is its own. -->
+    <ui:VisualElement name="scrim" class="scrim">
+        <ui:VisualElement name="window" class="window food-window">
+
+            <ui:VisualElement class="window-header">
+                <ui:Label name="title" text="Food" class="window-title" />
+                <ui:Label name="count" text="0 / 30" class="gold" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="tabs" class="tabs">
+                <ui:Button name="tab-bag" text="Bag" class="tab " />
+                <ui:Button name="tab-food" text="Food" class="tab active" />
+            </ui:VisualElement>
+
+            <ui:Label text="Cooked dishes you are carrying. Cook at a stove, take the dish from the output slot, and it appears here." class="hint" />
+            <ui:ScrollView name="foods" class="list" />
+
+            <ui:Label name="message" text="" class="message hidden" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement class="item-row">
+        <ui:VisualElement class="item-text">
+            <ui:Label name="row-name" text="Item" class="item-name" />
+            <ui:Label name="row-detail" text="" class="item-detail" />
+        </ui:VisualElement>
+        <ui:Label name="row-qty" text="" class="item-qty" />
+        <ui:Button name="row-action" text="" class="btn btn-small" />
+        <ui:Button name="row-action2" text="" class="btn btn-small" />
+    </ui:VisualElement>
+</ui:UXML>

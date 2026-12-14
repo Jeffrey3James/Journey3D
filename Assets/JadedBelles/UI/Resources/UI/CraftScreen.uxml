@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- The shell every crafting table shares, Minecraft style: YOUR INVENTORY on the left, the TABLE on the right.
+         The table's own layout (CraftLayout_*.uxml, from the station's Layout path) loads into "layout-host".
+         The recipe book sits under the table. Add a table by adding a layout file, not by editing this.
+         Names the presenter needs: title, close, layout-host, book, inv-grid, info, message. -->
+    <ui:VisualElement name="scrim" class="craft-scrim">
+        <ui:VisualElement name="window" class="craft-window">
+
+            <ui:VisualElement class="mc-header">
+                <ui:Label name="title" text="Craft" class="mc-title" />
+                <ui:Button name="close" text="X" class="mc-button mc-close" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="craft-body">
+
+                <ui:VisualElement class="craft-side craft-inventory">
+                    <ui:Label text="Inventory" class="mc-label" />
+                    <ui:VisualElement name="inv-grid" class="inv-grid" />
+                    <ui:Label text="Click an item to put it in the table." class="mc-note mc-tip" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="craft-side craft-station">
+                    <ui:VisualElement name="layout-host" class="layout-host" />
+                    <ui:Label text="Recipes" class="mc-label" />
+                    <ui:ScrollView name="book" class="mc-well" />
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+            <ui:Label name="info" text=" " class="mc-info" />
+            <ui:Label name="message" text="" class="mc-message" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

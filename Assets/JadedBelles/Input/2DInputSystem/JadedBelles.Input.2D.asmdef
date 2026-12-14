@@ -1,0 +1,16 @@
+{
+    "name": "JadedBelles.Input.2D",
+    "rootNamespace": "GameUnity",
+    "references": [
+        "JadedBelles.Controllers"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

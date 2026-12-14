@@ -1,0 +1,395 @@
+using System;
+using Characters;
+using Game.Core;
+using GameCore;
+using JadedBelles.AI;
+using UnityEngine;
+
+namespace GameUnity
+{
+    public enum BrainPlane { FollowEngine, XY, XZ }
+
+    /// <summary>
+    /// Attach this to anything that should think for itself: enemies, companions, animals, villagers.
+    /// Pick a Brain Type, tune the ranges, and it feeds a pure C# AIBrain what it senses (where you are, where the target is,
+    /// its own health) and moves the object by what the brain decides, in 2D or 3D.
+    ///
+    /// With an EnemyController on the same object, the EnemyController keeps weapons, health and knockback and just asks
+    /// this brain what to do. Without one, this component moves the object itself and raises AttackRequested for you to handle.
+    /// Write your own brain by subclassing AIBrain and assigning it to the Brain property.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class BrainHost : MonoBehaviour
+    {
+        [Header("Brain")]
+        public BrainType type = BrainType.Enemy;
+        [Tooltip("FollowEngine uses x/y in 2D mode and x/z in 3D mode, like the player controller.")]
+        public BrainPlane plane = BrainPlane.FollowEngine;
+        [Tooltip("What it reacts to. Empty = the player (EngineBootstrap.player).")]
+        public Transform target;
+        [Tooltip("On: this component moves the object. Off: something else (EnemyController) asks the brain and moves it.")]
+        public bool drivesMovement = true;
+
+        [Header("Speeds")]
+        [Tooltip("Idle, wandering and patrolling.")]
+        public float walkSpeed = 1.2f;
+        [Tooltip("Chasing, following and fleeing.")]
+        public float runSpeed = 2.5f;
+
+        [Header("Ranges")]
+        public float aggroRange = 6f;
+        public float loseAggroRange = 9f;
+        [Tooltip("0 = no leash.")]
+        public float leashRange = 14f;
+        [Tooltip("Attack Brain / Enemy Brain: attacks while the target is this close.")]
+        public float attackRange = 1.1f;
+        [Tooltip("More than 0 makes it a ranged fighter that holds this distance. Keep it below Attack Range.")]
+        public float preferredDistance = 0f;
+        [Tooltip("Follow Brain: stops this far from the target.")]
+        public float followDistance = 2f;
+
+        [Header("Enemy")]
+        public float reactionTime = 0.2f;
+        [Tooltip("0 = never runs away. 0.2 = runs below 20% health.")]
+        [Range(0f, 1f)] public float fleeBelowHealth = 0f;
+        public float attackWindup = 0f;
+
+        [Header("Wander / Patrol")]
+        public float wanderRadius = 4f;
+        public Transform[] waypoints;
+        public bool pingPong;
+
+        [Header("Stationary")]
+        [Tooltip("Stationary Brain: turn to look at the target while it is close (3D). Off = the object is never touched.")]
+        public bool lookAtTarget = false;
+        public float lookAtRange = 4f;
+
+        [Header("Interactable")]
+        [Tooltip("Keeps this object's interact point on the engine where the object is, so a walking NPC or companion stays talkable. Uses the id from the InteractableAuthoring on this object unless you type one below.")]
+        public bool syncInteractable = true;
+        public string interactableId;
+
+        [Header("Movement")]
+        public float gravity = 25f;
+        [Tooltip("3D only: turn the object to face where it is heading.")]
+        public bool rotateToFace = true;
+        public float turnSpeed = 540f;
+
+        /// <summary>The brain currently running. Assign your own AIBrain subclass here to replace it.</summary>
+        public AIBrain Brain { get; set; }
+
+        /// <summary>My health as 0..1. EnemyController keeps this updated; set it yourself for other uses.</summary>
+        public float SelfHealth01 = 1f;
+
+        /// <summary>Raised when the brain wants to attack (standalone use). Argument = direction on the ground plane.</summary>
+        public event Action<Vector2> AttackRequested;
+
+        public BrainCommand LastCommand { get; private set; }
+        public Vector2 Facing { get; private set; }
+        public bool Is3D
+        {
+            get
+            {
+                if (plane == BrainPlane.XZ) return true;
+                if (plane == BrainPlane.XY) return false;
+                var e = EngineBootstrap.Engine;
+                return e != null && e.ControllerMode == ControllerMode.ThirdPerson3D;
+            }
+        }
+
+        readonly BrainContext ctx = new BrainContext();
+        Rigidbody2D rb2;
+        Rigidbody rb3;
+        CharacterController cc;
+        Vector2 desired;
+        float fallSpeed;
+        Vec2 home;
+        bool facingSet;
+        InteractableAuthoring authoring;
+        GameEngine syncedEngine;
+        Interactions.Interactable synced;
+
+        void Awake()
+        {
+            authoring = GetComponent<InteractableAuthoring>();
+            rb2 = GetComponent<Rigidbody2D>();
+            rb3 = GetComponent<Rigidbody>();
+            cc = GetComponent<CharacterController>();
+            Facing = Vector2.right;
+            ctx.Random = new System.Random(unchecked(GetInstanceID() * 7919));
+            Rebuild();
+        }
+
+        void Start()
+        {
+            var g = Ground(transform.position);
+            home = new Vec2(g.x, g.y);
+        }
+
+        /// <summary>Builds the brain from the inspector settings again (call it after changing them at runtime).</summary>
+        public void Rebuild()
+        {
+            Brain = Build();
+        }
+
+        /// <summary>
+        /// For pooled objects: forgets the last life. Rebuilds the brain from the inspector settings and makes where the
+        /// object stands now its new home (the spawn pool calls this through EnemyController).
+        /// </summary>
+        public void ResetForSpawn()
+        {
+            Rebuild();
+            var g = Ground(transform.position);
+            home = new Vec2(g.x, g.y);
+            Facing = Vector2.right;
+            facingSet = false;
+            desired = Vector2.zero;
+            fallSpeed = 0f;
+            SelfHealth01 = 1f;
+            LastCommand = BrainCommand.None;
+            synced = null;   // look the interactable up again
+        }
+
+        /// <summary>Tell an enemy brain something hurt it, so it fights back even from outside its aggro range.</summary>
+        public void Provoke()
+        {
+            var e = Brain as EnemyBrain;
+            if (e != null) e.Provoke();
+        }
+
+        AIBrain Build()
+        {
+            switch (type)
+            {
+                case BrainType.Follow:
+                    return new FollowBrain { MoveSpeed = runSpeed, StopDistance = followDistance, ResumeDistance = followDistance * 1.3f };
+
+                case BrainType.Attack:
+                    return MakeAttack();
+
+                case BrainType.Wander:
+                    return MakeWander();
+
+                case BrainType.Patrol:
+                    return MakePatrol();
+
+                case BrainType.Flee:
+                    return new FleeBrain { MoveSpeed = runSpeed, FleeRadius = aggroRange, SafeDistance = loseAggroRange };
+
+                case BrainType.Stationary:
+                    return new StationaryBrain { FaceTarget = lookAtTarget, FaceRange = lookAtRange };
+
+                default:
+                    var enemy = new EnemyBrain
+                    {
+                        MoveSpeed = walkSpeed,
+                        AggroRange = aggroRange,
+                        LoseAggroRange = loseAggroRange,
+                        LeashRange = leashRange,
+                        ReactionTime = reactionTime,
+                        FleeBelowHealth = fleeBelowHealth
+                    };
+                    enemy.Idle = (waypoints != null && waypoints.Length > 1) ? (AIBrain)MakePatrol() : MakeWander();
+                    enemy.Combat = MakeAttack();
+                    enemy.Flee = new FleeBrain { MoveSpeed = runSpeed, SafeDistance = Mathf.Max(loseAggroRange, aggroRange) };
+                    return enemy;
+            }
+        }
+
+        AttackBrain MakeAttack()
+        {
+            return new AttackBrain
+            {
+                MoveSpeed = runSpeed,
+                AttackRange = attackRange,
+                PreferredDistance = preferredDistance,
+                AttackDelay = attackWindup
+            };
+        }
+
+        WanderBrain MakeWander() { return new WanderBrain { MoveSpeed = walkSpeed, Radius = wanderRadius }; }
+
+        PatrolBrain MakePatrol()
+        {
+            var p = new PatrolBrain { MoveSpeed = walkSpeed, PingPong = pingPong };
+            if (waypoints != null)
+                for (int i = 0; i < waypoints.Length; i++)
+                {
+                    if (waypoints[i] == null) continue;
+                    var g = Ground(waypoints[i].position);
+                    p.Waypoints.Add(new Vec2(g.x, g.y));
+                }
+            return p;
+        }
+
+        // ------------------------------------------------------------------ thinking
+
+        /// <summary>Senses, thinks, returns what the brain wants. Called every frame by this component, or by EnemyController.</summary>
+        public BrainCommand Think(float dt)
+        {
+            if (Brain == null) return BrainCommand.None;
+
+            var here = Ground(transform.position);
+            ctx.DeltaTime = dt;
+            ctx.Time += dt;
+            ctx.Position = new Vec2(here.x, here.y);
+            ctx.Facing = new Vec2(Facing.x, Facing.y);
+            ctx.Home = home;
+            ctx.SelfHealth01 = SelfHealth01;
+
+            Transform t = target != null ? target : (EngineBootstrap.Instance != null ? EngineBootstrap.Instance.player : null);
+            ctx.HasTarget = t != null && t.gameObject.activeInHierarchy && !IsDead(t);
+            if (ctx.HasTarget)
+            {
+                var tp = Ground(t.position);
+                ctx.TargetPosition = new Vec2(tp.x, tp.y);
+            }
+
+            var cmd = Brain.Think(ctx);
+            LastCommand = cmd;
+            if (cmd.Face.SqrLength > 0.0001f) { Facing = new Vector2(cmd.Face.X, cmd.Face.Y).normalized; facingSet = true; }
+            return cmd;
+        }
+
+        static bool IsDead(Transform t)
+        {
+            var pc = PlayerCombat.Instance;
+            return pc != null && pc.transform == t && pc.IsDead;
+        }
+
+        Vector2 Ground(Vector3 p)
+        {
+            return Is3D ? new Vector2(p.x, p.z) : new Vector2(p.x, p.y);
+        }
+
+        // ------------------------------------------------------------------ standalone movement
+
+        void Update()
+        {
+            if (!drivesMovement) return;
+
+            // A stationary brain with nothing to do never touches the object (no velocity, no rotation, no physics fights).
+            var still = Brain as StationaryBrain;
+            if (still != null && !still.FaceTarget) return;
+
+            var engine = EngineBootstrap.Engine;
+            bool frozen = engine != null && (engine.UiBlocking || engine.Conversation.Active);
+
+            desired = Vector2.zero;
+            if (!frozen)
+            {
+                var cmd = Think(Time.deltaTime);
+                desired = new Vector2(cmd.Move.X, cmd.Move.Y);
+                if (cmd.Attack && AttackRequested != null) AttackRequested(new Vector2(cmd.Aim.X, cmd.Aim.Y));
+            }
+
+            if (still != null) { if (Is3D) Rotate3D(Time.deltaTime); return; }
+
+            if (Is3D) Move3D(Time.deltaTime);
+            else if (rb2 == null) transform.position += new Vector3(desired.x, desired.y, 0f) * Time.deltaTime;
+        }
+
+        void Move3D(float dt)
+        {
+            var planar = new Vector3(desired.x, 0f, desired.y);
+
+            if (cc != null && cc.enabled)
+            {
+                fallSpeed = cc.isGrounded ? -2f : fallSpeed - gravity * dt;
+                cc.Move((planar + Vector3.up * fallSpeed) * dt);
+            }
+            else if (rb3 == null)
+            {
+                transform.position += planar * dt;
+            }
+
+            Rotate3D(dt);
+        }
+
+        void Rotate3D(float dt)
+        {
+            if (!rotateToFace || !facingSet) return;
+            var look = Quaternion.LookRotation(new Vector3(Facing.x, 0f, Facing.y), Vector3.up);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, look, turnSpeed * dt);
+        }
+
+        // ------------------------------------------------------------------ keeps the interactable on the object
+
+        void LateUpdate()
+        {
+            if (!syncInteractable) return;
+            var e = EngineBootstrap.Engine;
+            if (e == null) return;
+
+            if (synced == null || syncedEngine != e)
+            {
+                string id = !string.IsNullOrEmpty(interactableId) ? interactableId : (authoring != null ? authoring.id : null);
+                if (string.IsNullOrEmpty(id)) return;
+                synced = e.Interactions.Get(id);
+                syncedEngine = e;
+                if (synced == null) return;
+            }
+            var g = Ground(transform.position);
+            synced.SetPosition(g.x, g.y);
+        }
+
+        void FixedUpdate()
+        {
+            if (!drivesMovement || Brain is StationaryBrain) return;
+
+            if (!Is3D && rb2 != null)
+            {
+#if UNITY_6000_0_OR_NEWER
+                rb2.linearVelocity = desired;
+#else
+                rb2.velocity = desired;
+#endif
+            }
+            else if (Is3D && rb3 != null && cc == null)
+            {
+                var v = new Vector3(desired.x, 0f, desired.y);
+#if UNITY_6000_0_OR_NEWER
+                v.y = rb3.linearVelocity.y;
+                rb3.linearVelocity = v;
+#else
+                v.y = rb3.velocity.y;
+                rb3.velocity = v;
+#endif
+            }
+        }
+
+        // ------------------------------------------------------------------ gizmos
+
+        void OnDrawGizmosSelected()
+        {
+            Vector3 c = Application.isPlaying ? HomeWorld() : transform.position;
+            Gizmos.color = new Color(1f, 0.3f, 0.3f);
+            Gizmos.DrawWireSphere(transform.position, aggroRange);
+            Gizmos.color = new Color(1f, 0.6f, 0.2f, 0.6f);
+            Gizmos.DrawWireSphere(transform.position, loseAggroRange);
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, attackRange);
+            if (leashRange > 0f)
+            {
+                Gizmos.color = new Color(0.4f, 0.7f, 1f, 0.6f);
+                Gizmos.DrawWireSphere(c, leashRange);
+            }
+            if (waypoints != null)
+            {
+                Gizmos.color = Color.green;
+                for (int i = 0; i < waypoints.Length; i++)
+                {
+                    if (waypoints[i] == null) continue;
+                    Gizmos.DrawSphere(waypoints[i].position, 0.15f);
+                    if (i + 1 < waypoints.Length && waypoints[i + 1] != null)
+                        Gizmos.DrawLine(waypoints[i].position, waypoints[i + 1].position);
+                }
+            }
+        }
+
+        Vector3 HomeWorld()
+        {
+            return Is3D ? new Vector3(home.X, transform.position.y, home.Y) : new Vector3(home.X, home.Y, transform.position.z);
+        }
+    }
+}

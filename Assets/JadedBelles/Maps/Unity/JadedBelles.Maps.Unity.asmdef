@@ -1,0 +1,18 @@
+{
+    "name": "JadedBelles.Maps.Unity",
+    "rootNamespace": "MapsUnity",
+    "references": [
+        "JadedBelles.Maps.Core",
+        "JadedBelles.Scenes.Flow",
+        "JadedBelles.Scenes.Flow.Unity"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

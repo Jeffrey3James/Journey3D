@@ -1,0 +1,112 @@
+using Characters;
+using UnityEngine;
+
+namespace GameUnity
+{
+    /// <summary>
+    /// The 3D counterpart of PlayerInputSource. Keyboard and mouse by default (WASD/arrows move, mouse looks,
+    /// Space jumps, Shift sprints, Left Ctrl or E rolls, left mouse attacks, F interacts), plus public methods so
+    /// on-screen sticks and buttons, or your own Input System bridge, can drive it:
+    /// SetMove / SetLook for sticks, PressJump / PressRoll / PressInteract for buttons, SetJumpHeld / SetSprint / SetAttackHeld for holds.
+    /// </summary>
+    public sealed class PlayerInputSource3D : MonoBehaviour
+    {
+        public static bool MenuOpen;   // set by the HUD while a menu is up
+        
+        public KeyCode jumpKey = KeyCode.Space;
+        public KeyCode sprintKey = KeyCode.LeftShift;
+        public KeyCode rollKey = KeyCode.LeftControl;
+        public KeyCode altRollKey = KeyCode.E;
+        public KeyCode interactKey = KeyCode.F;
+        public int attackMouseButton = 0;
+
+        [Header("Look")]
+        public float mouseSensitivity = 2f;
+        public bool lockCursor = true;
+        public KeyCode releaseCursorKey = KeyCode.Escape;
+
+        Vector2 uiMove, uiLook;
+        bool uiAttackHeld, uiJumpHeld, uiSprint, uiRoll, uiJump, uiInteract;
+
+        public void SetMove(Vector2 move) { uiMove = move; }
+        public void SetLook(Vector2 lookDelta) { uiLook = lookDelta; }
+        public void SetAttackHeld(bool held) { uiAttackHeld = held; }
+        public void SetJumpHeld(bool held) { uiJumpHeld = held; }
+        public void SetSprint(bool held) { uiSprint = held; }
+        public void PressJump() { uiJump = true; }
+        public void PressRoll() { uiRoll = true; }
+        public void PressInteract() { uiInteract = true; }
+
+        void Start() { ApplyCursor(lockCursor); }
+
+    void Update () {
+#if ENABLE_LEGACY_INPUT_MANAGER
+      if(MenuOpen) return;      // don't grab the cursor while a menu is open
+      if(Input.GetKeyDown(releaseCursorKey)) ApplyCursor(false);
+      else if(lockCursor && Input.GetMouseButtonDown(attackMouseButton) && Cursor.lockState != CursorLockMode.Locked) ApplyCursor(true);
+#endif
+    }
+
+    public static void ApplyCursor(bool locked)
+        {
+            Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !locked;
+        }
+
+        /// <summary>Movement and buttons for this frame. Call once per frame (PlayerController3D does).</summary>
+        public PlayerInput Read()
+        {
+            Vector2 move = uiMove;
+            bool attack = uiAttackHeld;
+            bool roll = uiRoll;
+            bool jump = uiJump;
+            bool jumpHeld = uiJumpHeld;
+            bool sprint = uiSprint;
+            uiRoll = false;
+            uiJump = false;
+
+#if ENABLE_LEGACY_INPUT_MANAGER
+            var k = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            if (k.sqrMagnitude > 0.01f) move = k;
+
+            bool mouseActive = !lockCursor || Cursor.lockState == CursorLockMode.Locked;
+            attack |= mouseActive && Input.GetMouseButton(attackMouseButton);
+            roll |= Input.GetKeyDown(rollKey) || Input.GetKeyDown(altRollKey);
+            jump |= Input.GetKeyDown(jumpKey);
+            jumpHeld |= Input.GetKey(jumpKey);
+            sprint |= Input.GetKey(sprintKey);
+#endif
+            return new PlayerInput
+            {
+                MoveX = move.x,
+                MoveY = move.y,
+                Attack = attack,
+                Roll = roll,
+                Jump = jump,
+                JumpHeld = jumpHeld || jump,
+                Sprint = sprint
+            };
+        }
+
+        /// <summary>Look delta this frame, in degrees (x = turn right, y = look up). Sensitivity is already applied to the mouse.</summary>
+        public Vector2 ReadLook()
+        {
+            Vector2 look = uiLook;
+#if ENABLE_LEGACY_INPUT_MANAGER
+            if (Cursor.lockState == CursorLockMode.Locked || !lockCursor)
+                look += new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * mouseSensitivity;
+#endif
+            return look;
+        }
+
+        public bool ConsumeInteract()
+        {
+            bool pressed = uiInteract;
+            uiInteract = false;
+#if ENABLE_LEGACY_INPUT_MANAGER
+            pressed |= Input.GetKeyDown(interactKey);
+#endif
+            return pressed;
+        }
+    }
+}

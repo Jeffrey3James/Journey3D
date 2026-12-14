@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement class="slot">
+        <ui:Label name="slot-number" text="1" class="slot-number" />
+        <ui:VisualElement class="item-text">
+            <ui:Label name="slot-name" text="Empty" class="item-name" />
+            <ui:Label name="slot-detail" text="" class="item-detail" />
+        </ui:VisualElement>
+        <ui:Button name="slot-action" text="" class="btn btn-small" />
+    </ui:VisualElement>
+</ui:UXML>

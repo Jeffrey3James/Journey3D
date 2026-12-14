@@ -1,0 +1,5 @@
+/* Food screen only. Colours come from Theme.uss; window, header, list and row styles come from InventoryScreen.uss. */
+
+.food-window {
+    max-width: 640px;
+}

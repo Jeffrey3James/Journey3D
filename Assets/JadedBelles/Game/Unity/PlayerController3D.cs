@@ -1,0 +1,191 @@
+using System.Collections.Generic;
+using Characters;
+using Quests;
+using UnityEngine;
+
+namespace GameUnity
+{
+    /// <summary>
+    /// Thin Unity wrapper around the pure C# PlayerCore3D, the 3D sibling of PlayerController.
+    /// It reads input, tells the core whether you are grounded, moves the CharacterController by the core's
+    /// velocity, turns the model, drives an optional Animator and does the sword hit check. All rules live in the core.
+    /// </summary>
+    [RequireComponent(typeof(CharacterController))]
+    public sealed class PlayerController3D : MonoBehaviour
+    {
+        [System.Serializable]
+        public class Tuning
+        {
+            public float moveSpeed = 4.25f;
+            public float sprintMultiplier = 1.6f;
+            public float jumpHeight = 1.3f;
+            public float gravity = 28f;
+            public int maxAirJumps = 0;
+            public float turnSpeed = 720f;
+        }
+
+        public PlayerInputSource3D input;
+        public ThirdPersonCamera cameraRig;
+        [Tooltip("Used only if no camera rig is assigned: its Y rotation is the movement reference.")]
+        public Transform cameraTransform;
+        [Tooltip("The visible model. It is turned to face the way you move. Defaults to this object.")]
+        public Transform modelRoot;
+        [Tooltip("Optional. Parameters it may have: Speed (float), Grounded (bool), Dead (bool), Jump / Attack / Roll / Hurt (triggers). Missing ones are skipped.")]
+        public Animator animator;
+
+        public Tuning tuning = new Tuning();
+
+        [Header("Sword")]
+        public Transform attackOrigin;
+        public float attackRange = 1.6f;
+        public float attackCone = 100f;
+        public float attackDamage = 6f;
+        public LayerMask hittable = ~0;
+        public bool useSimpleSword = false;
+
+        public readonly PlayerCore3D Core = new PlayerCore3D();
+
+        CharacterController cc;
+        Vector3 lastPos;
+        readonly HashSet<string> animParams = new HashSet<string>();
+
+        public bool Invulnerable { get { return Core.Invulnerable; } }
+
+        void Awake()
+        {
+            cc = GetComponent<CharacterController>();
+            if (input == null) input = GetComponent<PlayerInputSource3D>();
+            if (modelRoot == null) modelRoot = transform;
+            if (animator != null)
+                foreach (var p in animator.parameters) animParams.Add(p.name);
+
+            Core.MoveSpeed = tuning.moveSpeed;
+            Core.SprintMultiplier = tuning.sprintMultiplier;
+            Core.JumpHeight = tuning.jumpHeight;
+            Core.Gravity = tuning.gravity;
+            Core.MaxAirJumps = tuning.maxAirJumps;
+            Core.TurnSpeed = tuning.turnSpeed;
+
+            Core.AttackHit += OnAttackHit;
+            Core.StateChanged += OnState;
+            Core.Jumped += delegate { Trigger("Jump"); };
+
+            // The weapon side: nothing swings until a weapon is equipped from the bag. Added here so no scene has to remember it.
+            if (GetComponent<PlayerCombat3D>() == null) gameObject.AddComponent<PlayerCombat3D>();
+
+            lastPos = transform.position;
+        }
+
+        void Update()
+        {
+            var engine = EngineBootstrap.Engine;
+            Core.Locked = engine != null && (engine.Conversation.Active || engine.UiBlocking);
+
+            // A dialogue interruption: look at whoever is talking (only when they are close; far away it is just a voice).
+            // The ground plane is (x, z) in 3D, which is what the core's FaceToward expects.
+            float faceX, faceZ;
+            if (engine != null && engine.TryGetInterruptFacing(out faceX, out faceZ)) Core.FaceToward(faceX, faceZ);
+
+            // Something else moved us (a scene spawn point, a teleport): tell physics, drop old momentum.
+            if ((transform.position - lastPos).sqrMagnitude > 0.0001f)
+            {
+                Physics.SyncTransforms();
+                Core.ResetMotion();
+            }
+
+            Core.Grounded = cc.isGrounded;
+
+            var pi = input != null ? input.Read() : new PlayerInput();
+            pi.CameraYaw = CameraYaw();
+            Core.Update(Time.deltaTime, pi);
+
+            cc.Move(new Vector3(Core.VelocityX, Core.VelocityY, Core.VelocityZ) * Time.deltaTime);
+            lastPos = transform.position;
+
+            modelRoot.rotation = Quaternion.Euler(0f, Core.YawDegrees, 0f);
+
+            if (input != null && input.ConsumeInteract() && engine != null && !engine.UiBlocking)
+                engine.Interact();
+
+            UpdateAnimator();
+        }
+
+        float CameraYaw()
+        {
+            if (cameraRig != null) return cameraRig.Yaw;
+            if (cameraTransform != null) return cameraTransform.eulerAngles.y;
+            return 0f;
+        }
+
+        /// <summary>Teleport safely (the CharacterController would otherwise snap back).</summary>
+        public void Warp(Vector3 position)
+        {
+            cc.enabled = false;
+            transform.position = position;
+            cc.enabled = true;
+            lastPos = position;
+            Core.ResetMotion();
+        }
+
+        /// <summary>
+        /// Enemies call this when their attack reaches the player. Returns false if the roll's dodge frames made it miss;
+        /// pass an attacker key ("bull", "boar") and the quest system hears a Dodge event.
+        /// </summary>
+        public bool TakeHit(string attackerKey)
+        {
+            if (Core.TryHit()) return true;
+            var engine = EngineBootstrap.Engine;
+            if (engine != null && Core.Invulnerable && !string.IsNullOrEmpty(attackerKey))
+                engine.RaiseQuestEvent(TutorialEvents.Dodge, attackerKey);
+            return false;
+        }
+
+        void OnState(PlayerState oldState, PlayerState newState)
+        {
+            switch (newState)
+            {
+                case PlayerState.Attack: Trigger("Attack"); break;
+                case PlayerState.Roll: Trigger("Roll"); break;
+                case PlayerState.Hurt: Trigger("Hurt"); break;
+            }
+            if (animator != null && animParams.Contains("Dead")) animator.SetBool("Dead", newState == PlayerState.Dead);
+        }
+
+        void Trigger(string name)
+        {
+            if (animator != null && animParams.Contains(name)) animator.SetTrigger(name);
+        }
+
+        void UpdateAnimator()
+        {
+            if (animator == null) return;
+            if (animParams.Contains("Speed")) animator.SetFloat("Speed", Core.HorizontalSpeed, 0.05f, Time.deltaTime);
+            if (animParams.Contains("Grounded")) animator.SetBool("Grounded", Core.Grounded);
+        }
+
+        void OnAttackHit()
+        {
+            if (!useSimpleSword) return;
+
+            Vector3 origin = attackOrigin != null ? attackOrigin.position : transform.position;
+            var dir = new Vector3(Core.FacingX, 0f, Core.FacingY);
+            var cols = Physics.OverlapSphere(origin, attackRange, hittable, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < cols.Length; i++)
+            {
+                var h = cols[i].GetComponentInParent<IHittable>();
+                if (h == null) continue;
+                Vector3 to = cols[i].bounds.center - origin;
+                to.y = 0f;
+                if (to.sqrMagnitude > 0.0001f && Vector3.Angle(dir, to) > attackCone * 0.5f) continue;
+                // IHittable is shared with 2D and takes a Vector2: the ground plane (x, z).
+                h.Hit(attackDamage, new Vector2(origin.x, origin.z));
+            }
+        }
+
+        void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(attackOrigin != null ? attackOrigin.position : transform.position, attackRange);
+        }
+    }
+}

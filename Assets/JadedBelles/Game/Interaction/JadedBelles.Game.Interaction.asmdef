@@ -1,0 +1,17 @@
+{
+    "name": "JadedBelles.Game.Interaction",
+    "rootNamespace": "Interactions",
+    "references": [
+        "JadedBelles.Game.Model",
+        "JadedBelles.Game.Conversation"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

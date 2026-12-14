@@ -1,0 +1,19 @@
+{
+    "name": "JadedBelles.Game.Combat",
+    "rootNamespace": "Game.Combat",
+    "references": [
+        "JadedBelles.Game.Core",
+        "JadedBelles.Game.Vitals",
+        "JadedBelles.Game.Progression",
+        "JadedBelles.Game.Weapons"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

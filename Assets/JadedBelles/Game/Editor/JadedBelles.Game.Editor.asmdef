@@ -1,0 +1,31 @@
+{
+    "name": "JadedBelles.Game.Editor",
+    "rootNamespace": "GameEditor",
+    "references": [
+        "JadedBelles.Game.Model",
+        "JadedBelles.Game.Quests",
+        "JadedBelles.Input.Gestures",
+        "JadedBelles.Game.Conversation",
+        "JadedBelles.Game.Interaction",
+        "JadedBelles.Controllers",
+        "JadedBelles.Game.Inventory",
+        "JadedBelles.Game.Core",
+        "JadedBelles.Game.Spawning",
+        "JadedBelles.Game.Weapons",
+        "JadedBelles.Game.WeaponLink",
+        "JadedBelles.Game.Engine",
+        "JadedBelles.Game.Unity",
+        "JadedBelles.Game.Ids"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

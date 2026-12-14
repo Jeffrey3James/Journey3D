@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- Workbench: the classic 3x3. A layout only has to provide slot-0..slot-N and output; controls are optional (ctl-clear). -->
+    <ui:VisualElement class="craft-layout">
+        <ui:VisualElement class="mc-grid">
+            <ui:VisualElement class="mc-row">
+                <ui:VisualElement name="slot-0" class="mc-slot" />
+                <ui:VisualElement name="slot-1" class="mc-slot" />
+                <ui:VisualElement name="slot-2" class="mc-slot" />
+            </ui:VisualElement>
+            <ui:VisualElement class="mc-row">
+                <ui:VisualElement name="slot-3" class="mc-slot" />
+                <ui:VisualElement name="slot-4" class="mc-slot" />
+                <ui:VisualElement name="slot-5" class="mc-slot" />
+            </ui:VisualElement>
+            <ui:VisualElement class="mc-row">
+                <ui:VisualElement name="slot-6" class="mc-slot" />
+                <ui:VisualElement name="slot-7" class="mc-slot" />
+                <ui:VisualElement name="slot-8" class="mc-slot" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label text="&gt;&gt;" class="mc-arrow" />
+        <ui:VisualElement class="mc-column">
+            <ui:VisualElement name="output" class="mc-slot mc-output" />
+            <ui:Button name="ctl-clear" text="Clear" class="mc-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

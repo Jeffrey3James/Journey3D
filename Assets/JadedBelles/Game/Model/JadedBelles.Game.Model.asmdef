@@ -1,0 +1,16 @@
+{
+    "name": "JadedBelles.Game.Model",
+    "rootNamespace": "GameModel",
+    "references": [
+        "JadedBelles.Game.Ids"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

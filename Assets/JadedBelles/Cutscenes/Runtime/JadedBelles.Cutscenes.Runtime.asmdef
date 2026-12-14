@@ -1,0 +1,10 @@
+{
+    "name": "JadedBelles.Cutscenes.Runtime",
+    "rootNamespace": "Cutscenes.Runtime",
+    "references": [
+        "JadedBelles.Cutscenes.Core",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "autoReferenced": true
+}

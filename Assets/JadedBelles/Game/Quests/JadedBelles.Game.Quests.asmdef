@@ -1,0 +1,16 @@
+{
+    "name": "JadedBelles.Game.Quests",
+    "rootNamespace": "Quests",
+    "references": [
+        "JadedBelles.Game.Model"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

@@ -1,0 +1,49 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- The stove, drawn as a stove. Top to bottom: the burner plate (3 ingredient slots), the pot (liquid + cook gauge),
+         the flame, then the oven door with the output window and the buttons.
+         Its session publishes ctl-liquid, ctl-pour (+ ctl-pour-text), ctl-heat, ctl-dump and ctl-progress; leave one out and it just isn't shown.
+         The presenter adds the class "lit" to this layout's root while the stove is on (the flames light up). -->
+    <ui:VisualElement name="stove" class="craft-layout cooking stove">
+
+        <ui:VisualElement class="stove-top">
+            <ui:VisualElement class="stove-knobs">
+                <ui:VisualElement class="stove-knob" />
+                <ui:VisualElement class="stove-knob" />
+                <ui:VisualElement class="stove-knob" />
+            </ui:VisualElement>
+            <ui:Label text="Ingredients" class="stove-label" />
+            <ui:VisualElement class="mc-row">
+                <ui:VisualElement name="slot-0" class="mc-slot" />
+                <ui:VisualElement name="slot-1" class="mc-slot" />
+                <ui:VisualElement name="slot-2" class="mc-slot" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="stove-pot">
+            <ui:Label name="ctl-liquid" text="No liquid in the pot" class="pot-liquid" />
+            <ui:ProgressBar name="ctl-progress" class="mc-progress" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="stove-flames">
+            <ui:VisualElement class="flame f1" />
+            <ui:VisualElement class="flame f2" />
+            <ui:VisualElement class="flame f3" />
+            <ui:VisualElement class="flame f2" />
+            <ui:VisualElement class="flame f1" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="stove-oven">
+            <ui:VisualElement class="oven-controls">
+                <ui:Button name="ctl-pour" text="Pour" class="mc-button" />
+                <ui:Label name="ctl-pour-text" text="" class="mc-note oven-note" />
+                <ui:Button name="ctl-heat" text="Light" class="mc-button mc-flame" />
+                <ui:Button name="ctl-dump" text="Empty pot" class="mc-button" />
+            </ui:VisualElement>
+            <ui:Label text="&gt;&gt;" class="mc-arrow" />
+            <ui:VisualElement class="oven-window">
+                <ui:VisualElement name="output" class="mc-slot mc-output" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,16 @@
+{
+    "name": "JadedBelles.Scenes.Flow.Unity",
+    "rootNamespace": "SceneSystem.Unity",
+    "references": [
+        "JadedBelles.Scenes.Flow"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
