@@ -30,6 +30,7 @@ namespace Quests {
 
             Q.Group("Get Dad's Old Sword","").Sequential().Add(
               Q.Collect("get_starter_sword","Collect Dad's Old Sword", OneTimeItems.starterSword, 1)
+
               .Sets(Flags.SwordCollected)
               .UnlocksOpening(Openings.BackRock)              
               .UnlocksOpening(Openings.RabbitGate)),
@@ -53,7 +54,8 @@ namespace Quests {
           Q.Collect("get_map", "Pick Up the Map", OneTimeItems.worldMap, 1),
 
           Q.Group("sword_training", "Dad's Sword").Sequential().Add(
-            Q.Collect("get_starter_sword", "Collects Dad's Sword", OneTimeItems.starterSword, 1)
+            Q.Collect("get_starter_sword", "Collects Dad's Sword", OneTimeItems.starterSword, 1),
+            Q.Talk("talk_abraham_sword", "Show Dad the sword", Who.Abraham)
               .Sets(Flags.SwordCollected)
               .UnlocksOpening(Openings.RabbitGate),
 

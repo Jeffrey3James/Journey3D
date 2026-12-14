@@ -84,10 +84,9 @@ namespace Conversations {
 
       // ---- Entry point: picks the line that matches the player's progress, first match wins ----
       var start = new Branch()
-        .If(Condition.QuestActive("talk_abraham"), abrahamIntro)
-        .If(Condition.QuestActive("talk_abraham_sword"), swordReaction)
+        .If(Condition.QuestActive("talk_abraham"), abrahamIntro)        
         .If(Condition.QuestActive("talk_abraham_rations"), allCollected)
-        .If(Condition.QuestDone("collect-travel-items"), idle)
+        .If(Condition.QuestDone("chapter-1"), idle)
         .Else(idle);
 
       return new ConversationDef(Convos.Abraham, start)

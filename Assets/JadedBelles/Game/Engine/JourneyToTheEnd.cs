@@ -26,6 +26,7 @@ namespace GameCore
     static void AddConversations ( GameEngine e ) {
       e.Register(JourneyToTheEndConversations.AbrahamConversation());
       e.Register(JourneyToTheEndConversations.AbrahamSwordTipConversation());
+      e.Register(JourneyToTheEndConversations.AbrahamStartingConversation());
     }
 
     /// <summary>
