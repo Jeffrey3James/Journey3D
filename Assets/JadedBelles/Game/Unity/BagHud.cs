@@ -39,7 +39,7 @@ namespace GameUnity
         void TryOpen(GameEngine e)
         {
             // Never open on top of a conversation, shop, stove menu or cutscene.
-            if (e.UiBlocking || e.Conversation.Active) return;
+            if (e.UiBlocking || e.InteractionBusy || e.Conversation.Active) return;
             open = true;
             message = null;
             e.UiBlocking = true;        // freezes player input, same as the stove and shop panels

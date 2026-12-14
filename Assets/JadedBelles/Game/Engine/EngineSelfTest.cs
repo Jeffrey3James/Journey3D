@@ -64,6 +64,7 @@ namespace GameCore
             ShopTest();
             CutsceneHookTest();
             InteractableLifetimeTest();
+            InteractionPresentationTest();
             OpeningTest();
             FlagRewardAndIdTest();
             ContentValidationTest();
@@ -827,6 +828,49 @@ namespace GameCore
             var loaded = new GameEngine(new QuestNodeDef("root", "Game"));
             loaded.Load(save);
             Check(loaded.AddInteractable(new Interactable("gate") { Action = InteractionAction.Use(), Once = true }).Used, "after loading, the scene that arrives later still sees it as used");
+        }
+
+        static void InteractionPresentationTest()
+        {
+            log.AppendLine("interactions acted out before they happen");
+            var e = new GameEngine(new QuestNodeDef("root", "Game"));
+            int ran = 0, asked = 0;
+            var lever = e.AddInteractable(new Interactable("lever") { Action = InteractionAction.Custom(delegate { ran++; }), Once = true });
+            e.InteractionPresenter = delegate { asked++; return true; };
+            e.Tick(0.016f, 0f, 0f);
+
+            e.Interact();
+            Check(asked == 1 && ran == 0 && e.InteractionBusy && !lever.Used, "a presenter holds the action back");
+            Check(e.Interact() && asked == 1, "a second press is ignored while busy");
+            e.CancelInteraction();
+            Check(ran == 0 && !e.InteractionBusy && !lever.Used, "interrupted before contact: nothing happens");
+
+            e.Interact();
+            e.InteractionContact();
+            e.InteractionContact();
+            Check(ran == 1 && lever.Used && e.InteractionBusy, "contact runs the action once");
+            e.CancelInteraction();
+            Check(ran == 1 && lever.Used, "interrupted after contact: it stays done");
+
+            var bell = e.AddInteractable(new Interactable("bell") { Action = InteractionAction.Custom(delegate { ran++; }), Once = true });
+            e.Tick(0.016f, 0f, 0f);
+            e.Interact();
+            e.InteractionFinished();
+            Check(ran == 2 && bell.Used && !e.InteractionBusy, "finishing without a contact still runs the action");
+
+            var shut = new Opening().StartsLocked();
+            e.AddInteractable(new Interactable("chest") { Action = InteractionAction.Operate(shut) });
+            e.Tick(0.016f, 0f, 0f);
+            int before = asked;
+            e.Interact();
+            Check(asked == before && !e.InteractionBusy, "a locked one is refused at once, not acted out");
+
+            e.RemoveInteractable("chest");
+            var rope = e.AddInteractable(new Interactable("rope") { Action = InteractionAction.Custom(delegate { ran++; }), Once = true });
+            e.InteractionPresenter = delegate { return false; };
+            e.Tick(0.016f, 0f, 0f);
+            e.Interact();
+            Check(ran == 3 && rope.Used && !e.InteractionBusy, "a presenter that passes lets it run at once");
         }
 
         static GameEngine OpeningEngine(Opening opening, Interactable it, out string[] lastToast)

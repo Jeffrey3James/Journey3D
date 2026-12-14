@@ -58,7 +58,7 @@ namespace GameUnity.Ui
             else if (Input.GetKeyDown(KeyCode.Escape)) router.CloseTop();
 
             // Out in the world: pick which canister liquids go into (the loadout itself is only swapped at the stash).
-            if (e != null && !router.AnyOpen && !MapsUnity.MinimapHud.FullMapOpen && !e.UiBlocking && !e.Conversation.Active && !e.CutsceneActive)
+            if (e != null && !router.AnyOpen && !MapsUnity.MinimapHud.FullMapOpen && !e.UiBlocking && !e.InteractionBusy && !e.Conversation.Active && !e.CutsceneActive)
             {
                 if (Input.GetKeyDown(cycleCanisterKey)) e.CycleCanister();
                 else if (Input.GetKeyDown(KeyCode.Alpha1)) e.SelectCanister(0);

@@ -162,7 +162,7 @@ namespace GameCore
 
         void PumpInterrupts()
         {
-            if (interruptQueue.Count == 0 || Conversation.Active || CutsceneBusy || uiBlocking) return;
+            if (interruptQueue.Count == 0 || Conversation.Active || CutsceneBusy || uiBlocking || InteractionBusy) return;
 
             var request = interruptQueue.Dequeue();
             if (!HasConversation(request.Conversation))

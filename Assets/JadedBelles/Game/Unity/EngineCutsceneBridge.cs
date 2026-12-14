@@ -21,6 +21,12 @@ namespace GameUnity
     /// Triggers, no code needed: an interactable (CutsceneAuthoring), the Quest Triggers list below.
     /// Triggers, in code: engine.PlayCutscene(id), Effect.PlayCutscene(id) inside a conversation, InteractionAction.Cutscene(id).
     /// </summary>
+    // TODO(fantacode): once the Fantacode Studios cutscene package is imported, add a sibling bridge for it.
+    //   - On engine.CutsceneRequested(id), play the matching Fantacode cutscene (CutsceneManager.PlayCutscene).
+    //   - Call engine.CutsceneFinished(id, skipped) when it ends or is skipped, or the player stays locked.
+    //     Their docs showed no end event on the pages checked, so it may need adding to their source.
+    //   - Start cutscenes through the engine, not Fantacode's trigger components, so quests and "seen" flags update.
+    //   - Use one bridge per scene, not both. Decide which system owns dialogue and input.
     public sealed class EngineCutsceneBridge : MonoBehaviour
     {
         [Serializable]
