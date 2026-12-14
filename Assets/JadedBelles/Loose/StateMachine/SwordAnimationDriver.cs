@@ -9,6 +9,9 @@ using UnityEngine;
 ///
 /// Setup: run Tools > Journey3D > Build Sword Animator, put that controller on the character model's Animator,
 /// then add this component to the Player (the object with PlayerController3D).
+///
+/// Weapon sets (optional): give it an Animator Override Controller for "unarmed" and it swaps the Animator's controller when a
+/// weapon is equipped or unequipped. The override only lists the clips that differ; everything else falls back to the base controller.
 /// </summary>
 [RequireComponent(typeof(PlayerController3D))]
 public class SwordAnimationDriver : MonoBehaviour
@@ -20,11 +23,18 @@ public class SwordAnimationDriver : MonoBehaviour
     [Tooltip("Turn on to log every state change.")]
     [SerializeField] private bool logStates;
 
+    [Header("Weapon animation sets")]
+    [Tooltip("Used while nothing is held. Usually an Animator Override Controller built on the controller below. Empty = never swap.")]
+    [SerializeField] private RuntimeAnimatorController unarmedController;
+    [Tooltip("Used while a weapon is held. Empty = the controller the Animator already has.")]
+    [SerializeField] private RuntimeAnimatorController armedController;
+
     private readonly StateMachine machine = new StateMachine();
     private readonly AnimState[] attacks = new AnimState[ComboLength];
 
     private PlayerController3D player;
     private WeaponController weapon;
+    private AnimState idleState;
 
     private PlayerCore3D Core => player.Core;
 
@@ -45,12 +55,22 @@ public class SwordAnimationDriver : MonoBehaviour
 
         var combat = GetComponent<PlayerCombat3D>();
         weapon = combat != null ? combat.Weapon : null;
-        if (weapon != null) weapon.AttackStarted += OnAttackStarted;
+        if (armedController == null) armedController = animator.runtimeAnimatorController;
+        if (weapon != null)
+        {
+            weapon.AttackStarted += OnAttackStarted;
+            weapon.WeaponChanged += OnWeaponChanged;
+        }
+        ApplyWeaponSet(weapon != null && weapon.Weapon != null);
     }
 
     private void OnDestroy()
     {
-        if (weapon != null) weapon.AttackStarted -= OnAttackStarted;
+        if (weapon != null)
+        {
+            weapon.AttackStarted -= OnAttackStarted;
+            weapon.WeaponChanged -= OnWeaponChanged;
+        }
     }
 
     private void Update() => machine.Update();
@@ -58,6 +78,7 @@ public class SwordAnimationDriver : MonoBehaviour
     private void BuildStates()
     {
         var idle = State("Idle", 0.15f);
+        idleState = idle;
         var run = State("Run", 0.15f);
         var sprint = State("Sprint", 0.15f);
         var jump = State("Jump");
@@ -135,6 +156,19 @@ public class SwordAnimationDriver : MonoBehaviour
         if (!isActiveAndEnabled) return;
         if (Core.State == PlayerState.Dead || Core.State == PlayerState.Hurt || Core.State == PlayerState.Roll) return;
         machine.SetState(attacks[comboIndex % ComboLength]);
+    }
+
+    private void OnWeaponChanged(WeaponInstance oldWeapon, WeaponInstance newWeapon) => ApplyWeaponSet(newWeapon != null);
+
+    // Swapping the controller resets the Animator to its default state, so restart from Idle and let the transitions
+    // pick Run / Jump / etc. on the next frame. (Equip also cancels any swing, so we are never mid-attack here.)
+    private void ApplyWeaponSet(bool armed)
+    {
+        var wanted = armed ? armedController : unarmedController;
+        if (wanted == null || animator.runtimeAnimatorController == wanted) return;
+
+        animator.runtimeAnimatorController = wanted;
+        if (idleState != null) machine.SetState(idleState);
     }
 
     private bool WeaponFree() => weapon == null || weapon.State == AttackState.Idle;

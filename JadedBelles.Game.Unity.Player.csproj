@@ -1028,6 +1028,14 @@
       <Project>{98AC827B-DCF6-EDA4-F087-10B967730291}</Project>
       <Name>JadedBelles.Game.Crafting.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Ids.Player.csproj">
+      <Project>{7AC73CB0-C24D-5DAE-21C4-E72B6F9B8ECF}</Project>
+      <Name>JadedBelles.Game.Ids.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Unity.Player.csproj">
+      <Project>{D091E719-468F-8188-9A8F-28AF6FCCB973}</Project>
+      <Name>JadedBelles.Maps.Unity.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="UnityEngine.UI.Player.csproj">
       <Project>{E9FFFD86-1D7B-7981-D9F7-15B602B8A0E9}</Project>
       <Name>UnityEngine.UI.Player</Name>

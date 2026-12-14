@@ -1,5 +1,7 @@
 {
   "dependencies": {
+    "com.gitamend.unityutils": "https://github.com/adammyhre/Unity-Utils.git",
+    "com.kylewbanks.scenerefattribute": "file:C:/Users/CEEayeSTRO/Desktop/scene-ref-attribute-main",
     "com.unity.ai.inference": "2.6.1",
     "com.unity.ai.navigation": "2.0.14",
     "com.unity.collab-proxy": "2.13.6",

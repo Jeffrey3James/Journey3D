@@ -1,0 +1,592 @@
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core.meta b/Assets/JadedBelles/Loose/SaveSystem/Core.meta
+new file mode 100644
+index 0000000..3fe4a31
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: eccd8d8ae72847ba9a803d504f7dc245
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataService.cs b/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataService.cs
+new file mode 100644
+index 0000000..5df8118
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataService.cs
+@@ -0,0 +1,88 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Text;
++
++namespace SaveSystem
++{
++    /// <summary>
++    /// Saves as one text file per player in a folder. Pure C# (System.IO only): the folder comes in as a plain string
++    /// (Unity passes Application.persistentDataPath) and the format comes in as an ISerializer.
++    /// </summary>
++    public sealed class FileDataService : IDataService
++    {
++        const string Extension = "json";
++
++        readonly string folder;
++        readonly ISerializer serializer;
++
++        public FileDataService(string folder, ISerializer serializer)
++        {
++            if (string.IsNullOrEmpty(folder)) throw new ArgumentException("A save folder is required.", "folder");
++            if (serializer == null) throw new ArgumentNullException("serializer");
++            this.folder = folder;
++            this.serializer = serializer;
++        }
++
++        /// <summary>Where this save lives on disk. The name is cleaned so it can never point outside the save folder.</summary>
++        public string PathFor(string name)
++        {
++            return Path.Combine(folder, CleanName(name) + "." + Extension);
++        }
++
++        public void Save(GameData data, bool overwrite = true)
++        {
++            if (data == null) throw new ArgumentNullException("data");
++            string path = PathFor(data.playerName);
++
++            if (!overwrite && File.Exists(path))
++                throw new IOException("A save named '" + data.playerName + "' already exists.");
++
++            Directory.CreateDirectory(folder);
++
++            // Write to a temp file first and swap it in, so a crash mid-write cannot destroy the previous save.
++            string temp = path + ".tmp";
++            File.WriteAllText(temp, serializer.Serialize(data), Encoding.UTF8);
++            if (File.Exists(path)) File.Delete(path);
++            File.Move(temp, path);
++        }
++
++        public GameData Load(string name)
++        {
++            string path = PathFor(name);
++            if (!File.Exists(path)) throw new FileNotFoundException("No save named '" + name + "'.", path);
++            return serializer.Deserialize<GameData>(File.ReadAllText(path, Encoding.UTF8));
++        }
++
++        public void Delete(string name)
++        {
++            string path = PathFor(name);
++            if (File.Exists(path)) File.Delete(path);
++        }
++
++        public void DeleteAll()
++        {
++            if (!Directory.Exists(folder)) return;
++            foreach (string path in Directory.GetFiles(folder, "*." + Extension)) File.Delete(path);
++        }
++
++        public IEnumerable<string> ListSaves()
++        {
++            var names = new List<string>();
++            if (!Directory.Exists(folder)) return names;
++            foreach (string path in Directory.GetFiles(folder, "*." + Extension))
++                names.Add(Path.GetFileNameWithoutExtension(path));
++            names.Sort(StringComparer.OrdinalIgnoreCase);
++            return names;
++        }
++
++        static string CleanName(string name)
++        {
++            if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("A save needs a name.", "name");
++            var sb = new StringBuilder(name.Trim());
++            foreach (char bad in Path.GetInvalidFileNameChars()) sb.Replace(bad, '_');
++            sb.Replace('.', '_');   // no "..", and no extension tricks
++            return sb.ToString();
++        }
++    }
++}
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataService.cs.meta b/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataService.cs.meta
+new file mode 100644
+index 0000000..0c9719e
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataService.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 81c8bc98543c49a0982f4d8f57c82af8
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataServiceSelfTest.cs b/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataServiceSelfTest.cs
+new file mode 100644
+index 0000000..821aac8
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataServiceSelfTest.cs
+@@ -0,0 +1,91 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Text;
++
++namespace SaveSystem
++{
++    /// <summary>
++    /// No test framework needed: call FileDataServiceSelfTest.Run() from a console app or a Unity menu item and read the report.
++    /// Ends with "ALL PASSED" when everything held. Uses a temp folder and a fake serializer, so it needs no engine.
++    /// </summary>
++    public static class FileDataServiceSelfTest
++    {
++        static int failures;
++        static StringBuilder log;
++
++        static void Check(bool ok, string what)
++        {
++            if (!ok) failures++;
++            log.AppendLine((ok ? "  ok   " : "  FAIL ") + what);
++        }
++
++        /// <summary>Keeps objects in memory and writes a token to the file: tests the file logic, not a text format.</summary>
++        sealed class FakeSerializer : ISerializer
++        {
++            readonly Dictionary<string, object> store = new Dictionary<string, object>();
++            int next;
++            public string Serialize<T>(T value) { string token = "token-" + (next++); store[token] = value; return token; }
++            public T Deserialize<T>(string text) { return (T)store[text]; }
++        }
++
++        public static string Run()
++        {
++            failures = 0;
++            log = new StringBuilder();
++            string folder = Path.Combine(Path.GetTempPath(), "journey3d-save-test-" + Guid.NewGuid().ToString("N"));
++            try { Tests(folder); }
++            catch (Exception e) { Check(false, "threw " + e.GetType().Name + ": " + e.Message); }
++            finally { try { if (Directory.Exists(folder)) Directory.Delete(folder, true); } catch { } }
++            log.AppendLine(failures == 0 ? "ALL PASSED" : failures + " FAILED");
++            return log.ToString();
++        }
++
++        static void Tests(string folder)
++        {
++            var svc = new FileDataService(folder, new FakeSerializer());
++
++            Check(!svc.ListSaves().Any(), "a missing folder lists no saves (and does not throw)");
++
++            var a = new GameData { playerName = "Zed", CurrentLevelName = "Demo", hasSave = true };
++            svc.Save(a);
++            Check(Directory.Exists(folder), "Save creates the folder");
++            Check(svc.ListSaves().SequenceEqual(new[] { "Zed" }), "the save shows in the list");
++            Check(ReferenceEquals(svc.Load("Zed"), a), "Load returns what Save wrote");
++
++            svc.Save(new GameData { playerName = "amy" });
++            svc.Save(new GameData { playerName = "Bob" });
++            Check(svc.ListSaves().SequenceEqual(new[] { "amy", "Bob", "Zed" }), "list is alphabetical, ignoring case");
++
++            var a2 = new GameData { playerName = "Zed", CurrentLevelName = "Cave" };
++            svc.Save(a2);
++            Check(ReferenceEquals(svc.Load("Zed"), a2), "saving the same name overwrites");
++            Check(svc.ListSaves().Count() == 3, "overwriting does not add a second file");
++            Check(Directory.GetFiles(folder, "*.tmp").Length == 0, "no temp file is left behind");
++
++            bool threw = false;
++            try { svc.Save(new GameData { playerName = "Zed" }, false); } catch (IOException) { threw = true; }
++            Check(threw, "overwrite: false refuses an existing save");
++
++            threw = false;
++            try { svc.Load("nobody"); } catch (FileNotFoundException) { threw = true; }
++            Check(threw, "Load of a missing save throws FileNotFoundException");
++
++            svc.Delete("Bob");
++            Check(svc.ListSaves().SequenceEqual(new[] { "amy", "Zed" }), "Delete removes one save");
++            svc.Delete("Bob");
++            Check(svc.ListSaves().Count() == 2, "deleting a missing save does nothing");
++
++            string evil = svc.PathFor("../../escape");
++            Check(Path.GetFullPath(evil).StartsWith(Path.GetFullPath(folder)), "a name with ../ cannot leave the save folder");
++
++            threw = false;
++            try { svc.Save(new GameData { playerName = "  " }); } catch (ArgumentException) { threw = true; }
++            Check(threw, "a blank name is refused");
++
++            svc.DeleteAll();
++            Check(!svc.ListSaves().Any(), "DeleteAll clears every save");
++        }
++    }
++}
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataServiceSelfTest.cs.meta b/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataServiceSelfTest.cs.meta
+new file mode 100644
+index 0000000..c236482
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/FileDataServiceSelfTest.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 6c61625aecae45d5b0029d0ff54a408e
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/GameData.cs b/Assets/JadedBelles/Loose/SaveSystem/Core/GameData.cs
+new file mode 100644
+index 0000000..306491a
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/GameData.cs
+@@ -0,0 +1,29 @@
++using System;
++using System.Collections.Generic;
++
++namespace SaveSystem
++{
++    /// <summary>
++    /// What the engine does not hold: where the player stands and how strong they are.
++    /// Everything else (items, gold, armor, quests, flags, doors, canisters, stash, weapons) is in GameData.engine.
++    /// Spells and skills are not here: add them through SaveLoadSystem.CapturingPlayer / RestoringPlayer (store their ids in SpellIds).
++    /// </summary>
++    [Serializable] public class PlayerSave
++    {
++        public float PosX, PosY, PosZ, RotY;
++        public int Level, Xp, SkillPoints, ParagonPoints;
++        public float Health;
++        public List<string> SpellIds = new List<string>();
++    }
++
++    /// <summary>The one save file. Plain data, no engine types, so it moves with the pure C# systems.</summary>
++    [Serializable] public class GameData
++    {
++        public string playerName;
++        public string CurrentLevelName;
++        public bool hasSave;            // JsonUtility turns a null object into an empty one, so this says whether engine and player are real
++        public PlayerSave player;
++        public GameCore.EngineSave engine;
++        public Maps.ExplorationSnapshot mapFog = new Maps.ExplorationSnapshot();   // the map's fog of war (an empty one means nothing explored yet)
++    }
++}
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/GameData.cs.meta b/Assets/JadedBelles/Loose/SaveSystem/Core/GameData.cs.meta
+new file mode 100644
+index 0000000..dde678b
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/GameData.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 9e4d6af528c84134bfea1c46ecbfbbd9
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/IDataService.cs b/Assets/JadedBelles/Loose/SaveSystem/Core/IDataService.cs
+new file mode 100644
+index 0000000..9a7a5ce
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/IDataService.cs
+@@ -0,0 +1,23 @@
++using System.Collections.Generic;
++
++namespace SaveSystem
++{
++    /// <summary>Where saves live. One save per player name.</summary>
++    public interface IDataService
++    {
++        /// <summary>Writes the save under data.playerName. With overwrite false, throws if that save already exists.</summary>
++        void Save(GameData data, bool overwrite = true);
++
++        /// <summary>Reads the save with this name. Throws FileNotFoundException when there is none.</summary>
++        GameData Load(string name);
++
++        /// <summary>Removes the save with this name. Does nothing when there is none.</summary>
++        void Delete(string name);
++
++        /// <summary>Removes every save.</summary>
++        void DeleteAll();
++
++        /// <summary>The names of all saves, in alphabetical order. Pass any of them to Load or Delete.</summary>
++        IEnumerable<string> ListSaves();
++    }
++}
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/IDataService.cs.meta b/Assets/JadedBelles/Loose/SaveSystem/Core/IDataService.cs.meta
+new file mode 100644
+index 0000000..7db4a60
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/IDataService.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: ce3f24ec8ed040f1b0dcf7009531f4c9
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/ISerializer.cs b/Assets/JadedBelles/Loose/SaveSystem/Core/ISerializer.cs
+new file mode 100644
+index 0000000..64ce9f2
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/ISerializer.cs
+@@ -0,0 +1,12 @@
++namespace SaveSystem
++{
++    /// <summary>
++    /// Turns save data into text and back. The file service does not care which format: the Unity layer plugs in
++    /// JsonUtility (see JsonUtilitySerializer), another engine can plug in its own.
++    /// </summary>
++    public interface ISerializer
++    {
++        string Serialize<T>(T value);
++        T Deserialize<T>(string text);
++    }
++}
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/ISerializer.cs.meta b/Assets/JadedBelles/Loose/SaveSystem/Core/ISerializer.cs.meta
+new file mode 100644
+index 0000000..1912b65
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/ISerializer.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 2e6e3c6441ac4aca9abcd80ecb2478bd
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/JadedBelles.Save.Core.asmdef b/Assets/JadedBelles/Loose/SaveSystem/Core/JadedBelles.Save.Core.asmdef
+new file mode 100644
+index 0000000..de8696b
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/JadedBelles.Save.Core.asmdef
+@@ -0,0 +1,17 @@
++{
++    "name": "JadedBelles.Save.Core",
++    "rootNamespace": "SaveSystem",
++    "references": [
++        "JadedBelles.Game.Engine",
++        "JadedBelles.Maps.Core"
++    ],
++    "includePlatforms": [],
++    "excludePlatforms": [],
++    "allowUnsafeCode": false,
++    "overrideReferences": false,
++    "precompiledReferences": [],
++    "autoReferenced": true,
++    "defineConstraints": [],
++    "versionDefines": [],
++    "noEngineReferences": true
++}
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/Core/JadedBelles.Save.Core.asmdef.meta b/Assets/JadedBelles/Loose/SaveSystem/Core/JadedBelles.Save.Core.asmdef.meta
+new file mode 100644
+index 0000000..c6546aa
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/Core/JadedBelles.Save.Core.asmdef.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: bd9f186f0eb74afca4aafe81857e676c
++AssemblyDefinitionImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/README.md b/Assets/JadedBelles/Loose/SaveSystem/README.md
+new file mode 100644
+index 0000000..eae2f0f
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/README.md
+@@ -0,0 +1,111 @@
++# Save System
++
++Namespace `SaveSystem`. It owns the save **file** and the **player extras**. The game engine owns almost everything else.
++
++## Layout (pure C# core, Unity adapter on top)
++
++```
++SaveSystem/
++  Core/                             JadedBelles.Save.Core (noEngineReferences = true)
++    GameData.cs                     GameData + PlayerSave (plain data)
++    ISerializer.cs                  text format, supplied by the engine layer
++    IDataService.cs                 where saves live (list / load / save / delete)
++    FileDataService.cs              one file per player in a folder (System.IO only)
++    FileDataServiceSelfTest.cs      FileDataServiceSelfTest.Run(), no framework needed
++  UnityAdapter/                     JadedBelles.Save.Unity
++    JsonUtilitySerializer.cs        ISerializer using JsonUtility
++  SaveLoadSystem.cs                 the Unity MonoBehaviour that drives save / load
++```
++
++Everything in `Core/` is pure C#, so a different game engine only needs its own `ISerializer`, a save folder path, and a replacement for `SaveLoadSystem.cs`.
++`SaveLoadSystem.cs` still holds Unity-specific work (scenes, finding the player, map host). Moving that logic into `Core` behind interfaces is a possible follow-up.
++
++Saves are written as `<playerName>.json` in `Application.persistentDataPath`. The file is written to a `.tmp` file first and swapped in, so a crash mid-save cannot destroy the previous save.
++
++## What gets saved
++
++One save file per player, serialized from `GameData`:
++
++| Field | What it holds | Who fills it |
++|---|---|---|
++| `playerName` | Save slot name | `SaveLoadSystem` (from `PlayerMediator`) |
++| `CurrentLevelName` | Active scene name at save time (defaults to `"Demo"`) | `SaveLoadSystem` |
++| `hasSave` | `true` once a real save was written. `JsonUtility` turns null objects into empty ones, so this says whether `engine` and `player` are real | `SaveLoadSystem` |
++| `player` (`PlayerSave`) | Position, Y rotation, level, XP, skill/paragon points, health, `SpellIds` | `CapturePlayer()` |
++| `engine` (`GameCore.EngineSave`) | Quests, flags, bag, gold, armor, weapons (gear), doors/openings, used interactables, canisters, stash | `GameEngine.Save()` |
++| `mapFog` (`Maps.ExplorationSnapshot`) | Fog of war. An empty one means nothing explored | `MapHost.SaveFog()` |
++
++Not saved yet: cooked food (`GameEngine.Food` is marked "Not saved yet"), spells and skills (hook in through the events below).
++
++## Flow
++
++### New game
++```
++NewGame()
++  -> new GameData { playerName, CurrentLevelName = "Demo" }
++  -> EngineBootstrap.PendingLoad = null        (so the engine runs StartGame)
++  -> ApplyMapFog()                             (whole map unexplored)
++  -> dataService.Save(gameData)                (empty file so the slot shows in the list)
++```
++
++### Save
++```
++SaveGame()
++  -> engine = EngineBootstrap.Engine           (warns and returns if no game is running)
++  -> gameData.engine  = engine.Save()
++  -> gameData.player  = CapturePlayer()        (fires CapturingPlayer so others can add data)
++  -> gameData.mapFog  = MapHost.SaveFog()      (if a map exists)
++  -> gameData.CurrentLevelName = active scene name
++  -> gameData.hasSave = true
++  -> dataService.Save(gameData)
++```
++
++### Load
++```
++LoadGameAsync(playerName)
++  -> gameData = dataService.Load(playerName)
++  -> default CurrentLevelName to "Demo" if blank; default mapFog if null
++  -> ApplyMapFog()                             (applied again later if the map isn't up yet)
++  -> EngineBootstrap.PendingLoad = gameData.engine   (only if hasSave && engine != null)
++  -> sceneLoader.LoadSceneGroup(1)             (game scene starts)
++
++EngineBootstrap (in the game scene)
++  Awake : PendingLoad set?  -> skip StartGame
++  Start : register scene content, then engine.Load(PendingLoad), clear PendingLoad
++          -> raise LoadApplied(engine)
++
++SaveLoadSystem.OnEngineLoaded(engine)          (subscribed to LoadApplied)
++  -> ApplyMapFog()
++  -> restore level/XP/points/health, move the player to saved position and rotation
++  -> fire RestoringPlayer so others can restore their extras
++```
++
++The order matters: the engine is loaded only after the scene's content is registered, and the player is restored only after the engine has loaded.
++
++### Other entry points
++- `ReloadGame()` reloads the current player's save.
++- `DeleteGame(name)` deletes a save file.
++- `GetSaveData()` runs on `Start` and pushes each known save name to `SaveChannel` so the UI can build its slot list.
++
++## Extending the save
++
++To save something the engine does not hold (spells, skills):
++
++```csharp
++SaveLoadSystem.CapturingPlayer += save => save.SpellIds.AddRange(myIds);
++SaveLoadSystem.RestoringPlayer += save => Restore(save.SpellIds);
++```
++
++To save something that belongs to the game state itself, add it to `EngineSave` in `GameEngine.cs`. Every field must be something `JsonUtility` can store (no dictionaries); `EngineSelfTest` checks this.
++
++## Known issues (as of this commit)
++
++**1. `IDataService`, `FileDataService`, `JsonSerializer`: resolved.** They were referenced but not defined anywhere in the repo. `IDataService` and `FileDataService` now exist in `Core/`. `JsonSerializer` is replaced by `ISerializer` plus `UnityAdapter/JsonUtilitySerializer`.
++
++**2. Still missing (referenced by `SaveLoadSystem.cs`, not defined in the repo):** `PersistentSingleton<T>`, `Systems.SceneManagement.SceneLoader` (`LoadSceneGroup(int)`), `StringEventChannel`, `PlayerMediator`, and the `KBCore.Refs` package (`[Anywhere]`).
++
++**3. Nothing calls it yet.** No other script references `SaveLoadSystem`, and no scene or prefab uses its script GUID.
++
++**4. Dead compatibility code.** Nothing references `ISaveable`, `IBind<T>`, or the `[Obsolete]` `Update*` / `ExposePlayer*` methods outside `SaveLoadSystem.cs`. They can be deleted.
++
++**5. Old scene loader.** `SceneLoader.LoadSceneGroup(1)` belongs to the old system. The repo now has `SceneSystem` (`ISceneLoader`, `SceneId`, `SceneFlow`). Decide whether the game scene loads through it before rewriting `LoadGameAsync`.
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/SaveLoadSystem.cs b/Assets/JadedBelles/Loose/SaveSystem/SaveLoadSystem.cs
+index dfb31eb..5ac9a02 100644
+--- a/Assets/JadedBelles/Loose/SaveSystem/SaveLoadSystem.cs
++++ b/Assets/JadedBelles/Loose/SaveSystem/SaveLoadSystem.cs
+@@ -10,31 +10,7 @@ using UnityEngine.SceneManagement;
+ namespace SaveSystem
+ {
+     /// <summary>
+-    /// What the engine does not hold: where the player stands and how strong they are.
+-    /// Everything else (items, gold, armor, quests, flags, doors, canisters, stash, weapons) is in GameData.engine.
+-    /// Spells and skills are not here: add them through SaveLoadSystem.CapturingPlayer / RestoringPlayer (store their ids in SpellIds).
+-    /// </summary>
+-    [Serializable] public class PlayerSave
+-    {
+-        public float PosX, PosY, PosZ, RotY;
+-        public int Level, Xp, SkillPoints, ParagonPoints;
+-        public float Health;
+-        public List<string> SpellIds = new List<string>();
+-    }
+-
+-    /// <summary>The one save file.</summary>
+-    [Serializable] public class GameData
+-    {
+-        public string playerName;
+-        public string CurrentLevelName;
+-        public bool hasSave;            // JsonUtility turns a null object into an empty one, so this says whether engine and player are real
+-        public PlayerSave player;
+-        public GameCore.EngineSave engine;
+-        public Maps.ExplorationSnapshot mapFog = new Maps.ExplorationSnapshot();   // the map's fog of war (an empty one means nothing explored yet)
+-    }
+-
+-    /// <summary>
+-    /// The only save system. It owns the file (FileDataService + JsonUtility) and the player's extras; the engine owns everything else.
++    /// The only save system. It owns the file (Core/FileDataService, with JsonUtility plugged in by UnityAdapter/JsonUtilitySerializer) and the player's extras; the engine owns everything else.
+     /// Saving: GameEngine.Save() + the player. Loading: it hands the engine's data to EngineBootstrap before the game scene starts,
+     /// and EngineBootstrap loads it once the scene's content is registered (then calls back so the player can be restored).
+     /// </summary>
+@@ -56,7 +32,7 @@ namespace SaveSystem
+         protected override void Awake()
+         {
+             base.Awake();
+-            dataService = new FileDataService(new JsonSerializer());
++            dataService = new FileDataService(Application.persistentDataPath, new JsonUtilitySerializer());
+             saveFiles = new List<string>(dataService.ListSaves());
+         }
+ 
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter.meta b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter.meta
+new file mode 100644
+index 0000000..dbc0fc1
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 5f8643d1b67442f5bd7afccb62b21257
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JadedBelles.Save.Unity.asmdef b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JadedBelles.Save.Unity.asmdef
+new file mode 100644
+index 0000000..073e8ad
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JadedBelles.Save.Unity.asmdef
+@@ -0,0 +1,16 @@
++{
++    "name": "JadedBelles.Save.Unity",
++    "rootNamespace": "SaveSystem",
++    "references": [
++        "JadedBelles.Save.Core"
++    ],
++    "includePlatforms": [],
++    "excludePlatforms": [],
++    "allowUnsafeCode": false,
++    "overrideReferences": false,
++    "precompiledReferences": [],
++    "autoReferenced": true,
++    "defineConstraints": [],
++    "versionDefines": [],
++    "noEngineReferences": false
++}
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JadedBelles.Save.Unity.asmdef.meta b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JadedBelles.Save.Unity.asmdef.meta
+new file mode 100644
+index 0000000..6bdc763
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JadedBelles.Save.Unity.asmdef.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: df2bb3aabd02488595b2d2bc69c104c5
++AssemblyDefinitionImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JsonUtilitySerializer.cs b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JsonUtilitySerializer.cs
+new file mode 100644
+index 0000000..fcaa53e
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JsonUtilitySerializer.cs
+@@ -0,0 +1,15 @@
++using UnityEngine;
++
++namespace SaveSystem
++{
++    /// <summary>The Unity side of saving: plugs JsonUtility into the pure C# file service.</summary>
++    public sealed class JsonUtilitySerializer : ISerializer
++    {
++        readonly bool pretty;
++
++        public JsonUtilitySerializer(bool pretty = true) { this.pretty = pretty; }
++
++        public string Serialize<T>(T value) { return JsonUtility.ToJson(value, pretty); }
++        public T Deserialize<T>(string text) { return JsonUtility.FromJson<T>(text); }
++    }
++}
+diff --git a/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JsonUtilitySerializer.cs.meta b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JsonUtilitySerializer.cs.meta
+new file mode 100644
+index 0000000..6b03845
+--- /dev/null
++++ b/Assets/JadedBelles/Loose/SaveSystem/UnityAdapter/JsonUtilitySerializer.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 52e376af7f814e8b960e222bee802a02

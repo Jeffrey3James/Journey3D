@@ -8,12 +8,39 @@ namespace Quests {
     // InventorySystem.CanisterLoadout.UnlockId(0) returns; Quests can't reference the Inventory
     // assembly, so it is spelled out here. Slots 2 and 3 are "canister_slot_2" / "canister_slot_3".
     static readonly Unlock CanisterSlotOne = new Unlock("canister_slot_1", "Canister Slot 1");
+    static readonly Unlock CanisterSlotTwo = new Unlock("canister_slot_2", "Canister Slot 2");
+    static readonly Unlock CanisterSlotThree = new Unlock("canister_slot_3", "Canister Slot 3");
+
 
     public static QuestNodeDef JourneyToTheCapital () {
       return Q.Group("journey-to-the-capital", "Journey To The Capital").Sequential().Add(
-        TalkToDad(),
-        MakeRations()
+        Chapter1()
         );
+    }
+
+    public static QuestNodeDef Chapter1 () {
+      return Q.Group("chapter-1", "Chapter 1").Sequential()
+        .Add(
+          Q.Talk("talk_abraham", "Talk To Dad", Who.Abraham)
+          .Grants(Experience.XP, 15),
+
+          Q.Group("Collect Items", "Gather Items").Parallel().Add(
+            Q.Collect("get_map","Pick Up the Map",OneTimeItems.worldMap, 1),
+            Q.Collect("get_list", "Collect Dad's List", OneTimeItems.dadsList, 1),
+
+            Q.Group("Get Dad's Old Sword","").Sequential().Add(
+              Q.Collect("get_starter_sword","Collect Dad's Old Sword", OneTimeItems.starterSword, 1)
+
+              .Sets(Flags.SwordCollected)
+              .UnlocksOpening(Openings.BackRock)              
+              .UnlocksOpening(Openings.RabbitGate)),
+
+
+          MakeRations())); 
+    }
+
+    public static QuestNodeDef DireWolfCavern() {
+      return MakeRations();
     }
 
     public static QuestNodeDef TalkToDad () {
@@ -27,7 +54,8 @@ namespace Quests {
           Q.Collect("get_map", "Pick Up the Map", OneTimeItems.worldMap, 1),
 
           Q.Group("sword_training", "Dad's Sword").Sequential().Add(
-            Q.Collect("get_starter_sword", "Collects Dad's Sword", OneTimeItems.starterSword, 1)
+            Q.Collect("get_starter_sword", "Collects Dad's Sword", OneTimeItems.starterSword, 1),
+            Q.Talk("talk_abraham_sword", "Show Dad the sword", Who.Abraham)
               .Sets(Flags.SwordCollected)
               .UnlocksOpening(Openings.RabbitGate),
 
@@ -35,8 +63,7 @@ namespace Quests {
             Q.Leaf("practice_sword", "Practice with your Sword", ConditionTypes.Defeat, "rabbit", 3)
               .Sets(Flags.SwordPracticed)),
 
-          Q.Collect("get_list", "Collect Dad's List", OneTimeItems.dadsList, 1),
-          Q.Collect("get_wagon", "Hook Up the Wagon", OneTimeItems.wagon, 1)));
+          Q.Collect("get_list", "Collect Dad's List", OneTimeItems.dadsList, 1)));
     }
 
     public static QuestNodeDef MakeRations () {

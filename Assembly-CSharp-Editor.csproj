@@ -69,6 +69,7 @@
     <Compile Include="Assets\Editor\Journey3DSceneBuilder.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\PolygonTransparencyShaderGUI.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelperConfig.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\SwordAnimatorBuilder.cs" />
     <Compile Include="Assets\Editor\RunEngineTests.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShader_UI.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelper.cs" />
@@ -1382,6 +1383,10 @@
       <Project>{27A303D4-B563-5103-2969-205E6554F638}</Project>
       <Name>UnityEditor.UI.Analytics</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Save.Core.csproj">
+      <Project>{387C77CA-B943-E955-34D4-B9C8437F2122}</Project>
+      <Name>JadedBelles.Save.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.TextMeshPro.csproj">
       <Project>{4E524106-BE1B-E364-2A53-AA3A7C1A0D9C}</Project>
       <Name>Unity.TextMeshPro</Name>
@@ -1478,6 +1483,10 @@
       <Project>{21CE0E16-100B-98D0-C478-775247D9757B}</Project>
       <Name>JadedBelles.Game.Inventory</Name>
     </ProjectReference>
+    <ProjectReference Include="UnityUtils.Hotkeys.csproj">
+      <Project>{65279922-9CB4-684C-7079-CD702DAB3C65}</Project>
+      <Name>UnityUtils.Hotkeys</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.Searcher.Editor.csproj">
       <Project>{68A4C0DB-D264-5AE9-C76C-DFF56F4BD48B}</Project>
       <Name>Unity.Searcher.Editor</Name>
@@ -1486,9 +1495,17 @@
       <Project>{7D210C49-0E50-BEE0-7D2C-493B43FE9344}</Project>
       <Name>Unity.PlasticSCM.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="KBCore.Refs.csproj">
+      <Project>{A0E7C240-17A7-B365-C578-E1BF225861E9}</Project>
+      <Name>KBCore.Refs</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Cutscenes.Editor.csproj">
       <Project>{9A000A4B-CC02-13B4-340F-CF1B6FA5FB03}</Project>
       <Name>JadedBelles.Cutscenes.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Unity.csproj">
+      <Project>{A8672662-C36C-F6F3-D5C2-283F4DAB2A96}</Project>
+      <Name>JadedBelles.Maps.Unity</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Burst.Editor.csproj">
       <Project>{CFCBA0CE-9BB7-60F8-D735-C00F1E1D923F}</Project>
@@ -1506,6 +1523,10 @@
       <Project>{2265BB7D-B9FD-D514-B313-B0B80C0EA822}</Project>
       <Name>Unity.Mathematics.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Core.csproj">
+      <Project>{59C51F05-E8AF-E75F-554A-C5005D8E4BA5}</Project>
+      <Name>JadedBelles.Maps.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.UnifiedRayTracing.Runtime.csproj">
       <Project>{28DFF64A-805C-A9E2-1122-8789C7882F7E}</Project>
       <Name>Unity.UnifiedRayTracing.Runtime</Name>
@@ -1514,9 +1535,13 @@
       <Project>{8DB14A34-6D56-77A4-9351-11B840251C3A}</Project>
       <Name>JadedBelles.Game.Interaction</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Pipeline.Attributes.csproj">
-      <Project>{7246FBCF-B45C-AB21-78FD-D31BDF791D08}</Project>
-      <Name>Unity.Pipeline.Attributes</Name>
+    <ProjectReference Include="JadedBelles.Save.Unity.csproj">
+      <Project>{1CC5EF80-022E-F075-9654-FA0103C89FCB}</Project>
+      <Name>JadedBelles.Save.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Ids.csproj">
+      <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
+      <Name>JadedBelles.Game.Ids</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.MacBLAS.csproj">
       <Project>{B99C03D2-915B-EE97-9236-14725F28E089}</Project>
@@ -1525,6 +1550,10 @@
     <ProjectReference Include="Unity.Rider.Editor.csproj">
       <Project>{69D390D3-E47D-E778-0544-A4F084302AF7}</Project>
       <Name>Unity.Rider.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Pipeline.Attributes.csproj">
+      <Project>{7246FBCF-B45C-AB21-78FD-D31BDF791D08}</Project>
+      <Name>Unity.Pipeline.Attributes</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Pipeline.Editor.csproj">
       <Project>{30457604-C2CE-FD0B-CDED-A1CDFEB29427}</Project>
@@ -1597,6 +1626,14 @@
     <ProjectReference Include="Unity.VisualStudio.Editor.csproj">
       <Project>{744BAA7C-D737-21FC-D8FF-86BF16D8EA5F}</Project>
       <Name>Unity.VisualStudio.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityUtils.csproj">
+      <Project>{8F00B546-F87D-A45E-59C7-CE1BA9C9C2C7}</Project>
+      <Name>UnityUtils</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Editor.csproj">
+      <Project>{F92E0814-12EC-9BD9-E95F-C8BE3B0B8FA6}</Project>
+      <Name>JadedBelles.Maps.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.AppUI.Redux.Editor.csproj">
       <Project>{E8CD209D-1899-BA5C-7664-4DAB924A9B3D}</Project>
@@ -1726,13 +1763,17 @@
       <Project>{FF54CD6D-363E-EF1C-0EAE-611B238ABD1F}</Project>
       <Name>JadedBelles.Scenes.Flow.Unity</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.ShaderGraph.Editor.csproj">
-      <Project>{F8C6B07D-9E6A-3EC4-161C-00F36E46A9C2}</Project>
-      <Name>Unity.ShaderGraph.Editor</Name>
+    <ProjectReference Include="UnityUtils.Editor.csproj">
+      <Project>{13AFB12B-714D-7D1F-830C-7F52A94F009F}</Project>
+      <Name>UnityUtils.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Core.csproj">
       <Project>{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}</Project>
       <Name>JadedBelles.Game.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.ShaderGraph.Editor.csproj">
+      <Project>{F8C6B07D-9E6A-3EC4-161C-00F36E46A9C2}</Project>
+      <Name>Unity.ShaderGraph.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Editor.Shared.csproj">
       <Project>{75DF9A65-6B09-CEEB-BB84-A7D9DD20F321}</Project>

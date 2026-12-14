@@ -1,0 +1,10 @@
+diff a/Assets/JadedBelles/Loose/SaveSystem/SaveLoadSystem.cs b/Assets/JadedBelles/Loose/SaveSystem/SaveLoadSystem.cs	(rejected hunks)
+@@ -56,7 +32,7 @@ namespace SaveSystem
+         protected override void Awake()
+         {
+             base.Awake();
+-            dataService = new FileDataService(new JsonSerializer());
++            dataService = new FileDataService(Application.persistentDataPath, new JsonUtilitySerializer());
+             saveFiles = new List<string>(dataService.ListSaves());
+         }
+ 

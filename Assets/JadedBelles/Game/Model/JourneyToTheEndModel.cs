@@ -45,6 +45,8 @@ namespace GameModel {
         .Stacks(1);
 
 
+
+
       public static readonly Item wagon = new Item("wagon", 
         "Wagon")
         .As(ItemKind.Quest)
@@ -97,6 +99,7 @@ namespace GameModel {
     public static class Openings {
       public static readonly InteractableId PropertyGate = new InteractableId("property_gate");
       public static readonly InteractableId RabbitGate = new InteractableId("rabbit_gate");
+      public static readonly InteractableId BackRock = new InteractableId("back_rock");
     }
 
     [InteractableIds]
