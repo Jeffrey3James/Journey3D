@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 5b8ea29fff1ccad41a9538fc5a7839ed
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Script/Port/PortConnection.cs
+  uploadId: 739633

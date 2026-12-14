@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e75b031cb9dc0f847902f4c3ee3df67e
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Prefab/Manager/Cutscene
+    Manager.prefab
+  uploadId: 739633

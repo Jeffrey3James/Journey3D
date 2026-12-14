@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 42ec4271c55798148b275258184cc564
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 23800000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Sample Cutscenes/Scenes/Third
+    Person Scene/NavMesh.asset
+  uploadId: 739633

@@ -1,0 +1,29 @@
+fileFormatVersion: 2
+guid: 4291df1b2cf85234989e4f962ee77b3c
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Space Grotesk
+  fallbackFontReferences: []
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Resources/Font/Default
+    Font.ttf
+  uploadId: 739633

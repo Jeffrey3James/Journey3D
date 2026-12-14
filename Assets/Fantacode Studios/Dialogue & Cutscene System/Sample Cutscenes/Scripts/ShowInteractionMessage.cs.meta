@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 259ed8b451a3ab24986781ddd2cd1d2d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Sample Cutscenes/Scripts/ShowInteractionMessage.cs
+  uploadId: 739633

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 9c58bb09f7540954baa42b9738f5fe9d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Sample Cutscenes/Animation/Player.controller
+  uploadId: 739633

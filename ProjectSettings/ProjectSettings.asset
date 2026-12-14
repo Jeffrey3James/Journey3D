@@ -830,7 +830,10 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Standalone: SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY
+    Android: cinemachine;inputsystem
+    Standalone: SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY;cinemachine;inputsystem
+    WebGL: cinemachine;inputsystem
+    iPhone: cinemachine;inputsystem
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

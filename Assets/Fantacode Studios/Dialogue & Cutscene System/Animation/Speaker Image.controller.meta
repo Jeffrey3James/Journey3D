@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: d63350cc95eb1814e96f9d3a2263505a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Animation/Speaker
+    Image.controller
+  uploadId: 739633

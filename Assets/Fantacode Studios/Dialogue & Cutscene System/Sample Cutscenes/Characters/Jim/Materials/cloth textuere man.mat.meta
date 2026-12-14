@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 997d9a202f76fcf4892f3cd26db0f428
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 246346
+  packageName: FS Dialogue & Cutscene System
+  packageVersion: 1.2
+  assetPath: Assets/Fantacode Studios/Dialogue & Cutscene System/Sample Cutscenes/Characters/Jim/Materials/cloth
+    textuere man.mat
+  uploadId: 739633
