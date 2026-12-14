@@ -66,13 +66,13 @@ AnimatorStateMachine:
     m_Position: {x: 200, y: 0, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1197011038735983018}
-    m_Position: {x: 235, y: 65, z: 0}
+    m_Position: {x: 230, y: 60, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -8850771523823233503}
     m_Position: {x: 270, y: 130, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 3713641507148989206}
-    m_Position: {x: 305, y: 195, z: 0}
+    m_Position: {x: 310, y: 200, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 7374680272248721170}
     m_Position: {x: 340, y: 260, z: 0}
@@ -90,13 +90,13 @@ AnimatorStateMachine:
     m_Position: {x: 480, y: 520, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -5273087767902745499}
-    m_Position: {x: 515, y: 585, z: 0}
+    m_Position: {x: 510, y: 580, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 5992898127250477122}
     m_Position: {x: 550, y: 650, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1064303910722437393}
-    m_Position: {x: 585, y: 715, z: 0}
+    m_Position: {x: 580, y: 710, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -8307822423127539847}
     m_Position: {x: 620, y: 780, z: 0}
@@ -185,7 +185,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 8605467551672256307, guid: 1ec943dbf52285e4280838a54494454a, type: 3}
+  m_Motion: {fileID: -2336710331849107685, guid: f7ad6af1926b7104790269f7bbbf21c4, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
