@@ -1348,6 +1348,14 @@
       <Project>{AFDC5FB0-336C-03B1-04AF-7398926A137E}</Project>
       <Name>JadedBelles.Game.Crafting</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Ids.csproj">
+      <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
+      <Name>JadedBelles.Game.Ids</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Unity.csproj">
+      <Project>{A8672662-C36C-F6F3-D5C2-283F4DAB2A96}</Project>
+      <Name>JadedBelles.Maps.Unity</Name>
+    </ProjectReference>
     <ProjectReference Include="UnityEditor.UI.csproj">
       <Project>{F280CF27-0CB7-FA3B-14D2-C48A8EEA56B6}</Project>
       <Name>UnityEditor.UI</Name>

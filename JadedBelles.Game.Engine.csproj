@@ -717,6 +717,10 @@
       <Project>{AFDC5FB0-336C-03B1-04AF-7398926A137E}</Project>
       <Name>JadedBelles.Game.Crafting</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Ids.csproj">
+      <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
+      <Name>JadedBelles.Game.Ids</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="GenerateTargetFrameworkMonikerAttribute" />

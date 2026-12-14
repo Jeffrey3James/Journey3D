@@ -61,6 +61,7 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\JadedBelles\Game\WeaponLink\ArmorStatLink.cs" />
     <Compile Include="Assets\JadedBelles\Game\WeaponLink\WeaponLink.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -668,6 +669,10 @@
     <ProjectReference Include="JadedBelles.Game.Inventory.csproj">
       <Project>{21CE0E16-100B-98D0-C478-775247D9757B}</Project>
       <Name>JadedBelles.Game.Inventory</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Ids.csproj">
+      <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
+      <Name>JadedBelles.Game.Ids</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

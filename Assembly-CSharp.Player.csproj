@@ -62,10 +62,18 @@
     <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\SourceGenerator\SourceGenerators.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\Transition.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_WaterBob.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_SimpleTranslate.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\SwordAnimationDriver.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\FuncPredicate.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimPredicates.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\SaveSystem\SaveLoadSystem.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_SimpleRotate.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimState.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\Interfaces.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\StateMachine.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -995,9 +1003,21 @@
       <Project>{90A55C47-E1CA-891D-20C7-A7C91AA50E98}</Project>
       <Name>JadedBelles.Game.Inventory.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="KBCore.Refs.Player.csproj">
+      <Project>{0BD297A0-3F3E-A2AF-411D-647BF8421755}</Project>
+      <Name>KBCore.Refs.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Unity.Player.csproj">
+      <Project>{D091E719-468F-8188-9A8F-28AF6FCCB973}</Project>
+      <Name>JadedBelles.Maps.Unity.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Core.Player.csproj">
       <Project>{9F33BF4E-4DE9-1F25-D4AA-D2CB6F5829D1}</Project>
       <Name>Unity.VisualScripting.Core.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Core.Player.csproj">
+      <Project>{21E2AB99-2477-9940-04DD-F62525E129ED}</Project>
+      <Name>JadedBelles.Maps.Core.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.UnifiedRayTracing.Runtime.Player.csproj">
       <Project>{CF210AE6-88BC-3793-4256-F69F4986B718}</Project>
@@ -1006,6 +1026,10 @@
     <ProjectReference Include="JadedBelles.Game.Interaction.Player.csproj">
       <Project>{DCFC1CE1-4513-4B21-C7BF-FCB1B2270CE9}</Project>
       <Name>JadedBelles.Game.Interaction.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Ids.Player.csproj">
+      <Project>{7AC73CB0-C24D-5DAE-21C4-E72B6F9B8ECF}</Project>
+      <Name>JadedBelles.Game.Ids.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Pipeline.Attributes.Player.csproj">
       <Project>{2781AF77-E076-A5B9-DD64-E9A4F81EB440}</Project>
@@ -1042,6 +1066,10 @@
     <ProjectReference Include="JadedBelles.Game.Progression.Player.csproj">
       <Project>{69098B11-1492-C8B9-EFBF-FED85C211B44}</Project>
       <Name>JadedBelles.Game.Progression.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityUtils.Player.csproj">
+      <Project>{DFCFD6B5-9DB3-6CC2-7FF5-4FA2733C4275}</Project>
+      <Name>UnityUtils.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Puzzles.Player.csproj">
       <Project>{5A7FF23E-B3E4-654F-1BB2-2581F6C3F615}</Project>

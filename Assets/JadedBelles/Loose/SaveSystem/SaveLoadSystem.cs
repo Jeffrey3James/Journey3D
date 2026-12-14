@@ -1,9 +1,8 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using KBCore.Refs;
-using Systems.SceneManagement;
+using SceneSystem;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -38,14 +37,12 @@ namespace SaveSystem
     /// Saving: GameEngine.Save() + the player. Loading: it hands the engine's data to EngineBootstrap before the game scene starts,
     /// and EngineBootstrap loads it once the scene's content is registered (then calls back so the player can be restored).
     /// </summary>
-    public class SaveLoadSystem : PersistentSingleton<SaveLoadSystem>
+    public class SaveLoadSystem : MonoBehaviour
     {
         [SerializeField] public GameData gameData;
-        [SerializeField, Anywhere] private SceneLoader sceneLoader;
+        [SerializeField, Anywhere] private ISceneLoader sceneLoader;
 
         public List<string> saveFiles;
-        IDataService dataService;
-        [SerializeField] private StringEventChannel SaveChannel;
         bool loading;
 
         /// <summary>Add what the engine does not hold (spells, skills) to the player's save.</summary>
@@ -53,11 +50,10 @@ namespace SaveSystem
         /// <summary>Put it back after a load (the scene's player exists by now).</summary>
         public static event Action<PlayerSave> RestoringPlayer;
 
-        protected override void Awake()
+        private void Awake()
         {
-            base.Awake();
-            dataService = new FileDataService(new JsonSerializer());
-            saveFiles = new List<string>(dataService.ListSaves());
+            //dataService = new FileDataService(new JsonSerializer());
+            //saveFiles = new List<string>(dataService.ListSaves());
         }
 
         private void Start()
@@ -72,27 +68,27 @@ namespace SaveSystem
         {
             gameData = new GameData
             {
-                playerName = PlayerMediator.instance.playerName,
+                playerName = "Test",
                 CurrentLevelName = "Demo"
             };
             loading = false;
             GameUnity.EngineBootstrap.PendingLoad = null;
             ApplyMapFog();                // a new game starts with the whole map unexplored
-            dataService.Save(gameData);   // creates the file so it shows in the list; the real save is written in-game by SaveGame
+            //dataService.Save(gameData);   // creates the file so it shows in the list; the real save is written in-game by SaveGame
         }
 
         public void SaveGame()
         {
             var engine = GameUnity.EngineBootstrap.Engine;
             if (engine == null) { Debug.LogWarning("[Save] There is no game running to save."); return; }
-            if (gameData == null) gameData = new GameData { playerName = PlayerMediator.instance.playerName };
+            //if (gameData == null) gameData = new GameData { playerName = PlayerMediator.instance.playerName };
 
-            gameData.engine = engine.Save();
-            gameData.player = CapturePlayer();
+            //gameData.engine = engine.Save();
+            //gameData.player = CapturePlayer();
             if (MapsUnity.MapHost.Instance != null) gameData.mapFog = MapsUnity.MapHost.Instance.SaveFog();
             gameData.CurrentLevelName = SceneManager.GetActiveScene().name;
             gameData.hasSave = true;
-            dataService.Save(gameData);
+            //dataService.Save(gameData);
             Debug.Log("Save path: " + Application.persistentDataPath);
         }
 
@@ -100,20 +96,20 @@ namespace SaveSystem
         {
             foreach (string save in saveFiles)
             {
-                SaveChannel.Invoke(save.ToString());
+                //SaveChannel.Invoke(save.ToString());
             }
         }
 
         public async Task LoadGameAsync(string playerName)
         {
-            gameData = dataService.Load(playerName);
+            //gameData = dataService.Load(playerName);
 
             if (String.IsNullOrWhiteSpace(gameData.CurrentLevelName))
             {
                 gameData.CurrentLevelName = "Demo";
             }
 
-            gameData.playerName = PlayerMediator.instance.playerName;
+            //gameData.playerName = PlayerMediator.instance.playerName;
             if (gameData.mapFog == null) gameData.mapFog = new Maps.ExplorationSnapshot();
             ApplyMapFog();   // if the map is not running yet, OnEngineLoaded applies it again once the game scene is up
 
@@ -121,12 +117,12 @@ namespace SaveSystem
             loading = gameData.hasSave && gameData.engine != null;
             GameUnity.EngineBootstrap.PendingLoad = loading ? gameData.engine : null;
 
-            await sceneLoader.LoadSceneGroup(1);
+            //await sceneLoader.LoadSceneGroup(1);
         }
 
         public async void ReloadGame() => await LoadGameAsync(gameData.playerName);
 
-        public void DeleteGame(string gameName) => dataService.Delete(gameName);
+        //public void DeleteGame(string gameName) => dataService.Delete(gameName);
 
         // ------------------------------------------------------------------ the player (what the engine does not hold)
 

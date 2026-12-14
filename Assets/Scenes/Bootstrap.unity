@@ -217,6 +217,11 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &457582563 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7179461242735521727, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+  m_PrefabInstance: {fileID: 1477467134}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &588312155
 GameObject:
   m_ObjectHideFlags: 0
@@ -290,7 +295,7 @@ MonoBehaviour:
   cameraRig: {fileID: 1027099024}
   cameraTransform: {fileID: 0}
   modelRoot: {fileID: 864396917}
-  animator: {fileID: 0}
+  animator: {fileID: 1477467136}
   tuning:
     moveSpeed: 4.25
     sprintMultiplier: 1.6
@@ -475,7 +480,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &672800281
 Transform:
   m_ObjectHideFlags: 0
@@ -577,6 +582,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1477467135}
   - {fileID: 1831379875}
   - {fileID: 672800281}
   m_Father: {fileID: 588312156}
@@ -846,6 +852,121 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1297923502}
   m_CullTransparentMesh: 1
+--- !u!1001 &1477467134
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 864396917}
+    m_Modifications:
+    - target: {fileID: 4470224562400980863, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 26ec7c47defff9a45a753736875d2611, type: 2}
+    - target: {fileID: 4470224562400980863, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_WarningMessage
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'Root'\n\tTransform 'Hips'\n\tTransform 'Elbow_R'\n\tTransform
+        'Ball_L'\n\tTransform 'Ball_R'\n\tTransform 'Clavicle_L'\n\tTransform 'Neck'\n\tTransform
+        'Elbow_L'\n\tTransform 'Head'\n\tTransform 'UpperLeg_L'\n\tand more ...\n\tFrom
+        animation clip 'A_Idle_Base_Sword'\n\tFrom animation clip 'A_Run_F_Masc'\n\tFrom
+        animation clip 'A_Sprint_F_Masc'\n\tFrom animation clip 'A_Jump_Idle_Masc'\n\tFrom
+        animation clip 'A_InAIr_FallShort_Masc'\n\tFrom animation clip 'A_Attack_LightCombo01A_Sword'\n\tFrom
+        animation clip 'A_Attack_LightCombo01A_ReturnToIdle_Sword'\n\tFrom animation
+        clip 'A_Attack_LightCombo01B_Sword'\n\tFrom animation clip 'A_Attack_LightCombo01B_ReturnToIdle_Sword'\n\tFrom
+        animation clip 'A_Attack_LightCombo01C_Sword'\n\tand more ..."
+      objectReference: {fileID: 0}
+    - target: {fileID: 7179461242735521727, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_Name
+      value: SM_Gen_Chr_Underwear_Male_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7179461242735521727, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1477467136}
+  m_SourcePrefab: {fileID: 100100000, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+--- !u!4 &1477467135 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+  m_PrefabInstance: {fileID: 1477467134}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1477467136
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 457582563}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 43b8bc78a133b604f86dec829cd8321e, type: 3}
+  m_Controller: {fileID: 9100000, guid: 26ec7c47defff9a45a753736875d2611, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
+    are already bound by a Humanoid avatar. These transforms can only be changed
+    by Humanoid clips.\n\tTransform 'Root'\n\tTransform 'Hips'\n\tTransform 'Elbow_R'\n\tTransform
+    'Ball_L'\n\tTransform 'Ball_R'\n\tTransform 'Clavicle_L'\n\tTransform 'Neck'\n\tTransform
+    'Elbow_L'\n\tTransform 'Head'\n\tTransform 'UpperLeg_L'\n\tand more ...\n\tFrom
+    animation clip 'A_Run_F_Masc'\n\tFrom animation clip 'A_Sprint_F_Masc'\n\tFrom
+    animation clip 'A_Jump_Idle_Masc'\n\tFrom animation clip 'A_InAIr_FallShort_Masc'\n\tFrom
+    animation clip 'A_Attack_LightCombo01A_Sword'\n\tFrom animation clip 'A_Attack_LightCombo01A_ReturnToIdle_Sword'\n\tFrom
+    animation clip 'A_Attack_LightCombo01B_Sword'\n\tFrom animation clip 'A_Attack_LightCombo01B_ReturnToIdle_Sword'\n\tFrom
+    animation clip 'A_Attack_LightCombo01C_Sword'\n\tFrom animation clip 'A_Attack_LightCombo01C_ReturnToIdle_Sword'\n\tand
+    more ..."
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1576962699
 GameObject:
   m_ObjectHideFlags: 0
@@ -942,7 +1063,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1831379875
 Transform:
   m_ObjectHideFlags: 0
