@@ -36,15 +36,14 @@ namespace GameUnity.Ui
             backend = GetComponent<UiToolkitBackend>();
             if (persistAcrossScenes) DontDestroyOnLoad(gameObject);
 
-            // UXML + USS (Resources paths) and the presenter that binds them. Add one line per migrated screen.
-            backend.Register(UiPanelIds.Bag, "UI/InventoryScreen", new[] { "UI/InventoryScreen" }, () => new InventoryPresenter());
-            backend.Register(UiPanelIds.Stash, "UI/InventoryScreen", new[] { "UI/InventoryScreen" }, () => new InventoryPresenter());
-            backend.Register(UiPanelIds.Food, "UI/FoodScreen", new[] { "UI/InventoryScreen", "UI/FoodScreen" }, () => new FoodPresenter());
-            // One screen for every crafting table: the table's own layout (UXML) is loaded into this shell by the presenter.
-            backend.Register(UiPanelIds.Craft, "UI/CraftScreen", new[] { "UI/CraftScreen" }, () => new CraftPresenter());
+          // UXML + USS (Resources paths) and the presenter that binds them. Add one line per migrated screen.
+        backend.Register(UiPanelIds.Bag, "UI/InventoryScreen", new[] { "UI/InventoryScreenStyle" }, () => new InventoryPresenter());
+        backend.Register(UiPanelIds.Stash, "UI/InventoryScreen", new[] { "UI/InventoryScreenStyle" }, () => new InventoryPresenter());
+        backend.Register(UiPanelIds.Food, "UI/FoodScreen", new[] { "UI/InventoryScreenStyle", "UI/FoodScreenStyle" }, () => new FoodPresenter());
+        backend.Register(UiPanelIds.Craft, "UI/CraftScreen", new[] { "UI/CraftScreenStyle" }, () => new CraftPresenter());
 
-            // The full map needs a visible, free mouse, the same as a menu.
-            MapsUnity.MinimapHud.FullMapToggled += OnFullMapToggled;
+           // The full map needs a visible, free mouse, the same as a menu.
+          MapsUnity.MinimapHud.FullMapToggled += OnFullMapToggled;
         }
 
         void Update()

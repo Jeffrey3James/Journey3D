@@ -13,6 +13,7 @@ namespace FC_CutsceneSystem
 {
     public enum FadeType { FadeInAndOut, FadeIn, FadeOut}
 
+    [System.Serializable]
     public class FadeAction : CutSceneAction
     {
         public FadeType fadeType;

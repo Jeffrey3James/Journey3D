@@ -315,11 +315,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.CombatHud
   showHealthWhenFlag: hud_health
---- !u!1 &457582563 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7179461242735521727, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
-  m_PrefabInstance: {fileID: 1477467134}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &588312155
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,6 +328,8 @@ GameObject:
   - component: {fileID: 588312157}
   - component: {fileID: 588312158}
   - component: {fileID: 588312160}
+  - component: {fileID: 588312161}
+  - component: {fileID: 588312162}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -394,7 +391,7 @@ MonoBehaviour:
   cameraRig: {fileID: 1027099024}
   cameraTransform: {fileID: 0}
   modelRoot: {fileID: 864396917}
-  animator: {fileID: 1477467136}
+  animator: {fileID: 588312161}
   tuning:
     moveSpeed: 4.25
     sprintMultiplier: 1.6
@@ -447,8 +444,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a32b0273cbfd7d04c8e857b901fcd3f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwordAnimationDriver
-  animator: {fileID: 1477467136}
+  animator: {fileID: 588312161}
   logStates: 1
+  unarmedController: {fileID: 22100000, guid: 45ec8e5411611f24284a73db3d248f70, type: 2}
+  armedController: {fileID: 9100000, guid: 26ec7c47defff9a45a753736875d2611, type: 2}
+--- !u!95 &588312161
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588312155}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 43b8bc78a133b604f86dec829cd8321e, type: 3}
+  m_Controller: {fileID: 22100000, guid: 45ec8e5411611f24284a73db3d248f70, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
+    are already bound by a Humanoid avatar. These transforms can only be changed
+    by Humanoid clips.\n\tTransform 'Root'\n\tTransform 'Hips'\n\tTransform 'Elbow_R'\n\tTransform
+    'Ball_L'\n\tTransform 'Ball_R'\n\tTransform 'Clavicle_L'\n\tTransform 'Neck'\n\tTransform
+    'Elbow_L'\n\tTransform 'Head'\n\tTransform 'UpperLeg_L'\n\tand more ...\n\tFrom
+    animation clip 'A_Attack_LightCombo01C_ReturnToIdle_Sword'\n\tFrom animation
+    clip 'A_Death_F_01_Sword'"
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &588312162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588312155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b8ffaa4d8313634db4ab34d14e0202d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.InteractionAnimationPlayer
+  animator: {fileID: 588312161}
 --- !u!1 &644808807
 GameObject:
   m_ObjectHideFlags: 0
@@ -965,6 +1005,67 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1297923502}
   m_CullTransparentMesh: 1
+--- !u!1001 &1471759045
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -31.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00115
+      objectReference: {fileID: 0}
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.08199
+      objectReference: {fileID: 0}
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2867597551668090855, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7863565802899436580, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9020547881042633171, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
+      propertyPath: m_Name
+      value: Cutscene Manager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e75b031cb9dc0f847902f4c3ee3df67e, type: 3}
 --- !u!1001 &1477467134
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1038,44 +1139,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7179461242735521727, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1477467136}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
 --- !u!4 &1477467135 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
   m_PrefabInstance: {fileID: 1477467134}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &1477467136
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 457582563}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 43b8bc78a133b604f86dec829cd8321e, type: 3}
-  m_Controller: {fileID: 9100000, guid: 26ec7c47defff9a45a753736875d2611, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
-    are already bound by a Humanoid avatar. These transforms can only be changed
-    by Humanoid clips.\n\tTransform 'Root'\n\tTransform 'Hips'\n\tTransform 'Elbow_R'\n\tTransform
-    'Ball_L'\n\tTransform 'Ball_R'\n\tTransform 'Clavicle_L'\n\tTransform 'Neck'\n\tTransform
-    'Elbow_L'\n\tTransform 'Head'\n\tTransform 'UpperLeg_L'\n\tand more ...\n\tFrom
-    animation clip 'A_Attack_LightCombo01C_ReturnToIdle_Sword'\n\tFrom animation
-    clip 'A_Death_F_01_Sword'"
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1545439291
 GameObject:
   m_ObjectHideFlags: 0
@@ -1116,85 +1186,6 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -6.53644, y: 0, z: -3.21819}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1576962699
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1576962702}
-  - component: {fileID: 1576962701}
-  - component: {fileID: 1576962700}
-  m_Layer: 0
-  m_Name: EventSystem
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1576962700
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1576962699}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
-  m_SendPointerHoverToParent: 1
-  m_MoveRepeatDelay: 0.5
-  m_MoveRepeatRate: 0.1
-  m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_DeselectOnBackgroundClick: 1
-  m_PointerBehavior: 0
-  m_CursorLockBehavior: 0
-  m_ScrollDeltaPerTick: 6
---- !u!114 &1576962701
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1576962699}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
-  m_sendNavigationEvents: 1
-  m_DragThreshold: 10
---- !u!4 &1576962702
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1576962699}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1631,6 +1622,6 @@ SceneRoots:
   - {fileID: 588312156}
   - {fileID: 1974316246}
   - {fileID: 2111188129}
-  - {fileID: 1576962702}
   - {fileID: 389919525}
   - {fileID: 1545439293}
+  - {fileID: 1471759045}

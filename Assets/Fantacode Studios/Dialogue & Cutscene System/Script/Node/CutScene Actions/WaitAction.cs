@@ -8,6 +8,7 @@ using UnityEngine;
 
 namespace FC_CutsceneSystem
 {
+    [System.Serializable]
     public class WaitAction : CutSceneAction
     {
         public float waitTime = 0;

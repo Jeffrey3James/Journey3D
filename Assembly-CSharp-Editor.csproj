@@ -1383,6 +1383,10 @@
       <Project>{BCC7EC43-548D-4015-8734-47B519187654}</Project>
       <Name>Unity.InferenceEngine.ONNX.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Settings.Editor.csproj">
+      <Project>{63357E53-55A4-F334-B31C-89E060D5BFD8}</Project>
+      <Name>Unity.Settings.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Editor.csproj">
       <Project>{99453261-91E0-1CD0-F0A1-E025E244C668}</Project>
       <Name>Unity.RenderPipelines.Core.Editor</Name>
@@ -1438,6 +1442,10 @@
     <ProjectReference Include="JadedBelles.Game.Conversation.csproj">
       <Project>{F1E43317-28B2-F755-71AB-B6B436B042B8}</Project>
       <Name>JadedBelles.Game.Conversation</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Splines.Editor.csproj">
+      <Project>{277C00B9-B58E-AA8D-EE62-DA22353A6AB3}</Project>
+      <Name>Unity.Splines.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj">
       <Project>{9EF8A733-0C67-0461-F6AA-F51D2285FFEF}</Project>
@@ -1539,6 +1547,10 @@
       <Project>{59C51F05-E8AF-E75F-554A-C5005D8E4BA5}</Project>
       <Name>JadedBelles.Maps.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Cinemachine.Editor.csproj">
+      <Project>{B71FF6C0-0F3C-A5F0-E0BA-D20C1E397119}</Project>
+      <Name>Unity.Cinemachine.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.UnifiedRayTracing.Runtime.csproj">
       <Project>{28DFF64A-805C-A9E2-1122-8789C7882F7E}</Project>
       <Name>Unity.UnifiedRayTracing.Runtime</Name>
@@ -1550,6 +1562,10 @@
     <ProjectReference Include="JadedBelles.Save.Unity.csproj">
       <Project>{1CC5EF80-022E-F075-9654-FA0103C89FCB}</Project>
       <Name>JadedBelles.Save.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Cinemachine.csproj">
+      <Project>{2143C339-C3EB-2E1D-4785-A1B26F11E6D9}</Project>
+      <Name>Unity.Cinemachine</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.csproj">
       <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
@@ -1806,6 +1822,10 @@
     <ProjectReference Include="JadedBelles.Game.Combat.csproj">
       <Project>{C9009FC7-9CE1-F2F2-5DF9-9F4C3FF1F4EC}</Project>
       <Name>JadedBelles.Game.Combat</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Splines.csproj">
+      <Project>{5C3C4BE2-5E1C-1B66-C8AD-D7F6D2C9E364}</Project>
+      <Name>Unity.Splines</Name>
     </ProjectReference>
     <ProjectReference Include="UnityEditor.UI.csproj">
       <Project>{F280CF27-0CB7-FA3B-14D2-C48A8EEA56B6}</Project>

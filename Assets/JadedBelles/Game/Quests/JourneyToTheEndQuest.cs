@@ -19,7 +19,9 @@ namespace Quests {
     }
 
     public static QuestNodeDef Chapter1 () {
-      return Q.Group("chapter-1", "Chapter 1").Sequential()
+      return 
+        
+        Q.Group("chapter-1", "Chapter 1").Sequential()
         .Add(
           Q.Talk("talk_abraham", "Talk To Dad", Who.Abraham)
           .Grants(Experience.XP, 15),

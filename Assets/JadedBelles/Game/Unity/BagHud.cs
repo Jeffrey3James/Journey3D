@@ -20,58 +20,52 @@ namespace GameUnity
         Vector2 scroll;
         string message;
 
-        void Update()
-        {
-            var e = EngineBootstrap.Engine;
-            if (e == null) return;
+    void Update () {
+      var e = EngineBootstrap.Engine;
+      if(e == null) return;
 
-            if (open)
-            {
-                if (e.CutsceneActive) { Close(e); return; }                // the cutscene owns the screen; give input back or it stays frozen afterwards
-                if (Input.GetKeyDown(toggleKey) || Input.GetKeyDown(KeyCode.Escape)) Close(e);
-            }
-            else if (Input.GetKeyDown(toggleKey))
-            {
-                TryOpen(e);
-            }
+      // The UI Toolkit bag owns the I key and Esc once it is set up; this old IMGUI bag stays closed.
+      if(GameUnity.Ui.UiBootstrap.Owns(GameCore.Ui.UiPanelIds.Bag)) return;
+
+      if(open) { /* ...unchanged... */ } else if(Input.GetKeyDown(toggleKey)) { TryOpen(e); }
+    }
+
+    void OnGUI () {
+      var e = EngineBootstrap.Engine;
+      if(e == null || e.CutsceneActive) return;
+
+      float s = Mathf.Max(1f, Screen.height / 540f);
+      GUI.matrix = Matrix4x4.Scale(new Vector3(s, s, 1f));
+      float w = Screen.width / s, h = Screen.height / s;
+
+      bool newUi = GameUnity.Ui.UiBootstrap.Owns(GameCore.Ui.UiPanelIds.Bag);
+
+      if(!open) {
+        if(!e.UiBlocking && !e.Conversation.Active &&
+            GUI.Button(new Rect(w - 68, 8, 60, 24), "Bag")) {
+          if(newUi) GameUnity.Ui.UiBootstrap.Router.Open(GameCore.Ui.UiPanelIds.Bag);
+          else TryOpen(e);
+        }
+        return;
+      }
+
+      DrawBag(e, w, h);
+    }
+
+    void TryOpen ( GameEngine e ) {
+          // Never open on top of a conversation, shop, stove menu or cutscene.
+          if(e.UiBlocking || e.InteractionBusy || e.Conversation.Active) return;
+          open = true;
+          message = null;
+          e.UiBlocking = true;        // freezes player input, same as the stove and shop panels
         }
 
-        void TryOpen(GameEngine e)
-        {
-            // Never open on top of a conversation, shop, stove menu or cutscene.
-            if (e.UiBlocking || e.InteractionBusy || e.Conversation.Active) return;
-            open = true;
-            message = null;
-            e.UiBlocking = true;        // freezes player input, same as the stove and shop panels
+        void Close ( GameEngine e ) {
+          open = false;
+          e.UiBlocking = false;
         }
 
-        void Close(GameEngine e)
-        {
-            open = false;
-            e.UiBlocking = false;
-        }
-
-        void OnGUI()
-        {
-            var e = EngineBootstrap.Engine;
-            if (e == null || e.CutsceneActive) return;
-
-            float s = Mathf.Max(1f, Screen.height / 540f);
-            GUI.matrix = Matrix4x4.Scale(new Vector3(s, s, 1f));
-            float w = Screen.width / s, h = Screen.height / s;
-
-            if (!open)
-            {
-                if (!e.UiBlocking && !e.Conversation.Active &&
-                    GUI.Button(new Rect(w - 68, 8, 60, 24), "Bag"))
-                    TryOpen(e);
-                return;
-            }
-
-            DrawBag(e, w, h);
-        }
-
-        void DrawBag(GameEngine e, float w, float h)
+    void DrawBag(GameEngine e, float w, float h)
         {
             var inv = e.Inventory;
             var bag = inv.Bag;

@@ -97,6 +97,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\SetCameraAngle.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBoneBinder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimPredicates.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneBridge.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeTransformAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Prefab\Trigger\CutsceneTrigger.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBone.cs" />
@@ -104,6 +105,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnStart.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutSceneAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\FadeAction.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneTest.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Port\Port.cs" />
     <Compile Include="Assets\JadedBelles\Loose\SaveSystem\SaveLoadSystem.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_SimpleRotate.cs" />
@@ -152,8 +154,8 @@
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Alchemy.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
-    <None Include="Assets\JadedBelles\UI\Resources\UI\CraftScreen.uss" />
-    <None Include="Assets\JadedBelles\UI\Resources\UI\FoodScreen.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\CraftScreenStyle.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\FoodScreenStyle.uss" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditor.uss" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Object.shader" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\Theme.uss" />
@@ -178,7 +180,7 @@
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Cooking.uxml" />
     <None Include="Assets\Art\MaterialList_PolygonGeneric.txt" />
-    <None Include="Assets\JadedBelles\UI\Resources\UI\InventoryScreen.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\InventoryScreenStyle.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CanisterSlot.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Glass_Object.shader" />

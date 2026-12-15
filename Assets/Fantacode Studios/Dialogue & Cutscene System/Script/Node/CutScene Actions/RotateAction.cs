@@ -8,6 +8,7 @@ using UnityEngine;
 
 namespace FC_CutsceneSystem
 {
+    [System.Serializable]
     public class RotateAction : CutSceneAction
     {
         public Vector3 rotation;

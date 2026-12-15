@@ -140,8 +140,8 @@
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineExtensionEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\GroupTargetPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\ObsoletePropertyDrawers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\ScriptableObjectUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\EmbeddedAssetPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\ScriptableObjectUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CinemachinePhysicalLensPalette.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PostProcessing\CinemachineVolumeSettingsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineComposerPrefs.cs" />
