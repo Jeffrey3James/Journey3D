@@ -1,5 +1,6 @@
 using GameModel;
 using Flags = GameModel.JourneyToTheEndModel.Flags;
+using Steps = GameModel.JourneyToTheEndModel.Steps;
 using Who = GameModel.JourneyToTheEndModel.Who;
 
 namespace Conversations {
@@ -71,8 +72,8 @@ namespace Conversations {
 
       // ---- Entry point: picks the line that matches the player's progress, first match wins ----
       var start = new Branch()
-        .If(Condition.QuestActive("talk_abraham"), abrahamIntro)        
-        .If(Condition.QuestActive("talk_abraham_rations"), allCollected)
+        .If(Condition.QuestActive(Steps.TalkAbraham), abrahamIntro)        
+        .If(Condition.QuestActive(Steps.TalkAbrahamRations), allCollected)
         .Else(idle);
 
       return new ConversationDef(Convos.Abraham, start)

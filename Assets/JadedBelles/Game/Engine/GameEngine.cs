@@ -319,6 +319,12 @@ namespace GameCore
 
         /// <summary>No-code trigger: plays the cutscene when a quest node enters the given state (usually Active or Completed).
         /// With once = true it plays only the first time, so reloading a save never replays it.</summary>
+        public void PlayCutsceneWhen(QuestId questNode, NodeState state, string cutsceneId, bool once = true)
+        {
+            PlayCutsceneWhen(questNode.Value, state, cutsceneId, once);
+        }
+
+        /// <summary>The same by plain text (older content, tests).</summary>
         public void PlayCutsceneWhen(string questNodeId, NodeState state, string cutsceneId, bool once = true)
         {
             if (string.IsNullOrEmpty(questNodeId)) throw new ArgumentException("A quest node id is required.", "questNodeId");

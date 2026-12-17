@@ -13,24 +13,27 @@ namespace Quests {
 
 
     public static QuestNodeDef JourneyToTheCapital () {
-      return Q.Group("journey-to-the-capital", "Journey To The Capital").Sequential().Add(
+      return Q.Group(Steps.JourneyToTheCapital, "Journey To The Capital").Sequential().Add(
         Chapter1()
         );
     }
 
     public static QuestNodeDef Chapter1 () {
-      return 
-        
-        Q.Group("chapter-1", "Chapter 1").Sequential()
+      return Q.Group(Steps.Chapter1, "Chapter 1").Sequential()
         .Add(
+<<<<<<< HEAD
           Q.Cutscene("opening-cutscene","Opening", "TestCutscene"),          
+=======
+          Q.Talk(Steps.TalkAbraham, "Talk To Dad", Who.Abraham)
+          .Grants(Experience.XP, 15),
+>>>>>>> Typed quest ids: QuestId, declared once for Journey, used everywhere it matters
 
-          Q.Group("Collect Items", "Gather Items").Parallel().Add(
-            Q.Collect("get_map","Pick Up the Map",OneTimeItems.worldMap, 1),
-            Q.Collect("get_list", "Collect Dad's List", OneTimeItems.dadsList, 1),
+          Q.Group(Steps.CollectItems, "Gather Items").Parallel().Add(
+            Q.Collect(Steps.GetMap,"Pick Up the Map",OneTimeItems.worldMap, 1),
+            Q.Collect(Steps.GetList, "Collect Dad's List", OneTimeItems.dadsList, 1),
 
-            Q.Group("Get Dad's Old Sword","").Sequential().Add(
-              Q.Collect("get_starter_sword","Collect Dad's Old Sword", OneTimeItems.starterSword, 1)
+            Q.Group(Steps.GetDadsOldSword,"").Sequential().Add(
+              Q.Collect(Steps.GetStarterSword,"Collect Dad's Old Sword", OneTimeItems.starterSword, 1)
 
               .Sets(Flags.SwordCollected)
               .UnlocksOpening(Openings.BackRock)              
@@ -45,36 +48,42 @@ namespace Quests {
     }
 
     public static QuestNodeDef TalkToDad () {
-      return Q.Group("collect-travel-items", "Welcome").Sequential().Grants(Experience.XP, 15).Add(
-        Q.Talk("talk_abraham", "Talk to Dad", Who.Abraham)
+      return Q.Group(Steps.CollectTravelItems, "Welcome").Sequential().Grants(Experience.XP, 15).Add(
+        Q.Talk(Steps.TalkAbraham, "Talk to Dad", Who.Abraham)
         .Grants(OneTimeItems.CanisterOne, 1)
         .Grants(CanisterSlotOne, 1),
         
 
-        Q.Group("Collect Items", "Collect").Parallel().Add(
-          Q.Collect("get_map", "Pick Up the Map", OneTimeItems.worldMap, 1),
+        Q.Group(Steps.CollectItems, "Collect").Parallel().Add(
+          Q.Collect(Steps.GetMap, "Pick Up the Map", OneTimeItems.worldMap, 1),
 
-          Q.Group("sword_training", "Dad's Sword").Sequential().Add(
-            Q.Collect("get_starter_sword", "Collects Dad's Sword", OneTimeItems.starterSword, 1),
-            Q.Talk("talk_abraham_sword", "Show Dad the sword", Who.Abraham)
+          Q.Group(Steps.SwordTraining, "Dad's Sword").Sequential().Add(
+            Q.Collect(Steps.GetStarterSword, "Collects Dad's Sword", OneTimeItems.starterSword, 1),
+            Q.Talk(Steps.TalkAbrahamSword, "Show Dad the sword", Who.Abraham)
               .Sets(Flags.SwordCollected)
               .UnlocksOpening(Openings.RabbitGate),
 
-            Q.Talk("talk_abraham_sword", "Show Dad the sword", Who.Abraham),
-            Q.Leaf("practice_sword", "Practice with your Sword", ConditionTypes.Defeat, "rabbit", 3)
+            Q.Talk(Steps.TalkAbrahamSword, "Show Dad the sword", Who.Abraham),
+            Q.Leaf(Steps.PracticeSword, "Practice with your Sword", ConditionTypes.Defeat, "rabbit", 3)
               .Sets(Flags.SwordPracticed)),
 
-          Q.Collect("get_list", "Collect Dad's List", OneTimeItems.dadsList, 1)));
+          Q.Collect(Steps.GetList, "Collect Dad's List", OneTimeItems.dadsList, 1)));
     }
 
     public static QuestNodeDef MakeRations () {
+<<<<<<< HEAD
       return Q.Group("make_rations", "Make Rations").Sequential().Sets(Flags.HudHealth).Add(
         Q.Talk("talk_abraham_rations", "Talk to Dad", Who.Abraham)
           .Grants(OneTimeItems.CanisterOne, 1)
           .Grants(CanisterSlotOne,2),
+=======
+      return Q.Group(Steps.MakeRations, "Make Rations").Sequential().Sets(Flags.HudHealth).Add(
+        Q.Talk(Steps.TalkAbrahamRations, "Talk to Dad", Who.Abraham)
+          .Grants(OneTimeItems.CanisterOne, 1),
+>>>>>>> Typed quest ids: QuestId, declared once for Journey, used everywhere it matters
         
-        Q.Collect("get_potato", "Dig up a Potato", Items.potato, 1),
-        Q.Leaf("make_stew", "Make the Rabbit Stew", JourneyEvents.Craft, "rabbit_stew"));
+        Q.Collect(Steps.GetPotato, "Dig up a Potato", Items.potato, 1),
+        Q.Leaf(Steps.MakeStew, "Make the Rabbit Stew", JourneyEvents.Craft, "rabbit_stew"));
     }
   }
 

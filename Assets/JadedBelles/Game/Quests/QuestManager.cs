@@ -148,6 +148,13 @@ namespace Quests
             Raise(new QuestEvent(type, key, amount));
         }
 
+        public bool Pursue(GameModel.QuestId id) { return id.IsValid && Pursue(id.Value); }
+
+        public bool Complete(GameModel.QuestId id) { return id.IsValid && Complete(id.Value); }
+
+        /// <summary>The step with this id, or null when the tree has none.</summary>
+        public QuestNode Get(GameModel.QuestId id) { return id.IsValid ? Get(id.Value) : null; }
+
         /// <summary>Player chooses to start an Available node (needed under parents with RequirePursue).</summary>
         public bool Pursue(string id)
         {

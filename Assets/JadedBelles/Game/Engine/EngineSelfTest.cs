@@ -39,6 +39,7 @@ namespace GameCore
             ConversationAndInteraction();
             ConversationGraphTest();
             ConversationForksTest();
+            QuestIdTest();
             InteractionActionTest();
             GestureTest();
             CraftingTest();
@@ -450,6 +451,102 @@ namespace GameCore
             Check(diagram.Contains("flag fork_b") && diagram.Contains("nothing matched"), "it labels Branch cases, and the case where nothing matches");
             Check(diagram.Contains("[if flag fork_a] Tester: Extra.") && diagram.Contains("skipped"), "it marks conditional lines and their skip path");
             Check(diagram.Contains("Say 'hi'") && !diagram.Contains("Say \"hi\""), "quotes in dialogue can't break the diagram");
+        }
+
+        static void QuestIdTest()
+        {
+            log.AppendLine("typed quest ids (conversations, triggers, validator, Journey content)");
+            var intro = new QuestId("qi_intro");
+            var gate = new QuestId("qi_gate");
+            var ghost = new QuestId("qi_ghost");
+            var who = new Speaker("Tester");
+
+            // Conditions and effects by QuestId, next to the & operator from the conversation forks.
+            var e = new GameEngine(Q.Group("qi_root", "Root").Sequential().Add(Q.Manual(intro, "Intro"), Q.Manual(gate, "Gate")));
+            var routing = new Branch()
+                .If(Condition.QuestActive(intro), Line.Of(who, "intro"))
+                .If(Condition.QuestDone(intro) & Condition.QuestActive(gate), Line.Of(who, "gate"))
+                .Else(Line.Of(who, "idle"));
+            var talkId = new ConversationId("qi_talk");
+            e.Register(new ConversationDef(talkId, routing).Then(Effect.CompleteQuest(intro)));
+            e.StartGame();
+
+            System.Func<string> play = () =>
+            {
+                e.StartConversation(talkId);
+                var text = e.Conversation.Current.Text;
+                while (e.Conversation.Active) e.Conversation.Advance();
+                return text;
+            };
+            Check(play() == "intro", "QuestActive(QuestId) picks the line while the step is Active");
+            Check(e.Quests.Get(intro).State == NodeState.Completed && e.Quests.Get(gate).State == NodeState.Active, "CompleteQuest(QuestId) completes it when the talk ends");
+            Check(play() == "gate", "QuestDone(QuestId) & QuestActive(QuestId) now picks the next line");
+            e.Quests.Complete(gate);
+            Check(play() == "idle", "and Else once both steps are done");
+
+            // Triggers by QuestId.
+            var e2 = new GameEngine(Q.Group("qi_root2", "Root").Sequential().Add(Q.Manual(intro, "Intro")));
+            var tipId = new ConversationId("qi_tip");
+            e2.Register(new ConversationDef(tipId, Line.Of(who, "Psst.")));
+            e2.InterruptWhen(intro, NodeState.Completed, tipId);
+            e2.StartGame();
+            e2.Quests.Complete(intro);
+            e2.Tick(0.016f, 0f, 0f);
+            Check(e2.Conversation.Active && e2.Conversation.Current.Text == "Psst.", "InterruptWhen(QuestId) interrupts when the step reaches that state");
+
+            var e3 = new GameEngine(Q.Group("qi_root3", "Root").Sequential().Add(Q.Manual(intro, "Intro")));
+            string playing = null;
+            e3.CutsceneRequested += id => playing = id;
+            e3.PlayCutsceneWhen(intro, NodeState.Completed, "qi_cut");
+            e3.StartGame();
+            e3.Quests.Complete(intro);
+            e3.Tick(0.016f, 0f, 0f);
+            Check(playing == "qi_cut", "PlayCutsceneWhen(QuestId) plays the cutscene when the step reaches that state");
+
+            Check(Throws(() => Condition.QuestActive(default(QuestId))) && Throws(() => Condition.QuestDone(default(QuestId)))
+                  && Throws(() => Effect.CompleteQuest(default(QuestId))), "an empty QuestId is rejected by conditions and effects");
+            Check(Throws(() => e2.InterruptWhen(default(QuestId), NodeState.Completed, tipId))
+                  && Throws(() => e3.PlayCutsceneWhen(default(QuestId), NodeState.Completed, "qi_cut")), "and by the triggers");
+
+            // The validator reads a QuestId like any other id.
+            var ve = new GameEngine(Q.Group("qi_root4", "Root").Add(Q.Manual(intro, "Intro")));
+            ve.Register(new ConversationDef(new ConversationId("qi_typo"),
+                new Branch().If(Condition.QuestActive(intro), Line.Of(who, "x")).If(Condition.QuestActive(ghost), Line.Of(who, "y")).Else(Line.Of(who, "z"))));
+            var problems = ContentValidator.Validate(ve);
+            foreach (var problem in problems) log.AppendLine("  " + problem);
+            Check(problems.Count == 1, "a QuestId naming a step the tree doesn't have is reported; the real one passes");
+
+            // Journey's declared step ids.
+            var declared = new Dictionary<string, string>();   // id text -> declaring field
+            bool unique = true;
+            foreach (var f in typeof(JourneyToTheEndModel.Steps).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
+            {
+                var id = (QuestId)f.GetValue(null);
+                if (!id.IsValid || declared.ContainsKey(id.Value)) unique = false;
+                else declared[id.Value] = f.Name;
+            }
+            Check(unique && declared.Count == 16, "every Journey step id is declared once, with its own text");
+
+            var j = JourneyToTheEnd.Create();
+            var undeclared = new List<string>();
+            var walk = new Stack<QuestNode>();
+            walk.Push(j.Quests.Root);
+            while (walk.Count > 0)
+            {
+                var node = walk.Pop();
+                if (!declared.ContainsKey(node.Id)) undeclared.Add(node.Id);
+                for (int i = 0; i < node.Children.Count; i++) walk.Push(node.Children[i]);
+            }
+            foreach (var id in undeclared) log.AppendLine("  not declared in JourneyToTheEndModel.Steps: " + id);
+            Check(undeclared.Count == 0, "every step in the live Journey quest tree has a declared id (a new step needs one in Steps)");
+
+            // Saves store these texts, so a rename here would orphan progress.
+            string[] saved = { "journey-to-the-capital", "chapter-1", "talk_abraham", "Collect Items", "get_map", "get_list",
+                "Get Dad's Old Sword", "get_starter_sword", "make_rations", "talk_abraham_rations", "get_potato", "make_stew" };
+            bool allThere = true;
+            foreach (var id in saved)
+                if (!declared.ContainsKey(id) || j.Quests.Get(id) == null) { allThere = false; log.AppendLine("  missing: " + id); }
+            Check(allThere, "the Journey step ids that saves know are still declared and still in the quest tree");
         }
 
         static void InteractionActionTest()
