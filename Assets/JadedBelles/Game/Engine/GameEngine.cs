@@ -1003,6 +1003,12 @@ namespace GameCore
                         }
                     case NegatedCondition negated:
                         return !Check(negated.Inner);
+                    case AllCondition all:
+                        for (int i = 0; i < all.Parts.Count; i++) if (!Check(all.Parts[i])) return false;
+                        return true;
+                    case AnyCondition any:
+                        for (int i = 0; i < any.Parts.Count; i++) if (Check(any.Parts[i])) return true;
+                        return false;
                     default:
                         throw new InvalidOperationException("The engine doesn't know how to check a " + c.GetType().Name + ".");
                 }

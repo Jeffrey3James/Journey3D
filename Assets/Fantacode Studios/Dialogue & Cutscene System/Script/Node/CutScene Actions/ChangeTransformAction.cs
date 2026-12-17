@@ -9,6 +9,7 @@ using UnityEngine;
 
 namespace FC_CutsceneSystem
 {
+    [System.Serializable]
     public class ChangeTransformAction : CutSceneAction
     {
         public GameObject objectToChangePos;

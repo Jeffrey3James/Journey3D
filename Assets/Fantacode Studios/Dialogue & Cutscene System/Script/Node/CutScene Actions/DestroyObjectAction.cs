@@ -7,6 +7,7 @@ using UnityEngine;
 
 namespace FC_CutsceneSystem
 {
+    [System.Serializable]
     public class DestroyObjectAction : CutSceneAction
     {
         public GameObject objectToDestroy;

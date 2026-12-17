@@ -10,6 +10,7 @@ using UnityEngine.AI;
 
 namespace FC_CutsceneSystem
 {
+    [System.Serializable]
     public class MoveAction : CutSceneAction
     {
         public GameObject objectToMove;

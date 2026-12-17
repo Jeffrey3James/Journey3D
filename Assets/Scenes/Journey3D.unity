@@ -119,6 +119,537 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &31514817
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 31514818}
+  - component: {fileID: 31514820}
+  - component: {fileID: 31514819}
+  m_Layer: 0
+  m_Name: TestCutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &31514818
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31514817}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 31.43, y: 0.00115, z: -1.08199}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1614581676}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &31514819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31514817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30ef3e7907638aa4999eb8961076efc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startingCamera: {fileID: 0}
+  graphID: ce112de6-a826-45ac-ab06-9b540a18592e
+  nodes:
+  - rid: 7662744258870248040
+  - rid: 7662744258870248041
+  - rid: 7662744258870248046
+  - rid: 7662744258870248048
+  - rid: 7662744258870248050
+  - rid: 7662744258870248051
+  IsExecuting: 0
+  graphName: TestCutscene
+  cutsceneEditorManager: {fileID: 1614581675}
+  groups: []
+  selectedNode:
+    rid: -2
+  windowRect:
+    serializedVersion: 2
+    x: 0
+    y: 35
+    width: 528
+    height: 429
+  drawSelectionBox: 0
+  multipleNodeSelection: 0
+  multiSelection: 0
+  isCreatingConnection: 0
+  windowOrigin: {x: 0, y: 0}
+  Grid: 1
+  zoom: 0.7600002
+  validation: 0
+  selectedConnectionPort:
+    connections:
+    - graph: {fileID: 31514819}
+      id: 423caeac-1b90-49b6-a352-555cab8620fb
+      nodeId: 7cb3d876-3278-4880-b362-8158ab49b384
+      conditions: []
+    connectionType: 1
+    parentNodeId: ecebe0f0-1aec-4ee0-8411-656e2674676f
+    graph: {fileID: 31514819}
+    rect:
+      serializedVersion: 2
+      x: 729.0525
+      y: 585.7893
+      width: 24
+      height: 24
+    id: 50da62c6-3130-484d-bd78-e6a057e89f1f
+  multipleInputsNodes: []
+  connectingPort:
+    connections: []
+    connectionType: 0
+    parentNodeId: 
+    graph: {fileID: 0}
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    id: 
+  isQuickConnect: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 7662744258870248040
+      type: {class: StartNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Start
+        nodeIndicator: 
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 31514819}
+            id: deb4cb81-91a2-4a93-bdea-4c0afdcbce3b
+            nodeId: 510c4c1b-7012-4bb2-97d7-70680807ee5f
+            conditions: []
+          connectionType: 1
+          parentNodeId: c4d12d75-d20c-438a-b954-79922adcfe85
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 159.3158
+            y: 489.67624
+            width: 24
+            height: 24
+          id: 8c494a4d-afee-49dc-a9a0-18e412d3e443
+        input:
+          connections: []
+          connectionType: 0
+          parentNodeId: c4d12d75-d20c-438a-b954-79922adcfe85
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 1.3157883
+            y: 489.67624
+            width: 24
+            height: 24
+          id: 8bb68e8d-d5b5-4c65-b00d-94d46eadfdc4
+        nodeID: c4d12d75-d20c-438a-b954-79922adcfe85
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 1.3157883
+          y: 467.17624
+          width: 175
+          height: 75
+        inputFieldRect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        connectionMidPoint: {x: 0, y: 0, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 4
+        parentGraph: {fileID: 31514819}
+        parentNodes:
+        - c4d12d75-d20c-438a-b954-79922adcfe85
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+    - rid: 7662744258870248041
+      type: {class: DialogueNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Dialogue
+        nodeIndicator: DialogueIndicator
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 31514819}
+            id: 80e14b51-df79-46d2-9fee-e27141d9f445
+            nodeId: fb94626a-c3be-4be8-9cc9-223076104789
+            conditions: []
+          - graph: {fileID: 31514819}
+            id: 73612cfc-247e-4e87-b58a-faf5f02cecc1
+            nodeId: ecebe0f0-1aec-4ee0-8411-656e2674676f
+            conditions: []
+          connectionType: 1
+          parentNodeId: 510c4c1b-7012-4bb2-97d7-70680807ee5f
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 469.3755
+            y: 488.3763
+            width: 24
+            height: 24
+          id: e091c4a2-e409-43e5-b75f-c73aad7a4ca6
+        input:
+          connections:
+          - graph: {fileID: 31514819}
+            id: 8c494a4d-afee-49dc-a9a0-18e412d3e443
+            nodeId: c4d12d75-d20c-438a-b954-79922adcfe85
+            conditions: []
+          connectionType: 1
+          parentNodeId: 510c4c1b-7012-4bb2-97d7-70680807ee5f
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 236.37549
+            y: 488.3763
+            width: 24
+            height: 24
+          id: deb4cb81-91a2-4a93-bdea-4c0afdcbce3b
+        nodeID: 510c4c1b-7012-4bb2-97d7-70680807ee5f
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 236.37549
+          y: 443.3763
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 261.3755
+          y: 533.37634
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 207.34564, y: 499.31628, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 0
+        parentGraph: {fileID: 31514819}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        dialogText: What do you want for Dinner.
+        mention: 
+        audio: {fileID: 0}
+        speakerImage: {fileID: 0}
+        localization: []
+        localizationTemp: []
+        wantToPlayAnm: 0
+        animator: {fileID: 0}
+        anmName: 
+        anmLayerIndex: 0
+        crossFadeTime: 0.3
+        objectSource: 0
+        useCharacter: 0
+        speakerPopupIndex: 0
+        foldout1: 0
+        foldout2: 0
+        foldout3: 0
+    - rid: 7662744258870248046
+      type: {class: ChoiceNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Choice
+        nodeIndicator: ChoiceIndicator
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 31514819}
+            id: 3b6753af-b2c6-4064-b541-258de01e628a
+            nodeId: 780d9631-6575-4e09-8b49-df2a65c50788
+            conditions: []
+          connectionType: 1
+          parentNodeId: fb94626a-c3be-4be8-9cc9-223076104789
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 743.0046
+            y: 321.07593
+            width: 24
+            height: 24
+          id: 11a239ae-14ce-4bf5-bf6d-823ad9730f69
+        input:
+          connections:
+          - graph: {fileID: 31514819}
+            id: e091c4a2-e409-43e5-b75f-c73aad7a4ca6
+            nodeId: 510c4c1b-7012-4bb2-97d7-70680807ee5f
+            conditions: []
+          connectionType: 0
+          parentNodeId: fb94626a-c3be-4be8-9cc9-223076104789
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 510.00458
+            y: 321.07593
+            width: 24
+            height: 24
+          id: 80e14b51-df79-46d2-9fee-e27141d9f445
+        nodeID: fb94626a-c3be-4be8-9cc9-223076104789
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 510.00458
+          y: 276.07593
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 535.0046
+          y: 366.07593
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 499.19003, y: 415.0161, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 1
+        parentGraph: {fileID: 31514819}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        choiceText: Chickem
+        localization: []
+        foldout1: 0
+    - rid: 7662744258870248048
+      type: {class: ChoiceNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Choice
+        nodeIndicator: ChoiceIndicator
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 31514819}
+            id: 423caeac-1b90-49b6-a352-555cab8620fb
+            nodeId: 7cb3d876-3278-4880-b362-8158ab49b384
+            conditions: []
+          connectionType: 1
+          parentNodeId: ecebe0f0-1aec-4ee0-8411-656e2674676f
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 729.0525
+            y: 585.7893
+            width: 24
+            height: 24
+          id: 50da62c6-3130-484d-bd78-e6a057e89f1f
+        input:
+          connections:
+          - graph: {fileID: 31514819}
+            id: e091c4a2-e409-43e5-b75f-c73aad7a4ca6
+            nodeId: 510c4c1b-7012-4bb2-97d7-70680807ee5f
+            conditions: []
+          connectionType: 0
+          parentNodeId: ecebe0f0-1aec-4ee0-8411-656e2674676f
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 496.0525
+            y: 585.7893
+            width: 24
+            height: 24
+          id: 73612cfc-247e-4e87-b58a-faf5f02cecc1
+        nodeID: ecebe0f0-1aec-4ee0-8411-656e2674676f
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 496.0525
+          y: 540.7893
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 521.0525
+          y: 630.7893
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 492.214, y: 547.3728, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 1
+        parentGraph: {fileID: 31514819}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        choiceText: Beed
+        localization: []
+        foldout1: 0
+    - rid: 7662744258870248050
+      type: {class: DialogueNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Dialogue
+        nodeIndicator: DialogueIndicator
+        check: 0
+        output:
+          connections: []
+          connectionType: 1
+          parentNodeId: 780d9631-6575-4e09-8b49-df2a65c50788
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 1073.7893
+            y: 348.94727
+            width: 24
+            height: 24
+          id: b1f15eb0-66cb-4b49-8bf8-f1da53feb4b8
+        input:
+          connections:
+          - graph: {fileID: 31514819}
+            id: 11a239ae-14ce-4bf5-bf6d-823ad9730f69
+            nodeId: fb94626a-c3be-4be8-9cc9-223076104789
+            conditions: []
+          connectionType: 1
+          parentNodeId: 780d9631-6575-4e09-8b49-df2a65c50788
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 840.78925
+            y: 348.94727
+            width: 24
+            height: 24
+          id: 3b6753af-b2c6-4064-b541-258de01e628a
+        nodeID: 780d9631-6575-4e09-8b49-df2a65c50788
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 840.78925
+          y: 303.94727
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 865.78925
+          y: 393.94727
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 801.3969, y: 345.30157, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 0
+        parentGraph: {fileID: 31514819}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        dialogText: Chicken PArmeson
+        mention: 
+        audio: {fileID: 0}
+        speakerImage: {fileID: 0}
+        localization: []
+        localizationTemp: []
+        wantToPlayAnm: 0
+        animator: {fileID: 0}
+        anmName: 
+        anmLayerIndex: 0
+        crossFadeTime: 0.3
+        objectSource: 0
+        useCharacter: 0
+        speakerPopupIndex: 0
+        foldout1: 0
+        foldout2: 0
+        foldout3: 0
+    - rid: 7662744258870248051
+      type: {class: DialogueNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Dialogue
+        nodeIndicator: DialogueIndicator
+        check: 0
+        output:
+          connections: []
+          connectionType: 1
+          parentNodeId: 7cb3d876-3278-4880-b362-8158ab49b384
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 1064.5787
+            y: 601.5788
+            width: 24
+            height: 24
+          id: a0207904-ca4f-41e4-8eb8-2a1cb5ad51a6
+        input:
+          connections:
+          - graph: {fileID: 31514819}
+            id: 50da62c6-3130-484d-bd78-e6a057e89f1f
+            nodeId: ecebe0f0-1aec-4ee0-8411-656e2674676f
+            conditions: []
+          connectionType: 1
+          parentNodeId: 7cb3d876-3278-4880-b362-8158ab49b384
+          graph: {fileID: 31514819}
+          rect:
+            serializedVersion: 2
+            x: 831.57874
+            y: 601.5788
+            width: 24
+            height: 24
+          id: 423caeac-1b90-49b6-a352-555cab8620fb
+        nodeID: 7cb3d876-3278-4880-b362-8158ab49b384
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 831.57874
+          y: 556.5788
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 856.57874
+          y: 646.5788
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 789.8156, y: 603.97406, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 0
+        parentGraph: {fileID: 31514819}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        dialogText: Brisket
+        mention: 
+        audio: {fileID: 0}
+        speakerImage: {fileID: 0}
+        localization: []
+        localizationTemp: []
+        wantToPlayAnm: 0
+        animator: {fileID: 0}
+        anmName: 
+        anmLayerIndex: 0
+        crossFadeTime: 0.3
+        objectSource: 0
+        useCharacter: 0
+        speakerPopupIndex: 0
+        foldout1: 0
+        foldout2: 0
+        foldout3: 0
+--- !u!114 &31514820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31514817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040463a3ec1270f48a12c88546247f3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &34144246
 GameObject:
   m_ObjectHideFlags: 0
@@ -1394,6 +1925,54 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 586826255}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &625541439
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 625541441}
+  - component: {fileID: 625541440}
+  m_Layer: 0
+  m_Name: TestCutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &625541440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625541439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efe7fa3f2af159d4dbdbc55fd172d61c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FantacodeCutsceneTest
+  cutsceneId: TestCutscene
+  playOnStart: 1
+  key: 290
+  showButton: 0
+--- !u!4 &625541441
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625541439}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -31.43, y: 0.06474, z: 1.0819}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &713110196
 GameObject:
   m_ObjectHideFlags: 0
@@ -2976,6 +3555,68 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1611130819}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1614581675 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8746352124137489059, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+  m_PrefabInstance: {fileID: 2009598005}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 462791f7a6f02f844b894f55c45b79f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1614581676 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+  m_PrefabInstance: {fileID: 2009598005}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1626089987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1626089989}
+  - component: {fileID: 1626089988}
+  m_Layer: 0
+  m_Name: FantacodeCutscenBridge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1626089988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626089987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b587ec61becf934ab072db3e019df88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FantacodeCutsceneBridge
+  library: []
+  questTriggers: []
+--- !u!4 &1626089989
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626089987}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -31.43, y: 0.06474, z: 1.0819}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1635144170
 GameObject:
   m_ObjectHideFlags: 0
@@ -3664,6 +4305,66 @@ Transform:
   m_Children: []
   m_Father: {fileID: 713110197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2009598005
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3664154517525670117, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_Name
+      value: Cutscene Graph Editor
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -31.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00115
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.08199
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 31514818}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
 --- !u!1 &2017724390
 GameObject:
   m_ObjectHideFlags: 0
@@ -3955,3 +4656,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1243616476}
   - {fileID: 713110197}
+  - {fileID: 2009598005}
+  - {fileID: 625541441}
+  - {fileID: 1626089989}

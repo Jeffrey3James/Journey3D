@@ -94,6 +94,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\GestureInput.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\HarvestAuthoring.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ICutsceneLibrary.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PickAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ThirdPersonCamera.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController.cs" />

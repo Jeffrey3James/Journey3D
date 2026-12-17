@@ -94,6 +94,7 @@ namespace GameCore
 
                 var line = node as Line;
                 if (line == null) continue;
+                CheckCondition(e, line.ShowIf, where, problems);
                 CheckEffects(e, line.OnEnter, where, problems);
                 pending.Push(line.Next);
                 for (int i = 0; i < line.Choices.Count; i++)
@@ -116,6 +117,9 @@ namespace GameCore
             if (done != null) CheckNode(e, done.NodeId, where, problems);
             var negated = c as NegatedCondition;
             if (negated != null) CheckCondition(e, negated.Inner, where, problems);
+            var compound = c as CompoundCondition;
+            if (compound != null)
+                for (int i = 0; i < compound.Parts.Count; i++) CheckCondition(e, compound.Parts[i], where, problems);
         }
 
         static void CheckEffects(GameEngine e, List<Effect> effects, string where, List<string> problems)

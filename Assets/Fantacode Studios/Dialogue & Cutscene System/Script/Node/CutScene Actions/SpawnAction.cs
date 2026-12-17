@@ -9,6 +9,7 @@ using UnityEngine;
 
 namespace FC_CutsceneSystem
 {
+    [System.Serializable]
     public class SpawnAction : CutSceneAction
     {
         public GameObject objectToSpawn;

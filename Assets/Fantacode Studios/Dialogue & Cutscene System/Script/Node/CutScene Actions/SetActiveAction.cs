@@ -8,6 +8,7 @@ namespace FC_CutsceneSystem
 {
     public enum ActivationState { Enable, Disable }
 
+    [System.Serializable]
     public class SetActiveAction : CutSceneAction
     {
         public GameObject setActiveObject;

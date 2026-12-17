@@ -6,6 +6,7 @@ using UnityEngine;
 namespace FC_CutsceneSystem
 {
 
+    [System.Serializable]
     public class RandomNode : NodeBase
     {
         public RandomNode()

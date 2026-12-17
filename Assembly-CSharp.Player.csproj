@@ -94,6 +94,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\SetCameraAngle.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBoneBinder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimPredicates.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneBridge.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeTransformAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Prefab\Trigger\CutsceneTrigger.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBone.cs" />
@@ -101,6 +102,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnStart.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutSceneAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\FadeAction.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneTest.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Port\Port.cs" />
     <Compile Include="Assets\JadedBelles\Loose\SaveSystem\SaveLoadSystem.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_SimpleRotate.cs" />
@@ -138,8 +140,8 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\DestroyObjectAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\TriggerEditor\CutsceneTriggerEditor.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\SetActiveAction.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\ConditionBase.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\ConditionBase.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Port\PortConnection.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -149,8 +151,8 @@
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Alchemy.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
-    <None Include="Assets\JadedBelles\UI\Resources\UI\CraftScreen.uss" />
-    <None Include="Assets\JadedBelles\UI\Resources\UI\FoodScreen.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\CraftScreenStyle.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\FoodScreenStyle.uss" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditor.uss" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Object.shader" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\Theme.uss" />
@@ -175,7 +177,7 @@
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Cooking.uxml" />
     <None Include="Assets\Art\MaterialList_PolygonGeneric.txt" />
-    <None Include="Assets\JadedBelles\UI\Resources\UI\InventoryScreen.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\InventoryScreenStyle.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CanisterSlot.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Glass_Object.shader" />
@@ -1230,13 +1232,13 @@
       <Project>{655BC967-A0D6-89B7-BC21-14204B2A3FEE}</Project>
       <Name>JadedBelles.AI.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.Player.csproj">
-      <Project>{269BA1A5-13C7-64E6-70A7-CCCCE06EEC26}</Project>
-      <Name>Unity.RenderPipeline.Universal.ShaderLibrary.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="JadedBelles.Scenes.Flow.Unity.Player.csproj">
       <Project>{3E3D01E1-E396-45E1-8CE6-57812462623E}</Project>
       <Name>JadedBelles.Scenes.Flow.Unity.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.Player.csproj">
+      <Project>{269BA1A5-13C7-64E6-70A7-CCCCE06EEC26}</Project>
+      <Name>Unity.RenderPipeline.Universal.ShaderLibrary.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Core.Player.csproj">
       <Project>{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}</Project>

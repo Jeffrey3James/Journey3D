@@ -65,8 +65,8 @@
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\DrawerHeader.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Popups\Toast.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\Breadcrumbs.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Manipulators\Draggable.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Core\AppUIInput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Manipulators\Draggable.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Extensions\UINumericFieldsUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\Chip.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Manipulators\BlinkingCursor.cs" />
@@ -77,8 +77,8 @@
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\Vector2IntField.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\NumericalField.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\ListViewItem.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Manipulators\RuntimeContextMenuManipulator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\ListViewItem.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Layouts\SwipeView.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\AppBar.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\DayPicker.cs" />
@@ -261,8 +261,8 @@
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Exceptions\VisualElementNotFoundException.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Pickers\DatePicker.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Core\Contexts\IContext.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Extensions\EnumerableExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Core\GestureRecognizer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Extensions\EnumerableExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Components\MaskField.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\UI\Extensions\VisualElementExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Core\AppUI.cs" />

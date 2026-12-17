@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 namespace FC_CutsceneSystem
 {
+    [System.Serializable]
     public class ChangeSpriteAction : CutSceneAction
     {
         public SpriteRenderer image;

@@ -85,8 +85,8 @@
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Runtime\Playables\ActivationControlPlayable.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Runtime\Utilities\WeightUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Runtime\AssetUpgrade\ClipUpgrade.cs" />
-    <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Runtime\Utilities\TimelineClipExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Runtime\Audio\AudioTrack.cs" />
+    <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Runtime\Utilities\TimelineClipExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Runtime\Extensions\TrackExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Runtime\Evaluation\ScheduleRuntimeClip.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Runtime\Utilities\IPropertyCollector.cs" />

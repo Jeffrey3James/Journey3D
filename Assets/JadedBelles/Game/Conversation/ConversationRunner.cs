@@ -23,6 +23,12 @@ namespace Conversations
         public event Action<Line> NodeShown;
         public event Action<ConversationDef> Ended;
 
+        /// <summary>
+        /// Says why the conversation went where it did: which Branch case won, which conditional line was skipped.
+        /// Hook it to Debug.Log while a conversation says the wrong thing. Costs nothing while nobody listens.
+        /// </summary>
+        public event Action<string> Trace;
+
         public ConversationRunner(IConversationHost host)
         {
             this.host = host;
@@ -61,6 +67,7 @@ namespace Conversations
             {
                 if (node == null || ++guard > 64)
                 {
+                    if (guard > 64 && Trace != null) Trace("gave up after 64 steps without reaching a line to show");
                     End();
                     return;
                 }
@@ -69,16 +76,31 @@ namespace Conversations
                 if (branch != null)
                 {
                     ConversationNode next = null;
+                    bool matched = false;
                     for (int i = 0; i < branch.Cases.Count; i++)
                     {
                         var c = branch.Cases[i];
-                        if (c.When == null || host.Check(c.When)) { next = c.Next; break; }
+                        if (c.When == null || host.Check(c.When))
+                        {
+                            next = c.Next;
+                            matched = true;
+                            if (Trace != null) Trace("branch: " + (c.When == null ? "else" : c.When.Describe()) + " -> " + Name(next));
+                            break;
+                        }
                     }
+                    if (!matched && Trace != null) Trace("branch: nothing matched, the conversation ends");
                     node = next;
                     continue;
                 }
 
                 var line = (Line)node;
+                if (line.ShowIf != null && !host.Check(line.ShowIf))
+                {
+                    if (Trace != null) Trace("skipped " + Name(line) + ": not (" + line.ShowIf.Describe() + ")");
+                    node = line.Next;
+                    continue;
+                }
+
                 for (int i = 0; i < line.OnEnter.Count; i++) host.Apply(line.OnEnter[i]);
 
                 Current = line;
@@ -91,6 +113,14 @@ namespace Conversations
                 if (NodeShown != null) NodeShown(line);
                 return;
             }
+        }
+
+        static string Name(ConversationNode node)
+        {
+            if (node == null) return "the end";
+            var line = node as Line;
+            if (line == null) return "a branch";
+            return "line \"" + (line.Text.Length > 40 ? line.Text.Substring(0, 37) + "..." : line.Text) + "\"";
         }
 
         void End()

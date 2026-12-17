@@ -320,8 +320,8 @@
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Data\Util\StackPool.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Generation\Targets\VFXTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Drawing\Inspector\InspectorView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Data\Interfaces\IMayRequireInstanceID.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Drawing\Inspector\PropertyDrawers\DropdownPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Data\Interfaces\IMayRequireInstanceID.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Data\Nodes\Artistic\Mask\ColorMaskNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Generation\Targets\CustomRenderTexture\CustomTextureSlice.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Generation\Processors\GraphCompilationResult.cs" />

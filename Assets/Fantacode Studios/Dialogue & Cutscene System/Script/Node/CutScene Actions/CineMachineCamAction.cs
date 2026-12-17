@@ -17,6 +17,7 @@ using UnityEngine;
 
 namespace FC_CutsceneSystem
 {
+    [System.Serializable]
     public class CineMachineCamAction : CutSceneAction
     {
 #if cinemachine

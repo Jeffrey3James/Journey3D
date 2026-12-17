@@ -38,6 +38,7 @@ namespace GameCore
             Controller3DTests();
             ConversationAndInteraction();
             ConversationGraphTest();
+            ConversationForksTest();
             InteractionActionTest();
             GestureTest();
             CraftingTest();
@@ -317,6 +318,138 @@ namespace GameCore
             Check(Throws(() => e.Register(def)), "registering the same id twice is rejected");
             Check(Throws(() => Effect.SetFlag(null)), "an effect needs its flag");
             Check(Throws(() => Condition.QuestActive("")), "a quest condition needs a node id");
+        }
+
+        static void ConversationForksTest()
+        {
+            log.AppendLine("conversation forks (& | !, conditional lines, trace, diagram)");
+            var e = new GameEngine(TutorialQuests.ANormalSaturday());
+            var who = new Speaker("Tester");
+            var a = new Flag("fork_a");
+            var b = new Flag("fork_b");
+            var c = new Flag("fork_c");
+
+            // Plays a conversation through (none of these have options) and returns every line shown, joined with |.
+            System.Func<ConversationId, string> play = id =>
+            {
+                if (!e.StartConversation(id)) return "(did not start)";
+                var shown = new List<string>();
+                while (e.Conversation.Active)
+                {
+                    shown.Add(e.Conversation.Current.Text);
+                    e.Conversation.Advance();
+                }
+                return string.Join("|", shown.ToArray());
+            };
+
+            // & | ! and the All / Any factories.
+            var pick = new Branch()
+                .If(Condition.HasFlag(a) & Condition.HasFlag(b), Line.Of(who, "both"))
+                .If(Condition.HasFlag(a) | Condition.HasFlag(b), Line.Of(who, "one"))
+                .Else(Line.Of(who, "none"));
+            var pickId = new ConversationId("fork_pick");
+            e.Register(new ConversationDef(pickId, pick));
+            Check(play(pickId) == "none", "with neither flag, & and | both fail and Else wins");
+            e.Facts.SetFlag(a);
+            Check(play(pickId) == "one", "one flag satisfies |, not &");
+            e.Facts.SetFlag(b);
+            Check(play(pickId) == "both", "both flags satisfy &");
+
+            var notA = new Branch()
+                .If(!Condition.HasFlag(a) & Condition.HasFlag(b), Line.Of(who, "b only"))
+                .If(Condition.All(Condition.HasFlag(a), Condition.HasFlag(b), Condition.HasFlag(c)), Line.Of(who, "all three"))
+                .Else(Line.Of(who, "other"));
+            var notAId = new ConversationId("fork_not_a");
+            e.Register(new ConversationDef(notAId, notA));
+            Check(play(notAId) == "other", "! flips a condition and All needs every part (a and b set, c not)");
+            e.Facts.SetFlag(c);
+            Check(play(notAId) == "all three", "a three-part All holds when all three do");
+            e.Facts.ClearFlag(a);
+            Check(play(notAId) == "b only", "!a & b holds once a is cleared");
+            e.Facts.ClearFlag(b);
+            e.Facts.ClearFlag(c);
+
+            // A conditional line is skipped and the story rejoins by itself.
+            var greet = Line.Of(who, "Hello.");
+            greet.SayIf(Condition.HasFlag(a), who, "You have A.").Say(who, "Bye.");
+            var rejoinId = new ConversationId("fork_rejoin");
+            e.Register(new ConversationDef(rejoinId, greet));
+            Check(play(rejoinId) == "Hello.|Bye.", "a SayIf line is skipped when its condition fails, and the next line follows");
+            e.Facts.SetFlag(a);
+            Check(play(rejoinId) == "Hello.|You have A.|Bye.", "and shown, in place, when it holds");
+            e.Facts.ClearFlag(a);
+
+            // Conditions can guard the first line, and the last one.
+            var first = Line.Of(who, "Only with A").OnlyIf(Condition.HasFlag(a));
+            first.GoTo(Line.Of(who, "Always"));
+            var firstId = new ConversationId("fork_first");
+            e.Register(new ConversationDef(firstId, first));
+            Check(play(firstId) == "Always", "a skipped first line starts the conversation at the next one");
+            e.Facts.SetFlag(a);
+            Check(play(firstId) == "Only with A|Always", "and is shown when it holds");
+            e.Facts.ClearFlag(a);
+
+            var tail = Line.Of(who, "Hello.");
+            tail.SayIf(Condition.HasFlag(a), who, "Extra.");
+            var tailId = new ConversationId("fork_tail");
+            e.Register(new ConversationDef(tailId, tail));
+            Check(play(tailId) == "Hello.", "a skipped last line simply ends the conversation");
+
+            // Trace says why.
+            var trace = new List<string>();
+            System.Action<string> sink = trace.Add;
+            e.Conversation.Trace += sink;
+            play(pickId);
+            play(rejoinId);
+            e.Conversation.Trace -= sink;
+            var traceText = string.Join("\n", trace.ToArray());
+            Check(traceText.Contains("branch: else -> line \"none\""), "the trace names the Branch case that won");
+            Check(traceText.Contains("skipped line \"You have A.\": not (flag fork_a)"), "the trace names the line that was skipped and why");
+
+            // Describe is what the trace and diagram print.
+            Check((Condition.HasFlag(a) & !Condition.QuestActive("q")).Describe() == "flag fork_a and not quest 'q' active", "Describe reads like a sentence");
+            Check(((Condition.HasFlag(a) | Condition.HasFlag(b)) & Condition.HasFlag(c)).Describe() == "(flag fork_a or flag fork_b) and flag fork_c", "Describe brackets nested conditions");
+
+            // Mistakes fail when the content is built.
+            var guarded = Line.Of(who, "g");
+            guarded.OnlyIf(Condition.HasFlag(a));
+            Check(Throws(() => guarded.OnlyIf(Condition.HasFlag(b))), "a line takes one condition; combine them with & or |");
+            Check(Throws(() => guarded.OnlyIf(null)), "a null condition is rejected");
+            Check(Throws(() => Condition.All(Condition.HasFlag(a))), "All needs at least two conditions");
+            Check(Throws(() => { var bad = Condition.HasFlag(a) & (Condition)null; }), "a null part is rejected");
+            var menu = Line.Of(who, "menu").OnlyIf(Condition.HasFlag(a)).Option("ok", null);
+            Check(Throws(() => new ConversationDef(new ConversationId("fork_menu"), menu)), "a line can't have both a condition and options");
+
+            var spin = new Branch();
+            spin.Else(spin);
+            Check(Throws(() => new ConversationDef(new ConversationId("fork_spin"), spin)), "a Branch that only leads back to itself is rejected");
+            var skipLoop = Line.Of(who, "s").OnlyIf(Condition.HasFlag(a));
+            skipLoop.GoTo(skipLoop);
+            Check(Throws(() => new ConversationDef(new ConversationId("fork_skip"), skipLoop)), "a conditional line that only leads back to itself is rejected");
+            var again = Line.Of(who, "Again?");
+            again.GoTo(again);
+            Check(!Throws(() => new ConversationDef(new ConversationId("fork_again"), again)), "looping back to a line that is shown is still fine");
+
+            // The validator looks inside conditions, compound ones and line guards included.
+            var ve = new GameEngine(Q.Group("root", "Root").Add(Q.Manual("real", "Real step")));
+            var guardedLine = Line.Of(who, "x");
+            guardedLine.SayIf(Condition.QuestActive("real") & Condition.QuestDone("nope"), who, "y");
+            ve.Register(new ConversationDef(new ConversationId("fork_typo_guard"), guardedLine));
+            ve.Register(new ConversationDef(new ConversationId("fork_typo_branch"),
+                new Branch().If(Condition.HasFlag(a) | !Condition.QuestActive("also_nope"), Line.Of(who, "z")).Else(Line.Of(who, "w"))));
+            var problems = ContentValidator.Validate(ve);
+            foreach (var problem in problems) log.AppendLine("  " + problem);
+            Check(problems.Count == 2, "a mistyped quest step is found inside a line guard and inside | and ! (the real step passes)");
+
+            // The diagram.
+            var q = Line.Of(who, "Say \"hi\"");
+            q.SayIf(Condition.HasFlag(a), who, "Extra.").Say(who, "Done.");
+            var diagram = new ConversationDef(new ConversationId("fork_diagram"),
+                new Branch().If(Condition.HasFlag(b), q)).ToMermaid();
+            Check(diagram.StartsWith("flowchart TD"), "ToMermaid starts a flowchart");
+            Check(diagram.Contains("flag fork_b") && diagram.Contains("nothing matched"), "it labels Branch cases, and the case where nothing matches");
+            Check(diagram.Contains("[if flag fork_a] Tester: Extra.") && diagram.Contains("skipped"), "it marks conditional lines and their skip path");
+            Check(diagram.Contains("Say 'hi'") && !diagram.Contains("Say \"hi\""), "quotes in dialogue can't break the diagram");
         }
 
         static void InteractionActionTest()
@@ -644,24 +777,37 @@ namespace GameCore
             typo.Tick(0.016f, 0f, 0f);
             Check(!typo.UiBlocking && !typo.Conversation.Active && toast != null && toast.Contains("no_such_talk"), "an unknown conversation id is dropped with a message, and the player is free");
 
-            // The real Journey content: pick up Dad's sword and he stops you.
+            // The real Journey content: the game opens with Dad calling you over, then picking up his sword makes him stop you.
             var j = JourneyToTheEnd.Create();
             var abraham = new Interactable("abraham");
             abraham.SetPosition(2f, 0f);
             j.AddInteractable(abraham);
             j.StartGame();
             j.Tick(0.016f, 0f, 0f);
-            j.Quests.Raise(ConditionTypes.Talk, "abraham");   // the first talk with Dad
-            Check(j.Quests.Get("get_starter_sword").State == NodeState.Active && !j.Interrupting, "after the first talk, the sword is out there to be found");
+            Check(j.Conversation.Active && j.Interrupting && j.Conversation.Current.Text.StartsWith("Hey child"), "the game opens with Dad calling the player over");
+            j.Interact();
+            Check(!j.Conversation.Active && !j.Interrupting && !j.UiBlocking, "and the player is free once he is done");
+
+            j.StartConversation(JourneyToTheEndConversations.Convos.Abraham);   // the first real talk with Dad
+            while (j.Conversation.Active) j.Interact();
+            Check(j.Quests.Get("talk_abraham").State == NodeState.Completed, "the first talk completes 'Talk To Dad'");
+            Check(j.Quests.Get("get_starter_sword").State == NodeState.Active && !j.Interrupting, "after it, the sword is out there to be found");
+
             j.GiveLoot(JourneyToTheEndModel.OneTimeItems.starterSword, 1);
             Check(j.UiBlocking, "picking up the real sword freezes the player");
             j.Tick(0.016f, 0f, 0f);
             Check(j.Conversation.Active && j.Conversation.Current.Speaker.Name == "Abraham" && j.CurrentInterrupt.FacesSpeaker, "Dad starts talking and the player turns to him");
-            Check(j.Quests.Get("talk_abraham_sword").State == NodeState.Active, "'Show Dad the sword' is the open step while he talks");
             j.Interact();
             j.Interact();
-            Check(!j.Conversation.Active && j.Quests.Get("talk_abraham_sword").State == NodeState.Completed && j.Quests.Get("practice_sword").State == NodeState.Active,
-                "when he is done, the practice step is open: no walking back to him");
+            Check(!j.Conversation.Active && !j.Interrupting && !j.UiBlocking, "when he is done the player is free");
+            Check(j.Quests.Get("talk_abraham_rations").State == NodeState.Active && j.Quests.Get("get_potato").State == NodeState.Locked,
+                "his sword tip doesn't skip the rations talk: that step still waits for the player to talk to him");
+
+            j.StartConversation(JourneyToTheEndConversations.Convos.Abraham);
+            Check(j.Conversation.Current.Text.StartsWith("You have everything"), "talking to Dad now gives the rations talk");
+            while (j.Conversation.Active) j.Interact();
+            Check(j.Quests.Get("talk_abraham_rations").State == NodeState.Completed && j.Quests.Get("get_potato").State == NodeState.Active,
+                "and finishing it completes the rations talk and opens the potato step");
 
             // Content mistakes are reported before play.
             var broken = new GameEngine(Q.Group("root", "Root").Add(Q.Manual("real", "Real").UnlocksOpening("ghost_gate")));

@@ -8,6 +8,7 @@ using UnityEngine;
 
 namespace FC_CutsceneSystem
 {
+    [System.Serializable]
     public class AudioAction : CutSceneAction
     {
         public AudioClip audio;
