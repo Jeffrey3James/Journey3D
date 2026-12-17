@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Game\Model\InteractableId.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Model\QuestId.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\LootTable.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\Flag.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\JourneyToTheEndModel.cs" />

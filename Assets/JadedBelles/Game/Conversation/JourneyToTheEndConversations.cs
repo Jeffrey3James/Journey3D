@@ -10,7 +10,7 @@ namespace Conversations {
       public static readonly ConversationId Abraham = new ConversationId("abraham_1");
       /// <summary>Not an NPC you walk up to: the game forces it the moment the sword is picked up (see JourneyToTheEnd.AddInterruptions).</summary>
       public static readonly ConversationId AbrahamSwordTip = new ConversationId("abraham_sword_tip");
-      public static readonly ConversationId AbrahamStartingDialogue = new ConversationId("abraham_starting_dialogue");
+      //public static readonly ConversationId AbrahamStartingDialogue = new ConversationId("abraham_starting_dialogue");
 
 
       public static readonly ConversationId DeskSign = new ConversationId("PRO_desk_sign");
@@ -35,14 +35,14 @@ namespace Conversations {
       return new ConversationDef(Convos.AbrahamSwordTip, tip);
     }
 
-    public static ConversationDef AbrahamStartingConversation () {
+    /*public static ConversationDef AbrahamStartingConversation () {
       var abraham = Cast.Abraham;
 
       var morningGreeting = Line.Of(abraham, 
         "Hey child. Come and talk to me.");
 
       return new ConversationDef(Convos.AbrahamStartingDialogue, morningGreeting);
-    }
+    }*/
 
     /// <summary>Builds Abraham's conversation. This assembly can't see the engine, so GameEngine registers what this returns.</summary>
     public static ConversationDef AbrahamConversation () {

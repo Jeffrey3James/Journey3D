@@ -82,6 +82,8 @@ namespace GameModel {
       public static readonly QuestId JourneyToTheCapital = new QuestId("journey-to-the-capital");
       public static readonly QuestId Chapter1 = new QuestId("chapter-1");
 
+
+
       // Chapter 1
       public static readonly QuestId TalkAbraham = new QuestId("talk_abraham");
       public static readonly QuestId CollectItems = new QuestId("Collect Items");
@@ -90,16 +92,10 @@ namespace GameModel {
       public static readonly QuestId GetDadsOldSword = new QuestId("Get Dad's Old Sword");
       public static readonly QuestId GetStarterSword = new QuestId("get_starter_sword");
 
-      public static readonly QuestId MakeRations = new QuestId("make_rations");
       public static readonly QuestId TalkAbrahamRations = new QuestId("talk_abraham_rations");
       public static readonly QuestId GetPotato = new QuestId("get_potato");
+      public static readonly QuestId GetRabbitMeat = new QuestId("get_rabbit_meat");
       public static readonly QuestId MakeStew = new QuestId("make_stew");
-
-      // Only the unused JourneyToTheEndQuest.TalkToDad() layout has these
-      public static readonly QuestId CollectTravelItems = new QuestId("collect-travel-items");
-      public static readonly QuestId SwordTraining = new QuestId("sword_training");
-      public static readonly QuestId TalkAbrahamSword = new QuestId("talk_abraham_sword");
-      public static readonly QuestId PracticeSword = new QuestId("practice_sword");
     }
 
     /// <summary>Everyone and everything in the scene the content talks about. The Inspector's id on the object must match one of these.</summary>
