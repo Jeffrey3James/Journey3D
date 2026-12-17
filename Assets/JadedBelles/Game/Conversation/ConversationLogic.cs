@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GameModel;
 
 namespace Conversations
@@ -17,7 +18,34 @@ namespace Conversations
         public static Condition QuestActive(string nodeId) { return new QuestActiveCondition(nodeId); }
         public static Condition QuestDone(string nodeId) { return new QuestDoneCondition(nodeId); }
 
+        /// <summary>Holds when every condition holds. Same as a &amp; b &amp; c.</summary>
+        public static Condition All(params Condition[] parts) { return new AllCondition(parts); }
+
+        /// <summary>Holds when at least one condition holds. Same as a | b | c.</summary>
+        public static Condition Any(params Condition[] parts) { return new AnyCondition(parts); }
+
         public Condition Not() { return new NegatedCondition(this); }
+
+        // Combine with & | ! (not && ||, which need true/false operators and would only add confusion):
+        //   Condition.QuestActive("x") & !Condition.HasFlag(met)
+        public static Condition operator &(Condition a, Condition b) { return new AllCondition(new[] { a, b }); }
+
+        public static Condition operator |(Condition a, Condition b) { return new AnyCondition(new[] { a, b }); }
+
+        public static Condition operator !(Condition a)
+        {
+            if (a == null) throw new ArgumentNullException("a");
+            return a.Not();
+        }
+
+        /// <summary>Short readable text ("flag met_abraham", "quest 'x' active and not flag y"), used by traces and diagrams.</summary>
+        public abstract string Describe();
+
+        // Compound parts are wrapped in brackets so "a and (b or c)" stays readable.
+        internal static string DescribePart(Condition c)
+        {
+            return c is CompoundCondition ? "(" + c.Describe() + ")" : c.Describe();
+        }
     }
 
     public sealed class FlagCondition : Condition
@@ -29,6 +57,8 @@ namespace Conversations
             if (flag == null) throw new ArgumentNullException("flag");
             Flag = flag;
         }
+
+        public override string Describe() { return "flag " + Flag.Name; }
     }
 
     public sealed class ItemCondition : Condition
@@ -43,6 +73,8 @@ namespace Conversations
             Item = item;
             Amount = amount;
         }
+
+        public override string Describe() { return "has " + Amount + "x " + Item.Id; }
     }
 
     public sealed class QuestActiveCondition : Condition
@@ -54,6 +86,8 @@ namespace Conversations
             if (string.IsNullOrEmpty(nodeId)) throw new ArgumentException("A quest node id is required.", "nodeId");
             NodeId = nodeId;
         }
+
+        public override string Describe() { return "quest '" + NodeId + "' active"; }
     }
 
     public sealed class QuestDoneCondition : Condition
@@ -65,6 +99,8 @@ namespace Conversations
             if (string.IsNullOrEmpty(nodeId)) throw new ArgumentException("A quest node id is required.", "nodeId");
             NodeId = nodeId;
         }
+
+        public override string Describe() { return "quest '" + NodeId + "' done"; }
     }
 
     public sealed class NegatedCondition : Condition
@@ -76,6 +112,47 @@ namespace Conversations
             if (inner == null) throw new ArgumentNullException("inner");
             Inner = inner;
         }
+
+        public override string Describe() { return "not " + DescribePart(Inner); }
+    }
+
+    /// <summary>Shared shape of All / Any: two or more conditions the host evaluates itself (see GameEngine.Host.Check).</summary>
+    public abstract class CompoundCondition : Condition
+    {
+        public readonly List<Condition> Parts = new List<Condition>();
+
+        internal CompoundCondition(Condition[] parts, string what)
+        {
+            if (parts == null || parts.Length < 2) throw new ArgumentException(what + " needs at least two conditions.", "parts");
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (parts[i] == null) throw new ArgumentNullException("parts", "A condition in the list is null.");
+                Parts.Add(parts[i]);
+            }
+        }
+
+        protected string Join(string word)
+        {
+            var text = DescribePart(Parts[0]);
+            for (int i = 1; i < Parts.Count; i++) text += " " + word + " " + DescribePart(Parts[i]);
+            return text;
+        }
+    }
+
+    /// <summary>Holds when every part holds.</summary>
+    public sealed class AllCondition : CompoundCondition
+    {
+        public AllCondition(Condition[] parts) : base(parts, "All") { }
+
+        public override string Describe() { return Join("and"); }
+    }
+
+    /// <summary>Holds when at least one part holds.</summary>
+    public sealed class AnyCondition : CompoundCondition
+    {
+        public AnyCondition(Condition[] parts) : base(parts, "Any") { }
+
+        public override string Describe() { return Join("or"); }
     }
 
     /// <summary>

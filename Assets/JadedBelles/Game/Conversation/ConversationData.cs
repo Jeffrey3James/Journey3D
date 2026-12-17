@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 
 namespace Conversations
 {
@@ -24,6 +25,9 @@ namespace Conversations
         public readonly List<Choice> Choices = new List<Choice>();
         public readonly List<Effect> OnEnter = new List<Effect>();
 
+        /// <summary>Null: always shown. Otherwise the line is skipped when this is false and the conversation carries on at Next.</summary>
+        public Condition ShowIf { get; private set; }
+
         public Line(Speaker speaker, string text)
         {
             if (speaker == null) throw new ArgumentNullException("speaker", "Every line needs a Speaker (Speaker.Narrator for none).");
@@ -40,6 +44,30 @@ namespace Conversations
             var next = new Line(speaker, text);
             GoTo(next);
             return next;
+        }
+
+        /// <summary>
+        /// Like Say, but the new line is only shown when the condition holds. When it doesn't, the conversation skips straight
+        /// to whatever comes after it, so the story rejoins by itself: no Branch, no hand-wired rejoin. Returns the NEW line.
+        ///   greet.SayIf(Condition.HasItem(sword), abraham, "Good steel.").Say(abraham, "Off you go.");
+        /// </summary>
+        public Line SayIf(Condition when, Speaker speaker, string text)
+        {
+            var next = new Line(speaker, text).OnlyIf(when);
+            GoTo(next);
+            return next;
+        }
+
+        /// <summary>
+        /// Only show this line when the condition holds; otherwise skip it and continue at Next (its effects don't fire either).
+        /// Combine several conditions with &amp; and |. A line with options can't be skipped, so it can't have a condition.
+        /// </summary>
+        public Line OnlyIf(Condition when)
+        {
+            if (when == null) throw new ArgumentNullException("when");
+            if (ShowIf != null) throw new InvalidOperationException("The line \"" + Text + "\" already has a condition; combine them with & or |.");
+            ShowIf = when;
+            return this;
         }
 
         /// <summary>Continue to an existing node (a shared outro, a branch, an earlier line to loop back). Returns this line.</summary>
@@ -181,9 +209,151 @@ namespace Conversations
                 }
 
                 var line = (Line)node;
+                if (line.ShowIf != null && line.Choices.Count > 0)
+                    throw new InvalidOperationException("Conversation '" + Id + "': the line \"" + line.Text + "\" has options and a condition. " +
+                        "If the condition failed the options would vanish and the conversation would end. Put the condition on the options (OptionIf) or route to the line with a Branch.");
                 pending.Push(line.Next);
                 for (int i = 0; i < line.Choices.Count; i++) pending.Push(line.Choices[i].Next);
             }
+
+            CheckNoSilentLoops();
+        }
+
+        // A Branch, or a line that can be skipped, shows nothing. Game state can't change while the runner passes through them,
+        // so a loop made only of those would repeat forever (the runner would give up after 64 steps and quietly end the talk).
+        void CheckNoSilentLoops()
+        {
+            var state = new Dictionary<ConversationNode, int>();   // 1 = on the current path, 2 = finished
+            CheckNoSilentLoops(Start, state);
+        }
+
+        void CheckNoSilentLoops(ConversationNode node, Dictionary<ConversationNode, int> state)
+        {
+            if (node == null) return;
+            var branch = node as Branch;
+            var line = node as Line;
+            bool passesThrough = branch != null || (line.ShowIf != null && line.Choices.Count == 0);
+
+            if (!passesThrough)
+            {
+                // Something is shown here, so any loop through it is fine; still check what lies beyond for its own loops.
+                if (state.ContainsKey(node)) return;
+                state[node] = 2;
+                CheckNoSilentLoops(line.Next, state);
+                for (int i = 0; i < line.Choices.Count; i++) CheckNoSilentLoops(line.Choices[i].Next, state);
+                return;
+            }
+
+            int seen;
+            if (state.TryGetValue(node, out seen))
+            {
+                if (seen == 1)
+                    throw new InvalidOperationException("Conversation '" + Id + "' can loop forever through Branches and conditional lines without showing anything. " +
+                        "Make sure at least one line on the loop is always shown.");
+                return;
+            }
+
+            state[node] = 1;
+            if (branch != null)
+            {
+                for (int i = 0; i < branch.Cases.Count; i++) CheckNoSilentLoops(branch.Cases[i].Next, state);
+            }
+            else
+            {
+                CheckNoSilentLoops(line.Next, state);
+            }
+            state[node] = 2;
+        }
+
+        /// <summary>
+        /// The whole conversation as a Mermaid flowchart: paste the text into any Mermaid viewer (mermaid.live, GitHub markdown) to
+        /// see every fork. Boxes are lines, diamonds are Branches, dotted arrows are "skipped" or "nothing matched".
+        /// </summary>
+        public string ToMermaid()
+        {
+            var ids = new Dictionary<ConversationNode, int>();
+            var order = new List<ConversationNode>();
+            var pending = new Stack<ConversationNode>();
+            pending.Push(Start);
+            while (pending.Count > 0)
+            {
+                var node = pending.Pop();
+                if (node == null || ids.ContainsKey(node)) continue;
+                ids[node] = order.Count;
+                order.Add(node);
+
+                var branch = node as Branch;
+                if (branch != null)
+                {
+                    for (int i = branch.Cases.Count - 1; i >= 0; i--) pending.Push(branch.Cases[i].Next);
+                    continue;
+                }
+                var line = (Line)node;
+                for (int i = line.Choices.Count - 1; i >= 0; i--) pending.Push(line.Choices[i].Next);
+                pending.Push(line.Next);
+            }
+
+            var sb = new StringBuilder();
+            sb.AppendLine("flowchart TD");
+            sb.AppendLine("  begin_((\"" + MermaidText(Id.Value) + "\")) --> n" + ids[Start]);
+            bool usesEnd = false;
+
+            for (int n = 0; n < order.Count; n++)
+            {
+                var branch = order[n] as Branch;
+                if (branch != null)
+                {
+                    sb.AppendLine("  n" + n + "{\"branch\"}");
+                    bool hasElse = false;
+                    for (int i = 0; i < branch.Cases.Count; i++)
+                    {
+                        var c = branch.Cases[i];
+                        if (c.When == null) hasElse = true;
+                        Edge(sb, "n" + n, c.When == null ? "else" : c.When.Describe(), c.Next, ids, ref usesEnd, false);
+                    }
+                    if (!hasElse) Edge(sb, "n" + n, "nothing matched", null, ids, ref usesEnd, true);
+                    continue;
+                }
+
+                var line = (Line)order[n];
+                string who = line.Speaker.Name.Length == 0 ? "" : line.Speaker.Name + ": ";
+                string guard = line.ShowIf == null ? "" : "[if " + line.ShowIf.Describe() + "] ";
+                sb.AppendLine("  n" + n + "[\"" + MermaidText(guard + who + line.Text) + "\"]");
+
+                if (line.Choices.Count == 0)
+                {
+                    Edge(sb, "n" + n, null, line.Next, ids, ref usesEnd, false);
+                    if (line.ShowIf != null) Edge(sb, "n" + n, "skipped", line.Next, ids, ref usesEnd, true);
+                }
+                for (int i = 0; i < line.Choices.Count; i++)
+                {
+                    var ch = line.Choices[i];
+                    string label = ch.When == null ? ch.Text : ch.Text + " [if " + ch.When.Describe() + "]";
+                    Edge(sb, "n" + n, label, ch.Next, ids, ref usesEnd, false);
+                }
+            }
+
+            if (usesEnd) sb.AppendLine("  end_((\"end\"))");
+            return sb.ToString();
+        }
+
+        static void Edge(StringBuilder sb, string from, string label, ConversationNode to, Dictionary<ConversationNode, int> ids, ref bool usesEnd, bool dotted)
+        {
+            string target;
+            if (to == null) { target = "end_"; usesEnd = true; }
+            else target = "n" + ids[to];
+
+            string arrow = dotted ? "-.->" : "-->";
+            if (string.IsNullOrEmpty(label)) sb.AppendLine("  " + from + " " + arrow + " " + target);
+            else sb.AppendLine("  " + from + " " + (dotted ? "-." : "--") + " \"" + MermaidText(label) + "\" " + (dotted ? ".->" : "-->") + " " + target);
+        }
+
+        // Mermaid labels sit inside double quotes: swap those out, drop line breaks and keep the text short.
+        static string MermaidText(string text)
+        {
+            if (text == null) return "";
+            text = text.Replace("\"", "'").Replace("\r", " ").Replace("\n", " ");
+            return text.Length > 60 ? text.Substring(0, 57) + "..." : text;
         }
     }
 
