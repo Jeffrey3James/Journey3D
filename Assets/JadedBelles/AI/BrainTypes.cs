@@ -21,6 +21,9 @@ namespace JadedBelles.AI
         public static BrainCommand None { get { return new BrainCommand(); } }
     }
 
+    /// <summary>What kind of thing a brain perceived. Sight and Proximity both mean "I sense the target"; Sound is a noise somewhere.</summary>
+    public enum PerceptKind { Sight, Sound, Proximity }
+
     /// <summary>
     /// What a brain can sense. The host refreshes one of these every frame and reuses it, so no allocations.
     /// </summary>
@@ -35,6 +38,53 @@ namespace JadedBelles.AI
         public Vec2 TargetPosition;
         public float SelfHealth01 = 1f; // my health as a 0..1 fraction
         public Random Random = new Random();
+
+        // ---- perception. Every sense reaches the brain through Perceive; the host calls ClearPercepts after each Think,
+        // so a percept counts for exactly one Think. A sense that keeps reporting (sight) is simply perceived again next frame.
+
+        /// <summary>The host has a sight sensor: the brain then notices the target only by sight (and loses it when it cannot see it).
+        /// Off = plain distance, as every enemy did before senses existed.</summary>
+        public bool SightEnabled;
+
+        bool targetSensed, sensedBySight, hasSound;
+        Vec2 sensedPosition, soundPosition;
+        float soundLoudness;
+
+        /// <summary>Something sensed the target this frame (seen, or within range when there are no eyes).</summary>
+        public bool SensesTarget { get { return targetSensed; } }
+        public Vec2 SensedPosition { get { return sensedPosition; } }
+
+        /// <summary>A noise reached me this frame; these describe the loudest one.</summary>
+        public bool HasSound { get { return hasSound; } }
+        public Vec2 SoundPosition { get { return soundPosition; } }
+        public float SoundLoudness { get { return soundLoudness; } }
+
+        /// <summary>The one function every sense talks through. Intensity is 0..1 (how loud, for a Sound).</summary>
+        public void Perceive(PerceptKind kind, Vec2 position, float intensity)
+        {
+            switch (kind)
+            {
+                case PerceptKind.Sight:
+                    targetSensed = true; sensedBySight = true; sensedPosition = position;
+                    break;
+                case PerceptKind.Proximity:
+                    if (sensedBySight) break;       // an actual sighting is better than "it is close"
+                    targetSensed = true; sensedPosition = position;
+                    break;
+                case PerceptKind.Sound:
+                    if (hasSound && intensity < soundLoudness) break;   // the loudest wins
+                    hasSound = true; soundPosition = position; soundLoudness = intensity;
+                    break;
+            }
+        }
+
+        /// <summary>Notices the target when it is within range. The host's built-in sense for agents that have no sight sensor.</summary>
+        public void SenseByProximity(float range)
+        {
+            if (HasTarget && DistanceToTarget <= range) Perceive(PerceptKind.Proximity, TargetPosition, 1f);
+        }
+
+        public void ClearPercepts() { targetSensed = false; sensedBySight = false; hasSound = false; }
 
         public Vec2 ToTarget { get { return TargetPosition - Position; } }
         public float DistanceToTarget { get { return HasTarget ? ToTarget.Length : float.PositiveInfinity; } }

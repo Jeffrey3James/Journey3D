@@ -1,0 +1,9 @@
+{
+  "name": "com.strothegoat.distraction",
+  "displayName": "Stro Distraction System",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "Throw or drop items that make noise. Pure C# sound bus and hearing math (Core) plus Unity items (Unity).",
+  "keywords": ["distraction", "stealth", "ai", "sound", "throwable"],
+  "author": { "name": "Stro" }
+}

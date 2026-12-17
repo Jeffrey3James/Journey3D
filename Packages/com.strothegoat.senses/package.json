@@ -1,0 +1,9 @@
+{
+  "name": "com.strothegoat.senses",
+  "displayName": "Stro Senses",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "The shared base of every sense: the Stimulus a sense produces, the one function (IPerceiver.Perceive) it hands it to, and the SensorBase component base class. Vision and hearing build on this.",
+  "keywords": ["senses", "perception", "stealth", "ai", "stimulus"],
+  "author": { "name": "Stro" }
+}

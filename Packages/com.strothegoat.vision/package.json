@@ -1,0 +1,9 @@
+{
+  "name": "com.strothegoat.vision",
+  "displayName": "Stro Vision System",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "Stealth-game vision: view distance, view cone and line of sight. Pure C# sight math (Core) plus a Unity sensor (Unity).",
+  "keywords": ["vision", "stealth", "ai", "sight", "line of sight"],
+  "author": { "name": "Stro" }
+}

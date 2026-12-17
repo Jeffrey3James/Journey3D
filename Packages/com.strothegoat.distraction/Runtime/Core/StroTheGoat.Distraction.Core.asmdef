@@ -1,0 +1,14 @@
+{
+  "name": "StroTheGoat.Distraction.Core",
+  "rootNamespace": "StroTheGoat.Distraction",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

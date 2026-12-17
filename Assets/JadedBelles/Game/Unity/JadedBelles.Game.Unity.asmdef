@@ -25,7 +25,9 @@
         "JadedBelles.AI",
         "JadedBelles.Game.Crafting",
         "JadedBelles.Game.Ids",
-        "JadedBelles.Maps.Unity"
+        "JadedBelles.Maps.Unity",
+        "StroTheGoat.Senses.Core",
+        "StroTheGoat.Senses.Unity"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
