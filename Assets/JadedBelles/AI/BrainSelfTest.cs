@@ -32,6 +32,9 @@ namespace JadedBelles.AI
             FleeTest();
             AttackTest();
             EnemyTest();
+            PerceptTest();
+            HearingTest();
+            VisionTest();
             StationaryTest();
             FactoryTest();
 
@@ -53,7 +56,11 @@ namespace JadedBelles.AI
 
         static BrainCommand Step(AIBrain b, BrainContext c)
         {
+            // stands in for BrainHost: with no eyes, an enemy senses the target by distance; percepts last one Think
+            var enemy = b as EnemyBrain;
+            if (enemy != null && !c.SightEnabled) c.SenseByProximity(enemy.AggroRange);
             var cmd = b.Think(c);
+            c.ClearPercepts();
             c.Position = c.Position + cmd.Move * c.DeltaTime;
             c.Time += c.DeltaTime;
             if (cmd.Face.SqrLength > 0f) c.Facing = cmd.Face;
@@ -285,6 +292,147 @@ namespace JadedBelles.AI
             var pcx = Ctx(0f, 0f);
             Step(pe2, pcx);
             Check(pcx.Position.X > 0f, "the idle brain can be swapped for a patrol");
+        }
+
+        static void HearingTest()
+        {
+            log.AppendLine("enemy brain hearing");
+            Func<EnemyBrain> make = delegate { return new EnemyBrain { AggroRange = 6f, LoseAggroRange = 9f, Idle = new StationaryBrain() }; };
+
+            // a noise sends it over to look
+            var c = Ctx(0f, 0f);
+            var e = make();
+            Step(e, c);
+            c.Perceive(PerceptKind.Sound, new Vec2(12f, 0f), 0.5f);
+            var first = Step(e, c);
+            Check(e.State == EnemyState.Investigating && first.Move.X > 0f, "a noise makes it walk toward the sound");
+
+            // a new noise elsewhere redirects it
+            c.Perceive(PerceptKind.Sound, new Vec2(-12f, 0f), 0.5f);
+            var turned = Step(e, c);
+            Check(turned.Move.X < 0f, "a new noise redirects it");
+
+            // it reaches the spot, looks, then goes home quietly
+            bool reached = false, looked = false;
+            for (int i = 0; i < 2000 && e.State != EnemyState.Idle; i++)
+            {
+                var cmd = Step(e, c);
+                if (e.State == EnemyState.Investigating && Vec2.Distance(c.Position, new Vec2(-12f, 0f)) <= 0.6f) reached = true;
+                if (reached && e.State == EnemyState.Investigating && cmd.Move.SqrLength == 0f && cmd.Face.SqrLength > 0f) looked = true;
+            }
+            Check(reached && looked, "it gets to the spot and stands there looking at it");
+            Check(e.State == EnemyState.Idle && Vec2.Distance(c.Position, c.Home) < 0.5f, "then it walks home and goes back to idling");
+            Target(c, 3f, 0f);
+            Step(e, c);
+            Check(e.State == EnemyState.Combat, "after a noise it still reacts to you at once (no leash cooldown)");
+
+            // a fight is never interrupted
+            var fc = Ctx(0f, 0f);
+            var fe = make();
+            Target(fc, 3f, 0f);
+            Step(fe, fc);
+            fc.Perceive(PerceptKind.Sound, new Vec2(-12f, 0f), 0.9f);
+            Step(fe, fc);
+            Check(fe.State == EnemyState.Combat, "a noise does not pull it out of a fight");
+
+            // spotting you while investigating starts the fight
+            var sc = Ctx(0f, 0f);
+            var se = make();
+            Step(se, sc);
+            sc.Perceive(PerceptKind.Sound, new Vec2(12f, 0f), 0.5f);
+            Step(se, sc);
+            Target(sc, sc.Position.X + 4f, 0f);
+            Step(se, sc);
+            Check(se.State == EnemyState.Combat, "spotting you on the way there starts a fight");
+
+            // switched off
+            var dc = Ctx(0f, 0f);
+            var de = make();
+            de.ReactsToSound = false;
+            Step(de, dc);
+            dc.Perceive(PerceptKind.Sound, new Vec2(12f, 0f), 0.9f);
+            Step(de, dc);
+            Check(de.State == EnemyState.Idle, "with ReactsToSound off it ignores noises");
+        }
+
+        static void VisionTest()
+        {
+            log.AppendLine("enemy brain vision");
+            Func<EnemyBrain> make = delegate { return new EnemyBrain { AggroRange = 6f, LoseAggroRange = 30f, LeashRange = 0f, LoseSightTime = 1f, Idle = new StationaryBrain() }; };
+            // a sight sensor reports every frame the target is visible, so each step is told whether it was seen
+            Func<EnemyBrain, BrainContext, bool, BrainCommand> look = delegate (EnemyBrain b, BrainContext x, bool sees)
+            {
+                if (sees) x.Perceive(PerceptKind.Sight, x.TargetPosition, 1f);
+                return Step(b, x);
+            };
+
+            // in range but behind a wall: it does not notice you
+            var c = Ctx(0f, 0f);
+            c.SightEnabled = true;
+            var e = make();
+            Target(c, 4f, 0f);
+            for (int i = 0; i < 10; i++) look(e, c, false);
+            Check(e.State == EnemyState.Idle, "with eyes, being close is not enough");
+
+            // in view: it notices you
+            look(e, c, true);
+            Check(e.State == EnemyState.Combat, "when it can see you, it fights");
+
+            // lose it for a while: it goes to where it last saw you, looks, then goes home
+            bool investigated = false;
+            for (int i = 0; i < 40 && !investigated; i++) { look(e, c, false); investigated = e.State == EnemyState.Investigating; }
+            Check(investigated, "lose sight of you for a while and it goes to look where it saw you");
+            for (int i = 0; i < 2000 && e.State != EnemyState.Idle; i++) look(e, c, false);
+            Check(e.State == EnemyState.Idle && Vec2.Distance(c.Position, c.Home) < 0.5f, "then it gives up and walks home");
+
+            // reaction time: awareness builds while it sees you and drains when it does not
+            var rc = Ctx(0f, 0f);
+            rc.SightEnabled = true;
+            var re = new EnemyBrain { AggroRange = 6f, ReactionTime = 1f, Idle = new StationaryBrain() };
+            Target(rc, 4f, 0f);
+            for (int i = 0; i < 10; i++) look(re, rc, true);
+            float rising = re.Awareness01;
+            Check(re.State == EnemyState.Idle && rising > 0.3f && rising < 0.7f, "awareness builds while it watches you");
+            for (int i = 0; i < 8; i++) look(re, rc, false);
+            Check(re.Awareness01 < rising, "and drains when you slip out of view");
+            for (int i = 0; i < 40; i++) look(re, rc, true);
+            Check(re.State == EnemyState.Combat && re.Awareness01 == 1f, "keep it in view long enough and it fights");
+
+            // no sensor: plain distance, as before
+            var nc = Ctx(0f, 0f);
+            var ne = make();
+            Target(nc, 4f, 0f);
+            Step(ne, nc);
+            Check(ne.State == EnemyState.Combat, "without eyes it still notices you by distance");
+        }
+
+        static void PerceptTest()
+        {
+            log.AppendLine("perception");
+            var c = Ctx(0f, 0f);
+            Check(!c.SensesTarget && !c.HasSound, "nothing perceived to start with");
+
+            c.Perceive(PerceptKind.Sound, new Vec2(1f, 0f), 0.8f);
+            c.Perceive(PerceptKind.Sound, new Vec2(2f, 0f), 0.2f);
+            Check(c.HasSound && c.SoundPosition.X == 1f && c.SoundLoudness == 0.8f, "of several noises the loudest is kept");
+
+            c.Perceive(PerceptKind.Proximity, new Vec2(3f, 0f), 1f);
+            Check(c.SensesTarget && c.SensedPosition.X == 3f, "close by counts as sensing the target");
+            c.Perceive(PerceptKind.Sight, new Vec2(4f, 0f), 1f);
+            Check(c.SensedPosition.X == 4f, "an actual sighting replaces it");
+            c.Perceive(PerceptKind.Proximity, new Vec2(5f, 0f), 1f);
+            Check(c.SensedPosition.X == 4f, "and being close does not override a sighting");
+
+            c.ClearPercepts();
+            Check(!c.SensesTarget && !c.HasSound, "percepts last one think");
+
+            var near = Ctx(0f, 0f);
+            Target(near, 5f, 0f);
+            near.SenseByProximity(6f);
+            Check(near.SensesTarget, "inside range it senses the target");
+            near.ClearPercepts();
+            near.SenseByProximity(4f);
+            Check(!near.SensesTarget, "outside range it does not");
         }
 
         static void StationaryTest()

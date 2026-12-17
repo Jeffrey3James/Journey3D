@@ -3,6 +3,7 @@ using Characters;
 using Game.Core;
 using GameCore;
 using JadedBelles.AI;
+using StroTheGoat.Senses;
 using UnityEngine;
 
 namespace GameUnity
@@ -19,7 +20,7 @@ namespace GameUnity
     /// Write your own brain by subclassing AIBrain and assigning it to the Brain property.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class BrainHost : MonoBehaviour
+    public sealed class BrainHost : MonoBehaviour, IPerceiver
     {
         [Header("Brain")]
         public BrainType type = BrainType.Enemy;
@@ -54,6 +55,12 @@ namespace GameUnity
         [Range(0f, 1f)] public float fleeBelowHealth = 0f;
         public float attackWindup = 0f;
 
+        [Header("Senses")]
+        [Tooltip("Senses are components next to this one (VisionSensor, HearingSensor); they all report through Perceive. With a sight sensor it only notices you when it can see you (range, view cone, no wall between). Without one, or with this off, it notices you by distance alone (Aggro Range). 3D only.")]
+        public bool usesVision = true;
+        [Tooltip("Enemy Brain: this long without seeing you in a fight, it goes to where it last saw you.")]
+        public float loseSightTime = 3f;
+
         [Header("Wander / Patrol")]
         public float wanderRadius = 4f;
         public Transform[] waypoints;
@@ -84,6 +91,12 @@ namespace GameUnity
         /// <summary>Raised when the brain wants to attack (standalone use). Argument = direction on the ground plane.</summary>
         public event Action<Vector2> AttackRequested;
 
+        /// <summary>0..1 for a stealth meter / alert icon: how close an Enemy brain is to noticing you.</summary>
+        public float Awareness01
+        {
+            get { var e = Brain as EnemyBrain; return e != null ? e.Awareness01 : 0f; }
+        }
+
         public BrainCommand LastCommand { get; private set; }
         public Vector2 Facing { get; private set; }
         public bool Is3D
@@ -106,12 +119,15 @@ namespace GameUnity
         Vec2 home;
         bool facingSet;
         InteractableAuthoring authoring;
+        bool hasSightSensor;
         GameEngine syncedEngine;
         Interactions.Interactable synced;
 
         void Awake()
         {
             authoring = GetComponent<InteractableAuthoring>();
+            foreach (var sensor in GetComponents<SensorBase>())
+                if (sensor.Kind == StimulusKind.Sight) hasSightSensor = true;
             rb2 = GetComponent<Rigidbody2D>();
             rb3 = GetComponent<Rigidbody>();
             cc = GetComponent<CharacterController>();
@@ -124,6 +140,39 @@ namespace GameUnity
         {
             var g = Ground(transform.position);
             home = new Vec2(g.x, g.y);
+        }
+
+        // ------------------------------------------------------------------ senses
+
+        bool SightActive { get { return usesVision && hasSightSensor && Is3D; } }
+
+        /// <summary>Who the senses should watch.</summary>
+        public Transform SenseTarget
+        {
+            get { return target != null ? target : (EngineBootstrap.Instance != null ? EngineBootstrap.Instance.player : null); }
+        }
+
+        /// <summary>The one function every sense (sight, hearing, whatever comes next) reports through.</summary>
+        public void Perceive(Stimulus stimulus)
+        {
+            if (Brain == null) return;
+
+            PerceptKind kind;
+            switch (stimulus.Kind)
+            {
+                case StimulusKind.Sight:
+                    if (!SightActive) return;
+                    kind = PerceptKind.Sight;
+                    break;
+                case StimulusKind.Sound:
+                    kind = PerceptKind.Sound;
+                    break;
+                default:
+                    return;     // a kind this brain does not know about yet
+            }
+
+            var at = Ground(new Vector3(stimulus.X, stimulus.Y, stimulus.Z));
+            ctx.Perceive(kind, new Vec2(at.x, at.y), stimulus.Intensity);
         }
 
         /// <summary>Builds the brain from the inspector settings again (call it after changing them at runtime).</summary>
@@ -147,6 +196,7 @@ namespace GameUnity
             fallSpeed = 0f;
             SelfHealth01 = 1f;
             LastCommand = BrainCommand.None;
+            ctx.ClearPercepts();
             synced = null;   // look the interactable up again
         }
 
@@ -187,7 +237,8 @@ namespace GameUnity
                         LoseAggroRange = loseAggroRange,
                         LeashRange = leashRange,
                         ReactionTime = reactionTime,
-                        FleeBelowHealth = fleeBelowHealth
+                        FleeBelowHealth = fleeBelowHealth,
+                        LoseSightTime = loseSightTime
                     };
                     enemy.Idle = (waypoints != null && waypoints.Length > 1) ? (AIBrain)MakePatrol() : MakeWander();
                     enemy.Combat = MakeAttack();
@@ -237,15 +288,22 @@ namespace GameUnity
             ctx.Home = home;
             ctx.SelfHealth01 = SelfHealth01;
 
-            Transform t = target != null ? target : (EngineBootstrap.Instance != null ? EngineBootstrap.Instance.player : null);
+            Transform t = SenseTarget;
             ctx.HasTarget = t != null && t.gameObject.activeInHierarchy && !IsDead(t);
             if (ctx.HasTarget)
             {
                 var tp = Ground(t.position);
                 ctx.TargetPosition = new Vec2(tp.x, tp.y);
             }
+            ctx.SightEnabled = SightActive;
+            if (!ctx.SightEnabled)    // no eyes: plain distance, as before
+            {
+                var enemy = Brain as EnemyBrain;
+                ctx.SenseByProximity(enemy != null ? enemy.AggroRange : aggroRange);
+            }
 
             var cmd = Brain.Think(ctx);
+            ctx.ClearPercepts();
             LastCommand = cmd;
             if (cmd.Face.SqrLength > 0.0001f) { Facing = new Vector2(cmd.Face.X, cmd.Face.Y).normalized; facingSet = true; }
             return cmd;
@@ -282,6 +340,7 @@ namespace GameUnity
                 desired = new Vector2(cmd.Move.X, cmd.Move.Y);
                 if (cmd.Attack && AttackRequested != null) AttackRequested(new Vector2(cmd.Aim.X, cmd.Aim.Y));
             }
+            else ctx.ClearPercepts();   // frozen: nothing it senses now should count later
 
             if (still != null) { if (Is3D) Rotate3D(Time.deltaTime); return; }
 

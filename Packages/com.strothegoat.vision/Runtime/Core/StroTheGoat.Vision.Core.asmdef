@@ -1,0 +1,16 @@
+{
+  "name": "StroTheGoat.Vision.Core",
+  "rootNamespace": "StroTheGoat.Vision",
+  "references": [
+    "StroTheGoat.Senses.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}
