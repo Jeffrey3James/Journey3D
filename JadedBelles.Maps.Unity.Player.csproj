@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Maps\Unity\MapHost.cs" />
+    <Compile Include="Assets\JadedBelles\Maps\Unity\MapInterior.cs" />
     <Compile Include="Assets\JadedBelles\Maps\Unity\MapTracker.cs" />
     <Compile Include="Assets\JadedBelles\Maps\Unity\MapUnityTypes.cs" />
     <Compile Include="Assets\JadedBelles\Maps\Unity\MapElement.cs" />

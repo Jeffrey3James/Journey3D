@@ -230,6 +230,8 @@ GameObject:
   - component: {fileID: 389919523}
   - component: {fileID: 389919522}
   - component: {fileID: 389919526}
+  - component: {fileID: 389919528}
+  - component: {fileID: 389919527}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -315,6 +317,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.CombatHud
   showHealthWhenFlag: hud_health
+--- !u!114 &389919527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389919521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db7a07dbe82b4f148b3a2b87df90e917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.MinimapUnlock
+  itemId: world_map
+--- !u!114 &389919528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389919521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1039e952d520439284e474b0f1525a17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MinimapHud
+  icons: {fileID: 0}
+  corner: 0
+  size: 200
+  margin: 16
+  pipSize: 14
+  fullMapKey: 109
+  zoomInKey: 61
+  zoomOutKey: 45
 --- !u!1 &588312155
 GameObject:
   m_ObjectHideFlags: 0
@@ -330,6 +365,7 @@ GameObject:
   - component: {fileID: 588312160}
   - component: {fileID: 588312161}
   - component: {fileID: 588312162}
+  - component: {fileID: 588312163}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -489,6 +525,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.InteractionAnimationPlayer
   animator: {fileID: 588312161}
+--- !u!114 &588312163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588312155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77fd6eba5cc945ff9a82e00f646ce6eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapViewerTarget
+  plane: 0
+  headingSource: {fileID: 1027099026}
+  useHeading: 1
 --- !u!1 &644808807
 GameObject:
   m_ObjectHideFlags: 0
@@ -1612,6 +1663,70 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &2124604550
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2124604552}
+  - component: {fileID: 2124604551}
+  m_Layer: 0
+  m_Name: MapSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2124604551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124604550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e47c256cd4740f8815e43061d41fe05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapHost
+  persistAcrossScenes: 1
+  startArea: 1
+  revealRadius: 15
+  minimap:
+    zoomRadii:
+    - 25
+    - 40
+    - 70
+    startZoom: 1
+    shape: 0
+    orientation: 1
+  fullMap:
+    zoomRadii:
+    - 40
+    - 80
+    - 160
+    - 320
+    startZoom: 1
+    shape: 1
+    orientation: 0
+--- !u!4 &2124604552
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124604550}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1625,3 +1740,4 @@ SceneRoots:
   - {fileID: 389919525}
   - {fileID: 1545439293}
   - {fileID: 1471759045}
+  - {fileID: 2124604552}

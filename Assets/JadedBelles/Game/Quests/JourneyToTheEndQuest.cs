@@ -35,7 +35,7 @@ namespace Quests {
               .Sets(Flags.SwordCollected)
               .UnlocksOpening(Openings.RabbitGate),
 
-            Q.Group(Steps.TalkAbrahamRations,"Make Some Food").Sequential().Add(
+            Q.Group(Steps.TalkAbrahamRations,"Make Some Food").Parallel().Add(
               Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
               Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1)
                 .UnlocksOpening(Openings.BackRock)              

@@ -58,6 +58,8 @@ namespace MapsUnity
 
         MapSystem map;
         SceneFlow flow;
+        MapAreaId zoneArea;        // the scene's area
+        MapInterior interior;      // the building the player is in, or null
 
         /// <summary>The area the player is in right now (what trackers and the viewer report).</summary>
         public MapAreaId PlayerArea { get; private set; }
@@ -74,13 +76,16 @@ namespace MapsUnity
 
             map = new MapSystem(minimap.ToSettings(true), fullMap.ToSettings(false));
             map.RevealRadius = revealRadius;
-            PlayerArea = startArea.ToArea();
+            zoneArea = PlayerArea = startArea.ToArea();
         }
 
         void Update()
         {
             if (map == null) return;
             if (flow == null) TryHookFlow();
+            var player = map.Viewer as Component;
+            interior = player != null ? MapInterior.At(player.transform.position, interior) : null;
+            PlayerArea = interior != null ? interior.Area : zoneArea;
             map.Update();
         }
 
@@ -90,10 +95,10 @@ namespace MapsUnity
             if (host == null || host.Flow == null) return;
             flow = host.Flow;
             flow.SceneLoaded += OnSceneLoaded;
-            if (flow.HasScene) PlayerArea = flow.Current.Scene.ToArea();
+            if (flow.HasScene) zoneArea = flow.Current.Scene.ToArea();
         }
 
-        void OnSceneLoaded(SceneId scene) { PlayerArea = scene.ToArea(); }
+        void OnSceneLoaded(SceneId scene) { zoneArea = scene.ToArea(); }
 
         void OnDestroy()
         {

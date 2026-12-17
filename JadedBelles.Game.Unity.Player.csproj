@@ -98,6 +98,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\PickAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ThirdPersonCamera.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\MinimapUnlock.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\WorldPickup.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpeningAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombatLink.cs" />
