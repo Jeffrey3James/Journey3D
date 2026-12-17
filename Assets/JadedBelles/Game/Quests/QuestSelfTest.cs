@@ -29,6 +29,7 @@ namespace Quests
             OrderingCanShift();
             SaveAndLoad();
             TutorialPlaythrough();
+            TypedIds();
 
             log.AppendLine(failures == 0 ? "ALL PASSED" : failures + " FAILED");
             return log.ToString();
@@ -200,6 +201,72 @@ namespace Quests
             m.Complete("evening_knock");
             Check(m.Root.State == NodeState.Completed, "the Saturday quest completes");
             Check(storyHandoffs == 1, "the story hand-off reward fired exactly once");
+        }
+
+        static bool Throws(System.Action action)
+        {
+            try { action(); }
+            catch (System.Exception) { return true; }
+            return false;
+        }
+
+        // Id, title, condition and children: what a save and the engine care about.
+        static string Shape(QuestNodeDef n)
+        {
+            var text = n.Id + "|" + n.Title + "|" + (n.Condition == null ? "-" : n.Condition.Type + "/" + n.Condition.Key + "/" + n.Condition.Count) + "[";
+            for (int i = 0; i < n.Children.Count; i++) text += Shape(n.Children[i]) + ",";
+            return text + "]";
+        }
+
+        static void TypedIds()
+        {
+            log.AppendLine("typed quest ids");
+            var rootId = new QuestId("ti_root");
+            var talkId = new QuestId("ti_talk");
+            var fetchId = new QuestId("ti_fetch");
+            var doneId = new QuestId("ti_done");
+            var herb = new Item("ti_herb", "Herb");
+            var dad = new InteractableId("ti_dad");
+
+            // The id type itself.
+            Check(new QuestId("a") == new QuestId("a") && new QuestId("a") != new QuestId("b")
+                  && new QuestId("a").GetHashCode() == new QuestId("a").GetHashCode(), "two QuestIds with the same text are equal");
+            Check(new QuestId("a").ToString() == "a" && !default(QuestId).IsValid && default(QuestId).ToString() == "", "ToString gives the text; a default QuestId is not valid");
+            Check(Throws(() => new QuestId("")) && Throws(() => new QuestId(null)), "a QuestId needs text");
+
+            // Building a tree with QuestIds gives the same tree as building it with text.
+            var typed = Q.Group(rootId, "Root").Sequential().Add(
+                Q.Talk(talkId, "Talk", dad),
+                Q.Collect(fetchId, "Fetch", herb, 2),
+                Q.Manual(doneId, "Done"));
+            var plain = Q.Group("ti_root", "Root").Sequential().Add(
+                Q.Talk("ti_talk", "Talk", dad),
+                Q.Collect("ti_fetch", "Fetch", herb, 2),
+                Q.Manual("ti_done", "Done"));
+            Check(Shape(typed) == Shape(plain), "a tree built from QuestIds is the same tree as one built from text");
+
+            var x = new QuestId("ti_x");
+            Check(Shape(Q.Leaf(x, "T", "Craft", "bread", 3)) == Shape(Q.Leaf("ti_x", "T", "Craft", "bread", 3))
+                  && Shape(Q.Defeat(x, "T", "rabbit", 3)) == Shape(Q.Defeat("ti_x", "T", "rabbit", 3))
+                  && Shape(Q.Reach(x, "T", "gate")) == Shape(Q.Reach("ti_x", "T", "gate"))
+                  && Shape(Q.Cutscene(x, "T", "intro")) == Shape(Q.Cutscene("ti_x", "T", "intro"))
+                  && Shape(Q.Collect(x, "T", "ti_herb", 2)) == Shape(Q.Collect("ti_x", "T", "ti_herb", 2))
+                  && Shape(Q.Talk(x, "T", "ti_dad")) == Shape(Q.Talk("ti_x", "T", "ti_dad"))
+                  && Shape(Q.Group(x, "T")) == Shape(Q.Group("ti_x", "T")), "every QuestId helper builds what its text twin builds");
+            Check(Throws(() => Q.Group(default(QuestId), "x")) && Throws(() => Q.Manual(default(QuestId), "x")), "the helpers reject an empty QuestId at once");
+
+            // Looking steps up and driving them by QuestId.
+            var m = new QuestManager(typed);
+            m.Start();
+            Check(m.Get(talkId).State == NodeState.Active && m.Get(fetchId).State == NodeState.Locked, "Get finds a step by QuestId");
+            Check(m.Get(new QuestId("ti_nope")) == null && m.Get(default(QuestId)) == null, "an unknown or empty QuestId finds nothing instead of throwing");
+            Check(!m.Complete(default(QuestId)) && !m.Pursue(default(QuestId)), "Complete and Pursue with an empty QuestId do nothing");
+            Check(!m.Pursue(talkId), "Pursue by QuestId follows the same rules as by text (this step is Active, not Available)");
+            Check(!m.Complete(doneId), "Complete by QuestId only works on an Active step");
+            m.Raise(ConditionTypes.Talk, "ti_dad");
+            m.Raise(ConditionTypes.Collect, "ti_herb", 2);
+            Check(m.Get(doneId).State == NodeState.Active, "the steps advance as before");
+            Check(m.Complete(doneId) && m.Root.State == NodeState.Completed, "Complete by QuestId completes an Active step");
         }
     }
 }

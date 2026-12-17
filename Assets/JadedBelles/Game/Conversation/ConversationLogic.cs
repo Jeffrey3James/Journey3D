@@ -18,6 +18,10 @@ namespace Conversations
         public static Condition QuestActive(string nodeId) { return new QuestActiveCondition(nodeId); }
         public static Condition QuestDone(string nodeId) { return new QuestDoneCondition(nodeId); }
 
+        /// <summary>The same checks by QuestId: declare the step once (JourneyToTheEndModel.Steps) and a typo can't compile.</summary>
+        public static Condition QuestActive(QuestId step) { return new QuestActiveCondition(step.Value); }
+        public static Condition QuestDone(QuestId step) { return new QuestDoneCondition(step.Value); }
+
         /// <summary>Holds when every condition holds. Same as a &amp; b &amp; c.</summary>
         public static Condition All(params Condition[] parts) { return new AllCondition(parts); }
 
@@ -171,6 +175,7 @@ namespace Conversations
         public static Effect Give(Item item, int amount = 1) { return new GiveEffect(item, amount); }
         public static Effect Take(Item item, int amount = 1) { return new TakeEffect(item, amount); }
         public static Effect CompleteQuest(string nodeId) { return new CompleteQuestEffect(nodeId); }
+        public static Effect CompleteQuest(QuestId step) { return new CompleteQuestEffect(step.Value); }
 
         /// <summary>Plays a cutscene. It starts once the conversation has ended, then play returns to the game.</summary>
         public static Effect PlayCutscene(string cutsceneId) { return new PlayCutsceneEffect(cutsceneId); }

@@ -18,6 +18,8 @@ namespace Maps
         public IMapArt Art;
         /// <summary>World size of one fog cell. 0 = no fog of war in this area: everything is always shown.</summary>
         public float FogCellSize;
+        /// <summary>How far a view reaches at its starting zoom in this area. 0 = the view's own zoom steps. Used for small interiors.</summary>
+        public float ViewRadius;
 
         public MapAreaDef(MapAreaId id, string title, MapRect bounds, IMapArt art = null, float fogCellSize = 0f)
         {

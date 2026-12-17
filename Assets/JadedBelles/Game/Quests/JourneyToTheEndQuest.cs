@@ -13,68 +13,33 @@ namespace Quests {
 
 
     public static QuestNodeDef JourneyToTheCapital () {
-      return Q.Group("journey-to-the-capital", "Journey To The Capital").Sequential().Add(
+      return Q.Group(Steps.JourneyToTheCapital, "Journey To The Capital").Sequential().Add(
         Chapter1()
         );
     }
 
     public static QuestNodeDef Chapter1 () {
-      return 
-        
-        Q.Group("chapter-1", "Chapter 1").Sequential()
+      return Q.Group(Steps.Chapter1, "Chapter 1").Sequential()
         .Add(
+
           Q.Cutscene("opening-cutscene","Opening", "TestCutscene"),          
 
-          Q.Group("Collect Items", "Gather Items").Parallel().Add(
-            Q.Collect("get_map","Pick Up the Map",OneTimeItems.worldMap, 1),
-            Q.Collect("get_list", "Collect Dad's List", OneTimeItems.dadsList, 1),
+          Q.Talk(Steps.TalkAbraham, "Talk To Dad", Who.Abraham),
 
-            Q.Group("Get Dad's Old Sword","").Sequential().Add(
-              Q.Collect("get_starter_sword","Collect Dad's Old Sword", OneTimeItems.starterSword, 1)
+          Q.Group(Steps.CollectItems, "Gather Items").Parallel().Add(
+            Q.Collect(Steps.GetMap,"Pick Up the Map",OneTimeItems.worldMap, 1),
+            Q.Collect(Steps.GetList, "Collect Dad's List", OneTimeItems.dadsList, 1),
 
-              .Sets(Flags.SwordCollected)
-              .UnlocksOpening(Openings.BackRock)              
-              .UnlocksOpening(Openings.RabbitGate)),
-
-
-          MakeRations())); 
-    }
-
-    public static QuestNodeDef DireWolfCavern() {
-      return MakeRations();
-    }
-
-    public static QuestNodeDef TalkToDad () {
-      return Q.Group("collect-travel-items", "Welcome").Sequential().Grants(Experience.XP, 15).Add(
-        Q.Talk("talk_abraham", "Talk to Dad", Who.Abraham)
-        .Grants(OneTimeItems.CanisterOne, 1)
-        .Grants(CanisterSlotOne, 1),
-        
-
-        Q.Group("Collect Items", "Collect").Parallel().Add(
-          Q.Collect("get_map", "Pick Up the Map", OneTimeItems.worldMap, 1),
-
-          Q.Group("sword_training", "Dad's Sword").Sequential().Add(
-            Q.Collect("get_starter_sword", "Collects Dad's Sword", OneTimeItems.starterSword, 1),
-            Q.Talk("talk_abraham_sword", "Show Dad the sword", Who.Abraham)
+            Q.Group(Steps.GetDadsOldSword,"Get the Sword").Sequential().Add(
+              Q.Collect(Steps.GetStarterSword,"Collect Dad's Old Sword", OneTimeItems.starterSword, 1)
               .Sets(Flags.SwordCollected)
               .UnlocksOpening(Openings.RabbitGate),
 
-            Q.Talk("talk_abraham_sword", "Show Dad the sword", Who.Abraham),
-            Q.Leaf("practice_sword", "Practice with your Sword", ConditionTypes.Defeat, "rabbit", 3)
-              .Sets(Flags.SwordPracticed)),
-
-          Q.Collect("get_list", "Collect Dad's List", OneTimeItems.dadsList, 1)));
-    }
-
-    public static QuestNodeDef MakeRations () {
-      return Q.Group("make_rations", "Make Rations").Sequential().Sets(Flags.HudHealth).Add(
-        Q.Talk("talk_abraham_rations", "Talk to Dad", Who.Abraham)
-          .Grants(OneTimeItems.CanisterOne, 1)
-          .Grants(CanisterSlotOne,2),
-        
-        Q.Collect("get_potato", "Dig up a Potato", Items.potato, 1),
-        Q.Leaf("make_stew", "Make the Rabbit Stew", JourneyEvents.Craft, "rabbit_stew"));
+            Q.Group(Steps.TalkAbrahamRations,"Make Some Food").Parallel().Add(
+              Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
+              Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1)
+                .UnlocksOpening(Openings.BackRock)              
+                ))));
     }
   }
 

@@ -31,6 +31,9 @@ namespace MapsUnity
         public static bool FullMapOpen { get; private set; }
         public static event Action<bool> FullMapToggled;
 
+        /// <summary>While true there is no minimap and the full map key does nothing (the player has no map yet).</summary>
+        public bool Locked { get; set; }
+
         UIDocument document;
         VisualElement hudRoot;
         VisualElement miniBox, scrim;
@@ -49,6 +52,13 @@ namespace MapsUnity
             var map = MapHost.Map;
             if (map == null) return;
             if (!EnsureBuilt(map)) return;
+
+            if (Locked)
+            {
+                if (FullMapOpen) SetFullMap(map, false);
+                miniBox.style.display = DisplayStyle.None;
+                return;
+            }
 
             HandleInput(map);
 

@@ -28,6 +28,11 @@ namespace MapsUnity
         {
             get
             {
+                if (areaOverride == SceneSystem.SceneId.None)
+                {
+                    var room = MapInterior.At(transform.position);   // asked every time: NPCs walk in and out
+                    if (room != null) return room.Area;
+                }
                 if (resolved) return area;
                 var scene = areaOverride != SceneSystem.SceneId.None ? areaOverride : MapAreaAuthoring.AreaOf(gameObject.scene);
                 if (scene != SceneSystem.SceneId.None) { area = scene.ToArea(); resolved = true; return area; }

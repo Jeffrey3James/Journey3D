@@ -172,9 +172,39 @@ namespace Quests
         }
     }
 
-    /// <summary>Short helpers for the common atomic leaf types.</summary>
+    /// <summary>
+    /// Short helpers for the common atomic leaf types. Every helper takes the step's id as a QuestId (declared once, so
+    /// conversations and triggers can point at the same value) or as plain text (older content, tests).
+    /// </summary>
     public static class Q
     {
+        // A default(QuestId) has no text; fail here, with the step named, instead of later in Validate().
+        static string Text(QuestId id)
+        {
+            if (!id.IsValid) throw new ArgumentException("A quest step needs an id.", "id");
+            return id.Value;
+        }
+
+        public static QuestNodeDef Group(QuestId id, string title) { return Group(Text(id), title); }
+
+        public static QuestNodeDef Leaf(QuestId id, string title, string type, string key, int count = 1) { return Leaf(Text(id), title, type, key, count); }
+
+        public static QuestNodeDef Defeat(QuestId id, string title, string enemy, int count) { return Defeat(Text(id), title, enemy, count); }
+
+        public static QuestNodeDef Collect(QuestId id, string title, Item item, int count) { return Collect(Text(id), title, item, count); }
+
+        public static QuestNodeDef Collect(QuestId id, string title, string item, int count) { return Collect(Text(id), title, item, count); }
+
+        public static QuestNodeDef Talk(QuestId id, string title, InteractableId npc) { return Talk(Text(id), title, npc); }
+
+        public static QuestNodeDef Talk(QuestId id, string title, string npc) { return Talk(Text(id), title, npc); }
+
+        public static QuestNodeDef Reach(QuestId id, string title, string place) { return Reach(Text(id), title, place); }
+
+        public static QuestNodeDef Cutscene(QuestId id, string title, string cutsceneId) { return Cutscene(Text(id), title, cutsceneId); }
+
+        public static QuestNodeDef Manual(QuestId id, string title) { return Manual(Text(id), title); }
+
         public static QuestNodeDef Group(string id, string title)
         {
             return new QuestNodeDef(id, title);

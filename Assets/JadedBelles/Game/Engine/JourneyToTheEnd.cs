@@ -26,7 +26,6 @@ namespace GameCore
     static void AddConversations ( GameEngine e ) {
       e.Register(JourneyToTheEndConversations.AbrahamConversation());
       e.Register(JourneyToTheEndConversations.AbrahamSwordTipConversation());
-      //e.Register(JourneyToTheEndConversations.AbrahamStartingConversation());
     }
 
     /// <summary>
@@ -35,10 +34,7 @@ namespace GameCore
     /// </summary>
     static void AddInterruptions ( GameEngine e ) {
       // Picking up Dad's sword completes "get_starter_sword". Dad speaks right then; no walking back to him.
-      e.InterruptWhen("get_starter_sword", NodeState.Completed, JourneyToTheEndConversations.Convos.AbrahamSwordTip, Who.Abraham);
-
-      e.InterruptWhen("talk_abraham", NodeState.Available,
-        JourneyToTheEndConversations.Convos.AbrahamStartingDialogue, Who.Abraham);
+      e.InterruptWhen(Steps.GetStarterSword, NodeState.Completed, JourneyToTheEndConversations.Convos.AbrahamSwordTip, Who.Abraham);
     }
 
     static void AddRecipes ( GameEngine e ) {

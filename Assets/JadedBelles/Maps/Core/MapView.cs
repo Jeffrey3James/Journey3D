@@ -146,6 +146,8 @@ namespace Maps
             if (!follow) camera = center;
 
             float radius = ViewRadius;
+            if (def.ViewRadius > 0f)   // the area picks the distance; the zoom keys still scale it
+                radius = def.ViewRadius * radius / Settings.ZoomRadii[Math.Max(0, Math.Min(Settings.ZoomRadii.Length - 1, Settings.StartZoom))];
             float turn = follow && Settings.Orientation == MapOrientation.ViewerUp ? viewer.Heading : 0f;
 
             frame.HasArea = true;

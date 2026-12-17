@@ -120,6 +120,14 @@ namespace GameCore
         /// No-code trigger: interrupts when a quest step enters the given state. Picking up the sword is the step
         /// "get_starter_sword" becoming Completed. With once = true it fires only the first time, so loading a save never repeats it.
         /// </summary>
+        public void InterruptWhen(QuestId questNode, NodeState state, ConversationId conversation,
+            InteractableId speaker = default(InteractableId), bool once = true,
+            InterruptFacing facing = InterruptFacing.IfNear, float nearRadius = DefaultInterruptRadius)
+        {
+            InterruptWhen(questNode.Value, state, conversation, speaker, once, facing, nearRadius);
+        }
+
+        /// <summary>The same by plain text (older content, tests).</summary>
         public void InterruptWhen(string questNodeId, NodeState state, ConversationId conversation,
             InteractableId speaker = default(InteractableId), bool once = true,
             InterruptFacing facing = InterruptFacing.IfNear, float nearRadius = DefaultInterruptRadius)
