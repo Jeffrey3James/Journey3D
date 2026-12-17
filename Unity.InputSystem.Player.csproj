@@ -276,8 +276,8 @@
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\IInputStateTypeInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionProperty.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\EnhancedTouch\EnhancedTouchSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\CSharpCodeHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\ScaleVector2Processor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\CSharpCodeHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Debugger\InputLatencyCalculator.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Android\AndroidSensors.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Android\AndroidSupport.cs" />

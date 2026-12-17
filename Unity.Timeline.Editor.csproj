@@ -313,8 +313,8 @@
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Window\TimelineWindow_TimeArea.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Manipulators\Sequence\MarkerHeaderTrackManipulator.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Audio\AudioPlayableAssetEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\inspectors\AnimationTrackInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\TimelineUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\inspectors\AnimationTrackInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\inspectors\DirectorNamedColorInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Trackhead.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Localization\Localization.cs" />

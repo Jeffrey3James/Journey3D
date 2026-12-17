@@ -1383,10 +1383,6 @@
       <Project>{BCC7EC43-548D-4015-8734-47B519187654}</Project>
       <Name>Unity.InferenceEngine.ONNX.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Settings.Editor.csproj">
-      <Project>{63357E53-55A4-F334-B31C-89E060D5BFD8}</Project>
-      <Name>Unity.Settings.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Editor.csproj">
       <Project>{99453261-91E0-1CD0-F0A1-E025E244C668}</Project>
       <Name>Unity.RenderPipelines.Core.Editor</Name>
@@ -1543,13 +1539,13 @@
       <Project>{2265BB7D-B9FD-D514-B313-B0B80C0EA822}</Project>
       <Name>Unity.Mathematics.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.Maps.Core.csproj">
-      <Project>{59C51F05-E8AF-E75F-554A-C5005D8E4BA5}</Project>
-      <Name>JadedBelles.Maps.Core</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.Cinemachine.Editor.csproj">
       <Project>{B71FF6C0-0F3C-A5F0-E0BA-D20C1E397119}</Project>
       <Name>Unity.Cinemachine.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Core.csproj">
+      <Project>{59C51F05-E8AF-E75F-554A-C5005D8E4BA5}</Project>
+      <Name>JadedBelles.Maps.Core</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.UnifiedRayTracing.Runtime.csproj">
       <Project>{28DFF64A-805C-A9E2-1122-8789C7882F7E}</Project>
@@ -1779,10 +1775,6 @@
       <Project>{82FCD092-BA5D-F095-0E12-E568A5A5A4EB}</Project>
       <Name>JadedBelles.AI</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.csproj">
-      <Project>{A751A511-E874-CAF8-B684-BBED6F9E29EE}</Project>
-      <Name>Unity.RenderPipeline.Universal.ShaderLibrary</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.Collections.Editor.csproj">
       <Project>{F9C93F14-1F5A-6251-F0A8-06AFEB9D6FE0}</Project>
       <Name>Unity.Collections.Editor</Name>
@@ -1794,6 +1786,10 @@
     <ProjectReference Include="UnityUtils.Editor.csproj">
       <Project>{13AFB12B-714D-7D1F-830C-7F52A94F009F}</Project>
       <Name>UnityUtils.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.csproj">
+      <Project>{A751A511-E874-CAF8-B684-BBED6F9E29EE}</Project>
+      <Name>Unity.RenderPipeline.Universal.ShaderLibrary</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Core.csproj">
       <Project>{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}</Project>
@@ -1822,6 +1818,10 @@
     <ProjectReference Include="JadedBelles.Game.Combat.csproj">
       <Project>{C9009FC7-9CE1-F2F2-5DF9-9F4C3FF1F4EC}</Project>
       <Name>JadedBelles.Game.Combat</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Settings.Editor.csproj">
+      <Project>{63357E53-55A4-F334-B31C-89E060D5BFD8}</Project>
+      <Name>Unity.Settings.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Splines.csproj">
       <Project>{5C3C4BE2-5E1C-1B66-C8AD-D7F6D2C9E364}</Project>

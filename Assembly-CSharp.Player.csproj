@@ -140,8 +140,8 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\DestroyObjectAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\TriggerEditor\CutsceneTriggerEditor.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\SetActiveAction.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\ConditionBase.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\ConditionBase.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Port\PortConnection.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1232,13 +1232,13 @@
       <Project>{655BC967-A0D6-89B7-BC21-14204B2A3FEE}</Project>
       <Name>JadedBelles.AI.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.Player.csproj">
-      <Project>{269BA1A5-13C7-64E6-70A7-CCCCE06EEC26}</Project>
-      <Name>Unity.RenderPipeline.Universal.ShaderLibrary.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="JadedBelles.Scenes.Flow.Unity.Player.csproj">
       <Project>{3E3D01E1-E396-45E1-8CE6-57812462623E}</Project>
       <Name>JadedBelles.Scenes.Flow.Unity.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.Player.csproj">
+      <Project>{269BA1A5-13C7-64E6-70A7-CCCCE06EEC26}</Project>
+      <Name>Unity.RenderPipeline.Universal.ShaderLibrary.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Core.Player.csproj">
       <Project>{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}</Project>

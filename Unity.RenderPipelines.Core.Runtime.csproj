@@ -115,8 +115,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\Upscaling\DLSSOptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\Debugging\Prefabs\Scripts\DebugUIHandlerRenderingLayerField.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\Lighting\ProbeVolume\ProbeVolumePositioning.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\Textures\MSAASamples.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\Common\ReloadGroupAttribute.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\Textures\MSAASamples.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\Lighting\ProbeVolume\IProbeVolumeEnabledRenderPipeline.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\RenderGraph\RenderGraphUtilsResources.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\Textures\PowerOfTwoTextureAtlas.cs" />

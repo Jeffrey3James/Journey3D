@@ -186,8 +186,8 @@
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\TestRun\Tasks\Events\RegisterTestRunCallbackEventsTask.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\GUI\TestAssets\TestScriptAssetsCreator.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\TestLaunchers\PlatformSetup\XboxOnePlatformSetup.cs" />
-    <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\CommandLineTest\ResultsSavingCallbacks.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\Api\Filter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\CommandLineTest\ResultsSavingCallbacks.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\TestRun\Tasks\EditModeRunTask.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\TestLaunchers\Helpers\PostbuildCleanupAttributeFinder.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\UnityTestProtocol\ITestRunnerApiMapper.cs" />

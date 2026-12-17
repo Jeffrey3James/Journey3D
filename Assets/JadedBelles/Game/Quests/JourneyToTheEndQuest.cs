@@ -23,8 +23,7 @@ namespace Quests {
         
         Q.Group("chapter-1", "Chapter 1").Sequential()
         .Add(
-          Q.Talk("talk_abraham", "Talk To Dad", Who.Abraham)
-          .Grants(Experience.XP, 15),
+          Q.Cutscene("opening-cutscene","Opening", "TestCutscene"),          
 
           Q.Group("Collect Items", "Gather Items").Parallel().Add(
             Q.Collect("get_map","Pick Up the Map",OneTimeItems.worldMap, 1),
@@ -71,7 +70,8 @@ namespace Quests {
     public static QuestNodeDef MakeRations () {
       return Q.Group("make_rations", "Make Rations").Sequential().Sets(Flags.HudHealth).Add(
         Q.Talk("talk_abraham_rations", "Talk to Dad", Who.Abraham)
-          .Grants(OneTimeItems.CanisterOne, 1),
+          .Grants(OneTimeItems.CanisterOne, 1)
+          .Grants(CanisterSlotOne,2),
         
         Q.Collect("get_potato", "Dig up a Potato", Items.potato, 1),
         Q.Leaf("make_stew", "Make the Rabbit Stew", JourneyEvents.Craft, "rabbit_stew"));

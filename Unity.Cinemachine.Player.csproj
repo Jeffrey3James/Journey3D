@@ -101,13 +101,13 @@
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineHardLookAt.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineSmoothPath.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineFollow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\LookaheadSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\LegacyLensSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\LookaheadSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\PostProcessing\CinemachinePostProcessing.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineCamera.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineCameraEvents.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\ThirdParty\Clipper.Engine.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\GaussianFilter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\ThirdParty\Clipper.Engine.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineTransposer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\PrioritySettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineConfiner2D.cs" />
@@ -162,9 +162,9 @@
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineFollowZoom.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\SignalSourceAsset.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\BlendManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\TargetPositionCache.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\ScreenComposerSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineRecomposer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\TargetPositionCache.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineStoryboard.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachinePathBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\SaveDuringPlay\Attributes.cs" />

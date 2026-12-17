@@ -92,8 +92,8 @@
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Torch\JSON\schema.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Analytics\OnnxModelImportAnalyticsHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Torch\Pickle\Objects\DateTimeConstructor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Torch\TorchModelImporter.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\ONNX\ONNXModelConverter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Torch\TorchModelImporter.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\ModelAssetEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Torch\Pickle\Objects\ArrayConstructor.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Torch\TorchModelImporterEditor.cs" />

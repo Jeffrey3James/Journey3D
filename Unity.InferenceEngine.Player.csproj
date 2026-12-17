@@ -108,8 +108,8 @@
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Graph\Node.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\FlatBuffers\FlatBufferConstants.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\SentisFlatBuffer\FloatList.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\TensorClassPool.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Layers\Layer.Math.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\TensorClassPool.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\CPU\BurstCPU.Jobs.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Functional\Functional.NN.Vision.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\TensorGeneric.cs" />
@@ -156,8 +156,8 @@
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\SentisFlatBuffer\Chain.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\IBackend.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Functional\Functional.Model.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Internals\ModelAsset.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\SentisFlatBuffer\KernelCall.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Internals\ModelAsset.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\FlatBuffers\Struct.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\TensorDataPool.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Compiler\Passes\ContractToSimplerLayerPass.cs" />
