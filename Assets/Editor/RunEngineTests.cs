@@ -7,5 +7,6 @@ public static class RunEngineTests {
     Debug.Log(Quests.QuestSelfTest.Run());
     Debug.Log(GameCore.EngineSelfTest.Run());
     Debug.Log(JadedBelles.AI.BrainSelfTest.Run());
+    Debug.Log(Game.Combat.EnemyTierSelfTest.Run());
   }
 }

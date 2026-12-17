@@ -62,6 +62,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Game\Combat\CombatantBase.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Combat\EnemyTierSelfTest.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Combat\EnemyTier.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Combat\EnemyWeapons.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Game\Combat\JadedBelles.Game.Combat.asmdef" />

@@ -10,6 +10,24 @@ namespace GameUnity
     public enum BrainPlane { FollowEngine, XY, XZ }
 
     /// <summary>
+    /// One stage of a tougher fight, for an Enemy brain (an Elite's enrage, a MiniBoss's second wind, a Boss's three acts).
+    /// It starts when health falls to Enter Below Health and never ends; phases only go forward.
+    /// </summary>
+    [Serializable]
+    public sealed class BrainPhaseData
+    {
+        public string name = "Enraged";
+        [Tooltip("The phase starts when health is at or below this fraction. 0.5 = at half health.")]
+        [Range(0f, 1f)] public float enterBelowHealth = 0.5f;
+        [Tooltip("Multiplies how fast it chases and repositions in this phase.")]
+        public float speedMultiplier = 1.25f;
+        [Tooltip("Multiplies Attack Range in this phase. 1 = unchanged. Keep the result a little under the weapon's reach.")]
+        public float attackRangeMultiplier = 1f;
+        [Tooltip("Weapon id to swing from now on (EnemyController3D equips it). 0 = keep the current weapon. See EnemyWeapons for ids.")]
+        public int weaponId = 0;
+    }
+
+    /// <summary>
     /// Attach this to anything that should think for itself: enemies, companions, animals, villagers.
     /// Pick a Brain Type, tune the ranges, and it feeds a pure C# AIBrain what it senses (where you are, where the target is,
     /// its own health) and moves the object by what the brain decides, in 2D or 3D.
@@ -54,6 +72,10 @@ namespace GameUnity
         [Range(0f, 1f)] public float fleeBelowHealth = 0f;
         public float attackWindup = 0f;
 
+        [Header("Phases (Enemy brain)")]
+        [Tooltip("Optional. Elites, MiniBosses and Bosses change how they fight as they get hurt: each phase starts when health falls to its value and never reverts. Empty = a plain enemy.")]
+        public BrainPhaseData[] phases;
+
         [Header("Wander / Patrol")]
         public float wanderRadius = 4f;
         public Transform[] waypoints;
@@ -83,6 +105,28 @@ namespace GameUnity
 
         /// <summary>Raised when the brain wants to attack (standalone use). Argument = direction on the ground plane.</summary>
         public event Action<Vector2> AttackRequested;
+
+        /// <summary>Raised once each time a new phase starts. The argument is its index in Phases (see CurrentPhase).</summary>
+        public event Action<int> PhaseChanged;
+
+        /// <summary>
+        /// Set by whatever swings the weapon (EnemyController3D) while a swing is in progress: the object stands still,
+        /// like the 2D enemy does, so the wind-up can be read and dodged. Only matters when Drives Movement is on.
+        /// </summary>
+        public bool HoldPosition { get; set; }
+
+        /// <summary>Index of the phase it is in now (an index into the Phases array), or -1 before the first starts.</summary>
+        public int PhaseIndex { get { var e = Brain as EnemyBrain; return e != null ? e.PhaseIndex : -1; } }
+
+        /// <summary>The inspector data of the phase it is in now, or null.</summary>
+        public BrainPhaseData CurrentPhase
+        {
+            get
+            {
+                int i = PhaseIndex;
+                return phases != null && i >= 0 && i < phases.Length ? phases[i] : null;
+            }
+        }
 
         public BrainCommand LastCommand { get; private set; }
         public Vector2 Facing { get; private set; }
@@ -146,6 +190,7 @@ namespace GameUnity
             desired = Vector2.zero;
             fallSpeed = 0f;
             SelfHealth01 = 1f;
+            HoldPosition = false;
             LastCommand = BrainCommand.None;
             synced = null;   // look the interactable up again
         }
@@ -192,8 +237,37 @@ namespace GameUnity
                     enemy.Idle = (waypoints != null && waypoints.Length > 1) ? (AIBrain)MakePatrol() : MakeWander();
                     enemy.Combat = MakeAttack();
                     enemy.Flee = new FleeBrain { MoveSpeed = runSpeed, SafeDistance = Mathf.Max(loseAggroRange, aggroRange) };
+                    AddPhases(enemy);
                     return enemy;
             }
+        }
+
+        // Phases keep the same order as the inspector array, so a phase index here is an index there.
+        void AddPhases(EnemyBrain enemy)
+        {
+            enemy.PhaseChanged += OnBrainPhaseChanged;
+            if (phases == null) return;
+
+            for (int i = 0; i < phases.Length; i++)
+            {
+                var d = phases[i];
+                if (d == null) { enemy.Phases.Add(null); continue; }
+
+                var attack = MakeAttack();
+                attack.AttackRange = attackRange * Mathf.Max(0.1f, d.attackRangeMultiplier);
+                enemy.Phases.Add(new EnemyPhase
+                {
+                    Name = d.name,
+                    EnterBelowHealth = d.enterBelowHealth,
+                    SpeedMultiplier = Mathf.Max(0.1f, d.speedMultiplier),
+                    Combat = attack
+                });
+            }
+        }
+
+        void OnBrainPhaseChanged(int index)
+        {
+            if (PhaseChanged != null) PhaseChanged(index);
         }
 
         AttackBrain MakeAttack()
@@ -254,7 +328,9 @@ namespace GameUnity
         static bool IsDead(Transform t)
         {
             var pc = PlayerCombat.Instance;
-            return pc != null && pc.transform == t && pc.IsDead;
+            if (pc != null && pc.transform == t && pc.IsDead) return true;
+            var pc3 = PlayerCombat3D.Instance;
+            return pc3 != null && pc3.transform == t && pc3.IsDead;
         }
 
         Vector2 Ground(Vector3 p)
@@ -281,6 +357,7 @@ namespace GameUnity
                 var cmd = Think(Time.deltaTime);
                 desired = new Vector2(cmd.Move.X, cmd.Move.Y);
                 if (cmd.Attack && AttackRequested != null) AttackRequested(new Vector2(cmd.Aim.X, cmd.Aim.Y));
+                if (HoldPosition) desired = Vector2.zero;   // mid-swing: stand still (set by the weapon's owner, possibly just now)
             }
 
             if (still != null) { if (Is3D) Rotate3D(Time.deltaTime); return; }

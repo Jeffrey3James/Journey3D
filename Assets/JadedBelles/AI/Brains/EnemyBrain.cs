@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Game.Core;
 
 namespace JadedBelles.AI
@@ -6,9 +7,25 @@ namespace JadedBelles.AI
     public enum EnemyState { Idle, Combat, Returning, Fleeing }
 
     /// <summary>
+    /// One stage of a tougher fight (an Elite's enrage, a MiniBoss's second wind, a Boss's three acts). It starts when the
+    /// enemy's health falls to EnterBelowHealth and never ends: phases only go forward, so healing does not undo an enrage.
+    /// </summary>
+    public sealed class EnemyPhase
+    {
+        public string Name;
+        /// <summary>0..1. The phase starts when health is at or below this fraction. 0.5 = at half health.</summary>
+        public float EnterBelowHealth = 0.5f;
+        /// <summary>How it fights from now on. Null = keep fighting the way it already is.</summary>
+        public AIBrain Combat;
+        /// <summary>Multiplies how fast it moves while it fights in this phase.</summary>
+        public float SpeedMultiplier = 1f;
+    }
+
+    /// <summary>
     /// The full hostile-creature brain, built out of the others. Idles (wanders, or patrols if you swap Idle for a PatrolBrain),
     /// notices you inside AggroRange, fights with its Combat brain, gives up when you get away or drag it too far from home,
     /// walks back, and optionally runs when badly hurt. Swap Idle / Combat / Flee for any AIBrain to change the style.
+    /// Add entries to Phases to make it change how it fights as it gets hurt (Elites, MiniBosses and Bosses).
     /// </summary>
     public sealed class EnemyBrain : AIBrain
     {
@@ -25,11 +42,21 @@ namespace JadedBelles.AI
         public AIBrain Combat;
         public FleeBrain Flee;
 
+        /// <summary>Stages of the fight, in any order (the one with the lowest EnterBelowHealth that health has reached wins). Empty = a plain enemy.</summary>
+        public readonly List<EnemyPhase> Phases = new List<EnemyPhase>();
+
         public EnemyState State { get; private set; }
         public event Action<EnemyState, EnemyState> StateChanged;
 
+        /// <summary>Index into Phases of the stage it is in now, or -1 before the first one starts.</summary>
+        public int PhaseIndex { get; private set; }
+        /// <summary>Raised once each time a new phase starts. The argument is its index in Phases.</summary>
+        public event Action<int> PhaseChanged;
+
         float seenFor, cooldown;
         bool provoked;
+        AIBrain baseCombat;       // the Combat brain it had before the first phase swapped it
+        float phaseSpeed = 1f;
 
         public EnemyBrain()
         {
@@ -37,6 +64,7 @@ namespace JadedBelles.AI
             Idle = new WanderBrain();
             Combat = new AttackBrain();
             Flee = new FleeBrain();
+            PhaseIndex = -1;
         }
 
         /// <summary>Something hurt it: it engages from Idle even if you are outside AggroRange.</summary>
@@ -49,6 +77,8 @@ namespace JadedBelles.AI
             float d = ctx.DistanceToTarget;
             bool lowHealth = FleeBelowHealth > 0f && ctx.SelfHealth01 <= FleeBelowHealth;
             float lose = Math.Max(LoseAggroRange, AggroRange);
+
+            UpdatePhase(ctx.SelfHealth01);
 
             switch (State)
             {
@@ -80,7 +110,10 @@ namespace JadedBelles.AI
 
             switch (State)
             {
-                case EnemyState.Combat: return Combat.Think(ctx);
+                case EnemyState.Combat:
+                    var cmd = Combat.Think(ctx);
+                    if (phaseSpeed != 1f) cmd.Move = cmd.Move * phaseSpeed;
+                    return cmd;
                 case EnemyState.Fleeing: return Flee.Think(ctx);
                 case EnemyState.Returning: return WalkTo(ctx, ctx.Home, HomeArriveDistance, MoveSpeed * ReturnSpeedMultiplier);
                 default: return Idle.Think(ctx);
@@ -90,8 +123,33 @@ namespace JadedBelles.AI
         protected override void OnExit()
         {
             Idle.Restart(); Combat.Restart(); Flee.Restart();
+            if (PhaseIndex >= 0) { Combat = baseCombat; PhaseIndex = -1; phaseSpeed = 1f; }
             State = EnemyState.Idle;
             seenFor = 0f; cooldown = 0f; provoked = false;
+        }
+
+        // Picks the deepest phase that health has reached. It only ever moves to a deeper one, never back.
+        void UpdatePhase(float health01)
+        {
+            int best = PhaseIndex;
+            float bestThreshold = PhaseIndex >= 0 ? Phases[PhaseIndex].EnterBelowHealth : float.MaxValue;
+            for (int i = 0; i < Phases.Count; i++)
+            {
+                var p = Phases[i];
+                if (p == null || health01 > p.EnterBelowHealth) continue;
+                if (p.EnterBelowHealth < bestThreshold) { best = i; bestThreshold = p.EnterBelowHealth; }
+            }
+            if (best != PhaseIndex) EnterPhase(best);
+        }
+
+        void EnterPhase(int index)
+        {
+            var p = Phases[index];
+            if (PhaseIndex < 0) baseCombat = Combat;
+            if (p.Combat != null) { Combat.Restart(); Combat = p.Combat; }
+            phaseSpeed = p.SpeedMultiplier;
+            PhaseIndex = index;
+            if (PhaseChanged != null) PhaseChanged(index);
         }
 
         void Enter(EnemyState next)
