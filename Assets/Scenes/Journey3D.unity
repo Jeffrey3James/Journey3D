@@ -1991,7 +1991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FantacodeCutsceneTest
   cutsceneId: TestCutscene
-  playOnStart: 1
+  playOnStart: 0
   key: 290
   showButton: 0
 --- !u!4 &625541441
@@ -3653,8 +3653,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b587ec61becf934ab072db3e019df88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FantacodeCutsceneBridge
-  library: []
-  questTriggers: []
+  library:
+  - id: 
+    cutscene: {fileID: 31514820}
+  questTriggers:
+  - questNodeId: chapter-1
+    when: 2
+    cutsceneId: TestCutscene
+    onlyOnce: 1
 --- !u!4 &1626089989
 Transform:
   m_ObjectHideFlags: 0

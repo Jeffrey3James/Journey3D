@@ -39,14 +39,13 @@ public sealed class FantacodeCutsceneTest : MonoBehaviour
         var engine = EngineBootstrap.Engine;
         if (engine == null) return;
 
-        if (!started)
-        {
-            started = true;
-            if (playOnStart) Play();
-        }
+    if(!started) {
+      started = true;
+      if(playOnStart && !engine.HasSeenCutscene(cutsceneId)) Play();
+    }
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (key != KeyCode.None && Input.GetKeyDown(key)) Play();
+    if (key != KeyCode.None && Input.GetKeyDown(key)) Play();
 #endif
     }
 
