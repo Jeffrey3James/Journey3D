@@ -22,6 +22,8 @@ namespace GameUnity
             public float gravity = 28f;
             public int maxAirJumps = 0;
             public float turnSpeed = 720f;
+            [Tooltip("How fast you slide off a surface steeper than the CharacterController's Slope Limit. 0 = no sliding.")]
+            public float steepSlideSpeed = 6f;
         }
 
         public PlayerInputSource3D input;
@@ -47,6 +49,9 @@ namespace GameUnity
 
         CharacterController cc;
         Vector3 lastPos;
+        // Normal of the surface under the feet, collected by OnControllerColliderHit during the last Move.
+        Vector3 groundNormal = Vector3.up;
+        bool groundContact;
         readonly HashSet<string> animParams = new HashSet<string>();
 
         public bool Invulnerable { get { return Core.Invulnerable; } }
@@ -93,13 +98,27 @@ namespace GameUnity
                 Core.ResetMotion();
             }
 
-            Core.Grounded = cc.isGrounded;
+            // Only walkable surfaces count as ground. Rock faces steeper than the slope limit do not, so you cannot
+            // jump again from the side of a rock and climb it by spamming jump.
+            float minGroundY = Mathf.Cos(cc.slopeLimit * Mathf.Deg2Rad);
+            bool steep = cc.isGrounded && groundContact && groundNormal.y < minGroundY;
+            Core.Grounded = cc.isGrounded && !steep;
 
             var pi = input != null ? input.Read() : new PlayerInput();
             pi.CameraYaw = CameraYaw();
             Core.Update(Time.deltaTime, pi);
 
-            cc.Move(new Vector3(Core.VelocityX, Core.VelocityY, Core.VelocityZ) * Time.deltaTime);
+            var motion = new Vector3(Core.VelocityX, Core.VelocityY, Core.VelocityZ);
+            // Standing on a too-steep face: slide down it instead of sticking, so there is nothing to push up against.
+            if (steep && tuning.steepSlideSpeed > 0f)
+            {
+                var slide = Vector3.ProjectOnPlane(Vector3.down, groundNormal);
+                if (slide.sqrMagnitude > 0.0001f) motion += slide.normalized * tuning.steepSlideSpeed;
+            }
+
+            groundContact = false;
+            groundNormal = Vector3.up;
+            cc.Move(motion * Time.deltaTime);
             lastPos = transform.position;
 
             modelRoot.rotation = Quaternion.Euler(0f, Core.YawDegrees, 0f);
@@ -108,6 +127,17 @@ namespace GameUnity
                 engine.Interact();
 
             UpdateAnimator();
+        }
+
+        void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            // Contacts below the capsule's middle are what we are standing on; keep the flattest one this Move.
+            if (hit.moveDirection.y > -0.3f) return;
+            if (!groundContact || hit.normal.y > groundNormal.y)
+            {
+                groundNormal = hit.normal;
+                groundContact = true;
+            }
         }
 
         float CameraYaw()

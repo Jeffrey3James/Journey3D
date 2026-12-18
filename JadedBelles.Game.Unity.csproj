@@ -1360,6 +1360,14 @@
       <Project>{A8672662-C36C-F6F3-D5C2-283F4DAB2A96}</Project>
       <Name>JadedBelles.Maps.Unity</Name>
     </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Core.csproj">
+      <Project>{3F54D05B-F830-D382-CB09-7D045D79158C}</Project>
+      <Name>StroTheGoat.Senses.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Unity.csproj">
+      <Project>{11606E36-6027-1439-F783-1D1F19A30C25}</Project>
+      <Name>StroTheGoat.Senses.Unity</Name>
+    </ProjectReference>
     <ProjectReference Include="UnityEditor.UI.csproj">
       <Project>{F280CF27-0CB7-FA3B-14D2-C48A8EEA56B6}</Project>
       <Name>UnityEditor.UI</Name>

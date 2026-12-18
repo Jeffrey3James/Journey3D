@@ -1040,6 +1040,14 @@
       <Project>{D091E719-468F-8188-9A8F-28AF6FCCB973}</Project>
       <Name>JadedBelles.Maps.Unity.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Core.Player.csproj">
+      <Project>{3F167095-CF95-2BD9-98AA-76B5439E221E}</Project>
+      <Name>StroTheGoat.Senses.Core.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Unity.Player.csproj">
+      <Project>{CBEF476A-3554-BA47-8695-6A445049BADD}</Project>
+      <Name>StroTheGoat.Senses.Unity.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="UnityEngine.UI.Player.csproj">
       <Project>{E9FFFD86-1D7B-7981-D9F7-15B602B8A0E9}</Project>
       <Name>UnityEngine.UI.Player</Name>

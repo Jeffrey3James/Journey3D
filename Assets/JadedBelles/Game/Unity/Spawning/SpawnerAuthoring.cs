@@ -60,8 +60,26 @@ namespace GameUnity
         [Tooltip("On: turning this object off also sends everything it spawned back to the pool.")]
         public bool despawnWhenDisabled = true;
 
+        [Header("Start gate (optional)")]
+        [Tooltip("Stays off until this item is in the bag (e.g. starter_sword). Leave empty to ignore. With an item or a flag here, the spawner starts off whatever Start Enabled says.")]
+        public string startWhenItemId = "";
+        [Tooltip("Stays off until this flag is set (e.g. one a quest node sets with .Sets(flag)). Leave empty to ignore. Either one opens the gate.")]
+        public string startWhenFlag = "";
+
         /// <summary>Raised for every instance this spawner brings into the world (after it is placed and enabled).</summary>
         public event Action<GameObject> Spawned;
+
+        /// <summary>Raised once, when the start gate opens and the spawner switches on.</summary>
+        public event Action GateOpened;
+
+        /// <summary>True if an item or flag gate is set.</summary>
+        public bool HasGate { get { return !string.IsNullOrEmpty(startWhenItemId) || !string.IsNullOrEmpty(startWhenFlag); } }
+
+        /// <summary>True once the gate has opened (always true when there is no gate). It stays open for good, so Restart() or re-enabling the object doesn't shut it.</summary>
+        public bool GateIsOpen { get { return !HasGate || gateOpen; } }
+
+        bool gateOpen;
+        float nextGateCheck;
 
         /// <summary>The rules and live counters (Alive, TotalSpawned, Finished). Null until the scene has started.</summary>
         public Spawner Spawner { get; private set; }
@@ -92,6 +110,31 @@ namespace GameUnity
             var w = SpawnWorld.Instance;
             if (w == null) return;
             Spawner.Center = w.ToGround(transform.position);   // follows this object if it moves
+
+            if (!GateIsOpen && Time.time >= nextGateCheck)
+            {
+                nextGateCheck = Time.time + 0.1f;   // cheap, but no need to look every frame
+                if (GateConditionMet()) OpenGate();
+            }
+        }
+
+        /// <summary>Opens the start gate by hand (a trigger volume, a cutscene event). Safe to call more than once.</summary>
+        public void OpenGate()
+        {
+            if (gateOpen) return;
+            gateOpen = true;
+            SetEnabled(startEnabled);   // Start Enabled still has the final say if the designer turned it off
+            if (GateOpened != null) GateOpened();
+        }
+
+        bool GateConditionMet()
+        {
+            var engine = EngineBootstrap.Engine;
+            if (engine == null) return false;   // the engine isn't up yet
+            var facts = engine.Facts;
+            if (!string.IsNullOrEmpty(startWhenFlag) && facts.HasFlag(startWhenFlag)) return true;
+            if (!string.IsNullOrEmpty(startWhenItemId) && facts.Count(new GameModel.Item(startWhenItemId)) > 0) return true;
+            return false;
         }
 
         /// <summary>Turns spawning on or off without touching what is alive.</summary>
@@ -166,7 +209,7 @@ namespace GameUnity
                 ActivationRange = Mathf.Max(0f, activationRange),
                 DespawnRange = Mathf.Max(0f, despawnRange),
                 MinPlayerDistance = Mathf.Max(0f, minPlayerDistance),
-                Enabled = startEnabled
+                Enabled = startEnabled && GateIsOpen
             };
 
             if (entries != null)
