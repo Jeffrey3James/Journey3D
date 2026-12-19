@@ -63,6 +63,7 @@
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Game\Unity\SceneBridge\SceneInteractableSync.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\SceneBridge\OpeningSceneTransition.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\SceneBridge\SceneTransitionOnCutscene.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Game\Unity\SceneBridge\JadedBelles.Game.SceneBridge.asmdef" />

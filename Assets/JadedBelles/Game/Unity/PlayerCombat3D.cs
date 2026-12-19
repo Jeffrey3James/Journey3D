@@ -72,7 +72,7 @@ namespace GameUnity
             Puppet.Bind(player.modelRoot, player.animator);
             Weapon.AttackStarted += (step, comboIndex) => Puppet.PlayAttack(step, comboIndex, Weapon.AttackSpeed);
 
-            // The held weapon is shown at an attachment point under the model, so it swings with the player.
+            // The held weapon is shown in the model's right hand (the greybox fallback is a point under the model), so it moves with the player.
             Socket = GetComponent<WeaponSocket>();
             if (Socket == null) Socket = gameObject.AddComponent<WeaponSocket>();
             Socket.Bind(Weapon, player.modelRoot);

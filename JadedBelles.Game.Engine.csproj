@@ -68,11 +68,13 @@
     <Compile Include="Assets\JadedBelles\Game\Engine\GameItems.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameFacts.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.Presentation.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftItemText.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.Interrupts.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftScreenModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftStations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\UiContracts.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\FoodScreenModel.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\SampleArmor.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\ContentValidator.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\UiRouter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\EngineSelfTest.cs" />

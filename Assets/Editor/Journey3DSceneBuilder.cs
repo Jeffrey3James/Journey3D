@@ -66,6 +66,7 @@ public static class Journey3DSceneBuilder
 
         var cc = player.AddComponent<CharacterController>();
         cc.height = 1.8f; cc.radius = 0.35f; cc.center = new Vector3(0f, 0.9f, 0f);
+        cc.skinWidth = 0.035f;   // ~10% of the radius (Unity's advice). The default 0.08 holds the capsule, and the feet with it, ~8 cm off the floor.
 
         var model = new GameObject("Model").transform;
         model.SetParent(player.transform, false);
