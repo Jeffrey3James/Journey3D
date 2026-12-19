@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-1824476056358926747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 01 Banyorp's strongbox is open behind his c
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: Banyorp's strongbox is open behind his chair. More gold than your family
+    has ever seen.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: Take the money and go home to Dad.
+    next: {fileID: 0}
+    showIf:
+      combine: 0
+      terms: []
+    effects:
+    - kind: 5
+      key: take_money
+      eventType: Ending
+      amount: 1
+  - text: Someone sent his crew after me. I want to know why.
+    next: {fileID: 0}
+    showIf:
+      combine: 0
+      terms: []
+    effects:
+    - kind: 5
+      key: seek_truth
+      eventType: Ending
+      amount: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: banyorp_aftermath
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: banyorp_aftermath
+  start: {fileID: -1824476056358926747}
+  onEnd: []

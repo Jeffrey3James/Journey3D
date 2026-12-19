@@ -75,6 +75,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\WelcomeWindow.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelperConfig.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Custom Inpector\CutsceneGraphEditor.cs" />
+    <Compile Include="Assets\Editor\DadCutsceneSetup.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\SwordAnimatorBuilder.cs" />
     <Compile Include="Assets\Editor\RunEngineTests.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\NodeEditorWindow.cs" />

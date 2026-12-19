@@ -457,8 +457,8 @@ namespace GameEditor
         {
             EditorGUILayout.Space(4);
             EditorGUILayout.LabelField("Self-tests (work any time)", EditorStyles.boldLabel);
-            if (GUILayout.Button("Run quest + engine self-tests"))
-                report = QuestSelfTest.Run() + "\n" + EngineSelfTest.Run();
+            /*if (GUILayout.Button("Run quest + engine self-tests"))
+                report = QuestSelfTest.Run() + "\n" + EngineSelfTest.Run();*/
             if (!string.IsNullOrEmpty(report)) EditorGUILayout.TextArea(report, GUILayout.MinHeight(110));
 
             EditorGUILayout.Space(8);

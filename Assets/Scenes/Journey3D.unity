@@ -669,6 +669,7 @@ GameObject:
   - component: {fileID: 34144251}
   - component: {fileID: 34144247}
   - component: {fileID: 34144252}
+  - component: {fileID: 34144253}
   m_Layer: 0
   m_Name: Abraham
   m_TagString: Untagged
@@ -698,6 +699,8 @@ MonoBehaviour:
   requiresStarted: 
   autoBrain: 1
   conversation: abraham_1
+  cutsceneId: abraham_errand
+  cutsceneWhileActive: talk_abraham
 --- !u!4 &34144251
 Transform:
   m_ObjectHideFlags: 0
@@ -730,6 +733,28 @@ MonoBehaviour:
   plane: 0
   useHeading: 0
   areaOverride: 0
+--- !u!95 &34144253
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34144246}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 43b8bc78a133b604f86dec829cd8321e, type: 3}
+  m_Controller: {fileID: 9100000, guid: 604ba129ed7e36749983ba0a4f70164b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &67146142
 GameObject:
   m_ObjectHideFlags: 0
@@ -964,6 +989,643 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 148386533}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &149301446
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 149301447}
+  - component: {fileID: 149301449}
+  - component: {fileID: 149301448}
+  m_Layer: 0
+  m_Name: abraham_errand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &149301447
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149301446}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 31.43, y: 0.00115, z: -1.08199}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1614581676}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &149301448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149301446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30ef3e7907638aa4999eb8961076efc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startingCamera: {fileID: 0}
+  graphID: 2217471b-cf6b-4dac-9ad7-15358fd673c4
+  nodes:
+  - rid: 7662744370295341132
+  - rid: 7662744370295341133
+  - rid: 7662744370295341134
+  - rid: 7662744370295341135
+  - rid: 7662744370295341136
+  - rid: 7662744370295341137
+  - rid: 7662744370295341138
+  IsExecuting: 0
+  graphName: abraham_errand
+  cutsceneEditorManager: {fileID: 1614581675}
+  groups: []
+  selectedNode:
+    rid: 7662744370295341138
+  windowRect:
+    serializedVersion: 2
+    x: 0
+    y: 35
+    width: 791
+    height: 750
+  drawSelectionBox: 0
+  multipleNodeSelection: 0
+  multiSelection: 0
+  isCreatingConnection: 0
+  windowOrigin: {x: 708, y: 0}
+  Grid: 0
+  zoom: 0.5600004
+  validation: 0
+  selectedConnectionPort:
+    connections:
+    - graph: {fileID: 149301448}
+      id: 8e762dde-d65b-4b6d-8545-055ee40279d6
+      nodeId: 3b6a3e29-6d10-44c2-8014-78c8bf0005bd
+      conditions: []
+    connectionType: 1
+    parentNodeId: e42e4c23-7aab-48a7-b45e-b43003a953f1
+    graph: {fileID: 149301448}
+    rect:
+      serializedVersion: 2
+      x: 208
+      y: 72.5
+      width: 24
+      height: 24
+    id: 5b8f101c-94bb-4db4-ad31-529f59568d1b
+  multipleInputsNodes: []
+  connectingPort:
+    connections: []
+    connectionType: 0
+    parentNodeId: 
+    graph: {fileID: 0}
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    id: 
+  isQuickConnect: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 7662744370295341132
+      type: {class: StartNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Start
+        nodeIndicator: 
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 8e762dde-d65b-4b6d-8545-055ee40279d6
+            nodeId: 3b6a3e29-6d10-44c2-8014-78c8bf0005bd
+            conditions: []
+          connectionType: 1
+          parentNodeId: e42e4c23-7aab-48a7-b45e-b43003a953f1
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 208
+            y: 72.5
+            width: 24
+            height: 24
+          id: 5b8f101c-94bb-4db4-ad31-529f59568d1b
+        input:
+          connections: []
+          connectionType: 0
+          parentNodeId: e42e4c23-7aab-48a7-b45e-b43003a953f1
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 50
+            y: 72.5
+            width: 24
+            height: 24
+          id: 6b30636c-02e8-459e-a24f-17b224133aa1
+        nodeID: e42e4c23-7aab-48a7-b45e-b43003a953f1
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 50
+          y: 50
+          width: 175
+          height: 75
+        inputFieldRect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        connectionMidPoint: {x: 0, y: 0, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 4
+        parentGraph: {fileID: 149301448}
+        parentNodes:
+        - e42e4c23-7aab-48a7-b45e-b43003a953f1
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+    - rid: 7662744370295341133
+      type: {class: DialogueNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Dialogue
+        nodeIndicator: DialogueIndicator
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 76718992-22d1-4dc2-8d0c-d11b80a14a70
+            nodeId: 994e64a6-cec8-4f77-9355-b248377944b3
+            conditions: []
+          connectionType: 1
+          parentNodeId: 3b6a3e29-6d10-44c2-8014-78c8bf0005bd
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 533
+            y: 95
+            width: 24
+            height: 24
+          id: da698b64-632b-42fb-b24b-7b4b4e2d0537
+        input:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 5b8f101c-94bb-4db4-ad31-529f59568d1b
+            nodeId: e42e4c23-7aab-48a7-b45e-b43003a953f1
+            conditions: []
+          connectionType: 1
+          parentNodeId: 3b6a3e29-6d10-44c2-8014-78c8bf0005bd
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 300
+            y: 95
+            width: 24
+            height: 24
+          id: 8e762dde-d65b-4b6d-8545-055ee40279d6
+        nodeID: 3b6a3e29-6d10-44c2-8014-78c8bf0005bd
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 300
+          y: 50
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 325
+          y: 140
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 263.5, y: 94.04, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 0
+        parentGraph: {fileID: 149301448}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        dialogText: Good morning my child. How are you this morning?
+        mention: Abraham
+        audio: {fileID: 0}
+        speakerImage: {fileID: 0}
+        localization: []
+        localizationTemp: []
+        wantToPlayAnm: 1
+        animator: {fileID: 960120116}
+        anmName: Greet
+        anmLayerIndex: 0
+        crossFadeTime: 0.25
+        objectSource: 0
+        useCharacter: 0
+        speakerPopupIndex: 0
+        foldout1: 1
+        foldout2: 0
+        foldout3: 0
+    - rid: 7662744370295341134
+      type: {class: DialogueNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Dialogue
+        nodeIndicator: DialogueIndicator
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 69f5e438-5efd-4586-bced-5043bbd932be
+            nodeId: ed0b9945-c41c-4bd9-b821-c712bed0b7d7
+            conditions: []
+          connectionType: 1
+          parentNodeId: 994e64a6-cec8-4f77-9355-b248377944b3
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 813
+            y: 95
+            width: 24
+            height: 24
+          id: 0f07f08d-fd06-45e7-b0db-ddc9d5df9bb7
+        input:
+          connections:
+          - graph: {fileID: 149301448}
+            id: da698b64-632b-42fb-b24b-7b4b4e2d0537
+            nodeId: 3b6a3e29-6d10-44c2-8014-78c8bf0005bd
+            conditions: []
+          connectionType: 1
+          parentNodeId: 994e64a6-cec8-4f77-9355-b248377944b3
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 580
+            y: 95
+            width: 24
+            height: 24
+          id: 76718992-22d1-4dc2-8d0c-d11b80a14a70
+        nodeID: 994e64a6-cec8-4f77-9355-b248377944b3
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 580
+          y: 50
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 605
+          y: 140
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 566, y: 105.29, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 0
+        parentGraph: {fileID: 149301448}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        dialogText: I have an errand for you.
+        mention: Abraham
+        audio: {fileID: 0}
+        speakerImage: {fileID: 0}
+        localization: []
+        localizationTemp: []
+        wantToPlayAnm: 1
+        animator: {fileID: 960120116}
+        anmName: NodSmall
+        anmLayerIndex: 0
+        crossFadeTime: 0.25
+        objectSource: 0
+        useCharacter: 0
+        speakerPopupIndex: 0
+        foldout1: 1
+        foldout2: 0
+        foldout3: 0
+    - rid: 7662744370295341135
+      type: {class: DialogueNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Dialogue
+        nodeIndicator: DialogueIndicator
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 8f7c1969-d4b4-4c0b-b2ea-9557dec75c0f
+            nodeId: 59e2bcd7-2ada-4e3e-9508-9fc1ea5b18ae
+            conditions: []
+          connectionType: 1
+          parentNodeId: ed0b9945-c41c-4bd9-b821-c712bed0b7d7
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 1093
+            y: 95
+            width: 24
+            height: 24
+          id: 082aba0c-a33d-4554-ae96-4e7cf7782920
+        input:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 0f07f08d-fd06-45e7-b0db-ddc9d5df9bb7
+            nodeId: 994e64a6-cec8-4f77-9355-b248377944b3
+            conditions: []
+          connectionType: 1
+          parentNodeId: ed0b9945-c41c-4bd9-b821-c712bed0b7d7
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 860
+            y: 95
+            width: 24
+            height: 24
+          id: 69f5e438-5efd-4586-bced-5043bbd932be
+        nodeID: ed0b9945-c41c-4bd9-b821-c712bed0b7d7
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 860
+          y: 50
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 885
+          y: 140
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 846, y: 105.29, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 0
+        parentGraph: {fileID: 149301448}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        dialogText: On the Table there is Map and a signed voucher for Cutlas Diamonds.
+        mention: Abraham
+        audio: {fileID: 0}
+        speakerImage: {fileID: 0}
+        localization: []
+        localizationTemp: []
+        wantToPlayAnm: 1
+        animator: {fileID: 960120116}
+        anmName: PointLeft
+        anmLayerIndex: 0
+        crossFadeTime: 0.25
+        objectSource: 0
+        useCharacter: 0
+        speakerPopupIndex: 0
+        foldout1: 1
+        foldout2: 0
+        foldout3: 0
+    - rid: 7662744370295341136
+      type: {class: DialogueNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Dialogue
+        nodeIndicator: DialogueIndicator
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 754109c8-80bc-4c4c-8442-530293d134df
+            nodeId: e298a417-986e-4d61-ac2b-c3d1a8936766
+            conditions: []
+          connectionType: 1
+          parentNodeId: 59e2bcd7-2ada-4e3e-9508-9fc1ea5b18ae
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 1373
+            y: 93.21428
+            width: 24
+            height: 24
+          id: 3d3dffe4-5756-42e7-a404-2c866d99eb1d
+        input:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 082aba0c-a33d-4554-ae96-4e7cf7782920
+            nodeId: ed0b9945-c41c-4bd9-b821-c712bed0b7d7
+            conditions: []
+          connectionType: 1
+          parentNodeId: 59e2bcd7-2ada-4e3e-9508-9fc1ea5b18ae
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 1140
+            y: 93.21428
+            width: 24
+            height: 24
+          id: 8f7c1969-d4b4-4c0b-b2ea-9557dec75c0f
+        nodeID: 59e2bcd7-2ada-4e3e-9508-9fc1ea5b18ae
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 1140
+          y: 48.21428
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 1165
+          y: 138.21428
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 1126, y: 104.39714, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 0
+        parentGraph: {fileID: 149301448}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        dialogText: I cant let you go out into the world without a way to protect
+          yourself.
+        mention: Abraham
+        audio: {fileID: 0}
+        speakerImage: {fileID: 0}
+        localization: []
+        localizationTemp: []
+        wantToPlayAnm: 1
+        animator: {fileID: 960120116}
+        anmName: ShakeSmall
+        anmLayerIndex: 0
+        crossFadeTime: 0.25
+        objectSource: 0
+        useCharacter: 0
+        speakerPopupIndex: 0
+        foldout1: 1
+        foldout2: 0
+        foldout3: 0
+    - rid: 7662744370295341137
+      type: {class: DialogueNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Dialogue
+        nodeIndicator: DialogueIndicator
+        check: 0
+        output:
+          connections:
+          - graph: {fileID: 149301448}
+            id: eb3ae6ca-a7d6-42aa-909e-a8491ea6d2a7
+            nodeId: 1a906a74-eeed-4168-9852-b90f7a5f5b5a
+            conditions: []
+          connectionType: 1
+          parentNodeId: e298a417-986e-4d61-ac2b-c3d1a8936766
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 1653
+            y: 95
+            width: 24
+            height: 24
+          id: 79cbe247-566a-4422-a3ae-ecd38815a2ee
+        input:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 3d3dffe4-5756-42e7-a404-2c866d99eb1d
+            nodeId: 59e2bcd7-2ada-4e3e-9508-9fc1ea5b18ae
+            conditions: []
+          connectionType: 1
+          parentNodeId: e298a417-986e-4d61-ac2b-c3d1a8936766
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 1420
+            y: 95
+            width: 24
+            height: 24
+          id: 754109c8-80bc-4c4c-8442-530293d134df
+        nodeID: e298a417-986e-4d61-ac2b-c3d1a8936766
+        isSelected: 0
+        nodeRect:
+          serializedVersion: 2
+          x: 1420
+          y: 50
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 1445
+          y: 140
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 1406, y: 104.39714, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 0
+        parentGraph: {fileID: 149301448}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        dialogText: In the back of the property. You remember that Rock I told you
+          to never go near.
+        mention: Abraham
+        audio: {fileID: 0}
+        speakerImage: {fileID: 0}
+        localization: []
+        localizationTemp: []
+        wantToPlayAnm: 1
+        animator: {fileID: 960120116}
+        anmName: LookRight
+        anmLayerIndex: 0
+        crossFadeTime: 0.25
+        objectSource: 0
+        useCharacter: 0
+        speakerPopupIndex: 0
+        foldout1: 1
+        foldout2: 0
+        foldout3: 0
+    - rid: 7662744370295341138
+      type: {class: DialogueNode, ns: FC_CutsceneSystem, asm: Assembly-CSharp}
+      data:
+        nodeName: Dialogue
+        nodeIndicator: DialogueIndicator
+        check: 0
+        output:
+          connections: []
+          connectionType: 1
+          parentNodeId: 1a906a74-eeed-4168-9852-b90f7a5f5b5a
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 1933
+            y: 95
+            width: 24
+            height: 24
+          id: d9299d17-b720-4309-aa67-784f2e4972bc
+        input:
+          connections:
+          - graph: {fileID: 149301448}
+            id: 79cbe247-566a-4422-a3ae-ecd38815a2ee
+            nodeId: e298a417-986e-4d61-ac2b-c3d1a8936766
+            conditions: []
+          connectionType: 1
+          parentNodeId: 1a906a74-eeed-4168-9852-b90f7a5f5b5a
+          graph: {fileID: 149301448}
+          rect:
+            serializedVersion: 2
+            x: 1700
+            y: 95
+            width: 24
+            height: 24
+          id: eb3ae6ca-a7d6-42aa-909e-a8491ea6d2a7
+        nodeID: 1a906a74-eeed-4168-9852-b90f7a5f5b5a
+        isSelected: 1
+        nodeRect:
+          serializedVersion: 2
+          x: 1700
+          y: 50
+          width: 250
+          height: 150
+        inputFieldRect:
+          serializedVersion: 2
+          x: 1725
+          y: 140
+          width: 200
+          height: 28.5
+        connectionMidPoint: {x: 1686, y: 105.29, z: 0}
+        connectionLockPoint: {x: 0, y: 0, z: 0}
+        nodeType: 0
+        parentGraph: {fileID: 149301448}
+        parentNodes: []
+        duplicateConnectionWarning: 0
+        working: 0
+        warning: 0
+        dialogText: Go to the very end of it. There is something there for you.
+        mention: Abraham
+        audio: {fileID: 0}
+        speakerImage: {fileID: 0}
+        localization: []
+        localizationTemp: []
+        wantToPlayAnm: 1
+        animator: {fileID: 960120116}
+        anmName: PointForward
+        anmLayerIndex: 0
+        crossFadeTime: 0.25
+        objectSource: 0
+        useCharacter: 0
+        speakerPopupIndex: 0
+        foldout1: 1
+        foldout2: 0
+        foldout3: 0
+--- !u!114 &149301449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149301446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040463a3ec1270f48a12c88546247f3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &158699241
 GameObject:
   m_ObjectHideFlags: 0
@@ -2769,11 +3431,24 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Gen_Chr_Street_Male_02
       objectReference: {fileID: 0}
+    - target: {fileID: 8157733199891967838, guid: 0f895ab6fa2a7e9419ef17d25c18bf9c, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 604ba129ed7e36749983ba0a4f70164b, type: 2}
+    - target: {fileID: 8157733199891967838, guid: 0f895ab6fa2a7e9419ef17d25c18bf9c, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0f895ab6fa2a7e9419ef17d25c18bf9c, type: 3}
+--- !u!95 &960120116 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8157733199891967838, guid: 0f895ab6fa2a7e9419ef17d25c18bf9c, type: 3}
+  m_PrefabInstance: {fileID: 960120115}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &978137438
 GameObject:
   m_ObjectHideFlags: 0
@@ -4351,6 +5026,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
       insertIndex: -1
       addedObject: {fileID: 31514818}
+    - targetCorrespondingSourceObject: {fileID: 6928028874165934204, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 149301447}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7b344091f8b3fd34099ef7131bd6bb30, type: 3}
 --- !u!1 &2017724390

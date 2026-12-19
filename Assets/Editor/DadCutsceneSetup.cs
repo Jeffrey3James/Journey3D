@@ -66,11 +66,11 @@ public static class DadCutsceneSetup
     [MenuItem("Tools/Journey To The End/Set Up Dad Cutscene")]
     public static void Run()
     {
-        if (EditorApplication.isPlayingOrWillEnterPlayMode)
+       /* if (EditorApplication.isPlayingOrWillEnterPlayMode)
         {
             EditorUtility.DisplayDialog("Set up Dad's cutscene", "Leave Play mode first.", "OK");
             return;
-        }
+        }*/
 
         if (!EditorUtility.DisplayDialog("Set up Dad's cutscene",
                 "This will:\n" +

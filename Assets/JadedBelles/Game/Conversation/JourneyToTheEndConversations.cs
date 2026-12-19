@@ -107,8 +107,8 @@ namespace Conversations {
       // After the second fight: she tells him where Banyorp is.
       var hideout = Line.Of(simone, "Not bad. Not bad at all. You'll live a little longer now.")
         .Enter(Effect.SetFlag(Flags.HideoutKnown));
-      hideout.Say(simone, "That crew that jumped you answers to a man named Banyorp. I know where he keeps himself.");
-      hideout.Say(simone, "There. I've put it on your map. Go and see what he has to say.");
+      hideout.Say(simone, "That crew that jumped you answers to a man named Banyorp. I know where he keeps himself.")
+      .Say(simone, "There. I've put it on your map. Go and see what he has to say.");
 
       var back = Line.Of(simone, "Round the back there are five orbs. Put your hand on each and let your Aura answer.");
       var outside = Line.Of(simone, "My kids are outside. Go and meet them. Then tell me you can walk to the capital.");
@@ -154,8 +154,8 @@ namespace Conversations {
     public static ConversationDef PenelopeConversation () {
       var penelope = Cast.Penelope;
       var first = Line.Of(penelope, "...you came all this way.");
-      first.Say(penelope, "...father said to expect you.");
-      first.Say(penelope, "...I'm sorry. I don't have the breath to make this long.");
+      first.Say(penelope, "...father said to expect you.")
+      .Say(penelope, "...I'm sorry. I don't have the breath to make this long.");
       return new ConversationDef(Convos.Penelope, first);
     }
 

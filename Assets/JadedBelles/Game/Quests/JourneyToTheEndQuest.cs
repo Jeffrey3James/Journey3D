@@ -40,7 +40,7 @@ namespace Quests {
             Q.Group(Steps.TalkAbrahamRations,"Make Some Food").Parallel().Add(
               Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
               Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1)
-                .UnlocksOpening(Openings.BackRock)              
+                .UnlocksOpening(Openings.PropertyGate)              
                 ))));
     }
 

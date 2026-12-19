@@ -10,7 +10,6 @@ namespace GameModel {
     [InteractableIds]
     public static class Items {
       // As = what it is, Stacks = how many fit in one bag slot, Worth = base gold value. The engine does the rest.
-
       public static readonly Item rabbitMeat = new Item("rabbit_meat", "Rabbit Meat").As(ItemKind.Material).Worth(8);
       public static readonly Item rabbitfur = new Item("rabbit_fur", "Rabbit Fur").As(ItemKind.Material).Worth(4);
       public static readonly Item potato = new Item("potato", "Potato")
@@ -41,14 +40,6 @@ namespace GameModel {
 
       public static readonly Item dadsList = new Item("dads_list", 
         "Dad's List")
-        .As(ItemKind.Quest)
-        .Stacks(1);
-
-
-
-
-      public static readonly Item wagon = new Item("wagon", 
-        "Wagon")
         .As(ItemKind.Quest)
         .Stacks(1);
     }
@@ -143,8 +134,10 @@ namespace GameModel {
     /// <summary>Everyone and everything in the scene the content talks about. The Inspector's id on the object must match one of these.</summary>
     [InteractableIds]
     public static class Who {
+
       public static readonly InteractableId Abraham = new InteractableId("abraham");
       public static readonly InteractableId Simone = new InteractableId("simone");
+
       /// <summary>The five orbs at the back of Simone's property, in ring order (Dawnbind wraps back round to Dawnward).</summary>
       public static readonly InteractableId OrbDawnward = new InteractableId("orb_dawnward");
       public static readonly InteractableId OrbDawnshift = new InteractableId("orb_dawnshift");
