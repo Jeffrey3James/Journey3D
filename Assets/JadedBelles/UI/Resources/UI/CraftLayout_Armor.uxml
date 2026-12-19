@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- Armor table. Left: a paper doll whose parts ARE the recipe-book tabs (click Chest to list chest armor).
+         Middle: four material slots. Right: the output. Underneath: the stats of what the slots would make and what is worn now.
+         Its session publishes ctl-cat-all / head / chest / hands / legs / feet (the book tabs) and ctl-clear; leave one out and it just isn't shown.
+         output-detail is filled with the result's stats. Its look is in CraftLayout_Armor.uss (named by the station definition). -->
+    <ui:VisualElement name="armor" class="craft-layout armor">
+
+        <ui:VisualElement class="armor-bench">
+
+            <ui:VisualElement class="armor-doll">
+                <ui:Button name="ctl-cat-head" text="Head" class="doll-part doll-head" />
+                <ui:Button name="ctl-cat-chest" text="Chest" class="doll-part doll-chest" />
+                <ui:Button name="ctl-cat-hands" text="Hands" class="doll-part doll-hands" />
+                <ui:Button name="ctl-cat-legs" text="Legs" class="doll-part doll-legs" />
+                <ui:Button name="ctl-cat-feet" text="Feet" class="doll-part doll-feet" />
+                <ui:Button name="ctl-cat-all" text="All" class="mc-button doll-all" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="mc-column armor-inputs">
+                <ui:Label text="Materials" class="mc-label" />
+                <ui:VisualElement class="mc-row">
+                    <ui:VisualElement name="slot-0" class="mc-slot" />
+                    <ui:VisualElement name="slot-1" class="mc-slot" />
+                </ui:VisualElement>
+                <ui:VisualElement class="mc-row">
+                    <ui:VisualElement name="slot-2" class="mc-slot" />
+                    <ui:VisualElement name="slot-3" class="mc-slot" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:Label text="&gt;&gt;" class="mc-arrow" />
+
+            <ui:VisualElement class="mc-column armor-result">
+                <ui:VisualElement name="output" class="mc-slot mc-output" />
+                <ui:Button name="ctl-clear" text="Clear" class="mc-button" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <ui:VisualElement class="armor-plate">
+            <ui:Label name="output-detail" text="" class="armor-detail" />
+            <ui:Label text="Pick a recipe below, or put materials in the slots." class="mc-note armor-hint" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

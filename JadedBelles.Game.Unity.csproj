@@ -62,8 +62,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Game\Unity\BrainHost.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConditionSpec.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpenAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CueAudio.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\BranchAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\UiToolkitBackend.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\SpumVisual.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ReservoirAuthoring.cs" />
@@ -71,12 +73,14 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatPuppet.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\QuestMoveEmitter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CutsceneAuthoring.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\SpeakerAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatHud.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombat.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\TalkAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\UseAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineCutsceneBridge.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\GameObjectSpawnHost.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ScriptedLoss.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\InventoryPresenter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\BagHud.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractionAnimation.cs" />
@@ -86,13 +90,17 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombat3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerController3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineBootstrap.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractionAnimationPlayer.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\SpawnerAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\FoodPresenter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\SpawnWorld.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CameraFollow2D.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationLibraryAsset.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\LineAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\GestureInput.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController3D.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationAssetBuilder.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\HarvestAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ICutsceneLibrary.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PickAuthoring.cs" />
@@ -101,13 +109,16 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\MinimapUnlock.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\WorldPickup.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpeningAuthoring.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ActivateWhenFlag.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombatLink.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableMarker.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerController.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractionPromptView.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Player.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationNodeAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\UiBootstrap.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\HideWhenUsed.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\EffectSpec.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\QuestEventEmitter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlacementMarker.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\WeaponSocket.cs" />

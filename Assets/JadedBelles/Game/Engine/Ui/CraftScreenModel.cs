@@ -50,6 +50,8 @@ namespace GameCore.Ui
 
         public string Title { get { return Station.Title; } }
         public string Layout { get { return Station.Layout; } }
+        /// <summary>Extra USS files (Resources paths) this table's layout wants, from its definition.</summary>
+        public IList<string> Styles { get { return Station.Styles; } }
         public string StationId { get { return Station.Id; } }
         public int SlotCount { get { return Session.SlotCount; } }
 

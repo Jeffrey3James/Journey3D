@@ -1,0 +1,112 @@
+/* The armor table (CraftLayout_Armor.uxml). Loaded onto that layout by its station definition (CraftStationDef.Styles),
+   so these rules can only affect this table. The shared pieces (slots, buttons, arrows) come from CraftScreenStyle.uss. */
+
+.craft-layout.armor {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 8px 4px;
+}
+
+.armor-bench {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---- the paper doll: each part is a recipe-book tab ---- */
+
+.armor-doll {
+    align-items: center;
+    margin-right: 12px;
+    padding: 6px 8px;
+    background-color: rgb(108, 110, 118);
+    border-width: 3px;
+    border-top-color: rgb(55, 55, 55);
+    border-left-color: rgb(55, 55, 55);
+    border-right-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.craft-layout.armor .doll-part {
+    margin: 2px 0;
+    padding: 0;
+    min-height: 0;
+    background-color: rgb(172, 174, 182);
+    color: rgb(40, 40, 40);
+    font-size: 11px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    border-width: 2px;
+    border-top-color: rgb(255, 255, 255);
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(70, 70, 70);
+    border-bottom-color: rgb(70, 70, 70);
+    border-radius: 0;
+}
+
+.craft-layout.armor .doll-part:hover {
+    background-color: rgb(195, 205, 235);
+}
+
+/* the tab the book is showing */
+.craft-layout.armor .doll-part.active {
+    background-color: rgb(240, 170, 70);
+}
+
+/* body proportions: head, shoulders and chest, a strip for the hands, legs, boots */
+.craft-layout.armor .doll-head  { width: 36px; height: 36px; border-radius: 18px; }
+.craft-layout.armor .doll-chest { width: 66px; height: 44px; }
+.craft-layout.armor .doll-hands { width: 84px; height: 22px; }
+.craft-layout.armor .doll-legs  { width: 52px; height: 40px; }
+.craft-layout.armor .doll-feet  { width: 66px; height: 22px; }
+
+.craft-layout.armor .doll-all {
+    margin: 6px 0 0 0;
+    padding: 1px 14px;
+    font-size: 11px;
+}
+
+/* ---- materials and output ---- */
+
+.armor-inputs {
+    margin: 0 2px;
+}
+
+.craft-layout.armor .mc-output {
+    background-color: rgb(140, 148, 168);
+}
+
+.craft-layout.armor .mc-output.ready {
+    background-color: rgb(130, 190, 120);
+}
+
+.craft-layout.armor .mc-output.blocked {
+    background-color: rgb(196, 134, 124);
+}
+
+/* ---- the plate under the bench: stats of the result and what it replaces ---- */
+
+.armor-plate {
+    margin-top: 8px;
+    padding: 6px 8px;
+    min-height: 62px;
+    background-color: rgb(139, 139, 139);
+    border-width: 3px;
+    border-top-color: rgb(55, 55, 55);
+    border-left-color: rgb(55, 55, 55);
+    border-right-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.armor-detail {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(40, 40, 40);
+    white-space: normal;
+    min-height: 36px;
+}
+
+.armor-hint {
+    margin: 2px 0 0 0;
+}

@@ -66,13 +66,18 @@ No weapon in hand, no swing. Equip one from the bag (the starter sword) or set `
 
 ### The held weapon (`WeaponSocket`)
 
-The weapon appears at an attachment point called **WeaponSocket**, created under the player's `Model` (right side, a little in
-front, tilted forward). Select it in the scene hierarchy and move or rotate it until the weapon sits in the hand; your changes are kept.
-With a real model, drag the hand bone (or an empty object under it) into the `Hand` field on `WeaponSocket` instead.
+The weapon appears at an attachment point called **WeaponSocket**. With a real model it is created on the model's right-hand bone
+(`Hand Bone Name`, `Hand_R` on the Synty rigs; a Humanoid rig's right hand is the fallback), so the weapon follows every animation.
+The grip is worked out from where the thumb and finger bones start: the blade comes out of the top of the fist on the thumb's side,
+with the crossguard along the fingers. If it sits a little off, tune `Grip Offset` (metres, in the weapon's own axes: y runs along the
+blade) and `Grip Euler` (degrees) on `WeaponSocket`; they move the weapon straight away, even in Play mode. In Play mode the player already
+has the component (it adds itself); to keep the numbers, use the component's `Copy Component` menu, stop, then `Paste Component Values`. To use a different bone, drag it (or an empty object under it) into the `Hand` field.
+With no hand bone to be found (a greybox capsule), the socket is created under the player's `Model` (right side, a little in front,
+tilted forward) instead; move or rotate that object until the weapon looks right, and your changes are kept.
 
 To use your own model for a weapon, add an entry to `WeaponSocket > Visuals`: the weapon's id (Abraham's Blade is `1` in
-`JourneyToTheEndWeapons`) and the prefab. The prefab's up axis should run along the blade or shaft; position, rotation and scale
-on the entry fine-tune it. Weapons with no entry get a simple placeholder shaped by their type. Colliders on held models are switched off.
+`JourneyToTheEndWeapons`) and the prefab. The prefab's up axis should run along the blade or shaft and its origin should be in the
+grip (the Synty props, such as `SM_Prop_Sword_01`, are modelled that way); position, rotation and scale on the entry fine-tune it. Weapons with no entry get a simple placeholder shaped by their type. Colliders on held models are switched off.
 
 ### Animations (`CombatPuppet`)
 

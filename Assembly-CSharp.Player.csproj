@@ -162,6 +162,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Global.shader" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Armor.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Grid3x3.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
@@ -171,6 +172,7 @@
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditorLight.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Armor.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\FoodScreen.uxml" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\ItemRow.uxml" />
