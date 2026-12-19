@@ -70,8 +70,19 @@ namespace GameModel {
 
       public static readonly Flag OpeningCompleted = new Flag("opening_completed");
 
+      // Chapter 2
+      public static readonly Flag AmbushSurvived = new Flag("ambush_survived");   // set when the bandit ambush cutscene ends
+      public static readonly Flag DawnbreakRevealed = new Flag("dawnbreak_revealed");   // set by the orb cutscene: he is the anomaly, no branch of his own
+      public static readonly Flag SkillTreeUnlocked = new Flag("skill_tree_unlocked");   // the skill tree screen opens once this is set
+      public static readonly Flag HideoutKnown = new Flag("hideout_known");               // Simone told him where Banyorp is; the map marker appears
+
+      // Chapter 3
+      public static readonly Flag TookTheMoney = new Flag("took_the_money");
+      public static readonly Flag SeekingTruth = new Flag("seeking_truth");
+
       // HUD reveals: the story turns these on when a piece of the screen should appear. CombatHud reads "hud_health".
       public static readonly Flag HudHealth = new Flag("hud_health");
+      public static readonly Flag HudMana = new Flag("hud_mana");   // the mana bar appears once the affinity is chosen
     }
 
     /// <summary>
@@ -96,18 +107,89 @@ namespace GameModel {
       public static readonly QuestId GetPotato = new QuestId("get_potato");
       public static readonly QuestId GetRabbitMeat = new QuestId("get_rabbit_meat");
       public static readonly QuestId MakeStew = new QuestId("make_stew");
+
+      // Chapter 2
+      public static readonly QuestId Chapter2 = new QuestId("chapter-2");
+      public static readonly QuestId TravelToCapital = new QuestId("travel_to_capital");
+      public static readonly QuestId BanditAmbush = new QuestId("bandit_ambush");
+      public static readonly QuestId SimoneWake = new QuestId("simone_wake");
+      public static readonly QuestId ProveYourself = new QuestId("prove_yourself");
+      public static readonly QuestId SparLoss = new QuestId("spar_loss");
+      public static readonly QuestId KidsBeatYou = new QuestId("kids_beat_you");
+      public static readonly QuestId TryTheOrbs = new QuestId("try_the_orbs");
+      public static readonly QuestId OrbDawnward = new QuestId("touch_orb_dawnward");
+      public static readonly QuestId OrbDawnshift = new QuestId("touch_orb_dawnshift");
+      public static readonly QuestId OrbDawnreach = new QuestId("touch_orb_dawnreach");
+      public static readonly QuestId OrbDawnforge = new QuestId("touch_orb_dawnforge");
+      public static readonly QuestId OrbDawnbind = new QuestId("touch_orb_dawnbind");
+      public static readonly QuestId OrbReveal = new QuestId("orb_reveal");
+      public static readonly QuestId BeatKids = new QuestId("beat_kids");
+      public static readonly QuestId BeatCarter = new QuestId("beat_carter");
+      public static readonly QuestId BeatCarson = new QuestId("beat_carson");
+      public static readonly QuestId TalkSimoneHideout = new QuestId("talk_simone_hideout");
+
+      // Chapter 3
+      public static readonly QuestId Chapter3 = new QuestId("chapter-3");
+      public static readonly QuestId TravelToCastle = new QuestId("travel_to_castle");
+      public static readonly QuestId CastleFight = new QuestId("castle_fight");
+      public static readonly QuestId DefeatElites = new QuestId("defeat_elites");
+      public static readonly QuestId DefeatPenelope = new QuestId("defeat_penelope");
+      public static readonly QuestId DefeatBanyorp = new QuestId("defeat_banyorp");
+      public static readonly QuestId BanyorpFate = new QuestId("banyorp_fate");
+      public static readonly QuestId TakeTheMoney = new QuestId("take_the_money");
+      public static readonly QuestId SeekTheTruth = new QuestId("seek_the_truth");
     }
 
     /// <summary>Everyone and everything in the scene the content talks about. The Inspector's id on the object must match one of these.</summary>
     [InteractableIds]
     public static class Who {
       public static readonly InteractableId Abraham = new InteractableId("abraham");
+      public static readonly InteractableId Simone = new InteractableId("simone");
+      /// <summary>The five orbs at the back of Simone's property, in ring order (Dawnbind wraps back round to Dawnward).</summary>
+      public static readonly InteractableId OrbDawnward = new InteractableId("orb_dawnward");
+      public static readonly InteractableId OrbDawnshift = new InteractableId("orb_dawnshift");
+      public static readonly InteractableId OrbDawnreach = new InteractableId("orb_dawnreach");
+      public static readonly InteractableId OrbDawnforge = new InteractableId("orb_dawnforge");
+      public static readonly InteractableId OrbDawnbind = new InteractableId("orb_dawnbind");
+      public static readonly InteractableId Penelope = new InteractableId("penelope");
+      public static readonly InteractableId Banyorp = new InteractableId("banyorp");
     }
 
     [InteractableIds]
     public static class Location {
       public static readonly InteractableId RanchGate = new InteractableId("ranch_gate");
+      /// <summary>The narrow cut on the road to the capital. A trigger zone here raises Reach/"bandit_pass" and the ambush follows.</summary>
+      public static readonly InteractableId BanditPass = new InteractableId("bandit_pass");
+      /// <summary>Arriving at the castle (a QuestEventEmitter at the entrance in the BanyorpCastle scene raises Reach/"banyorp_castle").</summary>
+      public static readonly InteractableId BanyorpCastle = new InteractableId("banyorp_castle");
     }
+
+    /// <summary>Cutscene ids. Must match the cutscene graph's name (see Docs/Fantacode-Cutscenes.md).</summary>
+    public static class CutsceneIds {
+      public const string BanditAmbush = "bandit_ambush";
+      public const string SimoneWake = "simone_wake";       // plays right after the scene change, not from a quest trigger (see SceneTransitionOnCutscene)
+      public const string KidsBeatYou = "kids_beat_you";
+      public const string OrbReveal = "orb_reveal";         // the orb scene: player, Simone and the twins Carter and Carson
+    }
+
+    /// <summary>The Defeat keys. Must match the "Quest Key" on each enemy's EnemyController3D in the scene (case-sensitive).</summary>
+    public static class EnemyKeys {
+      public const string Carter = "carter";   // Simone's son, Dawnbind. Twin of Carson
+      public const string Carson = "carson";   // Simone's daughter, Dawnreach. Twin of Carter
+      public const string BanyorpElite = "banyorp_elite";
+      public const string Penelope = "penelope";
+      public const string Banyorp = "banyorp";
+    }
+
+    /// <summary>Custom quest events. Raised by Unity adapters (ScriptedLoss) or by conversation effects, so they live here where both can see them.</summary>
+    public static class StoryEvents {
+      public const string Spar = "Spar";
+      public const string SparLost = "lost";
+      public const string Ending = "Ending";
+      public const string TakeMoney = "take_money";
+      public const string SeekTruth = "seek_truth";
+    }
+
 
     [InteractableIds]
     public static class Crafting {

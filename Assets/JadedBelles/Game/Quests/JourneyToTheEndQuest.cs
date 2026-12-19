@@ -14,7 +14,9 @@ namespace Quests {
 
     public static QuestNodeDef JourneyToTheCapital () {
       return Q.Group(Steps.JourneyToTheCapital, "Journey To The Capital").Sequential().Add(
-        Chapter1()
+        Chapter1(),
+        Chapter2(),
+        Chapter3()
         );
     }
 
@@ -40,6 +42,72 @@ namespace Quests {
               Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1)
                 .UnlocksOpening(Openings.BackRock)              
                 ))));
+    }
+
+    /// <summary>
+    /// Chapter 2: the road, the ambush, Simone, and the Hemdawn Aura.
+    /// Cutscene 1 (ambush) plays from a quest trigger; cutscene 2 (waking at Simone's) plays after the scene loads,
+    /// started by SceneTransitionOnCutscene. The first fight is scripted to be lost: ScriptedLoss raises Spar/lost.
+    /// The orbs do not let him pick an affinity: all five reject him because he is Dawnbreak, the anomaly.
+    /// </summary>
+    public static QuestNodeDef Chapter2 () {
+      return Q.Group(Steps.Chapter2, "Chapter 2").Sequential()
+        .Add(
+          Q.Reach(Steps.TravelToCapital, "Travel To The Capital", Location.BanditPass.Value),
+
+          Q.Cutscene(Steps.BanditAmbush, "Ambushed", CutsceneIds.BanditAmbush)
+            .Sets(Flags.AmbushSurvived),
+
+          Q.Cutscene(Steps.SimoneWake, "Wake Up", CutsceneIds.SimoneWake),
+
+          Q.Group(Steps.ProveYourself, "Prove Yourself").Sequential().Add(
+            Q.Leaf(Steps.SparLoss, "Fight Simone's Kids", StoryEvents.Spar, StoryEvents.SparLost),
+
+            Q.Cutscene(Steps.KidsBeatYou, "Beaten", CutsceneIds.KidsBeatYou),
+
+            // The five orbs reject him one by one (each reacts differently, one throws him back).
+            // Then the orb cutscene shows why: he is the anomaly, Dawnbreak, with no branch of his own.
+            // That cutscene is what opens the skill tree (all five branches, for him) and the mana bar.
+            Q.Group(Steps.TryTheOrbs, "Try The Orbs").Parallel().Add(
+              Q.Talk(Steps.OrbDawnward, "Touch The Dawnward Orb", Who.OrbDawnward),
+              Q.Talk(Steps.OrbDawnshift, "Touch The Dawnshift Orb", Who.OrbDawnshift),
+              Q.Talk(Steps.OrbDawnreach, "Touch The Dawnreach Orb", Who.OrbDawnreach),
+              Q.Talk(Steps.OrbDawnforge, "Touch The Dawnforge Orb", Who.OrbDawnforge),
+              Q.Talk(Steps.OrbDawnbind, "Touch The Dawnbind Orb", Who.OrbDawnbind)),
+
+            Q.Cutscene(Steps.OrbReveal, "The Anomaly", CutsceneIds.OrbReveal)
+              .Sets(Flags.DawnbreakRevealed)
+              .Sets(Flags.SkillTreeUnlocked)
+              .Sets(Flags.HudMana),
+
+            // The twins, one fight each. Carter (Dawnbind) and Carson (Dawnreach).
+            Q.Group(Steps.BeatKids, "Fight Them Again").Parallel().Add(
+              Q.Defeat(Steps.BeatCarter, "Defeat Carter", EnemyKeys.Carter, 1),
+              Q.Defeat(Steps.BeatCarson, "Defeat Carson", EnemyKeys.Carson, 1)),
+
+            Q.Talk(Steps.TalkSimoneHideout, "Talk To Simone", Who.Simone)));
+    }
+
+    /// <summary>
+    /// Chapter 3: the castle. Elites, then Penelope (mini boss), then Banyorp (boss), then the choice.
+    /// The choice is a conversation (JourneyToTheEndConversations.BanyorpAftermathConversation): picking an option raises one of the
+    /// two Ending events, the matching step completes, and the group (at least 1) locks the other out.
+    /// </summary>
+    public static QuestNodeDef Chapter3 () {
+      return Q.Group(Steps.Chapter3, "Chapter 3").Sequential()
+        .Add(
+          Q.Reach(Steps.TravelToCastle, "Travel To Banyorp's Castle", Location.BanyorpCastle.Value),
+
+          Q.Group(Steps.CastleFight, "Fight Through The Castle").Sequential().Add(
+            Q.Defeat(Steps.DefeatElites, "Defeat Banyorp's Elites", EnemyKeys.BanyorpElite, 3),
+            Q.Defeat(Steps.DefeatPenelope, "Defeat Penelope", EnemyKeys.Penelope, 1),
+            Q.Defeat(Steps.DefeatBanyorp, "Defeat Banyorp", EnemyKeys.Banyorp, 1)),
+
+          Q.Group(Steps.BanyorpFate, "What Now?").Parallel().AtLeast(1).Add(
+            Q.Leaf(Steps.TakeTheMoney, "Take Banyorp's Money And Go Home", StoryEvents.Ending, StoryEvents.TakeMoney)
+              .Sets(Flags.TookTheMoney),
+            Q.Leaf(Steps.SeekTheTruth, "Find Out Why You Were Jumped", StoryEvents.Ending, StoryEvents.SeekTruth)
+              .Sets(Flags.SeekingTruth)));
     }
   }
 
