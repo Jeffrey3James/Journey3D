@@ -21,6 +21,7 @@ namespace GameCore.Ui
         public bool Ready;         // can be taken right now
         public string Name;
         public string Reason;      // shown on hover when it is not ready (or a hint when it is)
+        public string Detail;      // what is worth knowing about the result: its stats, what it replaces. One line per \n. A layout shows it in an element named output-detail.
         public string RecipeId;
         public List<KeyValuePair<string, int>> Gives = new List<KeyValuePair<string, int>>();   // item id, amount
     }
@@ -31,6 +32,7 @@ namespace GameCore.Ui
         public RecipeBase Recipe;
         public CraftBookState State;
         public string Detail;      // "2 Flour, 1 Herb"
+        public string Summary;     // what it makes, in a few words ("Head  Def +1"); empty when there is nothing to say
     }
 
     /// <summary>
@@ -60,10 +62,14 @@ namespace GameCore.Ui
     /// </summary>
     public class CraftSession
     {
+        /// <summary>Controls that pick a recipe-book category are named this + the category id ("cat-head"). See CraftCategoryDef.</summary>
+        public const string CategoryControlPrefix = "cat-";
+
         protected readonly GameEngine e;
         readonly string[] ids;
         readonly int[] counts;
         bool quiet;
+        string category;
 
         public CraftStationDef Def { get; private set; }
         /// <summary>The table in the world this screen is about (an interactable id).</summary>
@@ -83,6 +89,7 @@ namespace GameCore.Ui
             StationId = string.IsNullOrEmpty(stationId) ? def.Id : stationId;
             ids = new string[def.Slots.Count];
             counts = new int[def.Slots.Count];
+            category = def.Categories.Count > 0 ? def.Categories[0].Id : null;
         }
 
         // ------------------------------------------------------------------ lifecycle
@@ -156,13 +163,45 @@ namespace GameCore.Ui
 
         public virtual List<CraftControl> Controls()
         {
-            return new List<CraftControl> { new CraftControl { Id = "clear", Label = "Clear", Enabled = !IsEmpty } };
+            var list = new List<CraftControl>();
+            foreach (var c in Def.Categories)
+                list.Add(new CraftControl { Id = CategoryControlPrefix + c.Id, Label = c.Label, Active = c.Id == category });
+            list.Add(new CraftControl { Id = "clear", Label = "Clear", Enabled = !IsEmpty });
+            return list;
         }
 
         public virtual string Press(string controlId)
         {
             if (controlId == "clear") ClearAll();
+            else if (controlId != null && controlId.StartsWith(CategoryControlPrefix, StringComparison.Ordinal))
+                SelectCategory(controlId.Substring(CategoryControlPrefix.Length));
             return null;
+        }
+
+        // ------------------------------------------------------------------ recipe book categories
+
+        /// <summary>The id of the category the book is showing, or null when the table has none.</summary>
+        public string Category { get { return category; } }
+
+        /// <summary>Shows only this category's recipes in the book. False (and nothing changes) when the table has no such category.
+        /// The category only filters the BOOK: whatever the slots hold still makes its recipe, even one the book is hiding.</summary>
+        public bool SelectCategory(string id)
+        {
+            foreach (var c in Def.Categories)
+            {
+                if (c.Id != id) continue;
+                if (category != id) { category = id; Raise(); }
+                return true;
+            }
+            return false;
+        }
+
+        bool InCategory(RecipeBase r)
+        {
+            if (category == null) return true;
+            foreach (var c in Def.Categories)
+                if (c.Id == category) return c.Includes == null || c.Includes(e, r);
+            return true;
         }
 
         // ------------------------------------------------------------------ placing (grid rules)
@@ -312,7 +351,44 @@ namespace GameCore.Ui
             foreach (var g in r.Gives) o.Gives.Add(new KeyValuePair<string, int>(g.Key.Id, g.Value));
             o.Ready = e.CanCraft(r.Id);
             if (!o.Ready) o.Reason = QuestBlocked(r) ? "Not available yet." : "You don't have enough.";
+            o.Detail = DescribeResult(r);
             return o;
+        }
+
+        /// <summary>
+        /// What is worth knowing about what a recipe makes, shown under the output: the stats of each item it gives and,
+        /// for armor, what the player is wearing in that slot now. Override to say something else (a potion's effect).
+        /// </summary>
+        protected virtual string DescribeResult(RecipeBase recipe)
+        {
+            var sb = new StringBuilder();
+            foreach (var g in recipe.Gives)
+            {
+                ItemDefinition def;
+                if (!e.ItemDb.TryGet(g.Key.Id, out def)) continue;
+                AppendLine(sb, CraftItemText.Bonuses(def));
+                AppendLine(sb, CraftItemText.WornNow(e, def));
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>The few words under a recipe's name in the book. Override like DescribeResult.</summary>
+        protected virtual string SummarizeResult(RecipeBase recipe)
+        {
+            var sb = new StringBuilder();
+            foreach (var g in recipe.Gives)
+            {
+                ItemDefinition def;
+                if (e.ItemDb.TryGet(g.Key.Id, out def)) AppendLine(sb, CraftItemText.Summary(def));
+            }
+            return sb.ToString();
+        }
+
+        static void AppendLine(StringBuilder sb, string line)
+        {
+            if (string.IsNullOrEmpty(line)) return;
+            if (sb.Length > 0) sb.Append('\n');
+            sb.Append(line);
         }
 
         /// <summary>Makes the recipe the slots show, once, through the engine.</summary>
@@ -333,7 +409,8 @@ namespace GameCore.Ui
             var list = new List<CraftBookEntry>();
             foreach (var r in RecipesHere())
             {
-                var entry = new CraftBookEntry { Recipe = r, Detail = NeedsText(r) };
+                if (!InCategory(r)) continue;
+                var entry = new CraftBookEntry { Recipe = r, Detail = NeedsText(r), Summary = SummarizeResult(r) };
                 if (QuestBlocked(r)) entry.State = CraftBookState.Locked;
                 else entry.State = e.CanCraft(r.Id) ? CraftBookState.Ready : CraftBookState.Missing;
                 list.Add(entry);

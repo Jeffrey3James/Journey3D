@@ -39,6 +39,9 @@ namespace GameUnity
         [Tooltip("Which pure C# controller engine the player uses. Change it at runtime with EngineBootstrap.Engine.ControllerMode.")]
         public ControllerMode controllerMode = ControllerMode.TopDown2D;
 
+        [Tooltip("Conversations authored as ScriptableObjects. Registered after the engine is created; an asset with the same id as a code-built conversation replaces it.")]
+        public ConversationLibraryAsset conversationAssets;
+
         GameEngine engine;
 
         protected virtual GameEngine CreateEngine()
@@ -52,6 +55,7 @@ namespace GameUnity
         {
             Instance = this;
             engine = CreateEngine();
+            if (conversationAssets != null) conversationAssets.RegisterAll(engine);
             engine.ControllerMode = controllerMode;
             engine.RewardGranted += delegate (Quests.QuestNode node, Quests.Reward reward)
             {

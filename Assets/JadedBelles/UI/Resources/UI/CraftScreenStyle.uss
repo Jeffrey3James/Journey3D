@@ -234,6 +234,13 @@
     white-space: normal;
 }
 
+/* what a recipe makes ("Head  Def +1"); only tables that describe their results show it */
+.book-summary {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: rgb(50, 90, 140);
+}
+
 /* ---- buttons, gauge, text ---- */
 
 .mc-button {

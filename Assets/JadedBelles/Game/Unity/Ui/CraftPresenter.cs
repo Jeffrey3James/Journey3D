@@ -11,9 +11,12 @@ namespace GameUnity.Ui
     /// layout UXML into the shell, then wires by name:
     ///   slot-0, slot-1, ...   the input slots (click to take the item back)
     ///   output                the result (click to make it / take it)
-    ///   ctl-&lt;id&gt;           a control the table's session publishes: a Button (pour, heat, clear), a Label (liquid),
-    ///                         or a ProgressBar (cook gauge). ctl-&lt;id&gt;-text is an optional Label for that control's caption.
-    /// A layout can leave any control out. A table that needs visuals this class can't know about adds a binder:
+    ///   output-detail         optional Label: what the result is worth knowing about (its stats, what it replaces)
+    ///   ctl-&lt;id&gt;           a control the table's session publishes: a Button (pour, heat, clear, a recipe-book tab named
+    ///                         ctl-cat-&lt;category&gt;), a Label (liquid), or a ProgressBar (cook gauge).
+    ///                         ctl-&lt;id&gt;-text is an optional Label for that control's caption.
+    /// A layout can leave any of these out. The station's own USS files (CraftStationDef.Styles) are put on the layout.
+    /// A table that needs visuals this class can't know about adds a binder:
     ///   CraftPresenter.LayoutBinders["forge"] = (layoutRoot, model) =&gt; { ... };
     /// </summary>
     public sealed class CraftPresenter : UiToolkitPresenter
@@ -23,7 +26,7 @@ namespace GameUnity.Ui
             new Dictionary<string, Action<VisualElement, CraftScreenModel>>();
 
         CraftScreenModel m;
-        Label title, info, message;
+        Label title, info, message, outputDetail;
         VisualElement layout, invGrid, outputEl;
         ScrollView book;
         Button close;
@@ -50,6 +53,13 @@ namespace GameUnity.Ui
             else
             {
                 layout = asset.Instantiate();
+                // The table's own look: its USS goes on its layout, so the shared CraftScreenStyle.uss never has to learn about it.
+                foreach (var path in m.Styles)
+                {
+                    var sheet = Resources.Load<StyleSheet>(path);
+                    if (sheet != null) layout.styleSheets.Add(sheet);
+                    else Debug.LogWarning("[UI] Crafting table '" + m.StationId + "' names a stylesheet at Resources/" + path + ".uss that doesn't exist.");
+                }
                 host.Add(layout);
                 BindLayout();
                 Action<VisualElement, CraftScreenModel> binder;
@@ -82,6 +92,8 @@ namespace GameUnity.Ui
                 el.RegisterCallback<ClickEvent>(evt => m.ClickSlot(index));
                 Hover(el, () => { var s = m.Slot(index); return s.ItemId != null ? s.Name + " x" + s.Quantity : (s.Hint ?? ""); });
             }
+
+            outputDetail = layout.Q<Label>("output-detail");   // optional
 
             outputEl = layout.Q<VisualElement>("output");
             if (outputEl == null) Debug.LogError("[UI] Layout " + m.Layout + " has no 'output' element");
@@ -132,6 +144,7 @@ namespace GameUnity.Ui
             FillCell(outputEl, o.HasItem ? (shown ?? o.RecipeId ?? o.Name) : null, name, qty, null);
             outputEl.EnableInClassList("ready", o.HasItem && o.Ready);
             outputEl.EnableInClassList("blocked", o.HasItem && !o.Ready);
+            if (outputDetail != null) outputDetail.text = o.HasItem ? (o.Detail ?? "") : "";
         }
 
         void DrawBook()
@@ -148,7 +161,14 @@ namespace GameUnity.Ui
                 row.AddToClassList(entry.State.ToString().ToLowerInvariant());
                 var name = new Label(entry.Recipe.Name); name.AddToClassList("book-name"); name.pickingMode = PickingMode.Ignore;
                 var need = new Label(entry.Detail); need.AddToClassList("book-detail"); need.pickingMode = PickingMode.Ignore;
-                row.Add(name); row.Add(need);
+                row.Add(name);
+                // What it makes ("Head  Def +1"), when the table has something to say. Tables that don't, look as they always did.
+                if (!string.IsNullOrEmpty(entry.Summary))
+                {
+                    var made = new Label(entry.Summary); made.AddToClassList("book-summary"); made.pickingMode = PickingMode.Ignore;
+                    row.Add(made);
+                }
+                row.Add(need);
                 row.RegisterCallback<ClickEvent>(evt => m.ClickRecipe(id));
                 Hover(row, () => detail);
                 book.Add(row);

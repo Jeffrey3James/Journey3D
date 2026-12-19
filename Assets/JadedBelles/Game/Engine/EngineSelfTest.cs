@@ -61,6 +61,7 @@ namespace GameCore
             SaveShapeTest();
             CanisterTest();
             CraftTableTest();
+            ArmorTableTest();
             ActiveCanisterTest();
             LiquidReservoirTest();
             ShopTest();
@@ -2284,6 +2285,67 @@ namespace GameCore
             foreach (var c in stoveScreen.Controls()) if (c.Id == "progress") lit = c.Text == "Empty";
             Check(lit, "the progress gauge reports an empty pot");
             stoveScreen.Closed();
+        }
+
+        static void ArmorTableTest()
+        {
+            log.AppendLine("armor table (categories, result details)");
+            var g = new GameEngine(Q.Group("root", "Root").Sequential().Add(Q.Manual("a", "A")));
+            SampleArmor.AddTo(g);
+            // A recipe declared with plain ids still sorts by what the item database says the result is.
+            g.Recipes.Add(new Recipe("make_boots_plain", "Plain Boots").Need("flour", 1).Give("iron_boots", 1).At("armor"));
+            g.StartGame();
+            g.Inventory.Bag.Add("rabbit_fur", 5);
+
+            var def = g.Stations.Get("armor");
+            Check(def != null && def.Slots.Count == 4 && def.Layout == "UI/CraftLayout_Armor", "the armor table exists with four slots and its own layout");
+            Check(def.Styles.Contains("UI/CraftLayout_Armor") && def.Categories.Count == 6, "it names its own stylesheet and has six book tabs");
+
+            var screen = new GameCore.Ui.CraftScreenModel(g, "armor_table_1", "armor");
+            screen.Opened();
+            Check(screen.Session.Category == "all" && screen.Book().Count == 6, "the first tab (All) starts selected and shows every armor recipe");
+
+            // tabs only filter the book
+            screen.Press("cat-head");
+            var head = screen.Book();
+            Check(head.Count == 1 && head[0].Recipe.Id == "make_fur_cap", "the Head tab shows only head armor");
+            Check(head[0].Summary == "Head  Def +1", "a book row says where the piece is worn and its stats");
+            screen.Press("cat-feet");
+            var feet = screen.Book();
+            Check(feet.Count == 2 && feet.Exists(x => x.Recipe.Id == "make_fur_boots"), "the Feet tab shows only the feet recipes");
+            Check(feet.Exists(x => x.Recipe.Id == "make_boots_plain"), "a recipe declared with a plain id sorts by what it really gives");
+            bool allOff = false, feetOn = false;
+            foreach (var c in screen.Controls()) { if (c.Id == "cat-all") allOff = !c.Active; if (c.Id == "cat-feet") feetOn = c.Active; }
+            Check(allOff && feetOn, "the selected tab is published as the active control");
+            Check(!screen.Session.SelectCategory("no_such_tab") && screen.Session.Category == "feet", "an unknown tab changes nothing");
+            Check(screen.Session.RecipesHere().Exists(x => x.Id == "make_fur_cap"), "tabs never remove recipes from matching, only from the book");
+
+            // the paper doll's Chest tab is selected, yet three furs in the slots still make the cap
+            screen.Press("cat-chest");
+            screen.ClickInventory("rabbit_fur");
+            screen.ClickInventory("rabbit_fur");
+            screen.ClickInventory("rabbit_fur");
+            var preview = screen.Output();
+            Check(preview.HasItem && preview.Ready && preview.Name == "Fur Cap", "the slots still match a recipe the current tab is hiding");
+            Check(preview.Detail != null && preview.Detail.Contains("Def +1") && preview.Detail.Contains("Worn now: nothing"), "the output says its stats and that nothing is worn there");
+
+            // what is worn now shows up in the comparison
+            string replaced;
+            g.Inventory.Bag.Add("iron_helm", 1);
+            g.Inventory.Equipment.Equip("iron_helm", out replaced);
+            Check(screen.Output().Detail.Contains("Worn now: Iron Helm (Def +3)"), "the output compares against the armor in that slot");
+
+            // taking it works like any table
+            screen.ClickOutput();
+            Check(g.Inventory.Bag.CountOf("fur_cap") == 1 && g.Inventory.Bag.CountOf("rabbit_fur") == 2, "taking the output spends the fur and gives the cap");
+            Check(screen.Message == "Made Fur Cap.", "and says so");
+
+            // a table with no tabs is unchanged
+            var bench = new GameCore.Ui.CraftScreenModel(g, "bench_9", "workbench");
+            bool anyTab = false;
+            foreach (var c in bench.Controls()) if (c.Id.StartsWith("cat-")) anyTab = true;
+            Check(!anyTab && bench.Session.Category == null, "a table without categories publishes no tabs");
+            screen.Closed();
         }
 
         static void SaveTest()
