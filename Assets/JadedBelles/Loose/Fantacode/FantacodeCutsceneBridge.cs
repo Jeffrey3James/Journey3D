@@ -45,6 +45,9 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
   // A cutscene whose branches all fail their conditions stops without raising an end event.
   const float StallSeconds = 1f;
 
+  // Every scene that has its own bridge (Journey3D, SimoneProperty) can be loaded at the same moment during a scene change.
+  static readonly List<FantacodeCutsceneBridge> all = new List<FantacodeCutsceneBridge>();
+
   GameEngine engine;
   CutsceneManager manager;
   CutscenePlayer player;
@@ -61,6 +64,9 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
   CursorLockMode cursorWas;
 
   public bool Has ( string id ) { return Find(id) != null; }
+
+  void OnEnable () { all.Add(this); }
+  void OnDisable () { all.Remove(this); }
 
   void Start () {
     if(FindAnyObjectByType<EngineCutsceneBridge>() != null) {
@@ -114,6 +120,11 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
 
   void OnRequested ( string id ) {
     var found = Find(id);
+    if(found == null) {
+      // Another loaded bridge may own this cutscene; if so it plays it. Otherwise only the first bridge reports the miss.
+      foreach(var other in all) if(other != this && other.Find(id) != null) return;
+      if(all.Count > 0 && all[0] != this) return;
+    }
     if(found == null || CutsceneManager.instance == null || !found.isActiveAndEnabled) {
       Debug.LogWarning("FantacodeCutsceneBridge: can't play '" + id + "' (no such graph, or no Cutscene Manager in the scene). Skipping it.", this);
       engine.CutsceneFinished(id, true);

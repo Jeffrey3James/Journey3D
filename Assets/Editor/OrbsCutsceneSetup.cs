@@ -17,15 +17,17 @@ using UnityEngine.SceneManagement;
 /// Builds "The Orbs" (the five-orb aura test, ending in Dawnbreak) as a Fantacode cutscene with the id "orbs":
 ///   1. Makes sure Generic_Characters.fbx is Humanoid, so the idle pack's clips can play on the placeholder cast.
 ///   2. Creates two animator controllers in Assets/Animations/Orbs (Simone's gestures; the twins' smug / glance / scared / wary poses).
-///   3. Puts a placeholder set in the Journey3D scene under "OrbsCutscene": a ring of five orbs on pedestals, Simone and the twins
+///   3. Puts a placeholder set in the SimoneProperty scene under "OrbsCutscene": a ring of five orbs on pedestals, Simone and the twins
 ///      (Synty characters), two cutscene cameras, and an OrbsCutsceneStage component that animates the orbs and the cast.
-///   4. Builds the graph "orbs": each line of dialogue, with Trigger Event / Change Camera nodes that fire as the line starts.
+///   4. Builds the graph "orb_reveal" (the id the quest uses) in the same scene, with a Cutscene Graph Editor, a FantacodeCutsceneBridge
+///      and an opening-shot marker, then checks that every camera / event reference actually saved: each line of dialogue, with Trigger Event / Change Camera nodes that fire as the line starts.
 ///
 /// Safe to run again: each step leaves what already exists alone.
 /// </summary>
 public static class OrbsCutsceneSetup
 {
-    const string ScenePath = "Assets/Scenes/Journey3D.unity";
+    const string ScenePath = "Assets/Scenes/SimoneProperty.unity";
+    const string GraphEditorPrefab = "Assets/Fantacode Studios/Dialogue & Cutscene System/Prefab/Manager/Cutscene Graph Editor.prefab";
     const string RigPath = "Assets/Synty/PolygonGeneric/Models/Generic_Characters.fbx";
     const string CharacterFolder = "Assets/Synty/PolygonGeneric/Prefabs/Characters/";
 
@@ -34,7 +36,8 @@ public static class OrbsCutsceneSetup
     const string SimoneControllerPath = Folder + "/AC_OrbsSimone.controller";
     const string TwinControllerPath = Folder + "/AC_OrbsTwin.controller";
 
-    const string CutsceneId = "orbs";
+    // Must equal JourneyToTheEndModel.CutsceneIds.OrbReveal: the quest step "orb_reveal" plays this id.
+    const string CutsceneId = "orb_reveal";
     const string RootName = "OrbsCutscene";
 
     // Placeholder cast. Swap the models later; the states below only need a Humanoid Animator.
@@ -142,7 +145,9 @@ public static class OrbsCutsceneSetup
     [MenuItem("Tools/Journey To The End/Set Up Orbs Cutscene")]
     public static void Run()
     {
-       /* if (EditorApplication.isPlayingOrWillEnterPlayMode)
+        // In Play mode Bootstrap and other scenes are loaded too, so Fantacode's FindObjectOfType could pick a Cutscene Graph Editor
+        // from another scene, and references saved across scenes come back as None.
+        /*if (EditorApplication.isPlayingOrWillEnterPlayMode)
         {
             EditorUtility.DisplayDialog("Set up the Orbs cutscene", "Leave Play mode first.", "OK");
             return;
@@ -152,7 +157,7 @@ public static class OrbsCutsceneSetup
                 "This will:\n" +
                 "  - make Generic_Characters.fbx a Humanoid rig (if it isn't)\n" +
                 "  - create two animator controllers in " + Folder + "\n" +
-                "  - open and change the Journey3D scene: a placeholder set (orbs, Simone, Carter, Carson, two cameras) and the cutscene graph '" + CutsceneId + "'\n\n" +
+                "  - open and change the SimoneProperty scene: a placeholder set (orbs, Simone, Carter, Carson, two cameras), a Cutscene Graph Editor, a cutscene bridge and the cutscene graph '" + CutsceneId + "'\n\n" +
                 "Anything that already exists is left as it is.",
                 "Go", "Cancel"))
             return;
@@ -459,13 +464,9 @@ public static class OrbsCutsceneSetup
             }
         }
 
-        var manager = InScene<CutsceneEditorManager>(scene).FirstOrDefault();
-        if (manager == null)
-        {
-            report.Add("ERROR: no 'Cutscene Graph Editor' object (CutsceneEditorManager) in the scene, so no graph was made. " +
-                       "Drag Fantacode Studios > Prefab > Manager > Cutscene Graph Editor into the scene and run this again.");
-            return;
-        }
+        var manager = EnsureManager(scene, report);
+        if (manager == null) return;
+        EnsureBridge(scene, report);
 
         var cameras = new Dictionary<string, Camera>();
         foreach (var name in new[] { "OrbsCam_Wide", "OrbsCam_Reverse" })
@@ -482,8 +483,14 @@ public static class OrbsCutsceneSetup
         var graph = manager.CreateNewGraph(CutsceneId);
         graph.graphName = CutsceneId;
         if (graph.gameObject.scene != scene)
-            report.Add("WARNING: the new graph landed in scene '" + graph.gameObject.scene.name + "', not Journey3D " +
-                       "(another Cutscene Graph Editor is loaded). Move it into Journey3D by hand.");
+        {
+            // References from a graph in one scene to cameras / the stage in another scene are saved as None.
+            report.Add("ERROR: the new graph landed in scene '" + graph.gameObject.scene.name + "', not SimoneProperty " +
+                       "(another Cutscene Graph Editor is loaded). It was removed; close the other scenes and run this again.");
+            Object.DestroyImmediate(graph.gameObject);
+            return;
+        }
+        var camNodes = new List<KeyValuePair<CutSceneNode, string>>();
 
         NodeBase spine = graph.nodes.First(n => n.nodeType == NodeType.Start);
         float x = 300f;
@@ -507,6 +514,7 @@ public static class OrbsCutsceneSetup
                     action.newCam = cameras[side.camera];
                     action.blendTime = 0f;
                     cut.currentAction = action;
+                    camNodes.Add(new KeyValuePair<CutSceneNode, string>(cut, side.camera));
                     node = cut;
                 }
                 else
@@ -524,8 +532,84 @@ public static class OrbsCutsceneSetup
             x += 280f;
         }
 
+        // Set the cameras once more now that every node exists, then check that nothing came out empty.
+        foreach (var pair in camNodes)
+        {
+            var action = pair.Key.currentAction as ChangeCameraAction;
+            if (action != null) action.newCam = cameras[pair.Value];
+        }
         EditorUtility.SetDirty(graph);
+
+        int empty = CountEmptyReferences(graph);
+        if (empty > 0)
+            report.Add("ERROR: " + empty + " camera / event reference(s) in graph '" + CutsceneId + "' are empty. Delete the graph object and run this again.");
+
+        EnsureOpeningShot(stage, cameras["OrbsCam_Wide"], report);
         report.Add("Built the cutscene graph '" + CutsceneId + "': " + Script.Length + " lines, " + sideCount + " camera / event nodes.");
+    }
+
+    // ------------------------------------------------------------------ the rest of what the cutscene needs in this scene
+
+    static CutsceneEditorManager EnsureManager(Scene scene, List<string> report)
+    {
+        var manager = InScene<CutsceneEditorManager>(scene).FirstOrDefault();
+        if (manager != null) return manager;
+
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(GraphEditorPrefab);
+        if (prefab == null)
+        {
+            report.Add("ERROR: can't find the prefab '" + GraphEditorPrefab + "', so no graph was made.");
+            return null;
+        }
+        var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+        manager = instance.GetComponentInChildren<CutsceneEditorManager>(true);
+        report.Add("Added a 'Cutscene Graph Editor' to " + scene.name + " (the graph has to live in the same scene as the cameras it uses).");
+        return manager;
+    }
+
+    // The bridge is what turns engine.PlayCutscene("orb_reveal") into this graph playing. Journey3D has its own; it unloads with that scene.
+    static void EnsureBridge(Scene scene, List<string> report)
+    {
+        if (InScene<FantacodeCutsceneBridge>(scene).Any()) return;
+        var go = new GameObject("FantacodeCutsceneBridge");
+        SceneManager.MoveGameObjectToScene(go, scene);
+        go.AddComponent<FantacodeCutsceneBridge>();
+        report.Add("Added a FantacodeCutsceneBridge to " + scene.name + ".");
+    }
+
+    // The player's camera glides to OrbsCam_Wide before the graph starts (see CutsceneOpeningShot).
+    static void EnsureOpeningShot(OrbsCutsceneStage stage, Camera wide, List<string> report)
+    {
+        foreach (var s in stage.GetComponentsInChildren<CutsceneOpeningShot>(true))
+            if (s.cutsceneId == CutsceneId) return;
+
+        var go = new GameObject("OpeningShot_" + CutsceneId);
+        go.transform.SetParent(stage.transform, false);
+        var shot = go.AddComponent<CutsceneOpeningShot>();
+        shot.cutsceneId = CutsceneId;
+        shot.shotCamera = wide;
+        shot.blendSeconds = 1.5f;
+        report.Add("Added an opening shot: the camera glides to OrbsCam_Wide for 1.5s before the cutscene starts.");
+    }
+
+    // Camera and Trigger Event references that came out as None (they would be skipped silently, or black out the screen).
+    static int CountEmptyReferences(CutsceneGraph graph)
+    {
+        int empty = 0;
+        foreach (var n in graph.nodes)
+        {
+            var cut = n as CutSceneNode;
+            if (cut != null)
+            {
+                var action = cut.currentAction as ChangeCameraAction;
+                if (action != null && action.newCam == null) empty++;
+            }
+            var trigger = n as TriggerEventNode;
+            if (trigger != null)
+                for (int i = 0; i < trigger.Event.GetPersistentEventCount(); i++)
+                    if (trigger.Event.GetPersistentTarget(i) == null) empty++;
+        }
+        return empty;
     }
 
     // ------------------------------------------------------------------ helpers
