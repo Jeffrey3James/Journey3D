@@ -27,6 +27,12 @@ namespace JadedBelles.AI
         public float InvestigateArriveDistance = 0.5f;
         public float InvestigateLookTime = 2f;          // seconds it stands and looks at the spot before heading home
         public float LoseSightTime = 3f;                // with vision: this long without seeing the target, it goes to where it last saw it
+        /// <summary>
+        /// On: a creature walking home notices you again (or fights back when hit) instead of ignoring everything until it
+        /// arrives and its LeashCooldown runs out. It still won't re-engage while it is outside 75% of LeashRange, so it can't
+        /// ping-pong at the leash edge. Off keeps the old behaviour.
+        /// </summary>
+        public bool ReaggroWhileReturning = false;
 
         public AIBrain Idle;
         public AIBrain Combat;
@@ -103,6 +109,11 @@ namespace JadedBelles.AI
                     break;
 
                 case EnemyState.Returning:
+                    if (ReaggroWhileReturning && ctx.HasTarget && (LeashRange <= 0f || distHome <= LeashRange * 0.75f))
+                    {
+                        if (provoked) { provoked = false; Enter(lowHealth ? EnemyState.Fleeing : EnemyState.Combat); break; }
+                        if (spotted) { Enter(lowHealth ? EnemyState.Fleeing : EnemyState.Combat); break; }
+                    }
                     if (distHome <= HomeArriveDistance) { cooldown = quietReturn ? 0f : LeashCooldown; Enter(EnemyState.Idle); }
                     break;
 

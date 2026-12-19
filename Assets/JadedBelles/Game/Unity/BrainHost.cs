@@ -54,6 +54,8 @@ namespace GameUnity
         [Tooltip("0 = never runs away. 0.2 = runs below 20% health.")]
         [Range(0f, 1f)] public float fleeBelowHealth = 0f;
         public float attackWindup = 0f;
+        [Tooltip("On: an enemy that gave up and is walking home notices you again on the way (or fights back when hit). Off: it ignores you until it is home and its leash cooldown ends.")]
+        public bool reaggroWhileReturning = true;
 
         [Header("Senses")]
         [Tooltip("Senses are components next to this one (VisionSensor, HearingSensor); they all report through Perceive. With a sight sensor it only notices you when it can see you (range, view cone, no wall between). Without one, or with this off, it notices you by distance alone (Aggro Range). 3D only.")]
@@ -175,6 +177,18 @@ namespace GameUnity
             ctx.Perceive(kind, new Vec2(at.x, at.y), stimulus.Intensity);
         }
 
+        [ContextMenu("Log brain state")]
+        void LogBrainState()
+        {
+            var e = Brain as EnemyBrain;
+            var t = SenseTarget;
+            var g = Ground(transform.position);
+            Debug.Log("[Brain] " + name + ": " + (e != null ? "state=" + e.State : "brain=" + type)
+                + ", distHome=" + Vector2.Distance(g, new Vector2(home.X, home.Y)).ToString("0.0")
+                + ", distTarget=" + (t != null ? Vector2.Distance(g, Ground(t.position)).ToString("0.0") : "no target")
+                + ", sight=" + SightActive, this);
+        }
+
         /// <summary>Builds the brain from the inspector settings again (call it after changing them at runtime).</summary>
         public void Rebuild()
         {
@@ -238,7 +252,8 @@ namespace GameUnity
                         LeashRange = leashRange,
                         ReactionTime = reactionTime,
                         FleeBelowHealth = fleeBelowHealth,
-                        LoseSightTime = loseSightTime
+                        LoseSightTime = loseSightTime,
+                        ReaggroWhileReturning = reaggroWhileReturning
                     };
                     enemy.Idle = (waypoints != null && waypoints.Length > 1) ? (AIBrain)MakePatrol() : MakeWander();
                     enemy.Combat = MakeAttack();

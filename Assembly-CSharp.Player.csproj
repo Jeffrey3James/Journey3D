@@ -1016,6 +1016,10 @@
       <Project>{1E780977-5A0C-AA8A-CF07-DA7A9CF1FB1D}</Project>
       <Name>JadedBelles.Game.Quests.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Unity.Player.csproj">
+      <Project>{CBEF476A-3554-BA47-8695-6A445049BADD}</Project>
+      <Name>StroTheGoat.Senses.Unity.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Save.Core.Player.csproj">
       <Project>{98F5E9DC-5706-0873-DD56-8875C20EA878}</Project>
       <Name>JadedBelles.Save.Core.Player</Name>
@@ -1059,6 +1063,10 @@
     <ProjectReference Include="JadedBelles.Game.Spawning.Player.csproj">
       <Project>{9D1D3348-603D-D229-E150-44B2A1EE8691}</Project>
       <Name>JadedBelles.Game.Spawning.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Distraction.Core.Player.csproj">
+      <Project>{F692E16E-3AF6-7310-5CC3-846EC7BD0470}</Project>
+      <Name>StroTheGoat.Distraction.Core.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Shared.Player.csproj">
       <Project>{F59702F5-130C-51D1-E9FC-6F3C719CF0BC}</Project>
@@ -1112,6 +1120,14 @@
       <Project>{7AC73CB0-C24D-5DAE-21C4-E72B6F9B8ECF}</Project>
       <Name>JadedBelles.Game.Ids.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Vision.Core.Player.csproj">
+      <Project>{461CCE52-8529-D287-118F-5EA716B7CFD7}</Project>
+      <Name>StroTheGoat.Vision.Core.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Trail.Unity.Player.csproj">
+      <Project>{90A6C021-7619-D383-71F8-52D4939006EA}</Project>
+      <Name>JadedBelles.Trail.Unity.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.Pipeline.Attributes.Player.csproj">
       <Project>{2781AF77-E076-A5B9-DD64-E9A4F81EB440}</Project>
       <Name>Unity.Pipeline.Attributes.Player</Name>
@@ -1151,6 +1167,14 @@
     <ProjectReference Include="UnityUtils.Player.csproj">
       <Project>{DFCFD6B5-9DB3-6CC2-7FF5-4FA2733C4275}</Project>
       <Name>UnityUtils.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Vision.Unity.Player.csproj">
+      <Project>{860D5AA1-97AB-4269-04FE-87D1344A574D}</Project>
+      <Name>StroTheGoat.Vision.Unity.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Core.Player.csproj">
+      <Project>{3F167095-CF95-2BD9-98AA-76B5439E221E}</Project>
+      <Name>StroTheGoat.Senses.Core.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Puzzles.Player.csproj">
       <Project>{5A7FF23E-B3E4-654F-1BB2-2581F6C3F615}</Project>
@@ -1259,6 +1283,14 @@
     <ProjectReference Include="Unity.Splines.Player.csproj">
       <Project>{63099BBF-A394-EA07-F2BF-F1C96AA54CC3}</Project>
       <Name>Unity.Splines.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Distraction.Unity.Player.csproj">
+      <Project>{86313291-0DEA-872F-4B3D-D6E494C5EBD3}</Project>
+      <Name>StroTheGoat.Distraction.Unity.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Trail.Core.Player.csproj">
+      <Project>{67C93001-7D87-1B75-9C4B-6493CCBD5350}</Project>
+      <Name>JadedBelles.Trail.Core.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.Player.csproj">
       <Project>{AA207AA7-302F-AD1A-D1F3-977FDB258F9B}</Project>

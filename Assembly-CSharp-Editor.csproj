@@ -1392,6 +1392,10 @@
       <Project>{F0F7468B-A854-34FE-0DE0-D37AAA8B1B9D}</Project>
       <Name>Unity.AppUI.Navigation</Name>
     </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Unity.csproj">
+      <Project>{11606E36-6027-1439-F783-1D1F19A30C25}</Project>
+      <Name>StroTheGoat.Senses.Unity</Name>
+    </ProjectReference>
     <ProjectReference Include="UnityEditor.UI.Analytics.csproj">
       <Project>{27A303D4-B563-5103-2969-205E6554F638}</Project>
       <Name>UnityEditor.UI.Analytics</Name>
@@ -1471,6 +1475,10 @@
     <ProjectReference Include="Unity.RenderPipelines.Universal.Editor.csproj">
       <Project>{F11266B1-A88F-745B-6A9A-FFD3DF0E05A0}</Project>
       <Name>Unity.RenderPipelines.Universal.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Distraction.Core.csproj">
+      <Project>{6B43BE6C-E29F-7CD0-92EA-5F91F6F6858B}</Project>
+      <Name>StroTheGoat.Distraction.Core</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.AI.Navigation.Editor.csproj">
       <Project>{10116225-13AC-AA25-DEB0-465840D6A11C}</Project>
@@ -1576,9 +1584,9 @@
       <Project>{69D390D3-E47D-E778-0544-A4F084302AF7}</Project>
       <Name>Unity.Rider.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Pipeline.Attributes.csproj">
-      <Project>{7246FBCF-B45C-AB21-78FD-D31BDF791D08}</Project>
-      <Name>Unity.Pipeline.Attributes</Name>
+    <ProjectReference Include="StroTheGoat.Vision.Core.csproj">
+      <Project>{1297D01D-C34D-5699-A80D-4A732B62B405}</Project>
+      <Name>StroTheGoat.Vision.Core</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Pipeline.Editor.csproj">
       <Project>{30457604-C2CE-FD0B-CDED-A1CDFEB29427}</Project>
@@ -1587,6 +1595,14 @@
     <ProjectReference Include="Unity.AI.Navigation.Editor.ConversionSystem.csproj">
       <Project>{C8D80AC9-21F5-2CE9-81F5-28D05E814639}</Project>
       <Name>Unity.AI.Navigation.Editor.ConversionSystem</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Trail.Unity.csproj">
+      <Project>{F004700A-5388-33F0-7E6E-53F59F881950}</Project>
+      <Name>JadedBelles.Trail.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Pipeline.Attributes.csproj">
+      <Project>{7246FBCF-B45C-AB21-78FD-D31BDF791D08}</Project>
+      <Name>Unity.Pipeline.Attributes</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.Editor.csproj">
       <Project>{6B090774-0F69-DC19-4B35-26D498DC3296}</Project>
@@ -1660,9 +1676,17 @@
       <Project>{F92E0814-12EC-9BD9-E95F-C8BE3B0B8FA6}</Project>
       <Name>JadedBelles.Maps.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Vision.Unity.csproj">
+      <Project>{52725AFB-9C64-A88C-9779-6A0D5E547C5E}</Project>
+      <Name>StroTheGoat.Vision.Unity</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.AppUI.Redux.Editor.csproj">
       <Project>{E8CD209D-1899-BA5C-7664-4DAB924A9B3D}</Project>
       <Name>Unity.AppUI.Redux.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Core.csproj">
+      <Project>{3F54D05B-F830-D382-CB09-7D045D79158C}</Project>
+      <Name>StroTheGoat.Senses.Core</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Puzzles.csproj">
       <Project>{41462744-25D3-B6B8-E62A-370193A0A775}</Project>
@@ -1827,6 +1851,14 @@
     <ProjectReference Include="Unity.Splines.csproj">
       <Project>{5C3C4BE2-5E1C-1B66-C8AD-D7F6D2C9E364}</Project>
       <Name>Unity.Splines</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Distraction.Unity.csproj">
+      <Project>{65F06C2B-5CBD-6CC7-EE6D-F95EBD9ADEDC}</Project>
+      <Name>StroTheGoat.Distraction.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Trail.Core.csproj">
+      <Project>{F35AA7A5-2F0A-EF90-1F1F-8F71290AB676}</Project>
+      <Name>JadedBelles.Trail.Core</Name>
     </ProjectReference>
     <ProjectReference Include="UnityEditor.UI.csproj">
       <Project>{F280CF27-0CB7-FA3B-14D2-C48A8EEA56B6}</Project>

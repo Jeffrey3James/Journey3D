@@ -7,10 +7,34 @@
       "dependencies": {},
       "hash": "a6416dda307ebfcd0243c58876a101af9a6e5d14"
     },
+    "com.jadedbelles.trail": {
+      "version": "file:com.jadedbelles.trail",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.kylewbanks.scenerefattribute": {
       "version": "file:C:/Users/CEEayeSTRO/Desktop/scene-ref-attribute-main",
       "depth": 0,
       "source": "local",
+      "dependencies": {}
+    },
+    "com.strothegoat.distraction": {
+      "version": "file:com.strothegoat.distraction",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
+    "com.strothegoat.senses": {
+      "version": "file:com.strothegoat.senses",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
+    "com.strothegoat.vision": {
+      "version": "file:com.strothegoat.vision",
+      "depth": 0,
+      "source": "embedded",
       "dependencies": {}
     },
     "com.unity.ai.inference": {

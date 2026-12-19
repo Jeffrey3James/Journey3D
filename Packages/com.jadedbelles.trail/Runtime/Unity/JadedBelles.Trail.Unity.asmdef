@@ -1,0 +1,16 @@
+{
+  "name": "JadedBelles.Trail.Unity",
+  "rootNamespace": "JadedBelles.Trail",
+  "references": [
+    "JadedBelles.Trail.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -9,5 +9,6 @@ public static class RunEngineTests {
     Debug.Log(JadedBelles.AI.BrainSelfTest.Run());
     Debug.Log(StroTheGoat.Distraction.HearingSelfTest.Run());
     Debug.Log(StroTheGoat.Vision.VisionSelfTest.Run());
+    Debug.Log(JadedBelles.Trail.TrailSelfTest.Run());
   }
 }

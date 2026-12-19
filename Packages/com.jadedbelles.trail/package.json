@@ -1,0 +1,9 @@
+{
+  "name": "com.jadedbelles.trail",
+  "displayName": "JadedBelles Trail",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "A path something leaves behind that fades over time. Pure C# trail with decay, point and line queries for following it (Core), a Unity emitter and a line view that shows it (Unity). Built so a smell sense can follow it.",
+  "keywords": ["trail", "scent", "tracking", "stealth", "ai"],
+  "author": { "name": "Stro" }
+}

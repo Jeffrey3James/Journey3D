@@ -22,7 +22,7 @@ namespace Quests {
       return Q.Group(Steps.Chapter1, "Chapter 1").Sequential()
         .Add(
 
-          Q.Cutscene("opening-cutscene","Opening", "TestCutscene"),          
+          Q.Cutscene("opening-cutscene","Opening", "TestCutscene"),       
 
           Q.Talk(Steps.TalkAbraham, "Talk To Dad", Who.Abraham),
 

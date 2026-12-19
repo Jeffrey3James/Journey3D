@@ -435,6 +435,7 @@ MonoBehaviour:
     gravity: 28
     maxAirJumps: 0
     turnSpeed: 720
+    steepSlideSpeed: 6
   attackOrigin: {fileID: 644808808}
   attackRange: 1.6
   attackCone: 100

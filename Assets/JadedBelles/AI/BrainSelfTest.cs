@@ -32,6 +32,7 @@ namespace JadedBelles.AI
             FleeTest();
             AttackTest();
             EnemyTest();
+            ReaggroTest();
             PerceptTest();
             HearingTest();
             VisionTest();
@@ -404,6 +405,43 @@ namespace JadedBelles.AI
             Target(nc, 4f, 0f);
             Step(ne, nc);
             Check(ne.State == EnemyState.Combat, "without eyes it still notices you by distance");
+        }
+
+        static void ReaggroTest()
+        {
+            log.AppendLine("enemy re-aggro while returning");
+            var c = Ctx(0f, 0f);
+            var e = new EnemyBrain { AggroRange = 6f, LoseAggroRange = 9f, LeashRange = 14f, ReactionTime = 0f, ReaggroWhileReturning = true };
+            ((AttackBrain)e.Combat).MoveSpeed = 3f;
+            Target(c, 5f, 0f);
+            Step(e, c);
+            Check(e.State == EnemyState.Combat, "it starts a fight");
+            Target(c, 30f, 0f);
+            Step(e, c);
+            Check(e.State == EnemyState.Returning, "you get away and it heads home");
+
+            c.Position = new Vec2(4f, 0f);
+            Target(c, 8f, 0f);
+            Step(e, c);
+            Check(e.State == EnemyState.Combat, "you come back close while it walks home: it fights again");
+
+            var edge = Ctx(0f, 0f);
+            var le = new EnemyBrain { AggroRange = 6f, LoseAggroRange = 9f, LeashRange = 14f, ReactionTime = 0f, ReaggroWhileReturning = true };
+            Target(edge, 5f, 0f); Step(le, edge);
+            Target(edge, 30f, 0f); Step(le, edge);
+            edge.Position = new Vec2(12f, 0f);
+            Target(edge, 14f, 0f);
+            Step(le, edge);
+            Check(le.State == EnemyState.Returning, "near the leash edge it keeps walking home (no ping-pong)");
+
+            var off = Ctx(0f, 0f);
+            var oe = new EnemyBrain { AggroRange = 6f, LoseAggroRange = 9f, LeashRange = 14f, ReactionTime = 0f };
+            Target(off, 5f, 0f); Step(oe, off);
+            Target(off, 30f, 0f); Step(oe, off);
+            off.Position = new Vec2(4f, 0f);
+            Target(off, 8f, 0f);
+            Step(oe, off);
+            Check(oe.State == EnemyState.Returning, "with the option off it ignores you on the way home, as before");
         }
 
         static void PerceptTest()
