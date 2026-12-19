@@ -183,8 +183,8 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 35
-    width: 528
-    height: 429
+    width: 547
+    height: 750
   drawSelectionBox: 0
   multipleNodeSelection: 0
   multiSelection: 0
@@ -345,7 +345,9 @@ MonoBehaviour:
         connectionLockPoint: {x: 0, y: 0, z: 0}
         nodeType: 0
         parentGraph: {fileID: 31514819}
-        parentNodes: []
+        parentNodes:
+        - 510c4c1b-7012-4bb2-97d7-70680807ee5f
+        - c4d12d75-d20c-438a-b954-79922adcfe85
         duplicateConnectionWarning: 0
         working: 0
         warning: 0
@@ -422,7 +424,8 @@ MonoBehaviour:
         connectionLockPoint: {x: 0, y: 0, z: 0}
         nodeType: 1
         parentGraph: {fileID: 31514819}
-        parentNodes: []
+        parentNodes:
+        - fb94626a-c3be-4be8-9cc9-223076104789
         duplicateConnectionWarning: 0
         working: 0
         warning: 0
@@ -485,7 +488,8 @@ MonoBehaviour:
         connectionLockPoint: {x: 0, y: 0, z: 0}
         nodeType: 1
         parentGraph: {fileID: 31514819}
-        parentNodes: []
+        parentNodes:
+        - ecebe0f0-1aec-4ee0-8411-656e2674676f
         duplicateConnectionWarning: 0
         working: 0
         warning: 0
@@ -544,7 +548,9 @@ MonoBehaviour:
         connectionLockPoint: {x: 0, y: 0, z: 0}
         nodeType: 0
         parentGraph: {fileID: 31514819}
-        parentNodes: []
+        parentNodes:
+        - 780d9631-6575-4e09-8b49-df2a65c50788
+        - fb94626a-c3be-4be8-9cc9-223076104789
         duplicateConnectionWarning: 0
         working: 0
         warning: 0
@@ -617,7 +623,9 @@ MonoBehaviour:
         connectionLockPoint: {x: 0, y: 0, z: 0}
         nodeType: 0
         parentGraph: {fileID: 31514819}
-        parentNodes: []
+        parentNodes:
+        - 7cb3d876-3278-4880-b362-8158ab49b384
+        - ecebe0f0-1aec-4ee0-8411-656e2674676f
         duplicateConnectionWarning: 0
         working: 0
         warning: 0

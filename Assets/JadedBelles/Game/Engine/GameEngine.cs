@@ -330,7 +330,11 @@ namespace GameCore
             if (string.IsNullOrEmpty(questNodeId)) throw new ArgumentException("A quest node id is required.", "questNodeId");
             if (string.IsNullOrEmpty(cutsceneId)) throw new ArgumentException("A cutscene id is required.", "cutsceneId");
             cutsceneTriggers.Add(new CutsceneTrigger { NodeId = questNodeId, State = state, CutsceneId = cutsceneId, Once = once });
-        }
+
+            var node = Quests.Get(questNodeId);
+            if(node != null && node.State == state && !(once && HasSeenCutscene(cutsceneId)))
+              PlayCutscene(cutsceneId);
+    }
 
         /// <summary>Called by the view layer when the cutscene it was asked to play has ended.</summary>
         public void CutsceneFinished(string id, bool skipped)
