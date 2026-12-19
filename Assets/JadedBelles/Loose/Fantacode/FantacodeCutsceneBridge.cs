@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using FC_CutsceneSystem;
 using GameCore;
@@ -37,6 +38,10 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
   [Header("Quest triggers (optional)")]
   [SerializeField] List<QuestTrigger> questTriggers = new List<QuestTrigger>();
 
+  [Header("Camera blend")]
+  [Tooltip("Seconds the camera takes to glide from the cutscene's last shot back to the player's follow camera.")]
+  [SerializeField, Min(0f)] float blendOutSeconds = 1f;
+
   // A cutscene whose branches all fail their conditions stops without raising an end event.
   const float StallSeconds = 1f;
 
@@ -46,6 +51,8 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
   CutsceneGraph graph;
   string playing;
   float stalled;
+  Coroutine blend;
+  bool blending;   // true while the camera glides to the opening shot, before the graph has started
 
   // What to put back afterwards.
   readonly List<Camera> cameras = new List<Camera>();
@@ -72,6 +79,7 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
     if(playing == null) return;
 
     if(!engine.CutsceneActive) { Abort(); return; }   // a save was loaded under us
+    if(blending) return;                               // the graph hasn't started yet
 
     stalled = AnyNodeWorking() ? 0f : stalled + Time.unscaledDeltaTime;
     if(!graph.IsExecuting) Finish(false);
@@ -120,11 +128,50 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
     TakeOver();
     manager.OnCutsceneEnd += OnEnded;
 
+    var shot = CutsceneOpeningShot.For(id);
+    var cam = Camera.main;
+    if(shot != null && cam != null && shot.blendSeconds > 0f) {
+      blending = true;
+      blend = StartCoroutine(BlendToShot(cam, shot));
+    } else {
+      if(shot != null && cam != null) SnapToShot(cam, shot);
+      StartPlayer();
+    }
+  }
+
+  void StartPlayer () {
     try { player.StartCutscene(); } catch(Exception ex) {
       Debug.LogException(ex, player);
       Halt();
       Finish(true);
     }
+  }
+
+  static void SnapToShot ( Camera cam, CutsceneOpeningShot shot ) {
+    cam.transform.SetPositionAndRotation(shot.Position, shot.Rotation);
+    cam.fieldOfView = shot.Fov;
+  }
+
+  // Glides the Main Camera from where the player had it to the opening shot, then starts the graph.
+  IEnumerator BlendToShot ( Camera cam, CutsceneOpeningShot shot ) {
+    var t = cam.transform;
+    Vector3 fromPos = t.position;
+    Quaternion fromRot = t.rotation;
+    float fromFov = cam.fieldOfView;
+
+    float time = 0f;
+    while(time < shot.blendSeconds && cam != null && shot != null) {
+      time += Time.unscaledDeltaTime;
+      float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(time / shot.blendSeconds));
+      t.SetPositionAndRotation(Vector3.Lerp(fromPos, shot.Position, k), Quaternion.Slerp(fromRot, shot.Rotation, k));
+      cam.fieldOfView = Mathf.Lerp(fromFov, shot.Fov, k);
+      yield return null;
+    }
+    if(cam != null && shot != null) SnapToShot(cam, shot);
+
+    blending = false;
+    blend = null;
+    StartPlayer();
   }
 
   // Raised for any graph, so only act when ours is the one that stopped.
@@ -146,6 +193,8 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
   }
 
   void Halt () {
+    if(blend != null) { StopCoroutine(blend); blend = null; }
+    blending = false;
     if(player != null) player.StopAllCoroutines();
     if(graph == null) return;
     graph.IsExecuting = false;
@@ -189,11 +238,24 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
       if(manager.canvas != null) manager.canvas.gameObject.SetActive(canvasWasActive);
     }
 
+    // Where the camera ended up, so the follow camera can glide back from there.
+    Camera live = null;
+    foreach(var c in Camera.allCameras)
+      if(live == null || c.depth >= live.depth) live = c;
+    bool haveLive = live != null;
+    Vector3 livePos = haveLive ? live.transform.position : Vector3.zero;
+    Quaternion liveRot = haveLive ? live.transform.rotation : Quaternion.identity;
+    float liveFov = haveLive ? live.fieldOfView : 60f;
+
     foreach(var c in Camera.allCameras)
       if(!cameras.Contains(c)) c.gameObject.SetActive(false);
     foreach(var c in cameras)
       if(c != null) c.gameObject.SetActive(true);
-    if(follow != null) follow.enabled = true;
+    if(follow != null) {
+      var tpc = follow as ThirdPersonCamera;
+      if(tpc != null && haveLive) tpc.BeginBlendFrom(livePos, liveRot, liveFov, blendOutSeconds);
+      follow.enabled = true;
+    }
 
     PlayerInputSource3D.MenuOpen = menuWasOpen;
     PlayerInputSource3D.ApplyCursor(cursorWas == CursorLockMode.Locked);

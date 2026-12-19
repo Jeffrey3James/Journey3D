@@ -20,11 +20,18 @@ namespace Quests {
         );
     }
 
+    /// <summary>
+    /// Chapter 1, in story order:
+    ///   1. Dad's errand. Gather the map and list at home, and go to the end of the back rock for Dad's axe.
+    ///   2. Picking up the axe sets AxeCollected, which switches on the Wolf Spawn in the DireWolfCave scene. The player has to fight.
+    ///   3. Back home: Dad sends him to make rations. Potato + rabbit meat, then cook the rabbit stew at the stove.
+    ///   4. Dad: "Alright, you ready?" Then chapter 2.
+    /// </summary>
     public static QuestNodeDef Chapter1 () {
       return Q.Group(Steps.Chapter1, "Chapter 1").Sequential()
         .Add(
 
-          Q.Cutscene("opening-cutscene","Opening", "TestCutscene"),       
+          Q.Cutscene("opening-cutscene","Opening", "TestCutscene"),
 
           Q.Talk(Steps.TalkAbraham, "Talk To Dad", Who.Abraham),
 
@@ -32,16 +39,32 @@ namespace Quests {
             Q.Collect(Steps.GetMap,"Pick Up the Map",OneTimeItems.worldMap, 1),
             Q.Collect(Steps.GetList, "Collect Dad's List", OneTimeItems.dadsList, 1),
 
-            Q.Group(Steps.GetDadsOldSword,"Get the Sword").Sequential().Add(
-              Q.Collect(Steps.GetStarterSword,"Collect Dad's Old Sword", OneTimeItems.starterSword, 1)
-              .Sets(Flags.SwordCollected)
-              .UnlocksOpening(Openings.RabbitGate),
+            Q.Group(Steps.GetDadsAxe,"Get Dad's Axe").Sequential().Add(
+              Q.Collect(Steps.GetStarterAxe,"Collect Dad's Old Axe", OneTimeItems.starterAxe, 1)
+                .Sets(Flags.AxeCollected)     // switches on the cave's Wolf Spawn
+                .Sets(Flags.HudHealth)        // the fight starts here, so the health bar appears
+                .UnlocksOpening(Openings.RabbitGate),
 
-            Q.Group(Steps.TalkAbrahamRations,"Make Some Food").Parallel().Add(
-              Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
-              Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1)
-                .UnlocksOpening(Openings.PropertyGate)              
-                ))));
+              // Active the moment the axe is picked up, which is also when the wolves start spawning, so every kill counts.
+              // The cave's spawner has Total Limit 8, so this can never ask for more than it will ever spawn.
+              Q.Defeat(Steps.DefeatDireWolves, "Defeat The Dire Wolves", EnemyKeys.DireWolf, 8))),
+
+          MakeRations());
+    }
+
+    /// <summary>After the wolves: back home, Dad asks for rations, the player gathers and cooks the stew, Dad says he is ready.</summary>
+    public static QuestNodeDef MakeRations () {
+      return Q.Group(Steps.MakeRations, "Make Some Food").Sequential().Add(
+        Q.Talk(Steps.TalkAbrahamRations, "Talk To Dad", Who.Abraham),
+
+        Q.Group(Steps.GatherFood, "Gather Ingredients").Parallel().Add(
+          Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
+          Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1)
+            .UnlocksOpening(Openings.PropertyGate)),
+
+        Q.Leaf(Steps.MakeStew, "Make The Rabbit Stew", JourneyEvents.Craft, "rabbit_stew"),
+
+        Q.Talk(Steps.TalkAbrahamReady, "Talk To Dad", Who.Abraham));
     }
 
     /// <summary>

@@ -31,10 +31,35 @@ namespace GameUnity
         float yaw, pitch;
         Vector3 focus;
 
+        // Blend-in after a cutscene: starts at the cutscene's last shot and eases into the normal follow pose.
+        Camera cam;
+        float baseFov;
+        bool blending;
+        Vector3 blendFromPos;
+        Quaternion blendFromRot;
+        float blendFromFov, blendTime, blendLength;
+
+        /// <summary>
+        /// Call right before re-enabling this component: the camera starts at the given pose and eases back to the
+        /// normal follow pose over <paramref name="seconds"/>. Used by FantacodeCutsceneBridge after a cutscene.
+        /// </summary>
+        public void BeginBlendFrom(Vector3 position, Quaternion rotation, float fov, float seconds)
+        {
+            if (seconds <= 0f) { blending = false; if (cam != null) cam.fieldOfView = baseFov; return; }
+            blending = true;
+            blendFromPos = position;
+            blendFromRot = rotation;
+            blendFromFov = fov;
+            blendTime = 0f;
+            blendLength = seconds;
+        }
+
         void Start()
         {
             yaw = startYaw;
             pitch = startPitch;
+            cam = GetComponent<Camera>();
+            if (cam != null) baseFov = cam.fieldOfView;
 
             if (target == null)
             {
@@ -70,7 +95,19 @@ namespace GameUnity
             if (Physics.SphereCast(focus, collisionRadius, back, out hit, distance, obstructions, QueryTriggerInteraction.Ignore))
                 dist = Mathf.Max(0.3f, hit.distance);
 
-            transform.SetPositionAndRotation(focus + back * dist, rot);
+            Vector3 pos = focus + back * dist;
+
+            if (blending)
+            {
+                blendTime += Time.unscaledDeltaTime;
+                float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(blendTime / blendLength));
+                pos = Vector3.Lerp(blendFromPos, pos, k);
+                rot = Quaternion.Slerp(blendFromRot, rot, k);
+                if (cam != null) cam.fieldOfView = Mathf.Lerp(blendFromFov, baseFov, k);
+                if (k >= 1f) blending = false;
+            }
+
+            transform.SetPositionAndRotation(pos, rot);
         }
     }
 }

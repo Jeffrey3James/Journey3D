@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Game\Editor\ConversationAssetExporter.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Editor\VoiceScriptMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\SerializableGuidDrawer.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\SpawnSelfTestMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\GameEngineWindow.cs" />

@@ -33,7 +33,7 @@ MonoBehaviour:
   m_Name: 05 Alright Son, You can't go out to town wi
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
   speaker: {fileID: 11400000, guid: f03a98d06b27eb94ca8ce0c8b2ec896c, type: 2}
-  text: Alright Son, You can't go out to town without some rations.
+  text: Alright Son, those wolves won't trouble us now. You can't go out to town without some rations.
   next: {fileID: 5352471715278659414}
   showIf:
     combine: 0
@@ -110,6 +110,14 @@ MonoBehaviour:
         key: talk_abraham_rations
         amount: 1
         negate: 0
+    next: {fileID: -2880199503685741290}
+  - when:
+      combine: 0
+      terms:
+      - kind: 2
+        key: talk_abraham_ready
+        amount: 1
+        negate: 0
     next: {fileID: 5507288116230712797}
   hasElse: 1
   elseNext: {fileID: 8369491068749545882}
@@ -126,8 +134,8 @@ MonoBehaviour:
   m_Name: 06 Collect some water from the Well, go gra
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
   speaker: {fileID: 11400000, guid: f03a98d06b27eb94ca8ce0c8b2ec896c, type: 2}
-  text: Collect some water from the Well, go grab some potatoes, mix it with the
-    rabbit meat you got at the Stove, and make you something to Eat.
+  text: Get some water from the Well, dig up a few potatoes, and add the rabbit meat.
+    Then cook yourself something to eat at the Stove.
   next: {fileID: 0}
   showIf:
     combine: 0
@@ -144,11 +152,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
-  m_Name: '04 You have everything. Wonderful. Now get '
+  m_Name: 04 Mmm, that smells wonderful. Alright, you
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
   speaker: {fileID: 11400000, guid: f03a98d06b27eb94ca8ce0c8b2ec896c, type: 2}
-  text: You have everything. Wonderful. Now get on the road, the capital won't wait.
-  next: {fileID: -2880199503685741290}
+  text: Mmm, that smells wonderful. Alright, you ready?
+  next: {fileID: 0}
   showIf:
     combine: 0
     terms: []

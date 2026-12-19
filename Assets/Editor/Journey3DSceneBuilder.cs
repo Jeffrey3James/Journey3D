@@ -149,7 +149,7 @@ public static class Journey3DSceneBuilder
         var table = Prim(PrimitiveType.Cube, "Table", null, new Vector3(-3f, 0.5f, 6f), new Vector3(2f, 1f, 1f), wood, true);
         Pickup("Map", "pickup_map", "world_map", "get_map", new Vector3(-3.5f, 1.04f, 6f), new Vector3(0.6f, 0.04f, 0.45f), paper);
         Pickup("DadsList", "pickup_list", "dads_list", "get_list", new Vector3(-2.5f, 1.04f, 6f), new Vector3(0.35f, 0.04f, 0.5f), Mat("List", Color.white));
-        Pickup("DadsSword", "pickup_sword", "starter_sword", "get_starter_sword", new Vector3(0f, 0.12f, 8.5f), new Vector3(0.12f, 0.06f, 1.1f), steel);
+        Pickup("DadsAxe", "pickup_sword", "starter_sword", "get_starter_sword", new Vector3(0f, 0.12f, 8.5f), new Vector3(0.12f, 0.06f, 1.1f), steel);
         Pickup("Wagon", "pickup_wagon", "wagon", "get_wagon", new Vector3(8f, 0.6f, 1f), new Vector3(1.6f, 1.2f, 2.8f), wood);
 
         // ---------------------------------------------------------------- six rabbits in the field to the south

@@ -13756,8 +13756,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1722938553}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.9238797, z: -0, w: -0.38268322}
-  m_LocalPosition: {x: 91.9137, y: 0.00001001358, z: -74.90588}
+  m_LocalRotation: {x: 0, y: 0.77879083, z: 0, w: 0.6272837}
+  m_LocalPosition: {x: 61.91829, y: 0.00001001358, z: 135.27785}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -13769,7 +13769,7 @@ Transform:
   - {fileID: 1007377388}
   - {fileID: 283457677}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 225, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 102.3, z: 0}
 --- !u!1001 &1731377957
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15264,7 +15264,7 @@ GameObject:
   - component: {fileID: 1882879136}
   - component: {fileID: 1882879141}
   m_Layer: 0
-  m_Name: DadsSword
+  m_Name: DadsAxe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15329,7 +15329,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e6b76a3dce486864291f6b7025d9ce4b, type: 2}
+  - {fileID: 2100000, guid: dc2400e7bec500841b343cfd7aa0e45e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -15360,7 +15360,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1882879135}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 595298860125206120, guid: 6876f780c1035954b82e700ce9522c01, type: 3}
 --- !u!4 &1882879140
 Transform:
   m_ObjectHideFlags: 0
@@ -15369,9 +15369,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1882879135}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9238797, z: -0, w: -0.38268322}
-  m_LocalPosition: {x: -27.740107, y: 2.9849546, z: 3.2935982}
-  m_LocalScale: {x: 0.119999975, y: 0.04511278, z: 1.0999999}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -28.000008, y: 2.631579, z: 0.7000053}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 804612979}

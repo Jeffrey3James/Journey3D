@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
-  m_Name: 01 That's my old blade. Good steel.
+  m_Name: 01 That's my old axe. It has served this fa
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
   speaker: {fileID: 11400000, guid: f03a98d06b27eb94ca8ce0c8b2ec896c, type: 2}
-  text: That's my old blade. Good steel.
+  text: That's my old axe. It has served this family well.
   next: {fileID: 4426627150400338679}
   showIf:
     combine: 0
@@ -45,11 +45,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
-  m_Name: 02 There are rabbits in the field. Go on, g
+  m_Name: 02 Careful, son. Taking it has stirred up th
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
   speaker: {fileID: 11400000, guid: f03a98d06b27eb94ca8ce0c8b2ec896c, type: 2}
-  text: There are rabbits in the field. Go on, give it a good swing and see how it
-    feels in your hand.
+  text: Careful, son. Taking it has stirred up the dire wolves in that cavern. Grip
+    it tight and fight your way out!
   next: {fileID: 0}
   showIf:
     combine: 0

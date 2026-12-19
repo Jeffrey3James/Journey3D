@@ -82,6 +82,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Views\ViewBase.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShader_UI.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Editor\PropBoneBinderEditor.cs" />
+    <Compile Include="Assets\Editor\OrbsCutsceneSetup.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Menu\Menu.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Editor\PropBoneConfigEditor.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelper.cs" />

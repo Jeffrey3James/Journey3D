@@ -63,6 +63,7 @@
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Game\Conversation\ConversationLogic.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\ConversationData.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Conversation\VoiceScriptExport.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\ConversationTypes.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\JourneyToTheEndConversations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\ConversationRunner.cs" />

@@ -16,7 +16,7 @@ namespace Quests
     }
 
   public static class TutorialItems {
-    public static readonly Item starterSword = new Item("starter_sword", "Abraham's Blade");
+    public static readonly Item starterAxe = new Item("starter_sword", "Dad's Axe");
     public static readonly Item rabbitMeat = new Item("rabbit_meat", "Rabbit Meat");
     public static readonly Item basicHerb = new Item("basic_herb","Basic Herb");
     public static readonly Item potato = new Item("potato", "Potato");
