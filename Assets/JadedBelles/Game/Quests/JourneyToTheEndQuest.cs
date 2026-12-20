@@ -16,7 +16,8 @@ namespace Quests {
       return Q.Group(Steps.JourneyToTheCapital, "Journey To The Capital").Sequential().Add(
         Chapter1(),
         Chapter2(),
-        Chapter3()
+        Chapter3(),
+        SkojoldborgQuest.Campaign()
         );
     }
 

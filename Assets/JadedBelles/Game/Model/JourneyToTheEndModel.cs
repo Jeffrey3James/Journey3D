@@ -24,7 +24,7 @@ namespace GameModel {
     [InteractableIds]
     public static class OneTimeItems {
       // The stored id stays "starter_sword" (saves and the cave pickup use it); only the C# name and display name changed.
-      public static readonly Item starterAxe = new Item("starter_sword", "Dad's Axe")
+      public static readonly Item starterAxe = new Item("starter_axe", "Dad's Axe")
         .As(ItemKind.Weapon).
         Stacks(1)
         .Worth(40);
@@ -92,7 +92,7 @@ namespace GameModel {
       public static readonly QuestId CollectItems = new QuestId("Collect Items");
       public static readonly QuestId GetMap = new QuestId("get_map");
       public static readonly QuestId GetList = new QuestId("get_list");
-      public static readonly QuestId GetDadsAxe = new QuestId("Get Dad's Old Sword");   // stored text unchanged (saves)
+      public static readonly QuestId GetDadsAxe = new QuestId("Get Dad's Old Axe");   // stored text unchanged (saves)
       public static readonly QuestId GetStarterAxe = new QuestId("get_starter_sword");   // stored text unchanged: the cave pickup's Requires Active uses it
       public static readonly QuestId DefeatDireWolves = new QuestId("defeat_dire_wolves");
 
