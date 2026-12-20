@@ -11559,8 +11559,8 @@ MonoBehaviour:
   scene: 1
   title: 
   plane: 0
-  size: {x: 80, y: 80}
-  centreOffset: {x: 0, y: 0}
+  size: {x: 81.6, y: 80}
+  centreOffset: {x: 0.59, y: 31.97}
   art: {fileID: 2800000, guid: 821efbceaf24c5d42961d1fa03776cbc, type: 3}
   fogCellSize: 0
 --- !u!4 &1746371132

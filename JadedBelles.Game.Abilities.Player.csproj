@@ -64,11 +64,11 @@
     <Compile Include="Assets\JadedBelles\Game\Abilities\StatusSystem.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityDef.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityLibrary.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Abilities\TargetSelectors.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityEffects.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityCaster.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityTreeLinks.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilitySelfTest.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Abilities\TargetSelectors.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityCaster.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Game\Abilities\JadedBelles.Game.Abilities.asmdef" />

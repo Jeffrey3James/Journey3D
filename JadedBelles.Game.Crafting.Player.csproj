@@ -62,18 +62,18 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\Pot.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidLabels.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\Canister.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Recipe.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidSupply.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\SampleRecipes.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\Stove.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\CookedRecipe.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidTypes.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\Purification.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Food\FoodInventory.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\CookedRecipe.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\Dish.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidLabels.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\SampleRecipes.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\Stove.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidTypes.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\CookedRecipe.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Game\Crafting\JadedBelles.Game.Crafting.asmdef" />

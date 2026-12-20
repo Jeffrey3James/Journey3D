@@ -61,137 +61,137 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineSplineDollyLookAtTargets.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\ThirdParty\Clipper.Offset.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\DeprecatedAttributes.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineSplineDollyLookAtTargets.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\ThirdParty\Clipper.Minkowski.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineBlenderSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Timeline\CinemachineShotPlayable.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineCore.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineBrain.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachinePOV.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachinePipeline.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\ICinemachineCamera.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachineImpulseListener.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\GroupWeightManipulator.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CameraUpdateManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\Predictor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineSplineCart.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineClearShot.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachineFixedSignal.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineGroupFraming.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachineImpulseDefinition.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachinExternalImpulseListener.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\IShotQualityEvaluator.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\AxisState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\InputAxis.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineOrbitalFollow.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineOrbitalTransposer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\TargetTracking.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\VirtualCameraRegistry.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Timeline\CinemachinePlayableMixer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineTouchInputMapper.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\ConfinerOven.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineGroupComposer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\NoiseSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CameraTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineStateDrivenCamera.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachinePixelPerfect.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineHardLookAt.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineSmoothPath.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineFollow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\LegacyLensSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\LookaheadSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\PostProcessing\CinemachinePostProcessing.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineCamera.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineCameraEvents.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\GaussianFilter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\ThirdParty\Clipper.Engine.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineTransposer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\PrioritySettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineConfiner2D.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachineImpulseManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineSplineDolly.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineFreeLookModifier.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Timeline\CinemachineTrack.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\SplineHelpers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineCameraOffset.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineConfiner.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineFreeLook.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineMixerEventsBase.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineCameraManagerEvents.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachineCollisionImpulseSource.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineConfiner3D.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\RuntimeUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineMixingCamera.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\SplineAutoDolly.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineCameraManagerBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\InputAxisControllerBase.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineSplineRoll.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineSameAsFollowTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\Cinemachine3rdPersonFollow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineTrackedDolly.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineRotationComposer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineLegacyCameraEvents.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\ThirdParty\Clipper.Core.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineBasicMultiChannelPerlin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\PostProcessing\CinemachineVolumeSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\ThirdParty\clipper.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineThirdPersonAim.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineInputAxisDriver.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineTriggerAction.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\SplineSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineTargetGroup.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineComponentBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\LensSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineDeoccluder.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineSequencerCamera.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\UnityVectorExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineBlend.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\PostProcessing\FocusDistance.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineSplineSmoother.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineExtension.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\UpdateTracker.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachinePath.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\DeltaTimeScaleProcessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachineImpulseSource.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineRotateWithFollowTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineInputProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachinePositionComposer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineFollowZoom.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\SignalSourceAsset.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\BlendManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\TargetPositionCache.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\ScreenComposerSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineRecomposer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineStoryboard.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachinePathBase.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\SaveDuringPlay\Attributes.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineVirtualCameraBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineExternalCamera.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineDoNotUpgrade.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineHardLockToTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineThirdPersonFollow.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineDollyCart.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineDecollider.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachinePanTilt.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CameraBlendStack.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineBrainEvents.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineInputAxisController.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachinePropertyAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CameraState.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineComposer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineVirtualCamera.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Timeline\CinemachineShot.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\SplineContainerExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Debug\DebugText.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineShotQualityEvaluator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\DeprecatedAttributes.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineCore.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachinePipeline.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\ICinemachineCamera.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachineImpulseListener.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\GroupWeightManipulator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineSplineCart.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineGroupFraming.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\AssemblyInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\IShotQualityEvaluator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\InputAxis.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Timeline\CinemachinePlayableMixer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineTouchInputMapper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachinePixelPerfect.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\LookaheadSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\LegacyLensSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\PostProcessing\CinemachinePostProcessing.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineCamera.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\GaussianFilter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\ThirdParty\Clipper.Engine.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineTransposer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineConfiner2D.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachineImpulseManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineFreeLookModifier.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\SplineHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineCameraOffset.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineConfiner.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineFreeLook.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineCameraManagerEvents.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineConfiner3D.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineMixingCamera.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineSplineRoll.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineSameAsFollowTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineTrackedDolly.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineRotationComposer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineLegacyCameraEvents.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\ThirdParty\Clipper.Core.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\PostProcessing\CinemachineVolumeSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineTargetGroup.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineComponentBase.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\UnityVectorExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\PostProcessing\FocusDistance.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\CinemachineExtension.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachinePath.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Impulse\CinemachineImpulseSource.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachinePositionComposer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\BlendManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\ScreenComposerSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineRecomposer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachinePathBase.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\SaveDuringPlay\Attributes.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Components\CinemachineHardLockToTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineDecollider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineBrainEvents.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Helpers\CinemachineInputAxisController.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\PostProcessing\CinemachineAutoFocus.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\OutputChannel.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineFramingTransposer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Deprecated\CinemachineCollider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Timeline\CinemachineShot.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Debug\CinemachineDebug.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Core\SplineContainerExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Debug\DebugText.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Behaviours\CinemachineShotQualityEvaluator.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Runtime\Unity.Cinemachine.asmdef" />
@@ -827,6 +827,42 @@
     </Reference>
     <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.StandardEvents">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

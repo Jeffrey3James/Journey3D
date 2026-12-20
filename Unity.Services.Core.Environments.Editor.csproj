@@ -61,91 +61,91 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Settings\EnvironmentSettingsProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityGetEnvironments200Response.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\ValidationResult.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\ErrorMitigation\RetryPolicyConfig.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityPatchProjectV1Request.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\JsonHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Analytics\IAnalyticsSender.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityListProjects200Response.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentNotFoundException.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\JsonObjectConverter.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityTransferProjectRequest.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Analytics\IEnvironmentAnalytics.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\Responses.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\IDeserializable.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IEnvironmentValidator.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\DeserializationSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Scheduler\EngineStateHelper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityListOrganizationFavoriteProjects200Response.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\ErrorMitigation\RetryPolicy.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\UI\EnvironmentView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentDashboardUrlResolver.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IEnvironmentProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Config\EnvironmentConfigProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IEnvironmentsApi.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Configuration\Configuration.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\BaseApiClient.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentValidator.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\HttpException.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IEnvironmentFetcher.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityCreateAddressRequest.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityCreateEnvironmentRequest.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityGetUserGuestProjects200Response.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IEnvironmentDashboardUrlResolver.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\UnityWebRequestHelpers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IEnvironmentService.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityUserOrganizationsV1.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentService.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentsClientFactory.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Analytics\EnvironmentChangedParameters.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\IsolatedJsonConvert.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityOrganizationMemberV1.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Analytics\EnvironmentAnalyticsSender.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityGetUserPermissions200Response.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityUpdateOrganizationRequest.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Apis\DefaultApi.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityUserGuestProjectV1.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\ResponseHandler.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Save\IEnvironmentSaveSystem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityOrganizationV1.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\DeserializationException.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IProjectInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Settings\EnvironmentIdentifier.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Settings\EnvironmentSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Analytics\EnvironmentAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\ErrorMitigation\StatusCodePolicyConfig.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentsApi.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\IHttpClient.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\ErrorMitigation\IRetryPolicy.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\UI\Toolbar\EnvironmentToolbar.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityUserOrganizationsV1OrganizationsInner.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\AssemblyInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentsConstants.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\ProjectInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentsConstants.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Apis\DefaultApiRequests.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Scheduler\ThreadHelper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\JsonObject.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityCreateOrganizationRequest.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityCreateProjectRequest.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentsApiInternal.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityOrganizationWithAddressV1.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\HttpClientResponse.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentsClient.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\AsyncOpRetry.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentServiceExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityGetOrganizationMembers200Response.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Analytics\EnvironmentAnalyticEvent.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\HttpClient.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\IdentityIOneOf.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityUploadIconV1201Response.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Settings\EnvironmentSettingsProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\ErrorMitigation\RetryPolicyConfig.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityPatchProjectV1Request.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityListProjects200Response.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Analytics\IEnvironmentAnalytics.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\Responses.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityListOrganizationFavoriteProjects200Response.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\UI\EnvironmentView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentDashboardUrlResolver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IEnvironmentProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentValidator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IEnvironmentFetcher.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityCreateEnvironmentRequest.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\UnityWebRequestHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IEnvironmentService.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentService.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Analytics\EnvironmentChangedParameters.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityOrganizationMemberV1.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityGetUserPermissions200Response.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Apis\DefaultApi.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityUserGuestProjectV1.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Save\IEnvironmentSaveSystem.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityOrganizationV1.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\IProjectInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Settings\EnvironmentSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentsApi.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\IHttpClient.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\AssemblyInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\JsonObject.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityCreateProjectRequest.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\HttpClientResponse.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\AsyncOpRetry.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentServiceExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Analytics\EnvironmentAnalyticEvent.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityProjectV1.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityEnvironmentV1.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\EnvironmentServiceRegistry.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Http\ResponseDeserializationException.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityUploadIconV1201Response.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Save\EnvironmentSaveSystem.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\Client\Models\UnityAddressV1.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Environments\UI\EnvironmentSelector.cs" />
@@ -819,6 +819,26 @@
     </Reference>
     <Reference Include="Unity.Analytics.Editor">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

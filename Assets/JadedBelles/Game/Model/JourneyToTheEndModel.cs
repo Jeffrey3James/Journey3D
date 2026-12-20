@@ -54,7 +54,7 @@ namespace GameModel {
 
     /// <summary>Flags quests flip (.Sets / .Clears) and conversations read (Condition.HasFlag).</summary>
     public static class Flags {
-      public static readonly Flag AxeCollected = new Flag("sword_collected");   // stored text unchanged: the wolf spawner in the cave scene reads it
+      public static readonly Flag AxeCollected = new Flag("axe_collected");   // stored text unchanged: the wolf spawner in the cave scene reads it
       public static readonly Flag AxePracticed = new Flag("sword_practiced");
       public static readonly Flag AbrahamThanked = new Flag("abraham_thanked");
       public static readonly Flag RabbitMeatCollected = new Flag ("rabbit_meat_collected");
@@ -93,7 +93,7 @@ namespace GameModel {
       public static readonly QuestId GetMap = new QuestId("get_map");
       public static readonly QuestId GetList = new QuestId("get_list");
       public static readonly QuestId GetDadsAxe = new QuestId("Get Dad's Old Axe");   // stored text unchanged (saves)
-      public static readonly QuestId GetStarterAxe = new QuestId("get_starter_sword");   // stored text unchanged: the cave pickup's Requires Active uses it
+      public static readonly QuestId GetStarterAxe = new QuestId("get_starter_axe");   // stored text unchanged: the cave pickup's Requires Active uses it
       public static readonly QuestId DefeatDireWolves = new QuestId("defeat_dire_wolves");
 
       public static readonly QuestId MakeRations = new QuestId("make_rations");

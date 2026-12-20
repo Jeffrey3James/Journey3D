@@ -62,18 +62,18 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\Pot.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidLabels.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\Canister.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Recipe.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidSupply.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\SampleRecipes.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\Stove.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\CookedRecipe.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidTypes.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\Purification.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Food\FoodInventory.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Crafting\CookedRecipe.cs" />
     <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\Dish.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidLabels.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\SampleRecipes.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Kitchen\Stove.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\Cooking\Liquids\LiquidTypes.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Crafting\CookedRecipe.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Game\Crafting\JadedBelles.Game.Crafting.asmdef" />
@@ -157,6 +157,42 @@
     </Reference>
     <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.StandardEvents">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

@@ -62,10 +62,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Scenes\Flow\UnityAdapter\SpawnPoint.cs" />
-    <Compile Include="Assets\JadedBelles\Scenes\Flow\UnityAdapter\SceneFlowHost.cs" />
     <Compile Include="Assets\JadedBelles\Scenes\Flow\UnityAdapter\UnitySpawnPlacer.cs" />
-    <Compile Include="Assets\JadedBelles\Scenes\Flow\UnityAdapter\SceneTransitionTrigger.cs" />
     <Compile Include="Assets\JadedBelles\Scenes\Flow\UnityAdapter\UnitySceneLoader.cs" />
+    <Compile Include="Assets\JadedBelles\Scenes\Flow\UnityAdapter\SceneFlowHost.cs" />
+    <Compile Include="Assets\JadedBelles\Scenes\Flow\UnityAdapter\SceneTransitionTrigger.cs" />
     <Compile Include="Assets\JadedBelles\Scenes\Flow\UnityAdapter\ScreenFader.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -61,20 +61,20 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\IFrameAllocator.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\Vm.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\Value.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\ScriptEnumerator.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\VmEngine.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\Op.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\ScriptObject.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\ScriptInterpreter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\IFrameAllocator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\ScriptEnumerator.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\MarshalFrameAllocator.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\ScriptException.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\HostBinding.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\IScript.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\IrDisassembler.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\ScriptInterpreter.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\IlInterpreter\ScriptDelegateAdapter.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -651,6 +651,22 @@
     </Reference>
     <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.StandardEvents">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

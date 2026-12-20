@@ -65,38 +65,38 @@
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\App\App.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\UITK\UIToolkitAppBuilder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Attributes\ServiceAtribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\UITK\IUIToolkitHost.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\App\IInitializableComponent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\ServiceDescriptor.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\ServiceScope.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\App\IHost.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Attributes\ObservablePropertyAttribute.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\App\AppUIServiceCollection.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\ServiceProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Attributes\ObservableObjectAttribute.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\UITK\IUIToolkitApp.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\IServiceScope.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\AssemblyInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Input\AsyncRelayCommand{T}.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\App\IAppBuilder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\ComponentModel\ObservableObject.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Attributes\ServiceAtribute.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\ServiceDescriptor.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\ServiceCollection.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\App\IApp.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\ServiceLifetime.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Attributes\ObservablePropertyAttribute.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\App\AppUIServiceCollection.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Extensions\ServicesCollectionExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Input\IRelayCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Input\AsyncRelayCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\ServiceProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Attributes\ObservableObjectAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Attributes\ICommandAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\App\AppBuilder.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\IServiceCollection.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Input\RelayCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\IDependencyInjectionListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Input\RelayCommand{T}.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\UITK\IUIToolkitApp.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\DependencyInjection\IServiceScope.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Input\IAsyncRelayCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Extensions\ServiceProviderExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\UITK\UIToolkitHost.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Attributes\INotifyPropertyChangedAttribute.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Input\AsyncRelayCommand{T}.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\App\IAppBuilder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\ComponentModel\ObservableObject.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\Unity.AppUI.MVVM.asmdef" />
@@ -673,6 +673,22 @@
     </Reference>
     <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.StandardEvents">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

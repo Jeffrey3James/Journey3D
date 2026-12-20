@@ -62,111 +62,53 @@
     <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Analyzers\IlInterpreterAnalyzer.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\ScenePreviewSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Assets\AssetCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorPipelineServer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Testing\TestResultCollector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerMarkersCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Terrains\TerrainCommandUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PackageManager\PackageIdentifier.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\GameObjects\ComponentCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\PushSigner.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Materials\MaterialResults.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewProducer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\WaitConditionEvaluator.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\ScenePreviewEngine.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\WaitConditionEvaluator.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerFrameCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Animation\TimelineGuard.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scenes\SceneCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\AnalysisSlicer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\RawSampleTree.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Authoring\AuthoringUndoScope.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\TagsLayersCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\RecompileCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\MppmInstanceInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewLinkXml.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\WaitForCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\MenuItemCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewSceneUsage.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\CaptureOutput.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Console\EditorConsoleGroundTruth.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\MultiplayerRolesSettingsCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Animation\AnimationClipCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Terrains\TerrainStatistics.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Navigation\NavigationCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\GameObjects\TypeResolver.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Animation\AnimatorControllerCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\WaitRegistry.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Batch\BatchInput.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\GameObjects\SerializedPropertyConverter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Animation\TimelineCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\GameObjects\ComponentPropertiesResult.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Baking\BakeSceneGuard.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\PipelineTransactionLog.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerAnalysisMath.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\AttachScriptCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\TimeSettingsCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerSampleCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\ProjectSettingsCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\BuildProcessors\PipelineRuntimeBuildProcessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\AutoTickCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Testing\PipelineTestReloader.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\CommandFailure.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\PhysicsSettingsCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Materials\MaterialCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Observability\CommandLogCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PlayModeScenarioModels.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Authoring\AssetTargets.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Baking\NavMeshBakeCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorPipelineConfigEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\GameObjects\GameObjectCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\EditorQuitCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\Preview2DArtifactImporter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\PushSigningKey.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Authoring\AuthoringScene.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\MethodReloadLinkXmlCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\BuildProcessors\PlayerAssemblyMetadataWalk.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\RuntimePipelineSettingsCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\RawCallTree.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\BuildModels.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PushReloadCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\ScriptTypeResolver.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Testing\PipelineTestRunner.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\CommandExecution\CommandExecutor\EditorCommandExecutor.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\SerializedPropertyConverter.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerCountersCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\CliEditorProgress.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Authoring\ProjectPaths.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Materials\MaterialValueConverter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerGpuCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Authoring\ObjectResolver.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Prefabs\PrefabCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\BuildProcessors\MethodReloadLinkXml.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\InstanceCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerCaptureSessions.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\RuntimePipelineSettingsMigration.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Memory\MemorySnapshotCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Testing\TestRunVerdict.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\CreateScriptCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewBuildProfileSetup.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerSessionCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PlayModeCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\BuildCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\RunInBackgroundSaveGuard.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\PipelineAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\EditorBugReportArgsCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\CaptureEditorElementCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\GpuTrust.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\AudioSettingsCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\TestCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\PlayerSettingsCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorMethodReloadWatcher.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Console\EditorConsoleEntries.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Terrains\TerrainShape.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Terrains\TerrainSnapshotCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Assets\FolderCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\ProjectSettingsResponse.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\SerializedFieldCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\ContentArchiveManifestWriter.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\BuildConfigCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewBuildCheck.cs" />
@@ -174,9 +116,95 @@
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorPipelineStartup.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\OperationHandle.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorPipelineConfig.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Authoring\AuthoringConfigCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PackageManager\PackageManifest.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PackageManager\PackageModels.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorDialogStateMirror.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerTargetCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerSummaryCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Batch\BatchReferenceResolver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerRecordCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\BuildProfilePlatforms.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PlayModeScenarioCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Capture\CaptureCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\ScenePreviewSettingsAsset.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\GpuSpans.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorPipelineLegacyAssetNotice.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\SwitchBuildTargetCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\FocusEditorCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scenes\SceneHierarchy.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\MarkerDescriptions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectAudit\ProjectAuditCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerSampleDetails.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\MultiplayerRoleCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PackageManager\PackageManagerCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Batch\BatchCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\BuildProfileCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\MppmReflection.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Observability\AnalyticsEventsCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorPipelineSettingsProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\InputSettingsCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\CommandExecution\CommandRegistry\TypeCacheCommandDiscovery.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerCaptureSession.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewSceneArtifactImporter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\ScenePreviewSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Assets\AssetCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Testing\TestResultCollector.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerMarkersCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Terrains\TerrainCommandUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\GameObjects\ComponentCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Materials\MaterialResults.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewProducer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Animation\TimelineGuard.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\AnalysisSlicer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\RawSampleTree.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\TagsLayersCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\RecompileCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\MppmInstanceInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewLinkXml.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewSceneUsage.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\CaptureOutput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Console\EditorConsoleGroundTruth.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\MultiplayerRolesSettingsCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Animation\AnimationClipCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Navigation\NavigationCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Animation\TimelineCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\AttachScriptCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerSampleCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\BuildProcessors\PipelineRuntimeBuildProcessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Testing\PipelineTestReloader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\CommandFailure.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Materials\MaterialCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Observability\CommandLogCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PlayModeScenarioModels.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Baking\NavMeshBakeCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\EditorQuitCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\PushSigningKey.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Authoring\AuthoringScene.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\BuildProcessors\PlayerAssemblyMetadataWalk.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\RuntimePipelineSettingsCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\ScriptTypeResolver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Testing\PipelineTestRunner.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\CliEditorProgress.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerGpuCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Authoring\ObjectResolver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Prefabs\PrefabCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\InstanceCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerCaptureSessions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Memory\MemorySnapshotCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Testing\TestRunVerdict.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\CreateScriptCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewBuildProfileSetup.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PlayModeCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\PipelineAnalytics.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\CaptureEditorElementCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\GpuTrust.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\PlayerSettingsCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorMethodReloadWatcher.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Console\EditorConsoleEntries.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Assets\FolderCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\ProjectSettingsResponse.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\SerializedFieldCommands.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Authoring\AuthoringConfigCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\MarkerAggregator.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\RuntimePipelineSettingsProvider.cs" />
@@ -184,52 +212,24 @@
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Batch\BatchResult.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\EditorStatusCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\Preview2DRenderer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorDialogStateMirror.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerTargetCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerSummaryCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Batch\BatchReferenceResolver.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerRecordCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Materials\ShaderCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\BuildProfilePlatforms.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Console\EditorConsoleCaptureBootstrap.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Terrains\TerrainMeasureCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PlayModeScenarioCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Capture\CaptureCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\ScenePreviewSettingsAsset.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\GpuSpans.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorPipelineLegacyAssetNotice.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\BuildProcessors\PipelineDefineSymbols.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\ArtifactImporters\ArtifactImportUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Baking\OcclusionBakeCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\SwitchBuildTargetCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Baking\LightingBakeCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\FocusEditorCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scenes\SceneHierarchy.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\QualitySettingsCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Observability\PerformanceCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\MarkerDescriptions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectAudit\ProjectAuditCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerSampleDetails.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\MultiplayerRoleCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PackageManager\PackageManagerCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\PlayModeScenarioCommands63.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\SkillInfoCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Testing\TestFilterType.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Assets\TextFileCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\SampleObjects.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\GraphicsSettingsCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Batch\BatchCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\BuildProfileCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\MppmReflection.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\ProjectSettingsAsset.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Observability\AnalyticsEventsCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Assets\AssetImportCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Scripts\RunScriptCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorPipelineSettingsProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\ProjectSettings\InputSettingsCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\CommandExecution\CommandRegistry\TypeCacheCommandDiscovery.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerCaptureSession.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Previews\ScenePreview\PreviewSceneArtifactImporter.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Unity.Pipeline.Editor.asmdef" />
@@ -879,6 +879,42 @@
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.StandardEvents">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">
       <HintPath>C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\PlaybackEngines\iOSSupport\UnityEditor.iOS.Extensions.Xcode.dll</HintPath>
       <Private>False</Private>
@@ -1425,13 +1461,13 @@
       <Project>{1F4EC281-56CF-DE54-9703-BE03CFDEF55B}</Project>
       <Name>UnityEngine.UI</Name>
     </ProjectReference>
-    <ProjectReference Include="UnityEditor.TestRunner.csproj">
-      <Project>{84512647-CD2F-E1A2-3F17-4EFF121982E0}</Project>
-      <Name>UnityEditor.TestRunner</Name>
-    </ProjectReference>
     <ProjectReference Include="UnityEngine.TestRunner.csproj">
       <Project>{5EF096A9-3F70-C191-4DB6-54E3FAF7AAB5}</Project>
       <Name>UnityEngine.TestRunner</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEditor.TestRunner.csproj">
+      <Project>{84512647-CD2F-E1A2-3F17-4EFF121982E0}</Project>
+      <Name>UnityEditor.TestRunner</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

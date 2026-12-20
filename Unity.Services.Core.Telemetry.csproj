@@ -61,15 +61,15 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Metrics\Metrics.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Diagnotstics\Diagnostics.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Diagnotstics\DisabledDiagnostics.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Metrics\DisabledMetricsFactory.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Diagnotstics\DiagnosticsFactory.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\AssemblyInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Metrics\Metrics.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Metrics\DisabledMetricsFactory.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Metrics\DisabledMetrics.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Metrics\MetricsFactory.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Diagnotstics\DisabledDiagnosticsFactory.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Telemetry\Unity.Services.Core.Telemetry.asmdef" />
@@ -721,6 +721,26 @@
     </Reference>
     <Reference Include="Unity.Analytics.Editor">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

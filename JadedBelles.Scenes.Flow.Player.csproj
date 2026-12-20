@@ -61,11 +61,11 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\JadedBelles\Scenes\Flow\Core\SceneStateStore.cs" />
     <Compile Include="Assets\JadedBelles\Scenes\Flow\Core\SceneId.cs" />
-    <Compile Include="Assets\JadedBelles\Scenes\Flow\Core\SceneFlow.cs" />
     <Compile Include="Assets\JadedBelles\Scenes\Flow\Core\Interfaces.cs" />
     <Compile Include="Assets\JadedBelles\Scenes\Flow\Core\SceneTypes.cs" />
+    <Compile Include="Assets\JadedBelles\Scenes\Flow\Core\SceneStateStore.cs" />
+    <Compile Include="Assets\JadedBelles\Scenes\Flow\Core\SceneFlow.cs" />
     <Compile Include="Assets\JadedBelles\Scenes\Flow\Core\SceneRegistry.cs" />
   </ItemGroup>
   <ItemGroup>
