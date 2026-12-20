@@ -1857,7 +1857,7 @@ MonoBehaviour:
   startEnabled: 1
   despawnWhenDisabled: 1
   startWhenItemId: 
-  startWhenFlag: sword_collected
+  startWhenFlag: axe_collected
 --- !u!1001 &283908648
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15294,16 +15294,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22ac24746d766ac4785276b19766cb47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::PickAuthoring
-  id: pickup_sword
+  id: pickup_axe
   kind: 6
   displayName: 
-  prompt: Pick up
+  prompt: Get Dad's Axe
   range: 2
   once: 1
   requiresActive: get_starter_sword
   requiresStarted: 
   autoBrain: 1
-  itemId: starter_sword
+  itemId: starter_axe
 --- !u!23 &1882879138
 MeshRenderer:
   m_ObjectHideFlags: 0

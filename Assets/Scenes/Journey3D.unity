@@ -11192,11 +11192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FantacodeCutsceneBridge
   library: []
-  questTriggers:
-  - questNodeId: talk_abraham
-    when: 3
-    cutsceneId: abraham_errand
-    onlyOnce: 0
+  questTriggers: []
   blendOutSeconds: 1
 --- !u!4 &1626089989
 Transform:

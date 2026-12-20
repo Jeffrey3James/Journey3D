@@ -425,7 +425,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.PlayerController3D
   input: {fileID: 588312157}
   cameraRig: {fileID: 1027099024}
-  cameraTransform: {fileID: 0}
+  cameraTransform: {fileID: 1027099026}
   modelRoot: {fileID: 864396917}
   animator: {fileID: 588312161}
   tuning:
@@ -816,7 +816,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 977803867}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
   m_Name: 
@@ -1038,7 +1038,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1027099022}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
   m_Name: 

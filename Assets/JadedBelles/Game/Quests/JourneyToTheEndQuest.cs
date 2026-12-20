@@ -53,7 +53,9 @@ namespace Quests {
     /// <summary>After the wolves: back home, Dad asks for rations, the player gathers and cooks the stew, Dad says he is ready.</summary>
     public static QuestNodeDef MakeRations () {
       return Q.Group(Steps.MakeRations, "Make Some Food").Sequential().Add(
-        Q.Talk(Steps.TalkAbrahamRations, "Talk To Dad", Who.Abraham),
+        Q.Talk(Steps.TalkAbrahamRations, "Talk To Dad", Who.Abraham)
+        .Grants(OneTimeItems.CanisterOne, 1)
+        .Grants(CanisterSlotOne),
 
         Q.Group(Steps.GatherFood, "Gather Ingredients").Parallel().Add(
           Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
