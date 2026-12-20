@@ -62,8 +62,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ColorAdjustments.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalEntityManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\ScreenSpaceAmbientOcclusionPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalEntityManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ScreenSpaceLensFlare.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\RawColorHistory.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RTHandleUtils.cs" />
@@ -126,8 +126,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\WhiteBalance.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\URPShaderStrippingSetting.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DecalProjector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineEditorShaders.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\ScriptableRenderPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineEditorShaders.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\SurfaceCacheGI\SurfaceCacheCore\SurfaceCache.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderGraph\RenderGraphGraphicsAutomatedTests.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Memory\BuddyAllocator.cs" />

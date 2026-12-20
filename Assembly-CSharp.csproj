@@ -70,6 +70,7 @@
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Transition.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTriggerWithKeyDown.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger2D.cs" />
+    <Compile Include="Assets\Journey3D\Towns\Runtime\TownBuilding.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\PlayAnimationAction.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleAnimatorActionData.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Localization\LanguageManager.cs" />
@@ -89,6 +90,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\CineMachineCamAction.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\SwordAnimationDriver.cs" />
+    <Compile Include="Assets\Journey3D\Towns\Runtime\TownGate.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleCountdownLabel.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Utils\TransformUtil.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutSceneNode.cs" />
@@ -105,6 +107,7 @@
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimPredicates.cs" />
     <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneBridge.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeTransformAction.cs" />
+    <Compile Include="Assets\Journey3D\Towns\Runtime\TownAnchor.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Prefab\Trigger\CutsceneTrigger.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBone.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\SpawnAction.cs" />
@@ -148,6 +151,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Localization\CutsceneSystemDatabase.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Enums\UpdateType.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutscenePlayer.cs" />
+    <Compile Include="Assets\Journey3D\Towns\Runtime\TownRoot.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\AudioAction.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Utils\PropBoneDefinitionPresets.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleTimeLabel.cs" />
@@ -1455,6 +1459,10 @@
       <Project>{1297D01D-C34D-5699-A80D-4A732B62B405}</Project>
       <Name>StroTheGoat.Vision.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Rider.Editor.csproj">
+      <Project>{69D390D3-E47D-E778-0544-A4F084302AF7}</Project>
+      <Name>Unity.Rider.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.Pipeline.Editor.csproj">
       <Project>{30457604-C2CE-FD0B-CDED-A1CDFEB29427}</Project>
       <Name>Unity.Pipeline.Editor</Name>
@@ -1463,9 +1471,9 @@
       <Project>{C8D80AC9-21F5-2CE9-81F5-28D05E814639}</Project>
       <Name>Unity.AI.Navigation.Editor.ConversionSystem</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Rider.Editor.csproj">
-      <Project>{69D390D3-E47D-E778-0544-A4F084302AF7}</Project>
-      <Name>Unity.Rider.Editor</Name>
+    <ProjectReference Include="Unity.Analytics.DataPrivacy.csproj">
+      <Project>{891DF756-044B-88E5-BD27-8FD9995FDEED}</Project>
+      <Name>Unity.Analytics.DataPrivacy</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Recorder.csproj">
       <Project>{D9CAAE3B-E512-ACC3-0060-8AE2531110BB}</Project>
@@ -1494,10 +1502,6 @@
     <ProjectReference Include="Unity.VisualScripting.Flow.csproj">
       <Project>{A2FFDE58-ECFD-B80D-7D15-C0A62069F4F0}</Project>
       <Name>Unity.VisualScripting.Flow</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Analytics.DataPrivacy.csproj">
-      <Project>{891DF756-044B-88E5-BD27-8FD9995FDEED}</Project>
-      <Name>Unity.Analytics.DataPrivacy</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.TextMeshPro.Editor.csproj">
       <Project>{151F7BC4-6FF4-3D44-4D1A-DF838CB57263}</Project>
@@ -1551,13 +1555,13 @@
       <Project>{8CF24589-8275-E909-5F64-06BF250A5D8F}</Project>
       <Name>JadedBelles.Input.Gestures</Name>
     </ProjectReference>
-    <ProjectReference Include="UnityEngine.UI.csproj">
-      <Project>{1F4EC281-56CF-DE54-9703-BE03CFDEF55B}</Project>
-      <Name>UnityEngine.UI</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.InputSystem.ForUI.csproj">
       <Project>{1EE07D59-29DB-3452-A165-2B7CAB7A82E1}</Project>
       <Name>Unity.InputSystem.ForUI</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEngine.UI.csproj">
+      <Project>{1F4EC281-56CF-DE54-9703-BE03CFDEF55B}</Project>
+      <Name>UnityEngine.UI</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Services.Core.Environments.csproj">
       <Project>{7A2D0B80-45A6-4FA9-EDCA-19F121078F85}</Project>

@@ -13,6 +13,7 @@ namespace SceneSystem
         DireWolfCave = 3,
         SimoneProperty = 4,
         BanyorpCastle = 5,
+        Crypt_1 = 6,
     }
 
     /// <summary>

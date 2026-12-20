@@ -1,3 +1,5 @@
+using System;
+
 namespace GameModel {
   /// <summary>
   /// Every handle the Journey To The End content shares: items, flags, and things in the scene.
@@ -17,6 +19,14 @@ namespace GameModel {
       public static readonly Item basicHerb = new Item("basic_herb", "Basic Herb")
         .As(ItemKind.Material).Worth(8);
 
+      public static readonly Item chickenMeat = new Item("chicken_meat","Chicken Meat")
+        .As(ItemKind.Material).Worth(12);
+      public static readonly Item chickenFeather = new Item("chicken_feather","Chicken Feather")
+       .As(ItemKind.Material).Worth(1);
+
+      public static readonly Item noodle = new Item("noodle", "Noodle")
+        .As(ItemKind.Material).Worth(1);
+
       public static readonly Item direWolfMeat = new Item("dire_wolf_meat", "Dire Wolf Meat").As(ItemKind.Material).Worth(20);
       public static readonly Item direWolfPelt = new Item("dire_wolf_pelt", "Dire Wolf Pelt").As(ItemKind.Material).Worth(15);
     }
@@ -31,8 +41,7 @@ namespace GameModel {
 
       public static readonly Item CanisterOne = new Item("canister_one", "Standard Pot")
         .As(ItemKind.Canister)
-        .Stacks(1)
-        ;
+        .Stacks(1);    
 
       public static readonly Item worldMap = new Item("world_map", 
         "World Map")
@@ -48,8 +57,13 @@ namespace GameModel {
     public static class CraftableConsumables {
       public static Item rabbitStew = new Item("rabbit_stew","Rabbit Stew")
         .As(ItemKind.Consumable)
-        .Stacks(1)
+        .Stacks(20)
         .Worth(2);
+
+      public static Item chickenNoodleSoup = new Item("chicken_noodle_soup", "Chicken Noodle Soup")
+        .As(ItemKind.Consumable)
+        .Stacks(20)
+        .Worth(5);
     }
 
     /// <summary>Flags quests flip (.Sets / .Clears) and conversations read (Condition.HasFlag).</summary>
@@ -82,12 +96,10 @@ namespace GameModel {
     /// cutscene triggers point at the same value, so a mistyped id is a compile error. The text is what saves store: never rename one.
     /// </summary>
     public static class Steps {
-      public static readonly QuestId JourneyToTheCapital = new QuestId("journey-to-the-capital");
+     public static readonly QuestId JourneyToTheCapital = new QuestId("journey-to-the-capital");
+
+      // Chapter 1 
       public static readonly QuestId Chapter1 = new QuestId("chapter-1");
-
-
-
-      // Chapter 1
       public static readonly QuestId TalkAbraham = new QuestId("talk_abraham");
       public static readonly QuestId CollectItems = new QuestId("Collect Items");
       public static readonly QuestId GetMap = new QuestId("get_map");

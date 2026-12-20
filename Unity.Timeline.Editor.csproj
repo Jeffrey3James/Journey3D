@@ -210,9 +210,9 @@
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\treeview\Snapping\ISnappable.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Window\TimelineNavigator.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Actions\TrackActions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Window\TimelineWindow_TrackGui.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Tooltip.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Manipulators\Sequence\TrimClip.cs" />
+    <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Window\TimelineWindow_TrackGui.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Actions\Menus\TimelineContextMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\DirectorNamedColor.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\treeview\ManipulationsTracks.cs" />
@@ -266,8 +266,8 @@
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Manipulators\HeaderSplitterManipulator.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\treeview\TimelineClipUnion.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Window\ViewModel\TimelineWindowViewPrefs.cs" />
-    <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Utilities\EndNameEditAction.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Window\TimelineWindowAnalytics.cs" />
+    <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Utilities\EndNameEditAction.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Signals\SignalReceiverInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\treeview\Manipulator.cs" />
     <Compile Include="Library\PackageCache\com.unity.timeline@3a22918286f5\Editor\Window\Modes\TimelineMode.cs" />

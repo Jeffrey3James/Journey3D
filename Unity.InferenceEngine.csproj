@@ -108,8 +108,8 @@
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Graph\Node.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\FlatBuffers\FlatBufferConstants.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\SentisFlatBuffer\FloatList.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\TensorClassPool.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Layers\Layer.Math.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\TensorClassPool.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\CPU\BurstCPU.Jobs.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Functional\Functional.NN.Vision.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\TensorGeneric.cs" />
@@ -122,8 +122,8 @@
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\SentisFlatBuffer\Operator.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\CPU\BurstCPU.MatMul.gen.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Graph\GraphConverter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Layers\Layer.ObjectDetection.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\SentisFlatBuffer\BackendType.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Layers\Layer.ObjectDetection.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\GPUCompute\GPUCompute.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\SentisFlatBuffer\SymbolicDim.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\SentisFlatBuffer\ExecutionPlan.cs" />
@@ -248,8 +248,8 @@
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\CPU\BurstCPUJobSystem.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Compiler\Analyser\PartialInferenceAnalysis.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\OpsUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\CPU\ReferenceCPU.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Quantization\QuantizeConstantsPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Backends\CPU\ReferenceCPU.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Serialization\Safetensors\Safetensors.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Layers\Layer.Logical.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\Functional\Functional.Tensor.Random.cs" />

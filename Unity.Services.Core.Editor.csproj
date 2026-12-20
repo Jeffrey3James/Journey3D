@@ -128,8 +128,8 @@
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Shared\EditorUtils\AssemblyInfo.Gen.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Telemetry\OperatePackageVersionConfigProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\EditorGameService\Analytics\EditorGameServiceAnalytic.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Shared\UI\CollectionBinding.Gen.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\BackendHelpers\JsonHelper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Shared\UI\CollectionBinding.Gen.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Shared\Infrastructure\SystemEnvironment\SystemEnvironmentPathUtils.Gen.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Status\StatusInitializer.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Editor\Core\Shared\EditorUtils\ApplyRevertChangeTracker.Gen.cs" />

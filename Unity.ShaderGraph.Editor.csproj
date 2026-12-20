@@ -201,8 +201,8 @@
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Data\Graphs\Texture2DArrayInputMaterialSlot.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Data\Nodes\MeshDeformation\LinearBlendSkinningNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Data\Interfaces\Graph\GraphDrawingData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Drawing\Inspector\PropertyDrawers\Texture3DPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Generation\SubTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Drawing\Inspector\PropertyDrawers\Texture3DPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Data\Nodes\Utility\Logic\AndNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Data\Nodes\Math\Wave\TriangleWaveNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.shadergraph@30c2e3926b79\Editor\Interface\IRequiresData.cs" />

@@ -161,8 +161,8 @@
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSplineSmootherEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CmPipelineComponentInspectorUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineClearShotEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\ObsoleteInspectorUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineCorePrefs.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\ObsoleteInspectorUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineTrackedDollyEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineFollowEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineConfiner2DEditor.cs" />

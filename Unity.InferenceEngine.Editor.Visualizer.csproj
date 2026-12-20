@@ -105,8 +105,8 @@
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\InputNodeData.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Editor\ModelVisualizerAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Graph\ScrollOffsetManipulator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\IInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\AssemblyInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\IInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\LayerNodeData.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\InspectorFactory.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Finder\FinderElement.cs" />

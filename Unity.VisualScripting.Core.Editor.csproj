@@ -111,9 +111,9 @@
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\AssetBundleCreator.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Exceptions\EditorDebugUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Products\ProductAttribute.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Utilities\ReloadAssets.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Platforms\ConstructorInfoStubWriter.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Utilities\SearchUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Utilities\ReloadAssets.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Interface\LudiqStyles.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Widgets\WidgetAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Assignment\Assignment.cs" />
@@ -136,8 +136,8 @@
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Meta\Metadata.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Descriptors\Descriptor.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Utilities\SearchResult.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Plugin\Acknowledgements\Acknowledgement_AqnParser.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Plugin\Changelogs\LegacyLudiqGraphs\Changelog_1_4_5.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Plugin\Acknowledgements\Acknowledgement_AqnParser.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\ResourceProviders\EmbeddedResourceProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Plugin\Changelogs\LegacyLudiqCore\Changelog_1_0_0.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Inspection\Inspector.cs" />
@@ -268,8 +268,8 @@
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Meta\ProxyMetadata.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Plugin\BoltCore.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Variables\InspectorVariableFieldAttributeInspector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Inspection\Primitives\DoubleInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Inspection\Primitives\UshortInspector.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Inspection\Primitives\DoubleInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Products\Product.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Interface\Fuzzy\FuzzyOptionTree.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Windows\Sidebars\ISidebarPanelContent.cs" />
@@ -489,13 +489,13 @@
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Interface\Annotations\AnnotationDisabler.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Windows\AboutWindow\AboutPluginsPage.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Utilities\MD4.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Graph\GraphPointerData.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\ReorderableList\Internal\SerializedPropertyUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Graph\GraphPointerData.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Plugin\Changelogs\LegacyLudiqGraphs\Changelog_1_4_6.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Description\GraphDescriptor.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Inspection\Unity\ColorInspector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Windows\BackupWindow\BackupPage.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Reflection\EnumOptionTree.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Windows\BackupWindow\BackupPage.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Platforms\MethodBaseStubWriter.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\ResourceProviders\CreateTextureOptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Plugin\Changelogs\Changelog_1_4_5.cs" />

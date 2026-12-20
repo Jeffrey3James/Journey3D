@@ -187,8 +187,8 @@
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\EditorDialogStateMirror.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerTargetCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerSummaryCommands.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerRecordCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Batch\BatchReferenceResolver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Profiling\ProfilerRecordCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Materials\ShaderCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Commands\Build\BuildProfilePlatforms.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Editor\Console\EditorConsoleCaptureBootstrap.cs" />
