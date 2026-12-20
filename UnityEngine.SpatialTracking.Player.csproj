@@ -62,8 +62,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\AssemblyInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\TrackedPoseDriver.cs" />
     <Compile Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\BasePoseProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\TrackedPoseDriver.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\UnityEngine.SpatialTracking.asmdef" />

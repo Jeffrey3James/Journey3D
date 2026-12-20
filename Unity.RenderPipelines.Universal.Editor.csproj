@@ -62,216 +62,216 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\ModelPostProcessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\UniversalSpriteCustomLitSubTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalAdditionalLightDataEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\MaterialUpgrader\UniversalRenderPipelineMaterialUpgrader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\UpgradeURP2DAssetsContainer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateUITKShaderGraph.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.PhysicalCamera.Drawers.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXURPLitMeshOutput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\ConverterItemInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\DisplacableRectHandles.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\ParametricToFreeformLightUpgrader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\DepthOfFieldEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalSixWaySubTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\DecalShaderGraphGUI.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\SixWayGUI.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalRenderPipelineAsset\UniversalRenderPipelineAssetUI.Drawers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\BuiltInAndURP3DTo2DMaterialUpgrader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateCanvasShaderGraph.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Settings\PropertyDrawers\URPShaderStrippingSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\GraphicsSettingsStrippers\SurfaceCacheGlobalIlluminationStripper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\Shaders\BakedLitShader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Shadows\ShadowProvider\ShadowShape2DProvider_SpriteSkin_PropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ParticleGUI.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalRenderPipelineLightEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\Converters\ReadonlyMaterialConverter\ReadonlyMaterialConverter.MaterialReferenceBuilder.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalRendererDataEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\Shaders\SimpleLitShader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\Shaders\ParticlesUnlitShader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderStripTool.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\Converters\ReadonlyMaterialConverter\ReadonlyMaterialConverter.MaterialReferenceChanger.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Skin.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\PostProcessDataEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalRenderPipelineVolumeComponentEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConverterContainer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\SketchupMaterialDescriptionPostprocessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\MotionBlurEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\UniversalMeshUnlitInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Renderer2DMenus.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Settings\UniversalRenderPipelinePreferencesProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\GraphicsSettingsStrippers\ScreenSpaceAmbientOcclusionStripper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\UniversalMeshLitInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\CompositeShadowCaster2DEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\URP2DConverterUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShaderGraphTerrainLitGUI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\SearchServiceUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalRenderPipelineAsset\UniversalRenderPipelineAssetUI.Skin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalStructFields.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\URPBuildDataValidator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Lighting\UniversalRenderPipelineLightUI.Drawers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\ColorLookupEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Rendering.Skin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXURPLitPlanarPrimitiveOutput.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShadingModels\BakedLitGUI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalTerrainLitSubTarget.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\DefaultScene\UniversalProjectSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateSixWayShaderGraph.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Nodes\SpriteSkinningNode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Lighting\UniversalRenderPipelineLightUI.Skin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\FBXArnoldSurfaceMaterialDescriptionPreprocessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateUnlitShaderGraph.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Light2DEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\AnimationClipConverter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\TerrainLitShaderGUI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalFullscreenSubTarget.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\BuiltInToURP2DConverterContainer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ScriptableRendererDataEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Shadows\ShadowCaster2DEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalRenderPipelineAssetEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Renderer2DDataEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ScriptableRendererFeatureProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConvertersEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalSubTarget.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\LightExplorer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Analytics\AssetReimporterAnalytic.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\URPProcessScene.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Lighting\UniversalRenderPipelineSerializedLight.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConverterVisualElement.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Environment.Skin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderScriptableStripper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateTerrainShaderGraph.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalBlockFields.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\UniversalSpriteLitSubTarget.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RendererFeatures\SurfaceCacheGlobalIlluminationEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Drawers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXURPSubOutput.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalUISubTarget.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Settings\PropertyDrawers\URPRenderGraphPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AnimationClipUpgrader_Types.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\Shaders\LitShader.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\GraphicsSettingsStrippers\OnTilePostProcessStripper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\DecalProjectorEditor.Skin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\URPPreprocessBuild.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\UniversalRenderPipelineGlobalSettingsPostprocessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateFullscreenShaderGraph.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\BuiltInAndURP3DTo2DConverterContainer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Light2DEditorUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalFields.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\ProjectedTransform.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\MaterialUpgrader\MaterialUpgraderProviders.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\MaterialUpgrader\UpgradeUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\Converters\RenderSettingsConverter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\BuiltInToURP2DMaterialUpgrader.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\AutodeskInteractiveMaterialImport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.PresetInspector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ContextualMenuDispatcher.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\FreeformPathPresets.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConverter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Nodes\LightTextureNode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\Converters.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Nodes\UniversalSampleBufferNode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalMetadata.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\SceneTemplates\URPBasicScenePipeline.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\BloomEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Shadows\ShadowProvider\ShadowShape2DProvider_ProperyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\AssetCallbacks\CreateSpriteCustomLitShaderGraph.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\UniversalSpriteCustomLitSubTarget.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\MaterialUpgrader\UniversalRenderPipelineMaterialUpgrader.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.PhysicalCamera.Drawers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\ConverterItemInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalTarget.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalSixWaySubTarget.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\DecalShaderGraphGUI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\SixWayGUI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\BuiltInAndURP3DTo2DMaterialUpgrader.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Settings\PropertyDrawers\URPShaderStrippingSettingsPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\GraphicsSettingsStrippers\SurfaceCacheGlobalIlluminationStripper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssemblyInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\Shaders\SimpleLitShader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShadingModels\LitDetailGUI.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ScriptTemplates\ScriptTemplates.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Renderer2DAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RunItemContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\BuiltInToURPConverterContainer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\DecalProjectorEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConverterContainer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\SketchupMaterialDescriptionPostprocessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalLitSubTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\MotionBlurEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\UniversalMeshUnlitInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalRenderPipelineAsset\SerializedUniversalRenderPipelineAsset.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXAbstractParticleURPLitOutput.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\CreateDecalShaderGraph.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\SortingLayerDropDown.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Renderer2DMenus.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\Converters\ReadonlyMaterialConverter\ReadonlyMaterialConverter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\FBXMaterialDescriptionPreprocessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\Shaders\UnlitShader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Settings\UniversalRenderPipelinePreferencesProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\GraphicsSettingsStrippers\ScreenSpaceAmbientOcclusionStripper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\SpriteSubTargetUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\UniversalMeshLitInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\InitializeConverterContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShaderGraphLitGUI.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Shadows\ShadowCaster2DShapeTool.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\CompositeShadowCaster2DEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\URP2DConverterUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShadergraphSpriteGUI.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShaderGraphTerrainLitGUI.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\SearchServiceUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\ConverterItemDescriptor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RendererFeatures\NewPostProcessTemplateDropdownItems.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\Base2DMaterialUpgrader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalRenderPipelineAsset\UniversalRenderPipelineAssetUI.Skin.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalStructFields.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\URPBuildDataValidator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Lighting\UniversalRenderPipelineLightUI.Drawers.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\ScreenSpaceLensFlareEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalDecalSubTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\ColorLookupEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Rendering.Skin.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXURPLitPlanarPrimitiveOutput.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\Universal2DSubTargetDescriptors.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\ChannelMixerEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShadingModels\BakedLitGUI.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalTerrainLitSubTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalUnlitSubTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RendererFeatures\ScreenSpaceShadowsEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\DefaultScene\UniversalProjectSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\LightBatchingDebugger\LightBatchingDebugger.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RendererFeatures\FullScreenPassRendererFeatureEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateSixWayShaderGraph.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Nodes\SpriteSkinningNode.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Lighting\UniversalRenderPipelineLightUI.Skin.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\UniversalSpriteUnlitSubTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\FBXArnoldSurfaceMaterialDescriptionPreprocessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateUnlitShaderGraph.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Environment.Drawers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Light2DEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineSerializedCamera.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\AnimationClipConverter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Lighting\UniversalRenderPipelineLightUI.PresetInspector.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\TerrainLitShaderGUI.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalTerrainLitSubTarget.Dependencies.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Output.Skin.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalFullscreenSubTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\MaterialUpgrader\UniversalSpeedTree9MaterialUpgrader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RendererFeatures\ScreenSpaceAmbientOcclusionEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\BuiltInToURP2DConverterContainer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RendererFeatures\RenderObjectsPassFeatureEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\TrackballUIDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\CinemachineUniversalPixelPerfectEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ScriptableRendererDataEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Shadows\ShadowCaster2DEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalRenderPipelineAssetEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Rendering.Drawers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Renderer2DDataEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderBuildPreprocessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShadingModels\SimpleLitGUI.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ScriptableRendererFeatureProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\MaterialPostprocessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\MaterialUpgrader\UpgradeCommon.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalProperties.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConvertersEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\PhysicalMaterial3DsMaxPreprocessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\CreateDecalProjector.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateLitShaderGraph.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXURPBinder.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\ShaderGraphMaterialsUpdater.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalSubTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\LightExplorer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\URPBuildData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConverterItemVisualElement.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Analytics\AssetReimporterAnalytic.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\URPProcessScene.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Lighting\UniversalRenderPipelineSerializedLight.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Includes\DecalMeshBiasTypeEnum.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\ThreeDSMaterialDescriptionPostprocessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Settings\PropertyDrawers\URPDefaultVolumeProfileSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConverterVisualElement.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalStructs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Analytics\PostProcessDataAnalytics.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Environment.Skin.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\ColorCurvesEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderScriptableStripper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXURPLitQuadStripOutput.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\GraphicsSettingsStrippers\RendererStripper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateTerrainShaderGraph.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXShaderGraphGUI.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalBlockFields.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\Shaders\ParticlesSimpleLitShader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShaderGraphUnlitGUI.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Targets\UniversalSpriteLitSubTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RendererFeatures\SurfaceCacheGlobalIlluminationEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\FilmGrainEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Drawers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXURPSubOutput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalUISubTarget.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\GameObjectCreation.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\UniversalAdditionalCameraDataEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RendererFeatures\DecalRendererFeatureEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Settings\PropertyDrawers\URPRenderGraphPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AnimationClipUpgrader_Types.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\Shaders\LitShader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\GraphicsSettingsStrippers\OnTilePostProcessStripper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\DecalProjectorEditor.Skin.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\BuildProcessors\URPPreprocessBuild.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\LiftGammaGainEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\UniversalRenderPipelineGlobalSettingsPostprocessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\AssetCallbacks\CreateFullscreenShaderGraph.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\EditorUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\PixelPerfectCameraEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\BuiltInAndURP3DTo2DConverterContainer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\ShadowsMidtonesHighlightsEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Light2DEditorUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AnimationClipUpgrader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalFields.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConverterManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.Output.Drawers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Decal\ProjectedTransform.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\MaterialUpgrader\MaterialUpgraderProviders.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\MaterialUpgrader\UpgradeUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\Converters\RenderSettingsConverter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Converter\BuiltInToURP2DMaterialUpgrader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetVersion.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\VFXGraph\VFXDecalURPOutput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\AssetPostProcessors\AutodeskInteractiveMaterialImport.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Camera\UniversalRenderPipelineCameraUI.PresetInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RenderStateDataEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Shadows\CastingSourceDropDown.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ContextualMenuDispatcher.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\Shaders\ParticlesLitShader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\FreeformPathPresets.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\RenderPipelineConverter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\ShadingModels\LitGUI.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\AssetCallbacks\CreateSpriteUnlitShaderGraph.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Tools\MaterialUpgrader\UniversalSpeedTree8MaterialUpgrader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\Nodes\LightTextureNode.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Converter\Converters.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\TonemappingEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\RendererFeatures\OnTilePostProcessFeatureEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Targets\UniversalCanvasSubTarget.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\UniversalMetadata.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Nodes\UniversalSampleBufferNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\SavedParameter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\AssetCallbacks\CreateSpriteLitShaderGraph.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\SceneTemplates\URPBasicScenePipeline.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Overrides\BloomEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGUI\BaseShaderGUI.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\Deprecated.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\Shadows\ShadowProvider\ShadowShape2DProvider_ProperyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\2D\ShaderGraph\AssetCallbacks\CreateSpriteCustomLitShaderGraph.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Editor\ShaderGraph\Includes\Varyings.hlsl" />
@@ -956,12 +956,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -974,6 +998,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -1020,44 +1048,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

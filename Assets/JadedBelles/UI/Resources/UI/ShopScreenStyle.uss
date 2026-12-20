@@ -1,0 +1,10 @@
+/* Shop screen only. Colours and sprites come from Theme.uss / Synty.uss; window, header, columns and rows from InventoryScreenStyle.uss. */
+
+.shop-window {
+    max-width: 860px;
+}
+
+.price {
+    color: var(--c-gold);
+    margin-right: 8px;
+}

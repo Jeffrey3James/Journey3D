@@ -61,13 +61,13 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\AssemblyInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\NavMeshModifier.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\NavMeshModifierVolume.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\NavMeshLink.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\NavMeshSurface.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\NavMeshLink.deprecated.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\NavMeshModifier.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\HelpUrls.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\NavMeshModifierVolume.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.ai.navigation@134dd6a3b97b\Runtime\Unity.AI.Navigation.asmdef" />

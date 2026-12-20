@@ -61,60 +61,123 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\ScreenSpaceAmbientOcclusionPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ColorAdjustments.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalEntityManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\ScreenSpaceAmbientOcclusionPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ScreenSpaceLensFlare.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\RawColorHistory.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RTHandleUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\ScreenSpace\DecalScreenSpaceRenderPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\VolumeRequiresRendererFeatures.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalCameraHistory.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ForwardLights.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalCameraData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\GBufferPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Tiling\LightMinMaxZJob.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ShadowUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\FinalBlitPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalAdditionalCameraData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ShadowsMidtonesHighlights.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\DecalRendererFeature.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\SpaceFillingCurves.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Tiling\TilingJob.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugDisplaySettingsMaterial.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\StencilCrossFadeRenderPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\URPDefaultVolumeProfileSetting.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineRuntimeTerrainShaders.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\OnTilePostProcessPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Data\UniversalRenderPipelineAsset.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\StpHistory.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\PaniniProjection.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRenderPipelineGlobalSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DBuffer\DBufferDepthCopyPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalResourceData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\StencilUsage.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ComponentUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\HDRDebugViewPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\NormalReconstruction.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\DepthOfField.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\DeferredPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugRenderSetup.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\PostProcessUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderTargetBufferSystem.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DecalProjector.deprecated.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\ProbeVolumeDebugPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Memory\PinnedArray.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\RenderGraphSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\MotionVectors.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Data\UniversalRenderPipelineAssetPrefiltering.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\SplitToning.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\ScreenSpaceAmbientOcclusion.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\TaaHistory.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalPostProcessingData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\Bloom.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalShadowData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugDisplaySettingsRendering.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\SupportedOnRenderer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRenderer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineDebugShaders.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalUpdateCullingGroupSystem.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\RawDepthHistory.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\PostProcessPassRenderGraph.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\FullScreenPassRendererFeature.migration.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRenderPipelineRenderGraph.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\Renderer2DResources.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\WhiteBalance.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\URPShaderStrippingSetting.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DecalProjector.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineEditorShaders.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\ScriptableRenderPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\SurfaceCacheGI\SurfaceCacheCore\SurfaceCache.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderGraph\RenderGraphGraphicsAutomatedTests.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Memory\BuddyAllocator.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\LiftGammaGain.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\AdditionalLightsShadowAtlasLayout.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Deprecated.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\ColorGradingLutPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Tiling\TileRangeExpansionJob.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\TemporalAA.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\VFXGraph\Utility\PropertyBinders\URPCameraBinder.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineEditorMaterials.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalUpdateCachedSystem.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\SurfaceCacheGI\SurfaceCacheCore\SurfaceCacheRenderPipelineResources.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\Vignette.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\OnTilePostProcessFeature.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\Universal2DResourceData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ShaderUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Documentation.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\InvokeOnRenderObjectCallbackPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\StpUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderingUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\SampleCount.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\UniversalRenderPipelineDebugDisplaySettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\FilmGrain.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\URPReflectionProbeSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\MotionBlur.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ColorLookup.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\URPTerrainShaderSetting.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalChunk.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Tiling\TileSize.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\XRDepthMotionPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\DrawSkyboxPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\LightCookieManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\ScreenSpaceShadows.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ShaderBitArray.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalRenderingData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ScriptableRendererFeature.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRendererDebug.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\TransparentSettingsPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\XR\XRSystemUniversal.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DecalPreviewPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\CopyColorPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\MotionVectorRenderPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalCreateDrawCallSystem.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\RenderObjectsPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ChromaticAberration.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\Tonemapping.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRenderPipelineCore.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\IntermediateTextureMode.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ForwardRendererData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalResourceBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\DrawScreenSpaceUIPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Data\PostProcessData.cs" />
@@ -123,99 +186,13 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRenderPipeline.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\DrawObjectsPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ColorCurves.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineRuntimeTextures.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\PostProcessPasses.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugDisplaySettingsLighting.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ShadowCulling.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\LensDistortion.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\XROcclusionMeshPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ReflectionProbeManager.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\DepthNormalOnlyPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderingLayerUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineRuntimeShaders.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\SceneViewDrawMode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\OnTilePostProcessResource.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\SurfaceCacheGI\SurfaceCacheGlobalIlluminationRendererFeature.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\FullScreenPassRendererFeature_OldGUID.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineRuntimeXRResources.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderTargetHandle.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Data\RenderStateData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugHandler.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\XR\XRPassUniversal.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRendererResources.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineEditorAssets.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\RenderObjects.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ChannelMixer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DBuffer\DBufferRenderPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ScriptableRendererData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\DeferredLights.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ColorAdjustments.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ScreenSpaceLensFlare.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\RawColorHistory.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\ScreenSpace\DecalScreenSpaceRenderPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\VolumeRequiresRendererFeatures.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalCameraData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\GBufferPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ShadowUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ShadowsMidtonesHighlights.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugDisplaySettingsMaterial.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\StencilCrossFadeRenderPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\URPDefaultVolumeProfileSetting.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineRuntimeTerrainShaders.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Data\UniversalRenderPipelineAsset.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\StpHistory.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\PaniniProjection.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRenderPipelineGlobalSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalResourceData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ComponentUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\HDRDebugViewPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\NormalReconstruction.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugRenderSetup.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\PostProcessUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\RenderGraphSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\SplitToning.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\ScreenSpaceAmbientOcclusion.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\TaaHistory.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugDisplaySettingsRendering.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\SupportedOnRenderer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineDebugShaders.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalUpdateCullingGroupSystem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\RawDepthHistory.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\PostProcessPassRenderGraph.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\FullScreenPassRendererFeature.migration.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRenderPipelineRenderGraph.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\Renderer2DResources.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\URPShaderStrippingSetting.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DecalProjector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineEditorShaders.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\SurfaceCacheGI\SurfaceCacheCore\SurfaceCache.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Memory\BuddyAllocator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\ColorGradingLutPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\VFXGraph\Utility\PropertyBinders\URPCameraBinder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalUpdateCachedSystem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\SurfaceCacheGI\SurfaceCacheCore\SurfaceCacheRenderPipelineResources.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\Vignette.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\Universal2DResourceData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\UniversalRenderPipelineDebugDisplaySettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ColorLookup.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Settings\URPTerrainShaderSetting.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Tiling\TileSize.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\XRDepthMotionPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\LightCookieManager.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\ScreenSpaceShadows.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ShaderBitArray.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalRenderingData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ScriptableRendererFeature.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\XR\XRSystemUniversal.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DecalPreviewPass.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ChromaticAberration.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRenderPipelineCore.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\IntermediateTextureMode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ForwardRendererData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRendererRenderGraph.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\NativeRenderPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalAdditionalCameraData.deprecated.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineRuntimeTextures.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\PostProcessPasses.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Memory\Fixed2.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugDisplaySettingsLighting.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\History\SingleHistoryBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\UniversalRenderPipelineVolumeDebugSettings.deprecated.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalUpdateCulledSystem.cs" />
@@ -224,28 +201,51 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalSkipCulledSystem.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalRendererData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ShadowCulling.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\LensDistortion.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\XROcclusionMeshPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ReflectionProbeManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\DepthNormalOnlyPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\UniversalRenderPipelineDebugDisplayStats.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderingLayerUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\UniversalRenderPipelineVolumeDebugSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalAdditionalLightData.deprecated.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineRuntimeShaders.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\SceneViewDrawMode.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\OnTilePostProcessResource.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Tiling\InclusiveRange.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\UniversalAdditionalLightData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\SurfaceCacheGI\SurfaceCacheGlobalIlluminationRendererFeature.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\FullScreenPassRendererFeature_OldGUID.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ScriptableRenderer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\MainLightShadowCasterPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineRuntimeXRResources.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Tiling\ReflectionProbeMinMaxZJob.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderTargetHandle.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Data\UniversalRenderPipelineAsset.DefaultResources.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Data\RenderStateData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Debug\DebugHandler.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\FrameData\UniversalLightData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\Entities\DecalDrawSystem.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\PostProcessPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\CapturePass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\FullScreenPassRendererFeature.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Tiling\ZBinningJob.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\XR\XRPassUniversal.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\DepthOnlyPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\ScreenSpace\DecalGBufferRenderPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRendererResources.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RenderPipelineResources\UniversalRenderPipelineEditorAssets.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\NoAllocUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DBuffer\DecalForwardEmissivePass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DecalDrawErrorRenderPass.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\CopyDepthPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\RenderObjects.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Overrides\ChannelMixer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Decal\DBuffer\DBufferRenderPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\ScriptableRendererData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\Passes\AdditionalLightsShadowCasterPass.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\DeferredLights.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.render-pipelines.universal@a8b4b2fc3560\Runtime\RendererFeatures\SurfaceCacheGI\SurfaceCacheCore\PatchUtil.hlsl" />
@@ -851,12 +851,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -869,6 +893,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -915,44 +943,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

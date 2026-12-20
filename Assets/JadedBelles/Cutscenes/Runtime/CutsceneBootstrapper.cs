@@ -14,6 +14,8 @@ namespace Cutscenes.Runtime
 
         [Header("Layer")]
         [SerializeField] private UnityCutsceneView view;
+        [Tooltip("Optional. The UI Toolkit version of the view (Synty Interface look). When set it is used instead of the uGUI view above, and its own Skip / Audio buttons are wired.")]
+        [SerializeField] private ToolkitCutsceneView toolkitView;
         [Tooltip("Optional. Leave empty for silent cutscenes.")]
         [SerializeField] private UnityCutsceneAudio audioOutput;
 
@@ -56,6 +58,12 @@ namespace Cutscenes.Runtime
             if (advanceButton != null) advanceButton.onClick.AddListener(Advance);
             if (skipButton != null) skipButton.onClick.AddListener(Skip);
             if (audioButton != null) audioButton.onClick.AddListener(ToggleAudio);
+            if (toolkitView != null)
+            {
+                toolkitView.AdvanceClicked += Advance;
+                toolkitView.SkipClicked += Skip;
+                toolkitView.AudioClicked += ToggleAudio;
+            }
             RefreshAudioLabel(AudioEnabled);
         }
 
@@ -72,6 +80,12 @@ namespace Cutscenes.Runtime
             if (advanceButton != null) advanceButton.onClick.RemoveListener(Advance);
             if (skipButton != null) skipButton.onClick.RemoveListener(Skip);
             if (audioButton != null) audioButton.onClick.RemoveListener(ToggleAudio);
+            if (toolkitView != null)
+            {
+                toolkitView.AdvanceClicked -= Advance;
+                toolkitView.SkipClicked -= Skip;
+                toolkitView.AudioClicked -= ToggleAudio;
+            }
         }
 
         public bool Play(CutsceneAsset asset)
@@ -90,7 +104,8 @@ namespace Cutscenes.Runtime
                 return false;
             }
 
-            view.SetContent(content);
+            if (toolkitView != null) toolkitView.SetContent(content);
+            else view.SetContent(content);
             if (audioOutput != null) audioOutput.SetContent(content);
             return _player.Play(content.Script);
         }
@@ -104,23 +119,25 @@ namespace Cutscenes.Runtime
         {
             if (_player != null) return _player;
 
-            if (view == null)
+            if (view == null && toolkitView == null)
             {
-                Debug.LogError("CutsceneBootstrapper needs a UnityCutsceneView.", this);
+                Debug.LogError("CutsceneBootstrapper needs a UnityCutsceneView or a ToolkitCutsceneView.", this);
                 return null;
             }
+            ICutsceneView activeView = toolkitView != null ? (ICutsceneView)toolkitView : view;
 
             // Explicit check: an empty Unity reference is not always a true C# null.
             ICutsceneAudio audio = null;
             if (audioOutput != null) audio = audioOutput;
 
-            _player = new CutscenePlayer(view, audio, SavedAudioEnabled())
+            _player = new CutscenePlayer(activeView, audio, SavedAudioEnabled())
             {
                 CharactersPerSecond = charactersPerSecond
             };
             _player.Ended += HandleEnded;
             _player.AudioFailed += e => Debug.LogWarning($"Cutscene audio failed: {e.Message}", this);
-            view.Hide();
+            activeView.Hide();
+            if (toolkitView != null && view != null) view.Hide();   // the old uGUI view stays out of the way
             return _player;
         }
 
@@ -129,8 +146,9 @@ namespace Cutscenes.Runtime
 
         private void RefreshAudioLabel(bool enabledNow)
         {
-            if (audioButtonLabel != null)
-                audioButtonLabel.text = enabledNow ? "Audio: On" : "Audio: Off";
+            string label = enabledNow ? "Audio: On" : "Audio: Off";
+            if (audioButtonLabel != null) audioButtonLabel.text = label;
+            if (toolkitView != null) toolkitView.SetAudioLabel(label);
         }
 
         private void HandleEnded(CutsceneEndReason reason)

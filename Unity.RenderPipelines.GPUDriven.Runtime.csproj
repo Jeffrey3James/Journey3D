@@ -61,45 +61,45 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\Components\DisallowGPUDrivenRendering.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\GPUInstanceDataUploader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\GPUResidentDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\OcclusionCullingDebugShaderVariables.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\Utilities\MemoryUtilities.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\GPUResidentDrawerResources.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceTransformUpdateDefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\LODRenderingUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\RenderersParameters.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceOcclusionCullerShaderVariables.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceOcclusionCuller.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\LODGroupDataPool.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceCuller.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\LODGroupDataPoolBurst.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceType.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\GPUResidentBatcher.SpeedTree.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\Components\DisallowSmallMeshCulling.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\IGPUResidentRenderPipeline.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\AABB.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\BatchLayers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceWindDataUpdateDefs.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\Components\DisallowGPUDrivenRendering.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\OcclusionCullingDebugShaderVariables.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceTransformUpdateDefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\GPUResidentDrawerBurst.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceOcclusionCullerShaderVariables.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\GPUResidentDrawer.Validator.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\AssemblyInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceOcclusionCuller.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\GPUResidentDrawerTypes.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\GPUInstanceDataBuffer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceCullerBurst.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\GPUResidentDrawerDebug.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\LODGroupDataPool.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceAllocator.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\OcclusionCullingCommonShaderVariables.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceCuller.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\Debug\DebugDisplayGPUResidentDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceDataSystemBurst.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\LODGroupDataPoolBurst.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceType.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\GPUResidentBatcher.SpeedTree.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceDataSystem.Jobs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\Utilities\ParallelSortExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\Components\DisallowSmallMeshCulling.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceCullingBatcher.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\IGPUResidentRenderPipeline.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\GPUResidentBatcher.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceDataSystem.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\AABB.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\BatchLayers.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\FrustumPlanes.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\InstanceData\InstanceWindDataUpdateDefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\Utilities\ParallelBitArray.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\RenderersBatchersContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\GPUDriven\OccluderDepthPyramidConstants.cs" />
@@ -685,12 +685,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -703,6 +727,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -749,44 +777,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

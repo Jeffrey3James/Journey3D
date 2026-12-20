@@ -61,40 +61,40 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\GeometryPool\GeometryPool.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\StringIDs.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\HlbvhBuilder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\RayTracingContext.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\ComputeRayTracingAccelStruct.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\RayTracingResources.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\GeometryPool\GeometryPoolDefs.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\IRayTracingBackend.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\RadeonRaysAPI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\AccelStructInstances.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\TerrainToMesh.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\Utilities\BackendHelpers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Hardware\HardwareRayTracingShader.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\HlbvhTopLevelBuilder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\Utilities\PersistentGPUArray.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\BvhCheck.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\AccelStructAdapter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\Utilities\BlockAllocator.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Hardware\HardwareRayTracingAccelStruct.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\GeometryPool\GeometryPool.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\UnifiedRayTracingException.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\ComputeRayTracingBackend.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\StringIDs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\IRayTracingShader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\HlbvhBuilder.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\RestructureBvh.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\Scan.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\Utilities\Utils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\RayTracingContext.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\ComputeRayTracingAccelStruct.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\Utilities\GraphicsHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\RayTracingResources.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\GeometryPool\GeometryPoolDefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\RadixSort.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\IRayTracingBackend.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\IRayTracingAccelStruct.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\BLASPositionsPool.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\RadeonRaysAPI.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\AccelStructInstances.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\TerrainToMesh.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\Common.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\Utilities\BackendHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Hardware\HardwareRayTracingShader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\ComputeRayTracingShader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\HlbvhTopLevelBuilder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\Utilities\PersistentGPUArray.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\BvhCheck.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\StringIDs.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\AccelStructAdapter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Hardware\HardwareRayTracingBackend.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Common\Utilities\BlockAllocator.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Runtime\UnifiedRayTracing\Compute\RadeonRays\kernels\aabb.hlsl" />
@@ -693,12 +693,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -711,6 +735,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -757,44 +785,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

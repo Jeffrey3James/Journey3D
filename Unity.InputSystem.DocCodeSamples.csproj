@@ -62,8 +62,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\DocCodeSamples.Tests\GamepadExample.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\DocCodeSamples.Tests\GamepadHapticsExample.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\DocCodeSamples.Tests\InputSystemUIInputModuleAssignActionsExample.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\DocCodeSamples.Tests\GamepadHapticsExample.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\DocCodeSamples.Tests\DocCodeSamples.asmdef" />

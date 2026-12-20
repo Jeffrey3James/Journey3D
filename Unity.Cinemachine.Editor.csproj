@@ -62,131 +62,131 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\InputAxisControllerEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineTimelinePrefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Timeline\CinemachineShotEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\LensSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineSmoothPathEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Impulse\CinemachineImpulseSourceEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Impulse\CinemachineImpulseDefinitionPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineHardLookAtEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Upgrader\UpgradeManagerInspectorHelpers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\SerializedPropertyHelper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineTool.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineVirtualCameraBaseEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\SplineSettingsPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\EmbeddedAssetEditorUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\MinMaxRangeSliderPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachinePanTiltEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineCameraEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineDeoccluderPrefs.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\TrackerSettingsPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachinePathEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSplineDollyLookAtTargetsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\Vector2AsRangePropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineVirtualCameraEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\BaseEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Upgrader\UpgradeObjectToCm3.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Upgrader\CinemachineUpgradeManager.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\SceneView\CinemachineCameraViewpoint.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Samples\ExposeHDRPInternals\MaterialUpgradeHelper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\FoldoutWithEnabledButtonPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineStoryboardEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineOrbitalFollowEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PostProcessing\CinemachinePostProcessingEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\WaveformWindow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\InspectorUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineMixingCameraEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineThirdPersonFollowEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\GroupTargetPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\ObsoletePropertyDrawers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\ScriptableObjectUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PostProcessing\CinemachineVolumeSettingsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineRotationComposerEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\HideFoldoutPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Timeline\CinemachineTrackEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\HideIfNoComponentPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineConfiner3DEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineFreeLookEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineCorePrefs.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineTrackedDollyEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineBrainEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\EmbeddedBlenderSettingsPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Impulse\CinemachineImpulseEnvelopePropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineConfinerEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSplineCartEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\VcamStageEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineBlenderSettingsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineComponentBaseEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\IconUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\AssemblyInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineSmoothPathEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineTriggerActionEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\GameViewComposerGuides.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Upgrader\UpgradeObjectToCm3.Data.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineHardLookAtEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\SplineAutoDollyPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Upgrader\UpgradeManagerInspectorHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\SerializedPropertyHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\SplineDataInspectorUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineTool.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineVirtualCameraBaseEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Impulse\CinemachineCollisionImpulseSourceEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\SplineSettingsPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineTargetGroupEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachinePOVEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\EmbeddedAssetEditorUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\MinMaxRangeSliderPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\AxisStatePropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachinePanTiltEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineCameraEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Samples\SampleDependencyImporter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineDeoccluderPrefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineTransposerEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Impulse\CinemachineImpulseChannelPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\OrbitalTransposerHeadingPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\TrackerSettingsPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSplineDollyEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PostProcessing\CinemachineAutoFocusEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineFreeLookModifierEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\ThreeOrbitRigPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Menus\CinemachineMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachinePixelPerfectEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachinePathEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\ReflectionHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSplineDollyLookAtTargetsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CinemachineEditorAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineFramingTransposerEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\Vector2AsRangePropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\ChildCameraPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineVirtualCameraEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\BaseEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\VcamTargetPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Upgrader\UpgradeObjectToCm3.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Upgrader\CinemachineUpgradeManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\SceneView\CinemachineCameraViewpoint.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Samples\ExposeHDRPInternals\MaterialUpgradeHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachinePositionComposerEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\TagFieldPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSequencerCameraEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineVirtualCameraBaseEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineOrbitalTransposerEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\FoldoutWithEnabledButtonPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\SensorSizePropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineStoryboardEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineOrbitalFollowEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineDeoccluderEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PostProcessing\CinemachinePostProcessingEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\NoiseSettingsPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CinemachineSceneToolHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\OutputChannelsPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineBasicMultiChannelPerlinEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\WaveformWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\DelayedVectorPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\InspectorUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\CameraTargetPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\SaveDuringPlay\SaveDuringPlay.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineThirdPersonFollowEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineMixingCameraEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineExtensionEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\GroupTargetPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\ObsoletePropertyDrawers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\ScriptableObjectUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\EmbeddedAssetPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CinemachinePhysicalLensPalette.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PostProcessing\CinemachineVolumeSettingsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineComposerPrefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\BlendDefinitionPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineRotationComposerEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineCameraManagerEventsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CmCameraInspectorUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineBrainEventsEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\HideFoldoutPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Timeline\CinemachineTrackEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\HideIfNoComponentPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineConfiner3DEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineComposerEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\Cinemachine3rdPersonFollowEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Impulse\CinemachineImpulseChannels.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineFreeLookEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSplineSmootherEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CmPipelineComponentInspectorUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineClearShotEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\ObsoleteInspectorUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineCorePrefs.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineTrackedDollyEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineFollowEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineConfiner2DEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineBrainEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSplineRollEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Windows\CinemachineSplineDollyPrefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\DelayedFriendlyFieldDragger.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineStateDrivenCameraEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\EmbeddedBlenderSettingsPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineNoiseSettingsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Timeline\CinemachineShotClipEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Impulse\CinemachineImpulseEnvelopePropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineConfinerEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CinemachineChannelNames.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineGroupFramingEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSplineCartEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\VcamStageEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CinemachineLensPalette.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineBlenderSettingsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\InputAxisNamePropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineDollyCartEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineComponentBaseEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineGroupComposerEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\IconUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Impulse\CinemachineImpulseListenerEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\InputAxisPropertyDrawer.cs" />
   </ItemGroup>
@@ -774,12 +774,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -792,6 +816,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -838,44 +866,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

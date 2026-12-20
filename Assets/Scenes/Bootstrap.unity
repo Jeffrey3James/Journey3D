@@ -252,6 +252,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.Ui.UiBootstrap
   persistAcrossScenes: 1
+  useToolkitHud: 1
+  showHealthWhenFlag: hud_health
   bagKey: 105
   cycleCanisterKey: 113
 --- !u!114 &389919523

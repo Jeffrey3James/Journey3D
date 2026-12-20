@@ -9,6 +9,7 @@ public class InteractionPromptView : MonoBehaviour {
 
   public void Init ( GameEngine e ) {
     engine = e;
+    if(GameUnity.Ui.UiBootstrap.HudOwned) { label.gameObject.SetActive(false); return; }   // the UI Toolkit HUD draws the prompt
     engine.Interactions.TargetChanged += OnTargetChanged;
     label.gameObject.SetActive(false);
   }

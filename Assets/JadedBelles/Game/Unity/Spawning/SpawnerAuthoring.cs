@@ -118,6 +118,7 @@ namespace GameUnity {
         if(Spawner.Enabled && Spawner.TotalSpawned == 0) LogState("Nothing spawned after 3s although this spawner is on. ");
       }
       Spawner.Center = w.ToGround(transform.position);   // follows this object if it moves
+      w.SourceHeights[Spawner] = transform.position.y;
 
       if(!GateIsOpen && Time.time >= nextGateCheck) {
         nextGateCheck = Time.time + 0.1f;   // cheap, but no need to look every frame
@@ -186,6 +187,7 @@ namespace GameUnity {
       waitingForWorld = false;
 
       Spawner = Build(w);
+      w.SourceHeights[Spawner] = transform.position.y;
       if(Spawner.Entries.Count == 0) {
         Debug.LogWarning("[Spawn] " + name + " has no prefab in its entries, so it will never spawn.", this);
         return;
@@ -213,7 +215,10 @@ namespace GameUnity {
 
       if(system != null) {
         system.Spawned -= OnSystemSpawned;
-        if(SpawnWorld.Instance != null) system.RemoveSpawner(Spawner, despawnAlive);
+        if(SpawnWorld.Instance != null) {
+          system.RemoveSpawner(Spawner, despawnAlive);
+          SpawnWorld.Instance.SourceHeights.Remove(Spawner);
+        }
       }
       if(Spawner != null) Spawner.Reset();
       system = null;

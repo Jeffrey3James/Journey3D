@@ -63,23 +63,23 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavigationArgs.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavigationScreen.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavHost.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\DefaultDestinationTemplate.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\VisualElementExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavDestinationTemplate.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavGraphViewHierarchicalNode.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavigationScreen.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavController.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavHost.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavBackStackEntry.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavDestination.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavAction.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\DefaultDestinationTemplate.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\VisualElementExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavGraphViewAsset.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavGraphViewNode.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\INavVisualController.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavGraph.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\INavigationScreen.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavOptions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavDestinationTemplate.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Navigation\NavArgument.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -626,6 +626,18 @@
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll</HintPath>
       <Private>False</Private>
@@ -654,24 +666,12 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

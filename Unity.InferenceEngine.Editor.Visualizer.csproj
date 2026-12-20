@@ -63,53 +63,53 @@
     <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\SourceGenerators\netstandard2.0\EnumToLowerCase.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\NodeView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Editor\ModelVisualizerSettingsProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\OutputNodeData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\StateManagement\GraphSlice.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\InspectorProperty.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\GraphFinder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Edges\EdgeEventsUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\InspectorUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Extensions\VisualElementExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\GraphInspector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Extensions\GraphViewExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\EdgeData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\StateManagement\GraphReducers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\StateManagement\GraphState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Edges\EdgeDrawManipulator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\TensorInspector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Editor\ModelAssetProcessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Manipulators\HoverManipulator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\InputNodeData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\IInspector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\InspectorFactory.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Finder\FinderElement.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\NodeData.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\GraphView.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Editor\ModelAssetOpenHandler.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\GraphLayoutHandler.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\LoadingView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\NodeView.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Editor\ModelVisualizerSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Editor\ModelVisualizerSettingsProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Edges\EdgeUtil.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\VisualsStateHandler.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\OutputNodeData.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\StateManagement\GraphStoreManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\StateManagement\GraphSlice.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\InspectorNavigationStack.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\InspectorProperty.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\EdgeView.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\LayerAnalysis\LayerCategorizer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\GraphFinder.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Editor\ModelVisualizerWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Extensions\ModelExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\TensorElement.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Edges\EdgeEventsUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\InspectorUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Extensions\VisualElementExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\GraphInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Graph\FramingManipulator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Extensions\GraphViewExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\EdgeData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\StateManagement\GraphReducers.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\NodeElement.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\StateManagement\GraphState.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\StateManagement\GraphAsyncThunks.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Edges\EdgeDrawManipulator.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\LayerAnalysis\LayerConnectionsHandler.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\TensorInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Edges\EdgeEventsManipulator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Editor\ModelAssetProcessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\NodeInspector.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Manipulators\HoverManipulator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\InputNodeData.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Editor\ModelVisualizerAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Graph\ScrollOffsetManipulator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\IInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\GraphData\LayerNodeData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Inspectors\InspectorFactory.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Views\Finder\FinderElement.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Editor\Visualizer\Unity.InferenceEngine.Editor.Visualizer.asmdef" />
@@ -701,12 +701,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -719,6 +743,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -765,44 +793,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

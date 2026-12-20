@@ -61,42 +61,42 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\StdGenerator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\BufferX.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\TransactionServer.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\AdImpression\AdPlacementType.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\TransactionFailedEvent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\AnalyticsUserIdServiceComponent.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\AdImpression\AdProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\AnalyticsForgetter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\Ua2CoreInitializeCallback.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\WebRequestHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\Dispatcher.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\AdImpression\AdCompletionStatus.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\TransactionCurrencyConverter.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\CustomEvent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Event.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\ConsentManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\IDebugTools.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\AnalyticsServiceInstance.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\AcquisitionSourceEvent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\VirtualCurrencyType.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\TransactionType.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\Persistence.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\SessionManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\StandardEventServiceComponent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\Buffer.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\DiskCache.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\AdImpression\AdImpressionEvent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\TransactionEvent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Platform\DeviceVolume.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\IdentityManager.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\StdGenerator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\BufferX.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\TransactionServer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\AnalyticsUserIdServiceComponent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\Ua2CoreInitializeCallback.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\TransactionCurrencyConverter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Event.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\ConsentManager.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\AnalyticsServiceInstance.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\VirtualCurrencyType.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\TransactionType.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\Buffer.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Platform\Locale.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\AnalyticsService.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Events\Transaction\TransactionEvent.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Runtime\AnalyticsContainer.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\SdkVersion.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\IAnalyticsService.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Platform\DeviceVolume.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\IdentityManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.services.analytics@cde4e6cf92f9\Runtime\Unity.Services.Analytics.asmdef" />

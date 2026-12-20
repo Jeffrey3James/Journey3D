@@ -50,6 +50,9 @@ namespace GameUnity {
     public SpawnSystem<GameObject> Spawns { get; private set; }
 
     readonly Dictionary<GameObject, SpawnKind> kinds = new Dictionary<GameObject, SpawnKind>();
+
+    /// <summary>Height (world Y) of each spawner, so 3D spawns can find the ground near it instead of using the prefab's own Y.</summary>
+    public readonly Dictionary<Spawner, float> SourceHeights = new Dictionary<Spawner, float>();
     GameObjectSpawnHost host;
     Transform poolRoot;
     bool tornDown;

@@ -61,61 +61,61 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Events\StartEventArgs.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\AssemblyInfoUtilities.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\IUnityLifecycleManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Editor\EditorPlatform.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\CoroutineExecutor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\ApplicationQuit.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Android\AndroidPlatform.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\iOS\IosLoadListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Android\AndroidShowListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Android\AndroidLoadListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\Color.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Dispatchers\UnityAdsShowListenerMainDispatch.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Android\AndroidInitializationListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Dispatchers\UnityAdsLoadListenerMainDispatch.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\ShowOptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Banner.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Android\BannerBundle.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\INativeBanner.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\UnityAdsShowCompletionState.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\iOS\IosBanner.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Events\FinishEventArgs.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Listeners\IUnityAdsLoadListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\iOS\IosInitializationListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\BannerLoadOptions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\AssemblyInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\ShowResult.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\iOS\IosPlatform.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\LoadOptions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\iOS\IosNativeObject.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\IPlatform.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\MiniJSON.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Listeners\IUnityAdsInitializationListener.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\INativePlatform.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\UnityAdsCompletionState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Listeners\IUnityAdsShowListener.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\IBanner.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Unsupported\UnsupportedBanner.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Advertisement.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\UnityAdsLoadError.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Events\StartEventArgs.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\AssemblyInfoUtilities.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Editor\EditorPlatform.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\ApplicationQuit.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Android\AndroidPlatform.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Dispatchers\UnityAdsShowListenerMainDispatch.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\ShowOptions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Android\BannerBundle.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\INativeBanner.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\iOS\IosBanner.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Dispatchers\UnityAdsInitializationListenerMainDispatch.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\BannerPosition.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\UnityAdsInitializationError.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Unsupported\UnsupportedPlatform.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\ShowResult.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Editor\Placeholder.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Editor\EditorBanner.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\iOS\IosPlatform.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\LoadOptions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\iOS\IosNativeObject.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Configuration.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\iOS\IosShowListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Platform.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Editor\BannerPlaceholder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\IPlatform.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\EnumUtilities.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\BannerOptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\UnityLifecycleManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Utilities\MiniJSON.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Listeners\IUnityAdsInitializationListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\MetaData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\INativePlatform.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\UnityAdsCompletionState.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Listeners\IUnityAdsShowListener.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\IBanner.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\UnityAdsShowError.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Android\AndroidBanner.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Platform\Unsupported\UnsupportedBanner.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Advertisement.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\Enums\UnityAdsLoadError.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Runtime\Advertisement\UnityEngine.Advertisements.asmdef" />
@@ -685,12 +685,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -703,6 +727,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -749,44 +777,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

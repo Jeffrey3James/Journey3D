@@ -61,13 +61,13 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\PlaceholderDawnTree.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\SkillTreeSelfTest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\Level.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\HemdawnTreeImporter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\SkillTreeState.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\AuraBranch.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\SkillTreeDef.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\PlaceholderDawnTree.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\SkillTreeSelfTest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\HemdawnTreeSelfTest.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -1,0 +1,123 @@
+/* Layout of the always-on HUD (Hud.uxml). Sprites, fonts and colours come from Synty.uss. */
+
+.hud-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.hud-tracker {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    min-width: 240px;
+    max-width: 400px;
+}
+
+.hud-title {
+    font-size: 20px;
+    color: var(--c-gold);
+    margin-bottom: 4px;
+    white-space: normal;
+}
+
+.hud-line-item {
+    font-size: 15px;
+    margin-top: 2px;
+    white-space: normal;
+}
+
+.hud-status {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    min-width: 270px;
+}
+
+.hud-bar-back {
+    height: 22px;
+    justify-content: center;
+}
+
+.hud-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: rgb(80, 200, 90);
+    border-radius: 2px;
+}
+
+.hud-bar-text {
+    -unity-text-align: middle-center;
+    font-size: 14px;
+    color: rgb(255, 255, 255);
+}
+
+.hud-meta {
+    font-size: 14px;
+    color: var(--c-muted);
+    margin-top: 4px;
+}
+
+/* bottom centre: toast, interact prompt and dialogue stack up from the bottom edge */
+.hud-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    align-items: center;
+}
+
+.hud-toast {
+    margin-bottom: 8px;
+    max-width: 80%;
+}
+
+.hud-toast-text,
+.hud-prompt-text {
+    font-size: 20px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.hud-prompt {
+    margin-bottom: 8px;
+}
+
+.hud-dialogue {
+    width: 780px;
+    max-width: 94%;
+}
+
+.hud-name {
+    font-size: 24px;
+    color: var(--c-gold);
+    margin-bottom: 4px;
+}
+
+.hud-line {
+    font-size: 20px;
+    min-height: 54px;
+    white-space: normal;
+}
+
+.hud-choices {
+    margin-top: 10px;
+}
+
+.hud-choice {
+    -unity-text-align: middle-left;
+    margin: 3px 0 0 0;
+    font-size: 18px;
+}
+
+.hud-continue {
+    align-self: flex-end;
+    color: var(--c-muted);
+    font-size: 13px;
+    margin-top: 6px;
+}

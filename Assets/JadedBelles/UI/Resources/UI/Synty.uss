@@ -1,0 +1,382 @@
+/* The Synty "Interface Fantasy Warrior HUD" look for every UI Toolkit screen.
+   UiToolkitBackend adds this sheet to each screen's root AFTER the screen's own sheets, and every rule is scoped under
+   .panel-root (one more class than the screen rules), so it wins without editing them. The screens keep their layout;
+   this file only supplies sprites, colours and fonts.
+   Sprites are used the way the pack's own prefabs use them: Box_Small_Parchment02 tinted dark teal as the plate,
+   Frame_Box05 on top as the metal frame, Bar_Horizontal01 as buttons and tabs. */
+
+/* ---------------------------------------------------------------- fonts */
+
+.panel-root {
+    -unity-font: url("/Assets/Synty/InterfaceFantasyWarriorHUD/Fonts/Texturina/Texturina_18pt-SemiBold.ttf");
+    -unity-font-style: normal;
+}
+
+.panel-root .window-title,
+.panel-root .mc-title,
+.panel-root .section-title,
+.panel-root .mc-label,
+.panel-root .btn,
+.panel-root .tab,
+.panel-root .mc-button,
+.panel-root .stove-label,
+.panel-root .doll-part,
+.panel-root .hud-name,
+.panel-root .hud-title {
+    -unity-font: url("/Assets/Synty/InterfaceFantasyWarriorHUD/Fonts/Grenze/Grenze-SemiBold.ttf");
+    -unity-font-style: normal;
+}
+
+/* ---------------------------------------------------------------- windows: parchment plate + metal frame */
+
+.panel-root .scrim,
+.panel-root .craft-scrim {
+    background-color: var(--c-scrim);
+}
+
+.panel-root .window,
+.panel-root .craft-window,
+.panel-root .synty-plate {
+    background-image: url("/Assets/Synty/InterfaceFantasyWarriorHUD/Sprites/HUD/SPR_HUD_FantasyWarrior_Box_Small_Parchment02.png");
+    -unity-background-image-tint-color: var(--c-panel);
+    background-color: rgba(0, 0, 0, 0);
+    -unity-slice-left: 56;
+    -unity-slice-top: 56;
+    -unity-slice-right: 56;
+    -unity-slice-bottom: 56;
+    -unity-slice-scale: 0.6px;
+    border-width: 0;
+    border-radius: 0;
+    padding: 34px 38px;
+    color: var(--c-text);
+}
+
+/* The frame is an extra element laid over the plate. Windows get it in their UXML; the backend adds it to anything else
+   that has class synty-plate. It never takes clicks. */
+.panel-root .synty-frame {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: url("/Assets/Synty/InterfaceFantasyWarriorHUD/Sprites/FantasyWarrior/SPR_FantasyWarrior_Frame_Box05.png");
+    -unity-background-image-tint-color: rgb(235, 235, 235);
+    -unity-slice-left: 200;
+    -unity-slice-top: 200;
+    -unity-slice-right: 200;
+    -unity-slice-bottom: 200;
+    -unity-slice-scale: 0.42px;
+}
+
+.panel-root .window-title,
+.panel-root .mc-title {
+    font-size: 30px;
+    color: var(--c-gold);
+}
+
+.panel-root .section-title,
+.panel-root .mc-label {
+    color: var(--c-accent);
+    font-size: 17px;
+    -unity-font-style: normal;
+}
+
+.panel-root .hint,
+.panel-root .mc-note,
+.panel-root .mc-hint,
+.panel-root .item-detail {
+    color: var(--c-muted);
+}
+
+.panel-root .mc-info,
+.panel-root .armor-detail,
+.panel-root .book-name {
+    color: var(--c-text);
+    -unity-font-style: normal;
+}
+
+.panel-root .book-detail,
+.panel-root .mc-arrow,
+.panel-root .oven-note {
+    color: var(--c-muted);
+}
+
+.panel-root .message,
+.panel-root .mc-message {
+    color: var(--c-gold);
+    -unity-font-style: normal;
+}
+
+.panel-root .gold {
+    color: var(--c-gold);
+}
+
+/* ---------------------------------------------------------------- buttons and tabs: steel bar sprite */
+
+.panel-root .btn,
+.panel-root .tab,
+.panel-root .mc-button {
+    background-image: url("/Assets/Synty/InterfaceFantasyWarriorHUD/Sprites/FantasyWarrior/SPR_FantasyWarrior_Bar_Horizontal01.png");
+    -unity-background-image-tint-color: rgb(215, 215, 225);
+    background-color: rgba(0, 0, 0, 0);
+    -unity-slice-left: 22;
+    -unity-slice-top: 22;
+    -unity-slice-right: 22;
+    -unity-slice-bottom: 22;
+    -unity-slice-scale: 0.5px;
+    border-width: 0;
+    border-radius: 0;
+    color: var(--c-text);
+    padding: 6px 18px;
+    min-height: 30px;
+    -unity-text-align: middle-center;
+    transition-property: -unity-background-image-tint-color;
+    transition-duration: 0.08s;
+}
+
+.panel-root .btn:hover,
+.panel-root .tab:hover,
+.panel-root .mc-button:hover {
+    -unity-background-image-tint-color: rgb(255, 228, 165);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.panel-root .btn:active,
+.panel-root .tab:active,
+.panel-root .mc-button:active {
+    -unity-background-image-tint-color: rgb(255, 180, 90);
+    border-width: 0;
+}
+
+.panel-root .btn:focus,
+.panel-root .tab:focus,
+.panel-root .mc-button:focus {
+    border-width: 0;
+}
+
+.panel-root .btn:disabled,
+.panel-root .mc-button:disabled {
+    opacity: 0.45;
+}
+
+.panel-root .btn-small {
+    min-height: 24px;
+    padding: 3px 10px;
+    font-size: 14px;
+}
+
+.panel-root .tab {
+    color: var(--c-muted);
+    margin: 0 6px 0 0;
+}
+
+.panel-root .tab.active {
+    -unity-background-image-tint-color: rgb(255, 205, 120);
+    color: var(--c-gold);
+    -unity-font-style: normal;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.panel-root .mc-button.active,
+.panel-root .mc-flame.active {
+    -unity-background-image-tint-color: rgb(255, 190, 100);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.panel-root .mc-close {
+    min-width: 30px;
+    padding: 3px 10px;
+}
+
+/* ---------------------------------------------------------------- wells, rows, slots */
+
+.panel-root .list,
+.panel-root .mc-well,
+.panel-root .inv-grid,
+.panel-root .armor-plate {
+    background-color: rgba(0, 0, 0, 0.32);
+    border-width: 1px;
+    border-color: rgba(150, 104, 48, 0.55);
+    border-radius: 4px;
+}
+
+.panel-root .slot,
+.panel-root .book-row {
+    background-color: rgba(0, 0, 0, 0.30);
+    border-width: 1px;
+    border-color: rgba(150, 104, 48, 0.55);
+    border-radius: 4px;
+}
+
+.panel-root .slot.locked {
+    background-color: rgba(0, 0, 0, 0.35);
+    border-color: transparent;
+}
+
+.panel-root .slot.target { border-color: var(--c-accent); }
+.panel-root .slot.active { border-color: var(--c-gold); border-width: 2px; }
+
+.panel-root .slot-number {
+    background-color: var(--c-line);
+    color: var(--c-ink);
+}
+
+.panel-root .slot.filled .slot-number {
+    background-color: var(--c-accent);
+}
+
+.panel-root .item-row:hover { background-color: rgba(255, 235, 190, 0.07); }
+.panel-root .item-row.selected { background-color: var(--c-accent-dim); }
+
+.panel-root .book-row {
+    border-left-width: 5px;
+    border-left-color: rgb(120, 110, 90);
+}
+
+.panel-root .book-row:hover { background-color: rgba(255, 235, 190, 0.08); }
+.panel-root .book-row.ready { border-left-color: var(--c-good); }
+.panel-root .book-row.missing { border-left-color: var(--c-accent); }
+.panel-root .book-row.locked { border-left-color: var(--c-bad); }
+.panel-root .book-row.info { border-left-color: rgb(110, 160, 210); }
+.panel-root .book-summary { color: rgb(150, 200, 230); }
+
+/* craft slots: dark inset squares with a copper rim */
+.panel-root .mc-slot {
+    background-color: rgba(10, 14, 16, 0.70);
+    border-width: 2px;
+    border-color: rgb(150, 104, 48);
+    border-radius: 3px;
+}
+
+.panel-root .mc-slot:hover { background-color: rgba(60, 74, 78, 0.85); }
+.panel-root .mc-output.ready { background-color: rgba(70, 120, 70, 0.75); }
+.panel-root .mc-output.blocked { background-color: rgba(130, 60, 54, 0.75); }
+
+.panel-root .craft-layout.alchemy .mc-output { background-color: rgba(90, 70, 120, 0.70); }
+.panel-root .craft-layout.alchemy .mc-output.ready { background-color: rgba(120, 90, 170, 0.80); }
+.panel-root .craft-layout.armor .mc-output { background-color: rgba(60, 74, 90, 0.75); }
+.panel-root .craft-layout.armor .mc-output.ready { background-color: rgba(70, 120, 70, 0.75); }
+.panel-root .craft-layout.armor .mc-output.blocked { background-color: rgba(130, 60, 54, 0.75); }
+
+/* ---------------------------------------------------------------- the stove */
+
+.panel-root .craft-layout.stove {
+    background-color: rgba(0, 0, 0, 0.30);
+    border-width: 2px;
+    border-color: rgb(150, 104, 48);
+    border-radius: 6px;
+}
+
+.panel-root .stove-top {
+    background-color: rgba(0, 0, 0, 0.35);
+    border-bottom-width: 2px;
+    border-bottom-color: rgba(150, 104, 48, 0.6);
+}
+
+.panel-root .stove-knob { background-color: var(--c-accent); border-color: var(--c-ink); }
+.panel-root .stove-label { color: var(--c-accent); }
+
+.panel-root .stove-pot {
+    background-color: rgba(30, 40, 44, 0.85);
+    border-width: 2px;
+    border-color: rgb(110, 120, 124);
+}
+
+.panel-root .lit .stove-pot { border-bottom-color: rgb(235, 120, 50); }
+
+.panel-root .stove-oven {
+    background-color: rgba(0, 0, 0, 0.30);
+    border-top-width: 2px;
+    border-top-color: rgba(150, 104, 48, 0.6);
+}
+
+.panel-root .oven-window {
+    background-color: rgba(0, 0, 0, 0.55);
+    border-width: 2px;
+    border-color: rgb(110, 120, 124);
+}
+
+.panel-root .pot-liquid { color: rgb(150, 205, 255); }
+
+/* ---------------------------------------------------------------- armor bench */
+
+.panel-root .craft-layout.armor .armor-doll {
+    background-color: rgba(0, 0, 0, 0.30);
+    border-width: 1px;
+    border-color: rgba(150, 104, 48, 0.55);
+    border-radius: 4px;
+}
+
+.panel-root .craft-layout.armor .doll-part {
+    background-image: url("/Assets/Synty/InterfaceFantasyWarriorHUD/Sprites/FantasyWarrior/SPR_FantasyWarrior_Bar_Horizontal01.png");
+    -unity-background-image-tint-color: rgb(215, 215, 225);
+    background-color: rgba(0, 0, 0, 0);
+    -unity-slice-left: 22;
+    -unity-slice-top: 22;
+    -unity-slice-right: 22;
+    -unity-slice-bottom: 22;
+    -unity-slice-scale: 0.35px;
+    border-width: 0;
+    border-radius: 0;
+    color: var(--c-text);
+}
+
+.panel-root .craft-layout.armor .doll-part:hover { -unity-background-image-tint-color: rgb(255, 228, 165); background-color: rgba(0, 0, 0, 0); }
+.panel-root .craft-layout.armor .doll-part.active { -unity-background-image-tint-color: rgb(255, 190, 100); background-color: rgba(0, 0, 0, 0); }
+
+/* ---------------------------------------------------------------- gauges and scrollbars */
+
+.panel-root .mc-progress .unity-progress-bar__background,
+.panel-root .hud-bar-back {
+    background-color: rgba(0, 0, 0, 0.55);
+    border-width: 1px;
+    border-color: rgb(150, 104, 48);
+    border-radius: 3px;
+}
+
+.panel-root .mc-progress .unity-progress-bar__progress { background-color: var(--c-accent); }
+.panel-root .mc-progress .unity-progress-bar__title { color: var(--c-text); }
+
+.panel-root .unity-scroller__low-button,
+.panel-root .unity-scroller__high-button {
+    display: none;
+}
+
+.panel-root .unity-base-slider__dragger,
+.panel-root .unity-scroller .unity-base-slider__dragger {
+    background-color: rgb(150, 104, 48);
+    border-width: 0;
+    border-radius: 3px;
+}
+
+.panel-root .unity-base-slider__tracker {
+    background-color: rgba(0, 0, 0, 0.35);
+    border-width: 0;
+}
+
+/* ---------------------------------------------------------------- window sizes: the frame needs a little more room than the old 12-14px padding */
+
+.panel-root .craft-window { max-width: 960px; }
+.panel-root .window { max-width: 1160px; max-height: 700px; }
+.panel-root .food-window { max-width: 700px; }
+.panel-root .shop-window { max-width: 860px; }
+
+/* ---------------------------------------------------------------- HUD plates: same sprites, smaller corners and padding */
+
+.panel-root .hud-small.synty-plate {
+    -unity-slice-scale: 0.25px;
+    padding: 12px 18px;
+}
+
+.panel-root .hud-small > .synty-frame {
+    -unity-slice-scale: 0.16px;
+}
+
+.panel-root .hud-medium.synty-plate {
+    -unity-slice-scale: 0.45px;
+    padding: 24px 34px;
+}
+
+.panel-root .hud-medium > .synty-frame {
+    -unity-slice-scale: 0.3px;
+}

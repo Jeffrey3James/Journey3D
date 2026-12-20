@@ -62,15 +62,15 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\EditorGameServices\AdsServiceEnabler.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Utils\AdsDashboardUrls.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Settings\GettingStartedUi.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\EditorGameServices\AdsService.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Settings\GameIdsUi.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Utils\AdsDashboardUrls.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Settings\UiConstants.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Networking\RequestGameIds.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Settings\GettingStartedUi.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Settings\AdsServiceTopMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\EditorGameServices\Analytics\EditorGameServiceAnalyticsSender.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\EditorGameServices\AdsServiceIdentifier.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\EditorGameServices\AdsService.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Utils\EditorTimer.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Settings\PluginUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.ads@dbd68e7e78e9\Editor\DevX\Settings\UiUtils.cs" />

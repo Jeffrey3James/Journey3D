@@ -19,8 +19,15 @@ namespace GameUnity.Ui
         /// <summary>True when this UI draws the panel, so an older IMGUI menu for it should stay closed.</summary>
         public static bool Owns(string panelId) { return Router != null && Router.Has(panelId); }
 
+        /// <summary>True when the UI Toolkit HUD draws the quest tracker, toast, prompt, dialogue and health, so the old IMGUI/uGUI versions stay quiet.</summary>
+        public static bool HudOwned { get { return Instance != null && Instance.useToolkitHud; } }
+
         [Tooltip("Keeps this object (and the UI Document on it) alive across scene loads, so every level has the same UI.")]
         public bool persistAcrossScenes = true;
+        [Tooltip("Draws the quest tracker, toast, interact prompt, conversation box and health panel with UI Toolkit (Hud.uxml). Turn off to fall back to the old IMGUI/uGUI ones.")]
+        public bool useToolkitHud = true;
+        [Tooltip("The health bar stays hidden until the story sets this flag (a quest node's .Sets(flag)). Leave empty to always show it.")]
+        public string showHealthWhenFlag = "hud_health";
         public KeyCode bagKey = KeyCode.I;
         [Tooltip("Switches to the next equipped canister. Keys 1, 2 and 3 pick a canister slot directly.")]
         public KeyCode cycleCanisterKey = KeyCode.Q;
@@ -28,6 +35,7 @@ namespace GameUnity.Ui
         UiToolkitBackend backend;
         UiRouter router;
         GameEngine bound;
+        HudPresenter hud;
 
         void Awake()
         {
@@ -40,6 +48,7 @@ namespace GameUnity.Ui
         backend.Register(UiPanelIds.Bag, "UI/InventoryScreen", new[] { "UI/InventoryScreenStyle" }, () => new InventoryPresenter());
         backend.Register(UiPanelIds.Stash, "UI/InventoryScreen", new[] { "UI/InventoryScreenStyle" }, () => new InventoryPresenter());
         backend.Register(UiPanelIds.Food, "UI/FoodScreen", new[] { "UI/InventoryScreenStyle", "UI/FoodScreenStyle" }, () => new FoodPresenter());
+        backend.Register(UiPanelIds.Shop, "UI/ShopScreen", new[] { "UI/InventoryScreenStyle", "UI/ShopScreenStyle" }, () => new ShopPresenter());
         backend.Register(UiPanelIds.Craft, "UI/CraftScreen", new[] { "UI/CraftScreenStyle" }, () => new CraftPresenter());
 
            // The full map needs a visible, free mouse, the same as a menu.
@@ -50,6 +59,8 @@ namespace GameUnity.Ui
         {
             var e = EngineBootstrap.Engine;
             if (e != bound) Rebind(e);
+            EnsureHud(e);
+            if (hud != null) hud.Tick();
             if (router == null) return;
 
             router.Update();
@@ -66,8 +77,30 @@ namespace GameUnity.Ui
             }
         }
 
+        // The HUD is mounted once per engine, and again if the UIDocument rebuilt its root (the old HUD went with it).
+        void EnsureHud(GameEngine e)
+        {
+            if (e == null || !useToolkitHud) return;
+            if (hud != null && hud.Root != null && hud.Root.panel != null) return;
+            if (hud != null) { hud.Unbind(); hud = null; }
+
+            var root = backend.MountHud("UI/Hud", new[] { "UI/Hud" });
+            if (root == null) return;
+            hud = new HudPresenter(showHealthWhenFlag);
+            hud.Bind(root, e);
+        }
+
+        void DropHud()
+        {
+            if (hud == null) return;
+            hud.Unbind();
+            backend.UnmountHud(hud.Root);
+            hud = null;
+        }
+
         void Rebind(GameEngine e)
         {
+            DropHud();
             if (router != null) router.Dispose();
             router = null;
             if (bound != null) bound.DishEaten -= OnDishEaten;
@@ -80,6 +113,7 @@ namespace GameUnity.Ui
             router.Register(UiPanelIds.Bag, ge => new InventoryScreenModel(ge, false));
             router.Register(UiPanelIds.Stash, ge => new InventoryScreenModel(ge, true));
             router.Register(UiPanelIds.Food, ge => new FoodScreenModel(ge));
+            router.Register(UiPanelIds.Shop, ge => new ShopScreenModel(ge));
             router.Register(UiPanelIds.Craft, ge => new CraftScreenModel(ge, ge.ActiveStationId, ge.ActiveStationType));
             router.PanelOpened += id => SetMenuMode(true);
             router.PanelClosed += id => { if (!router.AnyOpen && !MapsUnity.MinimapHud.FullMapOpen) SetMenuMode(false); };
@@ -111,6 +145,7 @@ namespace GameUnity.Ui
         void OnDestroy()
         {
             MapsUnity.MinimapHud.FullMapToggled -= OnFullMapToggled;
+            DropHud();
             if (router != null) router.Dispose();   // closing the open screens also gives the mouse back (PanelClosed)
             if (Instance == this) Instance = null;
         }

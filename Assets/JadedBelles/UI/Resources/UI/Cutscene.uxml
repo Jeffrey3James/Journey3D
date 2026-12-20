@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- The cutscene screen. ToolkitCutsceneView fills it. Names it needs: cs-left, cs-right, cs-namebox, cs-name, cs-body, cs-audio, cs-skip.
+         The whole screen takes the click that advances the line (buttons excepted). -->
+    <ui:VisualElement name="cs-root" class="cs-root">
+
+        <ui:VisualElement name="cs-stage" class="cs-stage" picking-mode="Ignore">
+            <ui:VisualElement name="cs-left" class="cs-portrait cs-left" picking-mode="Ignore" />
+            <ui:VisualElement name="cs-right" class="cs-portrait cs-right" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="cs-top">
+            <ui:Button name="cs-audio" text="Audio: On" class="btn" />
+            <ui:Button name="cs-skip" text="Skip" class="btn" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="cs-bottom" picking-mode="Ignore">
+            <ui:VisualElement name="cs-box" class="cs-box hud-medium synty-plate" picking-mode="Ignore">
+                <ui:VisualElement name="cs-namebox" class="cs-namebox hud-small synty-plate" picking-mode="Ignore">
+                    <ui:Label name="cs-name" text="" class="hud-name cs-name" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="cs-body" text="" class="cs-body" picking-mode="Ignore" />
+                <ui:Label text="Click or press Space" class="cs-hint" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
