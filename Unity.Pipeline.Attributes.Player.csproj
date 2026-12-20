@@ -62,23 +62,23 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\InvalidUsageException.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\ImmediateCommandAttribute.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandEffect.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\CommandStream.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CliArgAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\CommandStreams.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\CommandReader.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\CommandWriter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\MethodReloadAttributes.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\CommandContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CliCommandAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\CommandLogLevel.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\CommandResult.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\AssemblyInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\ICommandHost.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\CommandLog.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CliGroupCommandAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\ExitCode.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\ImmediateCommandAttribute.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandEffect.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\CommandStream.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\MethodReloadAttributes.cs" />
+    <Compile Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\CommandContext\ICommandHost.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Attributes\Unity.Pipeline.Attributes.asmdef" />

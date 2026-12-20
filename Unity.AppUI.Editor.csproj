@@ -63,15 +63,15 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\Utils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\AppUIBuildSetup.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\Storybook.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\AppUIAndroidProjectFilesModifier.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\AppUISetup.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\Converters.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\Drawers.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\AppUISettingsProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\IconBrowser.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\AppUIBuildSetup.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\Storybook.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\AppUISetup.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\Converters.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Editor\Unity.AppUI.Editor.asmdef" />
@@ -736,6 +736,26 @@
     </Reference>
     <Reference Include="Unity.Analytics.Editor">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

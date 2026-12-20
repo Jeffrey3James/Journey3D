@@ -61,126 +61,54 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\ImageRecorder\ImageRecorderSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\InternalEnums.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\ImageHeightSelector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\SerializableObjHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderAnalytics.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AnimationRecorder\AnimationRecorder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\IEncoderSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\UnityHelpers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderControllerSettingsPreset.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\GenericRecorder.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\_FrameRequestComponent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\EditableLabel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\UIElementHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\ProRes\ProResWrapper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\GameViewSize.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\ImageRecorder\ImageRecorderEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderController.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\InputPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\FrameRateProperyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\BaseTextureRecorder.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecordModePropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\CameraCapture.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\CoreEncoderSettingsPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\OutputPathDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecordingSession.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\GIFRecorder\GIFRecorderSettingsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderPreferences\RecorderPreferencesWindowGUIScope.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\AspectRatioPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\EnumHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\IEncoder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderSettingsPrefsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RenderTextureActiveGuard.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\GameView\GameViewInputSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecordersInventory.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderControllerSettingsPresetEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Camera\CameraInput.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AOVRecorder\AOVRecorderSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\PostProcessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\InputSettingsSelectorDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\GifEncoderSettingsPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderSelector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\EnumProperyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\MP4\MP4RecorderSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\RenderTextureSampler\RenderTextureSamplerSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderClipEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\GifEncoder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\EncoderTypeUtilities.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderPreferences\RecorderPreferencesSettingsProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderOptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\InputSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\WEBM\WEBMRecorderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderClip.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AnimationRecorder\AnimationRecorderSettingsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\MovieRecorderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\RecordingContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\GIFRecorder\GIFRecorder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Animation\AnimationInputSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AudioRecorder\AudioRecorder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\PooledBufferAsyncGPUReadback.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AudioRecorder\AudioRecorderEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\AccumulationSettingsPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\WEBM\WEBMRecorderSettingsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\ProResEncoderSettingsPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\WEBM\WEBMRecorder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\OutputPath.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\RenderTexture\RenderTextureInputSettingsPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderInput.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderPreferences\RecorderPreferencesSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\FileNameGenerator.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\ImageInputSelector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderPlayableBehaviour.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderTrack.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\EditorVersionsHelper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\AccumulationSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Camera360\Camera360Input.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Animation\AnimationInputSettingsPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorder.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\PNG\PNGRecorderSettingsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\ProResEncoderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderSettingsAttribute.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\CoreEncoder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Audio\AudioInput.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\HammersleySequence.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Camera360\Camera360InputPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\GifEncoderSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AOVRecorder\AOVImageInputSelector.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\SceneHook.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\OutputResolutionPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Animation\AnimationInput.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\WriteImageFrameJob.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AOVRecorder\AOVRecorderEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\EXR\EXRRecorderSettingsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\EncoderSettingsAttribute.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\RenderTexture\RenderTextureInputSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\AspectRatio.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\TextureFlipper.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\EXR\EXRRecorderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\MovieRecorderEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\VisualListItem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\BaseRenderTextureInput.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AudioRecorder\AudioRecorderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\AOV\AOVCameraInput.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Audio\AudioInputSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\ShutterProfileTypePropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\MovieRecorder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderPreferences\SettingAsset.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\MP4\MP4RecorderSettingsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\MP4\MP4Recorder.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderItem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\PNG\PNGRecorder.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\HdrpHelper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\TargetedPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\StatusBarHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\OutputResolution.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\GIFRecorder\GIFRecorderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\PNG\PNGRecorderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\RenderTexture\RenderTextureInput.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\ImageInputSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderBindingsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\EXRCompressionTypeDrawer.cs" />
@@ -188,27 +116,99 @@
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\ImageWriterHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\GameView\GameViewInputPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AOVRecorder\AOVRecorder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\InputSettingsSelector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Camera\CameraInputSettingsPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\CoreEncoderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\GIF\GIFWrapper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\IAccumulation.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\ImageRecorder\ImageRecorder.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\ProResEncoder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderClipTimelineEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\GameView\GameViewInput.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderControllerSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\AOV\AOVCameraInputSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\FileNameGeneratorDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\_RecorderComponent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\PanelSplitter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\EXR\EXRRecorder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\ImageRecorder\ImageRecorderSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\ImageHeightSelector.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\SerializableObjHelper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AnimationRecorder\AnimationRecorder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\IEncoderSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderControllerSettingsPreset.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\EditableLabel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\UIElementHelper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\GameViewSize.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\ImageRecorder\ImageRecorderEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderController.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\BaseTextureRecorder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\FrameRateProperyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\CameraCapture.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\OutputPathDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\GIFRecorder\GIFRecorderSettingsEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderPreferences\RecorderPreferencesWindowGUIScope.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\EnumHelper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderSettingsPrefsEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AOVRecorder\AOVRecorderSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\InputSettingsSelectorDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\GifEncoderSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\EnumProperyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\MP4\MP4RecorderSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\GifEncoder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\EncoderTypeUtilities.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderOptions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\WEBM\WEBMRecorderSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderClip.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AnimationRecorder\AnimationRecorderSettingsEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\RecordingContext.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Animation\AnimationInputSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AudioRecorder\AudioRecorder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\PooledBufferAsyncGPUReadback.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AudioRecorder\AudioRecorderEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\AccumulationSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\WEBM\WEBMRecorderSettingsEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\ProResEncoderSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\OutputPath.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\RenderTexture\RenderTextureInputSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderInput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderPreferences\RecorderPreferencesSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderPlayableBehaviour.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderTrack.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\AccumulationSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Animation\AnimationInputSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\ProResEncoderSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderSettingsAttribute.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\CoreEncoder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Audio\AudioInput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Camera360\Camera360InputPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\Encoder\GifEncoderSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\OutputResolutionPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Animation\AnimationInput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\WriteImageFrameJob.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\RenderTexture\RenderTextureInputSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\AspectRatio.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\TextureFlipper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\MovieRecorderEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\VisualListItem.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\BaseRenderTextureInput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\AOV\AOVCameraInput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\ShutterProfileTypePropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\MovieRecorder\MovieRecorder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderPreferences\SettingAsset.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\PNG\PNGRecorder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\TargetedPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\StatusBarHelper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\GIFRecorder\GIFRecorderSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderWindow.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\RenderTexture\RenderTextureInput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\InputSettingsSelector.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Camera\CameraInputSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\GIF\GIFWrapper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\IAccumulation.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\ImageRecorder\ImageRecorder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Timeline\RecorderClipTimelineEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\GameView\GameViewInput.cs" />
+    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\RecorderControllerSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Camera\CameraInputSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\RenderTextureSampler\RenderTextureSampler.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\AnimationRecorder\AnimationRecorderSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\PanelSplitter.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Helpers\CompressionUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\BaseFCRecorderSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\RenderTextureSampler\RenderTextureSamplerPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Legacy\EXR\EXRRecorder.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.recorder@0b23bb7a1fb4\Editor\Sources\Recorders\_Inputs\Camera\Shaders\CUPacking.cginc" />
@@ -886,6 +886,26 @@
     </Reference>
     <Reference Include="Unity.Analytics.Editor">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

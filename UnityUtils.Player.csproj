@@ -62,14 +62,26 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\DateTimeExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\VectorMath.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\ListExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\ColorExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\UQueryBuilderExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\RendererExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Singleton\Singleton.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\EnumerableExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\BoundsExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\AsyncOperationExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\VectorConversionExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Helpers.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Singleton\RegulatorSingleton.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\AwaitableExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\RigidbodyExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\MathfExtension.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\ReflectionExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Singleton\PersistentSingleton.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\FrameRateLimiter.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\SpanExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\LayerMaskExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\VectorMath.cs" />
+    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\ColorExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\NumberExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\CameraExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\QuaternionConversionExtensions.cs" />
@@ -77,26 +89,14 @@
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\EnumeratorExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\Vector2Extensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\AllocCounter.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\AsyncOperationExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\VectorConversionExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\PropertyPathExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Helpers.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\UnityEventExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Singleton\RegulatorSingleton.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\AwaitableExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\GameObjectExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\RigidbodyExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\MathfExtension.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\ReflectionExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\StringExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Singleton\PersistentSingleton.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\TransformExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\FrameRateLimiter.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\ResourcesUtils.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\TaskExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\ComponentExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\SpanExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\LayerMaskExtensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\Extensions\Vector3Extensions.cs" />
     <Compile Include="Library\PackageCache\com.gitamend.unityutils@a6416dda307e\UnityUtils\Scripts\WaitFor.cs" />
   </ItemGroup>

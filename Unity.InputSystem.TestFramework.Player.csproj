@@ -63,9 +63,9 @@
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\Tests\TestFixture\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\Tests\TestFixture\ScopedDisposable.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\Tests\TestFixture\AssetDatabaseUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\Tests\TestFixture\WinUserInput.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\Tests\TestFixture\InputTestRuntime.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\Tests\TestFixture\AssetDatabaseUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\Tests\TestFixture\InputTestStateManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\Tests\TestFixture\InputTestFixture.cs" />
   </ItemGroup>

@@ -106,7 +106,7 @@ namespace GameCore
             link.Map("old_sword", ExampleWeapons.RustySword);
             link.Map("hunting_bow", ExampleWeapons.HuntingBow);
             link.Map("apprentice_staff", ExampleWeapons.ApprenticeStaff);
-            link.Map("starter_sword", ExampleWeapons.AbrahamsBlade);   // Dad's Axe (stored id unchanged)
+            link.Map("starter_axe", ExampleWeapons.AbrahamsBlade);
         }
 
         /// <summary>A sample vendor. Players pay 120% of base value and get 40% back when selling.</summary>

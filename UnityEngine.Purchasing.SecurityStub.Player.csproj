@@ -62,9 +62,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityStub\Obfuscator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityStub\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityStub\GooglePlayReceipt.cs" />
     <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityStub\AppleValidator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityStub\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityStub\CrossPlatformValidator.cs" />
   </ItemGroup>
   <ItemGroup>

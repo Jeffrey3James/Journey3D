@@ -61,15 +61,6 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\EnumerableExtensions.cs">
-      <Link>EnumerableExtensions.cs</Link>
-    </Compile>
-    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\ReflectionUtil.cs">
-      <Link>ReflectionUtil.cs</Link>
-    </Compile>
-    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\InterfaceRefPropertyDrawer.cs">
-      <Link>InterfaceRefPropertyDrawer.cs</Link>
-    </Compile>
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\SceneRefFilter.cs">
       <Link>SceneRefFilter.cs</Link>
     </Compile>
@@ -82,14 +73,23 @@
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\InterfaceRef.cs">
       <Link>InterfaceRef.cs</Link>
     </Compile>
-    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\ValidatedMonoBehaviour.cs">
-      <Link>ValidatedMonoBehaviour.cs</Link>
-    </Compile>
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\PrefabUtil.cs">
       <Link>PrefabUtil.cs</Link>
     </Compile>
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\SceneRefAttributePropertyDrawer.cs">
       <Link>SceneRefAttributePropertyDrawer.cs</Link>
+    </Compile>
+    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\EnumerableExtensions.cs">
+      <Link>EnumerableExtensions.cs</Link>
+    </Compile>
+    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\ReflectionUtil.cs">
+      <Link>ReflectionUtil.cs</Link>
+    </Compile>
+    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\InterfaceRefPropertyDrawer.cs">
+      <Link>InterfaceRefPropertyDrawer.cs</Link>
+    </Compile>
+    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\ValidatedMonoBehaviour.cs">
+      <Link>ValidatedMonoBehaviour.cs</Link>
     </Compile>
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\SceneRefValidatorOnSave.cs">
       <Link>SceneRefValidatorOnSave.cs</Link>
@@ -734,6 +734,42 @@
     </Reference>
     <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.StandardEvents">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

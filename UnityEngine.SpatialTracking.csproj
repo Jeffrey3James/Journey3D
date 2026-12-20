@@ -62,8 +62,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\AssemblyInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\BasePoseProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\TrackedPoseDriver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\BasePoseProvider.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac\Runtime\TrackedPoseDriver\UnityEngine.SpatialTracking.asmdef" />
@@ -715,6 +715,26 @@
     </Reference>
     <Reference Include="Unity.Analytics.Editor">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

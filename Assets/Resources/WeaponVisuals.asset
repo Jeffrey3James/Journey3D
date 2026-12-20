@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.WeaponVisualCatalog
   entries:
   - weaponId: 4
-    prefab: {fileID: 100100000, guid: 6876f780c1035954b82e700ce9522c01, type: 3}
+    prefab: {fileID: 919132149155446097, guid: 6876f780c1035954b82e700ce9522c01, type: 3}
     material: {fileID: 2100000, guid: dc2400e7bec500841b343cfd7aa0e45e, type: 2}
     localPosition: {x: 0, y: 0, z: 0}
     localEuler: {x: 0, y: 0, z: 0}
