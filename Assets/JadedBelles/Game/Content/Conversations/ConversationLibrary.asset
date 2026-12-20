@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 271bee10e62448e0b8b2bca5f1a06b65, type: 3}
+  m_Name: ConversationLibrary
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationLibraryAsset
+  conversations:
+  - {fileID: 11400000, guid: 15c5b9bb5e957d545a9c45883f8236e8, type: 2}
+  - {fileID: 11400000, guid: ed214829dcb5b0f4d827e1d34c477323, type: 2}
+  - {fileID: 11400000, guid: 8094b859da63a2b4187570c5e8f33b96, type: 2}
+  - {fileID: 11400000, guid: 6a8d852b4a7f1ed4bace11fd3514cae5, type: 2}
+  - {fileID: 11400000, guid: c623e1c54a1932f4eb5d56ab22f9a6d4, type: 2}
+  - {fileID: 11400000, guid: 9c1b441e53f817341b05420a8215f0e6, type: 2}
+  - {fileID: 11400000, guid: fd53d3419a33bbc498b5a70dcdbbd221, type: 2}
+  - {fileID: 11400000, guid: 744c745a8d482694284306e4d57526ca, type: 2}
+  - {fileID: 11400000, guid: 2602ce15c5dbb474eaf7a24fa1a82033, type: 2}
+  - {fileID: 11400000, guid: 94306004d47e63c4ba8a85a573a48ae5, type: 2}
+  - {fileID: 11400000, guid: 2d9f807e512a5fd44980d0fa663fd3e0, type: 2}
+  - {fileID: 11400000, guid: 2a8a56bda393bc44a803835dd3241b68, type: 2}
+  - {fileID: 11400000, guid: a101d13fa47092e4b9a472894831590f, type: 2}

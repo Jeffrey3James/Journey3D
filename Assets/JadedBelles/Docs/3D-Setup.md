@@ -28,7 +28,7 @@ What it places (all greybox primitives, swap in your art, keep the components an
 | Player (tag Player) | `CharacterController`, `PlayerInputSource3D`, `PlayerController3D` | Model child turns to face movement |
 | Main Camera | `ThirdPersonCamera` | not parented to the player |
 | Abraham | `TalkAuthoring` id `abraham`, conversation `abraham_1` | |
-| Map, Dad's list, Dad's sword, Wagon | `PickAuthoring` + `HideWhenUsed` | item ids `world_map`, `dads_list`, `starter_sword`, `wagon` |
+| Map, Dad's list, Dad's axe, Wagon | `PickAuthoring` + `HideWhenUsed` | item ids `world_map`, `dads_list`, `starter_sword`, `wagon` |
 | Engine (extra) | `CombatWorld`, `CombatHud` | the weapon system's 3D target query, and the health / level / weapon HUD |
 | 6 rabbits | `CharacterController`, `BrainHost` (Wander), `EnemyController3D` key `rabbit` | south of the start |
 

@@ -10,7 +10,6 @@ namespace GameModel {
     [InteractableIds]
     public static class Items {
       // As = what it is, Stacks = how many fit in one bag slot, Worth = base gold value. The engine does the rest.
-
       public static readonly Item rabbitMeat = new Item("rabbit_meat", "Rabbit Meat").As(ItemKind.Material).Worth(8);
       public static readonly Item rabbitfur = new Item("rabbit_fur", "Rabbit Fur").As(ItemKind.Material).Worth(4);
       public static readonly Item potato = new Item("potato", "Potato")
@@ -24,7 +23,8 @@ namespace GameModel {
 
     [InteractableIds]
     public static class OneTimeItems {
-      public static readonly Item starterSword = new Item("starter_sword", "Abraham's Blade")
+      // The stored id stays "starter_sword" (saves and the cave pickup use it); only the C# name and display name changed.
+      public static readonly Item starterAxe = new Item("starter_sword", "Dad's Axe")
         .As(ItemKind.Weapon).
         Stacks(1)
         .Worth(40);
@@ -43,14 +43,6 @@ namespace GameModel {
         "Dad's List")
         .As(ItemKind.Quest)
         .Stacks(1);
-
-
-
-
-      public static readonly Item wagon = new Item("wagon", 
-        "Wagon")
-        .As(ItemKind.Quest)
-        .Stacks(1);
     }
 
     public static class CraftableConsumables {
@@ -62,8 +54,8 @@ namespace GameModel {
 
     /// <summary>Flags quests flip (.Sets / .Clears) and conversations read (Condition.HasFlag).</summary>
     public static class Flags {
-      public static readonly Flag SwordCollected = new Flag("sword_collected");
-      public static readonly Flag SwordPracticed = new Flag("sword_practiced");
+      public static readonly Flag AxeCollected = new Flag("sword_collected");   // stored text unchanged: the wolf spawner in the cave scene reads it
+      public static readonly Flag AxePracticed = new Flag("sword_practiced");
       public static readonly Flag AbrahamThanked = new Flag("abraham_thanked");
       public static readonly Flag RabbitMeatCollected = new Flag ("rabbit_meat_collected");
       public static readonly Flag AbrahamStepOne = new Flag("abraham_step_one");
@@ -100,13 +92,17 @@ namespace GameModel {
       public static readonly QuestId CollectItems = new QuestId("Collect Items");
       public static readonly QuestId GetMap = new QuestId("get_map");
       public static readonly QuestId GetList = new QuestId("get_list");
-      public static readonly QuestId GetDadsOldSword = new QuestId("Get Dad's Old Sword");
-      public static readonly QuestId GetStarterSword = new QuestId("get_starter_sword");
+      public static readonly QuestId GetDadsAxe = new QuestId("Get Dad's Old Sword");   // stored text unchanged (saves)
+      public static readonly QuestId GetStarterAxe = new QuestId("get_starter_sword");   // stored text unchanged: the cave pickup's Requires Active uses it
+      public static readonly QuestId DefeatDireWolves = new QuestId("defeat_dire_wolves");
 
+      public static readonly QuestId MakeRations = new QuestId("make_rations");
       public static readonly QuestId TalkAbrahamRations = new QuestId("talk_abraham_rations");
+      public static readonly QuestId GatherFood = new QuestId("gather_food");
       public static readonly QuestId GetPotato = new QuestId("get_potato");
       public static readonly QuestId GetRabbitMeat = new QuestId("get_rabbit_meat");
       public static readonly QuestId MakeStew = new QuestId("make_stew");
+      public static readonly QuestId TalkAbrahamReady = new QuestId("talk_abraham_ready");
 
       // Chapter 2
       public static readonly QuestId Chapter2 = new QuestId("chapter-2");
@@ -143,8 +139,10 @@ namespace GameModel {
     /// <summary>Everyone and everything in the scene the content talks about. The Inspector's id on the object must match one of these.</summary>
     [InteractableIds]
     public static class Who {
+
       public static readonly InteractableId Abraham = new InteractableId("abraham");
       public static readonly InteractableId Simone = new InteractableId("simone");
+
       /// <summary>The five orbs at the back of Simone's property, in ring order (Dawnbind wraps back round to Dawnward).</summary>
       public static readonly InteractableId OrbDawnward = new InteractableId("orb_dawnward");
       public static readonly InteractableId OrbDawnshift = new InteractableId("orb_dawnshift");
@@ -174,6 +172,7 @@ namespace GameModel {
 
     /// <summary>The Defeat keys. Must match the "Quest Key" on each enemy's EnemyController3D in the scene (case-sensitive).</summary>
     public static class EnemyKeys {
+      public const string DireWolf = "dire_wolf";   // the DireWolf prefab's Quest Key (the cave's Wolf Spawn makes these)
       public const string Carter = "carter";   // Simone's son, Dawnbind. Twin of Carson
       public const string Carson = "carson";   // Simone's daughter, Dawnreach. Twin of Carter
       public const string BanyorpElite = "banyorp_elite";

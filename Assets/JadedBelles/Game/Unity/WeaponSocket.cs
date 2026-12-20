@@ -243,14 +243,39 @@ namespace GameUnity
             shown = null;
             if (weapon == null || hand == null) return;
 
+            // This component's own Visuals win; then the shared catalog (Assets/Resources/WeaponVisuals.asset).
             var entry = Find(weapon.Data.Id);
+            GameObject model = null;
+            Material material = null;
+            Vector3 pos = Vector3.zero, euler = Vector3.zero, scale = Vector3.one;
             if (entry != null && entry.prefab != null)
             {
-                shown = Instantiate(entry.prefab, hand);
-                shown.transform.localPosition = entry.localPosition;
-                shown.transform.localRotation = Quaternion.Euler(entry.localEuler);
-                shown.transform.localScale = entry.localScale;
+                model = entry.prefab; pos = entry.localPosition; euler = entry.localEuler; scale = entry.localScale;
+            }
+            else
+            {
+                var fromCatalog = WeaponVisualCatalog.Find(weapon.Data.Id);
+                if (fromCatalog != null && fromCatalog.prefab != null)
+                {
+                    model = fromCatalog.prefab; material = fromCatalog.material;
+                    pos = fromCatalog.localPosition; euler = fromCatalog.localEuler; scale = fromCatalog.localScale;
+                }
+            }
+
+            if (model != null)
+            {
+                shown = Instantiate(model, hand);
+                shown.transform.localPosition = pos;
+                shown.transform.localRotation = Quaternion.Euler(euler);
+                shown.transform.localScale = scale;
                 foreach (var c in shown.GetComponentsInChildren<Collider>()) c.enabled = false;   // a held weapon must not push or block anything
+                if (material != null)
+                    foreach (var r in shown.GetComponentsInChildren<Renderer>())
+                    {
+                        var mats = r.sharedMaterials;
+                        for (int i = 0; i < mats.Length; i++) mats[i] = material;
+                        r.sharedMaterials = mats;
+                    }
             }
             else if (placeholder)
             {

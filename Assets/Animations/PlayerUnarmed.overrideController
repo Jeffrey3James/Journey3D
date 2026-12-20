@@ -10,6 +10,8 @@ AnimatorOverrideController:
   m_Controller: {fileID: 9100000, guid: 26ec7c47defff9a45a753736875d2611, type: 2}
   m_Clips:
   - m_OriginalClip: {fileID: -7885968013121256313, guid: 574de687d7a3f1145954a8fc39c19b60, type: 3}
-    m_OverrideClip: {fileID: 4703164956295986451, guid: c901a16241962924d9ec767b1eddbf01, type: 3}
+    m_OverrideClip: {fileID: -7885968013121256313, guid: 574de687d7a3f1145954a8fc39c19b60, type: 3}
   - m_OriginalClip: {fileID: 8605467551672256307, guid: 1ec943dbf52285e4280838a54494454a, type: 3}
     m_OverrideClip: {fileID: -2336710331849107685, guid: f7ad6af1926b7104790269f7bbbf21c4, type: 3}
+  - m_OriginalClip: {fileID: 3490943404602714311, guid: 56d7405350525284f87d1c1b5d5125c3, type: 3}
+    m_OverrideClip: {fileID: 3490943404602714311, guid: 56d7405350525284f87d1c1b5d5125c3, type: 3}

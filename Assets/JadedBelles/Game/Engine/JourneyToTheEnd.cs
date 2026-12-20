@@ -26,7 +26,7 @@ namespace GameCore
 
     static void AddConversations ( GameEngine e ) {
       e.Register(JourneyToTheEndConversations.AbrahamConversation());
-      e.Register(JourneyToTheEndConversations.AbrahamSwordTipConversation());
+      e.Register(JourneyToTheEndConversations.AbrahamAxeTipConversation());
       e.Register(JourneyToTheEndConversations.SimoneConversation());
       e.Register(JourneyToTheEndConversations.OrbDawnwardConversation());
       e.Register(JourneyToTheEndConversations.OrbDawnshiftConversation());
@@ -43,8 +43,9 @@ namespace GameCore
     /// Same shape as PlayCutsceneWhen: a quest step reaching a state starts it, once.
     /// </summary>
     static void AddInterruptions ( GameEngine e ) {
-      // Picking up Dad's sword completes "get_starter_sword". Dad speaks right then; no walking back to him.
-      e.InterruptWhen(Steps.GetStarterSword, NodeState.Completed, JourneyToTheEndConversations.Convos.AbrahamSwordTip, Who.Abraham);
+      // Picking up Dad's axe completes "get_starter_sword" (the stored id kept its old text) and wakes the wolves.
+      // Dad speaks right then; no walking back to him.
+      e.InterruptWhen(Steps.GetStarterAxe, NodeState.Completed, JourneyToTheEndConversations.Convos.AbrahamAxeTip, Who.Abraham);
 
       // Chapter 3: each boss speaks as their fight begins, and the choice comes up when Banyorp falls.
       e.InterruptWhen(Steps.DefeatPenelope, NodeState.Active, JourneyToTheEndConversations.Convos.Penelope, Who.Penelope);
