@@ -5,7 +5,8 @@
         "JadedBelles.Game.Core",
         "JadedBelles.Game.Vitals",
         "JadedBelles.Game.Progression",
-        "JadedBelles.Game.Weapons"
+        "JadedBelles.Game.Weapons",
+        "JadedBelles.Game.Abilities"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

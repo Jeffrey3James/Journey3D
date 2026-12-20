@@ -72,6 +72,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatPuppet.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\QuestMoveEmitter.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\PhysicsLineOfSight.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CutsceneAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\SpeakerAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatHud.cs" />
@@ -98,6 +99,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\CameraFollow2D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationLibraryAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\LineAsset.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\HemdawnSkillTreeHost.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\GestureInput.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationAssetBuilder.cs" />
@@ -125,8 +127,10 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\WeaponSocket.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PursueAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatWorld.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\PlayerAbilities.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\SceneInteractableBinder.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\CraftPresenter.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\StatusPresenter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableCues.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ControllerModeSelector.cs" />
   </ItemGroup>
@@ -1019,6 +1023,10 @@
     <ProjectReference Include="JadedBelles.Game.Combat.Player.csproj">
       <Project>{B9B761D0-89E2-F6B1-EF7A-D6C94BEE8C44}</Project>
       <Name>JadedBelles.Game.Combat.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Abilities.Player.csproj">
+      <Project>{A98C7497-E84A-D2CF-6269-3E8EE91E15F7}</Project>
+      <Name>JadedBelles.Game.Abilities.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Vitals.Player.csproj">
       <Project>{41F0A01B-00CE-6FBC-3D31-C6E1B2FF5458}</Project>

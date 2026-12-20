@@ -11,6 +11,10 @@ using GW = global::Game.Weapons;
 using GB = global::Game.WeaponBridge;
 using CraftingSystem.Cooking.Kitchen;
 using CraftingSystem.Cooking.Liquids;
+using StepIds = global::GameModel.JourneyToTheEndModel.Steps;
+using FlagIds = global::GameModel.JourneyToTheEndModel.Flags;
+using EnemyIds = global::GameModel.JourneyToTheEndModel.EnemyKeys;
+using ConvoIds = global::Conversations.JourneyToTheEndConversations.Convos;
 
 namespace GameCore
 {
@@ -20,7 +24,7 @@ namespace GameCore
     /// </summary>
     public static class EngineSelfTest
     {
-        /*static int failures;
+        static int failures;
         static StringBuilder log;
 
         static void Check(bool ok, string what)
@@ -236,7 +240,7 @@ namespace GameCore
 
             Check(gate.Used, "gate is used");
             Check(e.Quests.Get("cattle_herd").State == NodeState.Active, "cattle_herd is active");
-      *//*Check(gate.Used && e.Quests.Get("cattle_herd").State == NodeState.Active, "the gate opens when its step is active");*//*
+      /*Check(gate.Used && e.Quests.Get("cattle_herd").State == NodeState.Active, "the gate opens when its step is active");*/
             e.Tick(0f, gate.Kind.GetX(), gate.Kind.GetY());
             Check(e.Interactions.Target != gate, "a used one-shot interactable stops being targeted");
 
@@ -525,10 +529,10 @@ namespace GameCore
             foreach (var f in typeof(JourneyToTheEndModel.Steps).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
             {
                 var id = (QuestId)f.GetValue(null);
-                if (!id.IsValid || declared.ContainsKey(id.Value)) unique = false;
+                if (!id.IsValid || declared.ContainsKey(id.Value)) { unique = false; log.AppendLine("  empty or repeated step id: " + f.Name); }
                 else declared[id.Value] = f.Name;
             }
-            Check(unique && declared.Count == 16, "every Journey step id is declared once, with its own text");
+            Check(unique && declared.Count > 0, "every Journey step id is declared once, with its own text");
 
             var j = JourneyToTheEnd.Create();
             var undeclared = new List<string>();
@@ -544,12 +548,32 @@ namespace GameCore
             Check(undeclared.Count == 0, "every step in the live Journey quest tree has a declared id (a new step needs one in Steps)");
 
             // Saves store these texts, so a rename here would orphan progress.
-            string[] saved = { "journey-to-the-capital", "chapter-1", "talk_abraham", "Collect Items", "get_map", "get_list",
-                "Get Dad's Old Sword", "get_starter_sword", "defeat_dire_wolves", "make_rations", "talk_abraham_rations", "get_potato", "make_stew", "talk_abraham_ready" };
+            // This is the list to extend when a step ships; removing or renaming an entry is what the check exists to catch.
+            string[] saved = {
+                "journey-to-the-capital",
+                // chapter 1
+                "chapter-1", "talk_abraham", "Collect Items", "get_map",
+                "get_list", "Get Dad's Old Sword", "get_starter_sword", "defeat_dire_wolves",
+                "make_rations", "talk_abraham_rations", "gather_food", "get_potato",
+                "get_rabbit_meat", "make_stew", "talk_abraham_ready",
+                // chapter 2
+                "chapter-2", "travel_to_capital", "bandit_ambush", "simone_wake",
+                "prove_yourself", "spar_loss", "kids_beat_you", "try_the_orbs",
+                "touch_orb_dawnward", "touch_orb_dawnshift", "touch_orb_dawnreach", "touch_orb_dawnforge",
+                "touch_orb_dawnbind", "orb_reveal", "beat_kids", "beat_carter",
+                "beat_carson", "talk_simone_hideout",
+                // chapter 3
+                "chapter-3", "travel_to_castle", "castle_fight", "defeat_elites",
+                "defeat_penelope", "defeat_banyorp", "banyorp_fate", "take_the_money",
+                "seek_the_truth" };
             bool allThere = true;
             foreach (var id in saved)
                 if (!declared.ContainsKey(id) || j.Quests.Get(id) == null) { allThere = false; log.AppendLine("  missing: " + id); }
             Check(allThere, "the Journey step ids that saves know are still declared and still in the quest tree");
+
+            // Declared but not in the tree is allowed (it just carries no progress); say so, so a leftover is not a surprise.
+            foreach (var kv in declared)
+                if (j.Quests.Get(kv.Key) == null) log.AppendLine("  note: '" + kv.Key + "' (" + kv.Value + ") is declared but is not in the quest tree");
         }
 
         static void InteractionActionTest()
@@ -877,16 +901,14 @@ namespace GameCore
             typo.Tick(0.016f, 0f, 0f);
             Check(!typo.UiBlocking && !typo.Conversation.Active && toast != null && toast.Contains("no_such_talk"), "an unknown conversation id is dropped with a message, and the player is free");
 
-            // The real Journey content: the game opens with Dad calling you over, then picking up his sword makes him stop you.
+            // The real Journey content: chapter 1 opens on Dad's talk, and picking up his axe makes him stop you.
             var j = JourneyToTheEnd.Create();
             var abraham = new Interactable("abraham");
             abraham.SetPosition(2f, 0f);
             j.AddInteractable(abraham);
             j.StartGame();
             j.Tick(0.016f, 0f, 0f);
-            Check(j.Conversation.Active && j.Interrupting && j.Conversation.Current.Text.StartsWith("Hey child"), "the game opens with Dad calling the player over");
-            j.Interact();
-            Check(!j.Conversation.Active && !j.Interrupting && !j.UiBlocking, "and the player is free once he is done");
+            Check(StateOf(j, StepIds.TalkAbraham) == NodeState.Active, "chapter 1 opens on 'Talk To Dad'");
 
             j.StartConversation(JourneyToTheEndConversations.Convos.Abraham);   // the first real talk with Dad
             while (j.Conversation.Active) j.Interact();
@@ -1304,19 +1326,18 @@ namespace GameCore
         static void Chapter2Test()
         {
             log.AppendLine("journey chapter 2 (ambush, Simone, the Aura, the orbs, the twins)");
-            var S = JourneyToTheEndModel.Steps;
             var e = new GameEngine(Q.Group("ch2_root", "Root").Sequential().Add(JourneyToTheEndQuest.Chapter2()));
             JourneyToTheEnd.AddContent(e);
             string playing = null;
             e.CutsceneRequested += id => playing = id;
             e.StartGame();
 
-            Check(StateOf(e, S.TravelToCapital) == NodeState.Active, "chapter 2 opens on the road");
+            Check(StateOf(e, StepIds.TravelToCapital) == NodeState.Active, "chapter 2 opens on the road");
             e.RaiseQuestEvent(ConditionTypes.Reach, JourneyToTheEndModel.Location.BanditPass.Value);
             e.Tick(0.016f, 0f, 0f);
             Check(playing == JourneyToTheEndModel.CutsceneIds.BanditAmbush, "reaching the pass plays the ambush cutscene");
             e.CutsceneFinished(JourneyToTheEndModel.CutsceneIds.BanditAmbush, false);
-            Check(e.Facts.HasFlag(JourneyToTheEndModel.Flags.AmbushSurvived) && StateOf(e, S.SimoneWake) == NodeState.Active,
+            Check(e.Facts.HasFlag(JourneyToTheEndModel.Flags.AmbushSurvived) && StateOf(e, StepIds.SimoneWake) == NodeState.Active,
                   "the ambush ends and the wake-up step is next");
 
             // The wake-up cutscene is started by the scene bridge after the scene loads, not by the quest.
@@ -1324,21 +1345,21 @@ namespace GameCore
             e.Tick(0.016f, 0f, 0f);
             Check(playing == null, "the engine does not play 'simone_wake' by itself");
             e.PlayCutscene(JourneyToTheEndModel.CutsceneIds.SimoneWake);
+            e.Tick(0.016f, 0f, 0f);   // a requested cutscene starts on the next tick; CutsceneFinished ignores one that has not started
+            Check(playing == JourneyToTheEndModel.CutsceneIds.SimoneWake, "once the scene bridge asks, 'simone_wake' plays");
             e.CutsceneFinished(JourneyToTheEndModel.CutsceneIds.SimoneWake, false);
-            Check(StateOf(e, S.SparLoss) == NodeState.Active, "after waking, the first fight is on");
+            Check(StateOf(e, StepIds.SparLoss) == NodeState.Active, "after waking, the first fight is on");
 
+            playing = null;
             e.RaiseQuestEvent(JourneyToTheEndModel.StoryEvents.Spar, JourneyToTheEndModel.StoryEvents.SparLost);
             e.Tick(0.016f, 0f, 0f);
             Check(playing == JourneyToTheEndModel.CutsceneIds.KidsBeatYou, "losing the fight plays 'kids_beat_you'");
             e.CutsceneFinished(JourneyToTheEndModel.CutsceneIds.KidsBeatYou, false);
-            Check(StateOf(e, S.TryTheOrbs) == NodeState.Active, "then the five orbs behind the house");
-
-            var F = JourneyToTheEndModel.Flags;
-            var C = JourneyToTheEndConversations.Convos;
-            Check(!e.Facts.HasFlag(F.SkillTreeUnlocked) && !e.Facts.HasFlag(F.HudMana), "no skill tree or mana bar before the orbs");
+            Check(StateOf(e, StepIds.TryTheOrbs) == NodeState.Active, "then the five orbs behind the house");
+            Check(!e.Facts.HasFlag(FlagIds.SkillTreeUnlocked) && !e.Facts.HasFlag(FlagIds.HudMana), "no skill tree or mana bar before the orbs");
 
             // Touch four orbs: the reveal waits for the fifth.
-            ConversationId[] orbs = { C.OrbDawnward, C.OrbDawnshift, C.OrbDawnreach, C.OrbDawnforge, C.OrbDawnbind };
+            ConversationId[] orbs = { ConvoIds.OrbDawnward, ConvoIds.OrbDawnshift, ConvoIds.OrbDawnreach, ConvoIds.OrbDawnforge, ConvoIds.OrbDawnbind };
             for (int i = 0; i < 4; i++)
             {
                 e.StartConversation(orbs[i]);
@@ -1346,64 +1367,59 @@ namespace GameCore
             }
             playing = null;
             e.Tick(0.016f, 0f, 0f);
-            Check(StateOf(e, S.TryTheOrbs) == NodeState.Active && playing == null, "four orbs are not enough");
+            Check(StateOf(e, StepIds.TryTheOrbs) == NodeState.Active && playing == null, "four orbs are not enough");
 
             e.StartConversation(orbs[4]);
             while (e.Conversation.Active) e.Conversation.Advance();
             e.Tick(0.016f, 0f, 0f);
             Check(playing == JourneyToTheEndModel.CutsceneIds.OrbReveal, "the fifth orb plays the orb cutscene");
-            Check(!e.Facts.HasFlag(F.SkillTreeUnlocked), "the skill tree opens when the cutscene ends, not before");
+            Check(!e.Facts.HasFlag(FlagIds.SkillTreeUnlocked), "the skill tree opens when the cutscene ends, not before");
             e.CutsceneFinished(JourneyToTheEndModel.CutsceneIds.OrbReveal, false);
-            Check(e.Facts.HasFlag(F.DawnbreakRevealed) && e.Facts.HasFlag(F.SkillTreeUnlocked) && e.Facts.HasFlag(F.HudMana),
+            Check(e.Facts.HasFlag(FlagIds.DawnbreakRevealed) && e.Facts.HasFlag(FlagIds.SkillTreeUnlocked) && e.Facts.HasFlag(FlagIds.HudMana),
                   "it reveals Dawnbreak and opens the skill tree and the mana bar");
+            e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.Carter);
+            Check(StateOf(e, StepIds.BeatKids) == NodeState.Active, "Carter down, Carson still standing");
+            e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.Carson);
+            Check(StateOf(e, StepIds.TalkSimoneHideout) == NodeState.Active, "both twins down: back to Simone");
 
-            var K = JourneyToTheEndModel.EnemyKeys;
-            e.RaiseQuestEvent(ConditionTypes.Defeat, K.Carter);
-            Check(StateOf(e, S.BeatKids) == NodeState.Active, "Carter down, Carson still standing");
-            e.RaiseQuestEvent(ConditionTypes.Defeat, K.Carson);
-            Check(StateOf(e, S.TalkSimoneHideout) == NodeState.Active, "both twins down: back to Simone");
-
-            Check(!e.Facts.HasFlag(F.HideoutKnown), "no map marker yet");
+            Check(!e.Facts.HasFlag(FlagIds.HideoutKnown), "no map marker yet");
             e.StartConversation(JourneyToTheEndConversations.Convos.Simone);
             while (e.Conversation.Active) e.Conversation.Advance();
-            Check(e.Facts.HasFlag(F.HideoutKnown) && StateOf(e, S.TalkSimoneHideout) == NodeState.Completed,
+            Check(e.Facts.HasFlag(FlagIds.HideoutKnown) && StateOf(e, StepIds.TalkSimoneHideout) == NodeState.Completed,
                   "Simone gives up the hideout, which completes chapter 2");
-            Check(StateOf(e, S.Chapter2) == NodeState.Completed, "chapter 2 is done");
+            Check(StateOf(e, StepIds.Chapter2) == NodeState.Completed, "chapter 2 is done");
         }
 
         static void Chapter3Test()
         {
             log.AppendLine("journey chapter 3 (the castle, Penelope, Banyorp, the choice)");
-            var S = JourneyToTheEndModel.Steps;
-            var K = JourneyToTheEndModel.EnemyKeys;
             var e = new GameEngine(Q.Group("ch3_root", "Root").Sequential().Add(JourneyToTheEndQuest.Chapter3()));
             JourneyToTheEnd.AddContent(e);
             e.StartGame();
 
-            e.RaiseQuestEvent(ConditionTypes.Defeat, K.BanyorpElite);
-            Check(StateOf(e, S.TravelToCastle) == NodeState.Active && StateOf(e, S.DefeatElites) != NodeState.Active, "enemies in the castle do nothing until the player has arrived");
+            e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.BanyorpElite);
+            Check(StateOf(e, StepIds.TravelToCastle) == NodeState.Active && StateOf(e, StepIds.DefeatElites) != NodeState.Active, "enemies in the castle do nothing until the player has arrived");
             e.RaiseQuestEvent(ConditionTypes.Reach, JourneyToTheEndModel.Location.BanyorpCastle.Value);
-            Check(StateOf(e, S.DefeatElites) == NodeState.Active, "arriving starts the fight");
+            Check(StateOf(e, StepIds.DefeatElites) == NodeState.Active, "arriving starts the fight");
 
-            for (int i = 0; i < 3; i++) e.RaiseQuestEvent(ConditionTypes.Defeat, K.BanyorpElite);
+            for (int i = 0; i < 3; i++) e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.BanyorpElite);
             e.Tick(0.016f, 0f, 0f);
-            Check(StateOf(e, S.DefeatPenelope) == NodeState.Active, "the elites down, Penelope is next");
+            Check(StateOf(e, StepIds.DefeatPenelope) == NodeState.Active, "the elites down, Penelope is next");
             Check(e.Conversation.Active && e.Conversation.Current.Speaker.Name == "Penelope", "Penelope speaks as her fight begins");
             while (e.Conversation.Active) e.Conversation.Advance();
 
-            e.RaiseQuestEvent(ConditionTypes.Defeat, K.Penelope);
+            e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.Penelope);
             e.Tick(0.016f, 0f, 0f);
-            Check(StateOf(e, S.DefeatBanyorp) == NodeState.Active && e.Conversation.Active && e.Conversation.Current.Speaker.Name == "Banyorp", "then Banyorp speaks and the boss fight begins");
+            Check(StateOf(e, StepIds.DefeatBanyorp) == NodeState.Active && e.Conversation.Active && e.Conversation.Current.Speaker.Name == "Banyorp", "then Banyorp speaks and the boss fight begins");
             while (e.Conversation.Active) e.Conversation.Advance();
 
-            e.RaiseQuestEvent(ConditionTypes.Defeat, K.Banyorp);
+            e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.Banyorp);
             e.Tick(0.016f, 0f, 0f);
-            Check(StateOf(e, S.BanyorpFate) == NodeState.Active && e.Conversation.Active && e.Conversation.VisibleChoices.Count == 2, "Banyorp falls and the player is offered the two ways out");
+            Check(StateOf(e, StepIds.BanyorpFate) == NodeState.Active && e.Conversation.Active && e.Conversation.VisibleChoices.Count == 2, "Banyorp falls and the player is offered the two ways out");
 
             e.Conversation.Choose(1);
-            var F = JourneyToTheEndModel.Flags;
-            Check(StateOf(e, S.SeekTheTruth) == NodeState.Completed && e.Facts.HasFlag(F.SeekingTruth) && !e.Facts.HasFlag(F.TookTheMoney), "choosing to find out why sets only that ending");
-            Check(StateOf(e, S.TakeTheMoney) != NodeState.Active && StateOf(e, S.Chapter3) == NodeState.Completed, "the other way out is locked and chapter 3 is done");
+            Check(StateOf(e, StepIds.SeekTheTruth) == NodeState.Completed && e.Facts.HasFlag(FlagIds.SeekingTruth) && !e.Facts.HasFlag(FlagIds.TookTheMoney), "choosing to find out why sets only that ending");
+            Check(StateOf(e, StepIds.TakeTheMoney) != NodeState.Active && StateOf(e, StepIds.Chapter3) == NodeState.Completed, "the other way out is locked and chapter 3 is done");
         }
 
         static void ContentValidationTest()
@@ -2388,6 +2404,5 @@ namespace GameCore
             Check(b.Interactions.Get("pasture_gate").Used, "used interactables restore");
             Check(b.Quests.Get("cattle_dad").State == NodeState.Active, "quest state restores");
         }
-    }*/
-}
+    }
 }

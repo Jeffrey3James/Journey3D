@@ -1,0 +1,62 @@
+using System.Text;
+
+using Game.Abilities;
+using Game.Core;
+using Game.Weapons;
+
+namespace Game.Combat
+{
+    /// <summary>Checks that CombatantBase carries statuses correctly (time stop banks damage, death clears it). Ends with "ALL PASSED".</summary>
+    public static class CombatStatusSelfTest
+    {
+        private sealed class Dummy : CombatantBase
+        {
+            public Dummy(int id, int team) : base(id, team) { }
+            public override Vec2 Position { get { return Vec2.Zero; } }
+            public override Vec2 Facing { get { return new Vec2(1, 0); } }
+        }
+
+        private static int _failures;
+        private static StringBuilder _log;
+
+        private static void Check(bool ok, string what)
+        {
+            if (!ok) _failures++;
+            _log.AppendLine((ok ? "  ok   " : "  FAIL ") + what);
+        }
+
+        public static string Run()
+        {
+            _failures = 0;
+            _log = new StringBuilder();
+
+            var d = new Dummy(1, 1);
+            float full = d.Health.Current;
+            d.ApplyDamage(new DamageResult { Amount = 10f });
+            Check(d.Health.Current == full - 10f, "normal damage applies at once");
+
+            d.ApplyStatus(StatusIds.Stilled, 2f, 9);
+            Check(d.IsStilled && d.MoveScale == 0f, "a combatant can be stilled");
+            float before = d.Health.Current;
+            d.ApplyDamage(new DamageResult { Amount = 25f });
+            Check(d.Health.Current == before, "damage while stilled is banked");
+            d.Tick(2.1f);
+            Check(!d.IsStilled && System.Math.Abs(d.Health.Current - (before - 25f)) < 0.01f, "the bank lands when time resumes");
+
+            var e = new Dummy(2, 1);
+            e.ApplyStatus(StatusIds.Stilled, 5f, 9);
+            e.ApplyDamage(new DamageResult { Amount = 5f });
+            e.Health.Kill();
+            Check(!e.IsStilled && e.Status.BankedDamage == 0f, "death clears the status and the bank");
+
+            var f = new Dummy(3, 1);
+            f.ApplyStatus(StatusIds.Braced, 3f, 0);
+            Check(f.GetStat(StatId.Defense) >= 30f, "statuses touch the combatant's own stat sheet");
+            f.Tick(3.1f);
+            Check(f.GetStat(StatId.Defense) < 30f, "...and are removed again");
+
+            _log.AppendLine(_failures == 0 ? "ALL PASSED" : _failures + " FAILED");
+            return _log.ToString();
+        }
+    }
+}

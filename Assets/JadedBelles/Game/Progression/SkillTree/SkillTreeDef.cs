@@ -66,6 +66,18 @@ namespace Game.Progression
         /// <summary>Points already spent in THIS branch before the node opens (the usual "tier gate").</summary>
         public int RequiredBranchPoints;
 
+        /// <summary>
+        /// Optional "tier gate": a label for a set of nodes (for example "Dawnbind.t2"). Nodes with no group are not counted.
+        /// </summary>
+        public string Group;
+
+        /// <summary>
+        /// Optional: this node opens only when at least GateRanks ranks are bought across the nodes whose Group is GateGroup
+        /// (the hemdawn rule "6 of the 10 nodes of a tier open the next"). Empty = no gate.
+        /// </summary>
+        public string GateGroup;
+        public int GateRanks;
+
         public List<SkillPrereq> Prerequisites = new List<SkillPrereq>();
         public List<SkillStatEffect> Effects = new List<SkillStatEffect>();
 
@@ -130,6 +142,23 @@ namespace Game.Progression
                     if (!_nodes.TryGetValue(pre.Id, out target)) { errors.Add(n.Id + ": prerequisite '" + pre.Id + "' does not exist."); continue; }
                     if (pre.MinRank > target.MaxRank) errors.Add(n.Id + ": needs '" + pre.Id + "' at rank " + pre.MinRank + " but its max is " + target.MaxRank + ".");
                 }
+            }
+            var groupSize = new Dictionary<string, int>();
+            for (int i = 0; i < _ordered.Count; i++)
+            {
+                string g = _ordered[i].Group;
+                if (string.IsNullOrEmpty(g)) continue;
+                int c; groupSize.TryGetValue(g, out c);
+                groupSize[g] = c + _ordered[i].MaxRank;
+            }
+            for (int i = 0; i < _ordered.Count; i++)
+            {
+                var n = _ordered[i];
+                if (string.IsNullOrEmpty(n.GateGroup)) continue;
+                int size;
+                if (!groupSize.TryGetValue(n.GateGroup, out size)) errors.Add(n.Id + ": gate group '" + n.GateGroup + "' has no nodes.");
+                else if (n.GateRanks > size) errors.Add(n.Id + ": needs " + n.GateRanks + " ranks in '" + n.GateGroup + "' but it only has " + size + ".");
+                if (n.GateGroup == n.Group) errors.Add(n.Id + ": gated by its own group.");
             }
             FindCycles(errors);
             return errors;

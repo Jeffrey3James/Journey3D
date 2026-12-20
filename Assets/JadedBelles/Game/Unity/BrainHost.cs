@@ -337,6 +337,23 @@ namespace GameUnity
 
         // ------------------------------------------------------------------ standalone movement
 
+        // The creature's statuses (slow, time stop), found once. Null when the object is not a combatant.
+        Game.Abilities.IStatusReadout statusReadout;
+        bool statusLooked;
+        Game.Abilities.IStatusReadout StatusReadout
+        {
+            get
+            {
+                if (!statusLooked)
+                {
+                    statusLooked = true;
+                    var d = GetComponent<DamageableBehaviour>();
+                    if (d != null) statusReadout = d.Damageable as Game.Abilities.IStatusReadout;
+                }
+                return statusReadout;
+            }
+        }
+
         void Update()
         {
             if (!drivesMovement) return;
@@ -349,10 +366,13 @@ namespace GameUnity
             bool frozen = engine != null && (engine.UiBlocking || engine.Conversation.Active);
 
             desired = Vector2.zero;
-            if (!frozen)
+            var status = StatusReadout;
+            if (status != null && status.IsStilled) { /* time stop: no thinking, no moving */ }
+            else if (!frozen)
             {
                 var cmd = Think(Time.deltaTime);
                 desired = new Vector2(cmd.Move.X, cmd.Move.Y);
+                if (status != null) desired *= status.MoveScale;   // slows
                 if (cmd.Attack && AttackRequested != null) AttackRequested(new Vector2(cmd.Aim.X, cmd.Aim.Y));
             }
             else ctx.ClearPercepts();   // frozen: nothing it senses now should count later

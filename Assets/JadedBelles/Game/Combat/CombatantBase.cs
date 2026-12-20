@@ -1,3 +1,4 @@
+using Game.Abilities;
 using Game.Core;
 using Game.Progression;
 using Game.Vitals;
@@ -9,12 +10,15 @@ namespace Game.Combat
     /// Optional glue: stats + health + level wired together and already implementing the weapon system's
     /// interfaces. Subclass it, supply Position/Facing, and you can wield weapons and be hit.
     /// </summary>
-    public abstract class CombatantBase : IWielder, IDamageable, IHealable
+    public abstract class CombatantBase : IWielder, IDamageable, IHealable, IStatusReceiver, IStatusReadout
     {
         public readonly StatSheet Stats = new StatSheet();
         public readonly Health Health = new Health();
         public readonly LevelSystem Levels;
         public readonly LevelStatGrowth Growth = new LevelStatGrowth();
+
+        /// <summary>Statuses on this combatant (slow, brace, time stop...). Ticked by Tick().</summary>
+        public readonly StatusHost Status;
 
         private readonly int _entityId;
         private readonly int _team;
@@ -24,6 +28,10 @@ namespace Game.Combat
             _entityId = entityId;
             _team = team;
             Levels = levels ?? new LevelSystem();
+            Status = new StatusHost(StatusRegistry.Default, Stats);
+            // Damage taken while time is stopped lands in one lump when it resumes.
+            Status.DamageReleased += amount => Health.Damage(amount);
+            Health.Died += () => Status.Clear();
             Levels.LevelUp += (oldLevel, newLevel) => OnLevelChanged(newLevel);
             OnLevelChanged(Levels.Level);
         }
@@ -39,7 +47,15 @@ namespace Game.Combat
         public bool IsAlive { get { return Health.IsAlive; } }
 
         public float GetStat(StatId stat) { return Stats.GetStat(stat); }
-        public virtual void ApplyDamage(DamageResult result) { Health.Damage(result.Amount); }
+        public virtual void ApplyDamage(DamageResult result)
+        {
+            if (Status.TryBankDamage(result.Amount)) return;   // stilled: banked until time resumes
+            Health.Damage(result.Amount);
+        }
+
+        public bool IsStilled { get { return Status.IsStilled; } }
+        public float MoveScale { get { return Status.MoveScale; } }
+        public void ApplyStatus(int statusId, float duration, int sourceEntityId) { Status.ApplyStatus(statusId, duration, sourceEntityId); }
         public void Heal(float amount) { Health.Heal(amount); }
 
         /// <summary>Call after Load() or when you change Growth/Health scaling so everything matches the current level.</summary>
@@ -51,6 +67,6 @@ namespace Game.Combat
             Health.Level = level;
         }
 
-        public virtual void Tick(float dt) { Health.Tick(dt); }
+        public virtual void Tick(float dt) { Health.Tick(dt); Status.Tick(dt); }
     }
 }

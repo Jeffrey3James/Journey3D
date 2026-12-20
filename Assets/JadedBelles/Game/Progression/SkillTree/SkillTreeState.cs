@@ -95,7 +95,20 @@ namespace Game.Progression
         {
             for (int i = 0; i < node.Prerequisites.Count; i++)
                 if (RankOf(node.Prerequisites[i].Id) < node.Prerequisites[i].MinRank) return false;
-            return true;
+            return GateMet(node);
+        }
+
+        // The tier gate: enough ranks bought across the nodes of node.GateGroup.
+        private bool GateMet(SkillNodeDef node)
+        {
+            if (string.IsNullOrEmpty(node.GateGroup) || node.GateRanks <= 0) return true;
+            int have = 0;
+            for (int i = 0; i < _tree.Nodes.Count; i++)
+            {
+                var n = _tree.Nodes[i];
+                if (n.Group == node.GateGroup) have += RankOf(n.Id);
+            }
+            return have >= node.GateRanks;
         }
 
         /// <summary>The first thing stopping another rank, or None. The UI uses this to grey a node out and say why.</summary>
