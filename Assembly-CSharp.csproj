@@ -65,89 +65,100 @@
     <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\SourceGenerators\netstandard2.0\MVVMSourceGenerators.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\Extentions.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Enums\NodeEnum.cs" />
-    <Compile Include="Assets\JadedBelles\Loose\StateMachine\Transition.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTriggerWithKeyDown.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger2D.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\PlayAnimationAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Localization\LanguageManager.cs" />
-    <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_WaterBob.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Resources\InputAction\Input Action Manager.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeSpriteAction.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\Base\TriggerBase.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Sample Cutscenes\Scripts\SimplePlayerController.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\StringExtensions.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutsceneEditorManager.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleLoopAnimator.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_SimpleTranslate.cs" />
-    <Compile Include="Assets\JadedBelles\Loose\Fantacode\CutsceneOpeningShot.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnEnabled.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\CineMachineCamAction.cs" />
-    <Compile Include="Assets\TutorialInfo\Readme.cs" />
-    <Compile Include="Assets\JadedBelles\Loose\StateMachine\SwordAnimationDriver.cs" />
-    <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Utils\TransformUtil.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutSceneNode.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\EditorZoom.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\StartNode.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\RotateAction.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\NodeBase.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\TriggerEventNode.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Graph\CutsceneGraph.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Sample Cutscenes\Scripts\CameraController.cs" />
-    <Compile Include="Assets\JadedBelles\Loose\StateMachine\FuncPredicate.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\SetCameraAngle.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBoneBinder.cs" />
-    <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimPredicates.cs" />
-    <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneBridge.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeTransformAction.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Prefab\Trigger\CutsceneTrigger.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBone.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\SpawnAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnStart.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutSceneAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\FadeAction.cs" />
-    <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneTest.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Port\Port.cs" />
-    <Compile Include="Assets\JadedBelles\Loose\SaveSystem\SaveLoadSystem.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_SimpleRotate.cs" />
-    <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimState.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\TriggerEditor\TriggerEditor.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\FactCondition.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnDestroyed.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\Database\DBSaving.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleRadialFillBar.cs" />
     <Compile Include="Assets\JadedBelles\Loose\Fantacode\OrbsCutsceneStage.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger2DWithKeyDown.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeCameraAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeAnmParameterAction.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Interfaces.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutsceneManager.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\MoveAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\SetFactNode.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\WaitAction.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Types\PropBoneBinding.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\DialogueNode.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Sample Cutscenes\Scripts\ShowInteractionMessage.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Graph\Group.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleOscillateSliders.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\RandomNode.cs" />
-    <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Types\PropBoneDefinition.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\StateMachine.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\WarningPopup.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\Database\FactDB.cs" />
-    <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBoneConfig.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Input Manager\InputManager.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\OnMouseOverChecker.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Localization\CutsceneSystemDatabase.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Enums\UpdateType.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutscenePlayer.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Port\PortConnection.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\Extentions.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\Transition.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger2D.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\PlayAnimationAction.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleAnimatorActionData.cs" />
+    <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_WaterBob.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeSpriteAction.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\Base\TriggerBase.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutsceneEditorManager.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleButtonAction.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleSceneLoader.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\CutsceneOpeningShot.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnEnabled.cs" />
+    <Compile Include="Assets\TutorialInfo\Readme.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\SwordAnimationDriver.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleCountdownLabel.cs" />
+    <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Utils\TransformUtil.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutSceneNode.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\StartNode.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\RotateAction.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\NodeBase.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\TriggerEventNode.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Graph\CutsceneGraph.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\FuncPredicate.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimPredicates.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneBridge.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Prefab\Trigger\CutsceneTrigger.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneTest.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Port\Port.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\SaveSystem\SaveLoadSystem.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimState.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\TriggerEditor\TriggerEditor.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\FactCondition.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnDestroyed.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\Database\DBSaving.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleURL.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeCameraAction.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\WaitAction.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\DialogueNode.cs" />
+    <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Types\PropBoneDefinition.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleXPBar.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\Database\FactDB.cs" />
+    <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBoneConfig.cs" />
+    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Localization\CutsceneSystemDatabase.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\AudioAction.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Utils\PropBoneDefinitionPresets.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleTimeLabel.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\ChoiceNode.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\DestroyObjectAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\TriggerEditor\CutsceneTriggerEditor.cs" />
+    <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleScrollUV.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\SetActiveAction.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\ConditionBase.cs" />
-    <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Port\PortConnection.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -164,6 +175,7 @@
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftScreen.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
+    <None Include="Assets\Synty\InterfaceFantasyWarriorHUD\Fonts\Texturina\OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Global.shader" />
@@ -195,6 +207,7 @@
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditorDark.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\InventoryScreen.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
+    <None Include="Assets\Synty\InterfaceFantasyWarriorHUD\Fonts\Grenze\OFL.txt" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
@@ -1559,6 +1572,10 @@
       <Project>{8C110222-9A20-BAE7-24A3-DD01C410AC1B}</Project>
       <Name>JadedBelles.Game.Model</Name>
     </ProjectReference>
+    <ProjectReference Include="UnityUIExtensions.csproj">
+      <Project>{039BA354-E4A7-15D4-DFE7-531F4F6635A1}</Project>
+      <Name>UnityUIExtensions</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Weapons.csproj">
       <Project>{3C7166CA-C375-F3D8-0BBE-46DD5B780D3F}</Project>
       <Name>JadedBelles.Game.Weapons</Name>
@@ -1650,6 +1667,10 @@
     <ProjectReference Include="JadedBelles.Save.Core.csproj">
       <Project>{387C77CA-B943-E955-34D4-B9C8437F2122}</Project>
       <Name>JadedBelles.Save.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityUIExtensions.editor.csproj">
+      <Project>{27DB6B11-B669-625C-01D2-4C6942338422}</Project>
+      <Name>UnityUIExtensions.editor</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.WeaponLink.csproj">
       <Project>{B1A70FA2-79E7-31FC-2B74-1987D19BF9F2}</Project>
