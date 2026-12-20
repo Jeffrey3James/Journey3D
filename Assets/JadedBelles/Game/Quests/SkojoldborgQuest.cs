@@ -81,7 +81,8 @@ namespace Quests {
     public static QuestNodeDef AbrahamsPastPlaceholder () {
       return Q.Group(Steps.AbrahamsPast, "PLACEHOLDER: Abraham's Past").Sequential()
         .Describe("PLACEHOLDER. Jedburg says to seek out Sinessa, who used to live on the path to Dragonmoor.")
-        .Add(Q.Talk(Steps.TalkSinessa, "PLACEHOLDER: Find Sinessa", Who.Sinessa));
+        .Add(Q.Talk(Steps.TalkSinessa, "PLACEHOLDER: Find Sinessa", Who.Sinessa),
+        BouncingBobbiQuest.Mission());      
     }
   }
 }

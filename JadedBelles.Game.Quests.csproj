@@ -63,6 +63,8 @@
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Game\Quests\SampleQuests.cs" />
     <Compile Include="Assets\JadedBelles\Game\Quests\TutorialQuests.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Quests\BouncingBobbiQuest.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Quests\SkojoldborgQuest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Quests\QuestManager.cs" />
     <Compile Include="Assets\JadedBelles\Game\Quests\JourneyToTheEndQuest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Quests\QuestSelfTest.cs" />

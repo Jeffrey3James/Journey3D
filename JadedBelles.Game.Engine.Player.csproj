@@ -70,6 +70,7 @@
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.Presentation.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftItemText.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.Interrupts.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\SkojoldborgContent.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftScreenModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftStations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\UiContracts.cs" />
