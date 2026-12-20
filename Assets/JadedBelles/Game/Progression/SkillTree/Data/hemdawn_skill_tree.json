@@ -1,0 +1,2058 @@
+{
+  "ring": [
+    "Dawnward",
+    "Dawnshift",
+    "Dawnreach",
+    "Dawnforge",
+    "Dawnbind"
+  ],
+  "tiers": [
+    "I Ember",
+    "II Glimmer",
+    "III Daylight",
+    "IV Zenith",
+    "V Apex"
+  ],
+  "branches": [
+    {
+      "branch": "Dawnward",
+      "role": "Body, defense, melee",
+      "pinnacle": "Undawning",
+      "theme": "The body that refuses to break.",
+      "nodes": [
+        {
+          "id": "dawnward_01",
+          "index": 1,
+          "tier": 1,
+          "name": "Hardened Skin",
+          "type": "Buff",
+          "effect": "+5% defense."
+        },
+        {
+          "id": "dawnward_02",
+          "index": 2,
+          "tier": 1,
+          "name": "Iron Stance",
+          "type": "Active",
+          "effect": "Brace for 3s: take 20% less damage and can't be staggered."
+        },
+        {
+          "id": "dawnward_03",
+          "index": 3,
+          "tier": 1,
+          "name": "Deep Lungs",
+          "type": "Buff",
+          "effect": "+10% stamina regeneration."
+        },
+        {
+          "id": "dawnward_04",
+          "index": 4,
+          "tier": 1,
+          "name": "Shoulder Charge",
+          "type": "Active",
+          "effect": "Rush forward and knock one enemy back."
+        },
+        {
+          "id": "dawnward_05",
+          "index": 5,
+          "tier": 1,
+          "name": "Steady Footing",
+          "type": "Buff",
+          "effect": "Immune to slips and minor knockback."
+        },
+        {
+          "id": "dawnward_06",
+          "index": 6,
+          "tier": 1,
+          "name": "Flesh Knits",
+          "type": "Buff",
+          "effect": "Regain 1% max HP every 5s out of combat."
+        },
+        {
+          "id": "dawnward_07",
+          "index": 7,
+          "tier": 1,
+          "name": "Guard Break",
+          "type": "Active",
+          "effect": "Heavy strike that shatters shields."
+        },
+        {
+          "id": "dawnward_08",
+          "index": 8,
+          "tier": 1,
+          "name": "Thick Blood",
+          "type": "Buff",
+          "effect": "+8% max health."
+        },
+        {
+          "id": "dawnward_09",
+          "index": 9,
+          "tier": 1,
+          "name": "Answering Block",
+          "type": "Active",
+          "effect": "A perfect block returns 15% of the damage."
+        },
+        {
+          "id": "dawnward_10",
+          "index": 10,
+          "tier": 1,
+          "name": "Waking Body",
+          "type": "Buff",
+          "effect": "+10% max stamina."
+        },
+        {
+          "id": "dawnward_11",
+          "index": 11,
+          "tier": 2,
+          "name": "Stoneskin",
+          "type": "Active",
+          "effect": "6s of +30% defense, -10% move speed."
+        },
+        {
+          "id": "dawnward_12",
+          "index": 12,
+          "tier": 2,
+          "name": "Second Wind",
+          "type": "Active",
+          "effect": "Instantly recover 25% stamina; 20s cooldown."
+        },
+        {
+          "id": "dawnward_13",
+          "index": 13,
+          "tier": 2,
+          "name": "Bruiser",
+          "type": "Buff",
+          "effect": "+10% melee damage while above 50% health."
+        },
+        {
+          "id": "dawnward_14",
+          "index": 14,
+          "tier": 2,
+          "name": "Ground Slam",
+          "type": "Active",
+          "effect": "Slam the earth; nearby enemies stagger."
+        },
+        {
+          "id": "dawnward_15",
+          "index": 15,
+          "tier": 2,
+          "name": "Pain Tolerance",
+          "type": "Buff",
+          "effect": "Bleed and poison last 20% shorter."
+        },
+        {
+          "id": "dawnward_16",
+          "index": 16,
+          "tier": 2,
+          "name": "Rooted",
+          "type": "Buff",
+          "effect": "Standing still for 2s grants +15% defense."
+        },
+        {
+          "id": "dawnward_17",
+          "index": 17,
+          "tier": 2,
+          "name": "Rallying Shout",
+          "type": "Active",
+          "effect": "Allies nearby heal 10% max HP and brace."
+        },
+        {
+          "id": "dawnward_18",
+          "index": 18,
+          "tier": 2,
+          "name": "Tempered Bones",
+          "type": "Buff",
+          "effect": "Fall and crush damage -30%."
+        },
+        {
+          "id": "dawnward_19",
+          "index": 19,
+          "tier": 2,
+          "name": "Counter Stance",
+          "type": "Active",
+          "effect": "Get hit during the stance to counter for 150% damage."
+        },
+        {
+          "id": "dawnward_20",
+          "index": 20,
+          "tier": 2,
+          "name": "Dawn Bulwark",
+          "type": "Buff",
+          "effect": "Blocking costs 20% less stamina."
+        },
+        {
+          "id": "dawnward_21",
+          "index": 21,
+          "tier": 3,
+          "name": "Unbroken Frame",
+          "type": "Buff",
+          "effect": "+15% max health."
+        },
+        {
+          "id": "dawnward_22",
+          "index": 22,
+          "tier": 3,
+          "name": "Immovable",
+          "type": "Active",
+          "effect": "5s: can't be pushed, pulled or knocked down."
+        },
+        {
+          "id": "dawnward_23",
+          "index": 23,
+          "tier": 3,
+          "name": "Reflective Hide",
+          "type": "Buff",
+          "effect": "10% of melee damage taken reflects to the attacker."
+        },
+        {
+          "id": "dawnward_24",
+          "index": 24,
+          "tier": 3,
+          "name": "Bone Mend",
+          "type": "Active",
+          "effect": "Heal 20% HP over 8s."
+        },
+        {
+          "id": "dawnward_25",
+          "index": 25,
+          "tier": 3,
+          "name": "Warden's Mantle",
+          "type": "Active",
+          "effect": "Absorb shield worth 25% max HP for 8s."
+        },
+        {
+          "id": "dawnward_26",
+          "index": 26,
+          "tier": 3,
+          "name": "Weight of Dawn",
+          "type": "Buff",
+          "effect": "Heavy attacks build +25% stagger."
+        },
+        {
+          "id": "dawnward_27",
+          "index": 27,
+          "tier": 3,
+          "name": "Cleansing Sweat",
+          "type": "Buff",
+          "effect": "Remove one debuff every 15s."
+        },
+        {
+          "id": "dawnward_28",
+          "index": 28,
+          "tier": 3,
+          "name": "Meteor Fist",
+          "type": "Active",
+          "effect": "Charged punch with heavy damage and a shockwave ring."
+        },
+        {
+          "id": "dawnward_29",
+          "index": 29,
+          "tier": 3,
+          "name": "Last Stand",
+          "type": "Buff",
+          "effect": "Below 25% HP, +25% defense and damage."
+        },
+        {
+          "id": "dawnward_30",
+          "index": 30,
+          "tier": 3,
+          "name": "Calloused Will",
+          "type": "Buff",
+          "effect": "Immune to fear and daze."
+        },
+        {
+          "id": "dawnward_31",
+          "index": 31,
+          "tier": 4,
+          "name": "Mountain Posture",
+          "type": "Active",
+          "effect": "10s: enemies nearby target you, and you take 40% less damage."
+        },
+        {
+          "id": "dawnward_32",
+          "index": 32,
+          "tier": 4,
+          "name": "Blood to Iron",
+          "type": "Buff",
+          "effect": "Each hit taken gives +1% defense for 10s (max 15 stacks)."
+        },
+        {
+          "id": "dawnward_33",
+          "index": 33,
+          "tier": 4,
+          "name": "Rebound",
+          "type": "Active",
+          "effect": "Release 50% of damage absorbed in the last 6s as a shockwave."
+        },
+        {
+          "id": "dawnward_34",
+          "index": 34,
+          "tier": 4,
+          "name": "Unflinching",
+          "type": "Buff",
+          "effect": "Non-boss attacks can't stagger you."
+        },
+        {
+          "id": "dawnward_35",
+          "index": 35,
+          "tier": 4,
+          "name": "Aegis of Morning",
+          "type": "Active",
+          "effect": "8s: redirect 30% of one ally's damage to yourself."
+        },
+        {
+          "id": "dawnward_36",
+          "index": 36,
+          "tier": 4,
+          "name": "Regrowth",
+          "type": "Buff",
+          "effect": "Regenerate 0.5% max HP per second below 30% HP."
+        },
+        {
+          "id": "dawnward_37",
+          "index": 37,
+          "tier": 4,
+          "name": "Shatterproof",
+          "type": "Buff",
+          "effect": "Your gear loses no durability."
+        },
+        {
+          "id": "dawnward_38",
+          "index": 38,
+          "tier": 4,
+          "name": "Unyielding Grip",
+          "type": "Buff",
+          "effect": "Can't be disarmed."
+        },
+        {
+          "id": "dawnward_39",
+          "index": 39,
+          "tier": 4,
+          "name": "Fortress",
+          "type": "Active",
+          "effect": "12s: immobile, -70% damage taken, taunts all nearby."
+        },
+        {
+          "id": "dawnward_40",
+          "index": 40,
+          "tier": 4,
+          "name": "Heart of Stone",
+          "type": "Buff",
+          "effect": "+20% permanent defense."
+        },
+        {
+          "id": "dawnward_41",
+          "index": 41,
+          "tier": 5,
+          "name": "Dawn Carapace",
+          "type": "Active",
+          "effect": "Coat the body in aura: immune to status effects for 6s."
+        },
+        {
+          "id": "dawnward_42",
+          "index": 42,
+          "tier": 5,
+          "name": "Indomitable",
+          "type": "Buff",
+          "effect": "Debuff durations -40%."
+        },
+        {
+          "id": "dawnward_43",
+          "index": 43,
+          "tier": 5,
+          "name": "Aura Plating",
+          "type": "Buff",
+          "effect": "+25% defense, scaling with current mana."
+        },
+        {
+          "id": "dawnward_44",
+          "index": 44,
+          "tier": 5,
+          "name": "Colossus",
+          "type": "Active",
+          "effect": "Aura swells your body: +40% max HP and damage for 15s."
+        },
+        {
+          "id": "dawnward_45",
+          "index": 45,
+          "tier": 5,
+          "name": "Pain Into Power",
+          "type": "Buff",
+          "effect": "Each hit taken adds +2% damage for 10s."
+        },
+        {
+          "id": "dawnward_46",
+          "index": 46,
+          "tier": 5,
+          "name": "Standing Dead",
+          "type": "Active",
+          "effect": "For 5s, health can't drop below 1."
+        },
+        {
+          "id": "dawnward_47",
+          "index": 47,
+          "tier": 5,
+          "name": "Shared Armor",
+          "type": "Active",
+          "effect": "Allies in range gain 25% of your defense for 10s."
+        },
+        {
+          "id": "dawnward_48",
+          "index": 48,
+          "tier": 5,
+          "name": "Heart of the Mountain",
+          "type": "Buff",
+          "effect": "+30% max health; immune to execute effects."
+        },
+        {
+          "id": "dawnward_49",
+          "index": 49,
+          "tier": 5,
+          "name": "Last Light",
+          "type": "Buff",
+          "effect": "Once per 3 min, a lethal blow leaves you at 1 HP."
+        },
+        {
+          "id": "dawnward_50",
+          "index": 50,
+          "tier": 5,
+          "name": "UNDAWNING",
+          "type": "Pinnacle",
+          "effect": "Fatal damage is negated; rise at 50% HP, debuffs cleared, 5s of invulnerability."
+        }
+      ]
+    },
+    {
+      "branch": "Dawnshift",
+      "role": "Changing properties: fire, shock, weight, material",
+      "pinnacle": "Rewrite",
+      "theme": "From imbuing a weapon to rewriting what a thing is.",
+      "nodes": [
+        {
+          "id": "dawnshift_01",
+          "index": 1,
+          "tier": 1,
+          "name": "Spark Touch",
+          "type": "Active",
+          "effect": "Imbue your weapon with shock; small chain damage."
+        },
+        {
+          "id": "dawnshift_02",
+          "index": 2,
+          "tier": 1,
+          "name": "Ember Edge",
+          "type": "Active",
+          "effect": "Imbue fire; burns for 3s."
+        },
+        {
+          "id": "dawnshift_03",
+          "index": 3,
+          "tier": 1,
+          "name": "Chill Touch",
+          "type": "Active",
+          "effect": "Imbue cold; slows the target 20% for 4s."
+        },
+        {
+          "id": "dawnshift_04",
+          "index": 4,
+          "tier": 1,
+          "name": "Aura Tuning",
+          "type": "Buff",
+          "effect": "Imbues last 10% longer."
+        },
+        {
+          "id": "dawnshift_05",
+          "index": 5,
+          "tier": 1,
+          "name": "Slick Patch",
+          "type": "Active",
+          "effect": "Turn the ground slick; enemies slip."
+        },
+        {
+          "id": "dawnshift_06",
+          "index": 6,
+          "tier": 1,
+          "name": "Sticky Palm",
+          "type": "Active",
+          "effect": "Coat your hands to grab and hold an enemy briefly."
+        },
+        {
+          "id": "dawnshift_07",
+          "index": 7,
+          "tier": 1,
+          "name": "Quick Change",
+          "type": "Buff",
+          "effect": "Swap imbue elements 25% faster."
+        },
+        {
+          "id": "dawnshift_08",
+          "index": 8,
+          "tier": 1,
+          "name": "Warm Hands",
+          "type": "Buff",
+          "effect": "Take 10% less damage from the last element you imbued."
+        },
+        {
+          "id": "dawnshift_09",
+          "index": 9,
+          "tier": 1,
+          "name": "Dull the Edge",
+          "type": "Active",
+          "effect": "Blunt an enemy's weapon: -20% damage for 5s."
+        },
+        {
+          "id": "dawnshift_10",
+          "index": 10,
+          "tier": 1,
+          "name": "Shifting Mind",
+          "type": "Buff",
+          "effect": "+10% max mana."
+        },
+        {
+          "id": "dawnshift_11",
+          "index": 11,
+          "tier": 2,
+          "name": "Flame Wave",
+          "type": "Active",
+          "effect": "Shift your aura to fire in a cone."
+        },
+        {
+          "id": "dawnshift_12",
+          "index": 12,
+          "tier": 2,
+          "name": "Shock Chain",
+          "type": "Active",
+          "effect": "Lightning arcs between 3 targets."
+        },
+        {
+          "id": "dawnshift_13",
+          "index": 13,
+          "tier": 2,
+          "name": "Brittle Frost",
+          "type": "Active",
+          "effect": "Freeze an enemy; frozen targets take +25% blunt damage."
+        },
+        {
+          "id": "dawnshift_14",
+          "index": 14,
+          "tier": 2,
+          "name": "Corrosion Touch",
+          "type": "Active",
+          "effect": "Weapon eats armor: -10% defense, stacking."
+        },
+        {
+          "id": "dawnshift_15",
+          "index": 15,
+          "tier": 2,
+          "name": "Harden Edge",
+          "type": "Buff",
+          "effect": "Imbued weapons gain +10% crit chance."
+        },
+        {
+          "id": "dawnshift_16",
+          "index": 16,
+          "tier": 2,
+          "name": "Lighten",
+          "type": "Active",
+          "effect": "Make yourself or an object weightless for 6s."
+        },
+        {
+          "id": "dawnshift_17",
+          "index": 17,
+          "tier": 2,
+          "name": "Mud Step",
+          "type": "Active",
+          "effect": "Turn ground to mud; enemies slowed 30%."
+        },
+        {
+          "id": "dawnshift_18",
+          "index": 18,
+          "tier": 2,
+          "name": "Elemental Memory",
+          "type": "Buff",
+          "effect": "The last element used deals +15% damage."
+        },
+        {
+          "id": "dawnshift_19",
+          "index": 19,
+          "tier": 2,
+          "name": "Conductive",
+          "type": "Buff",
+          "effect": "Shock spreads to wet targets."
+        },
+        {
+          "id": "dawnshift_20",
+          "index": 20,
+          "tier": 2,
+          "name": "Warm Currents",
+          "type": "Buff",
+          "effect": "Burn and freeze effects last 15% longer."
+        },
+        {
+          "id": "dawnshift_21",
+          "index": 21,
+          "tier": 3,
+          "name": "Dual Imbue",
+          "type": "Active",
+          "effect": "Put two elements on one weapon for a hybrid effect."
+        },
+        {
+          "id": "dawnshift_22",
+          "index": 22,
+          "tier": 3,
+          "name": "Steam Burst",
+          "type": "Active",
+          "effect": "Fire meets water: a blinding steam cloud."
+        },
+        {
+          "id": "dawnshift_23",
+          "index": 23,
+          "tier": 3,
+          "name": "Rust",
+          "type": "Active",
+          "effect": "Corrode metal fast; enemy weapons and armor shatter."
+        },
+        {
+          "id": "dawnshift_24",
+          "index": 24,
+          "tier": 3,
+          "name": "Mirror Surface",
+          "type": "Active",
+          "effect": "Reflective aura bounces projectiles for 4s."
+        },
+        {
+          "id": "dawnshift_25",
+          "index": 25,
+          "tier": 3,
+          "name": "Quicksand",
+          "type": "Active",
+          "effect": "Turn ground to sand that drags targets in."
+        },
+        {
+          "id": "dawnshift_26",
+          "index": 26,
+          "tier": 3,
+          "name": "Phase Weight",
+          "type": "Buff",
+          "effect": "Objects you touch weigh 50% less."
+        },
+        {
+          "id": "dawnshift_27",
+          "index": 27,
+          "tier": 3,
+          "name": "Tempering",
+          "type": "Buff",
+          "effect": "+25% elemental status buildup."
+        },
+        {
+          "id": "dawnshift_28",
+          "index": 28,
+          "tier": 3,
+          "name": "Glassing",
+          "type": "Active",
+          "effect": "Turn a wall or shield to brittle glass, then shatter it."
+        },
+        {
+          "id": "dawnshift_29",
+          "index": 29,
+          "tier": 3,
+          "name": "Cinder Veil",
+          "type": "Buff",
+          "effect": "Burning kills leave smoke screens."
+        },
+        {
+          "id": "dawnshift_30",
+          "index": 30,
+          "tier": 3,
+          "name": "Slipstream Body",
+          "type": "Buff",
+          "effect": "+10% dodge chance as hits glance off you."
+        },
+        {
+          "id": "dawnshift_31",
+          "index": 31,
+          "tier": 4,
+          "name": "Elemental Cycle",
+          "type": "Buff",
+          "effect": "Each new element used gives +5% damage (3 stacks)."
+        },
+        {
+          "id": "dawnshift_32",
+          "index": 32,
+          "tier": 4,
+          "name": "Melt Stone",
+          "type": "Active",
+          "effect": "Dissolve a wall or floor into a temporary hole."
+        },
+        {
+          "id": "dawnshift_33",
+          "index": 33,
+          "tier": 4,
+          "name": "Flash Freeze",
+          "type": "Active",
+          "effect": "Freeze water and enemies in a radius."
+        },
+        {
+          "id": "dawnshift_34",
+          "index": 34,
+          "tier": 4,
+          "name": "Living Lightning",
+          "type": "Active",
+          "effect": "Become lightning for a dash through enemies."
+        },
+        {
+          "id": "dawnshift_35",
+          "index": 35,
+          "tier": 4,
+          "name": "Make Weightless",
+          "type": "Active",
+          "effect": "An enemy floats helpless for 3s."
+        },
+        {
+          "id": "dawnshift_36",
+          "index": 36,
+          "tier": 4,
+          "name": "Overweight",
+          "type": "Active",
+          "effect": "Crush a target with sudden weight: slowed and damaged."
+        },
+        {
+          "id": "dawnshift_37",
+          "index": 37,
+          "tier": 4,
+          "name": "Alloy",
+          "type": "Buff",
+          "effect": "Choose your weapon's material for the fight: steel, silver or obsidian."
+        },
+        {
+          "id": "dawnshift_38",
+          "index": 38,
+          "tier": 4,
+          "name": "Chimera Imbue",
+          "type": "Buff",
+          "effect": "Imbues carry two elements at once."
+        },
+        {
+          "id": "dawnshift_39",
+          "index": 39,
+          "tier": 4,
+          "name": "Unmake Armor",
+          "type": "Active",
+          "effect": "Turn enemy armor to cloth for 8s."
+        },
+        {
+          "id": "dawnshift_40",
+          "index": 40,
+          "tier": 4,
+          "name": "Fine Tuning",
+          "type": "Buff",
+          "effect": "Imbue costs -25% mana."
+        },
+        {
+          "id": "dawnshift_41",
+          "index": 41,
+          "tier": 5,
+          "name": "Brittle Steel",
+          "type": "Active",
+          "effect": "A target's weapon breaks on its next hit."
+        },
+        {
+          "id": "dawnshift_42",
+          "index": 42,
+          "tier": 5,
+          "name": "Soften",
+          "type": "Active",
+          "effect": "Turn an enemy's hide soft: +40% damage taken."
+        },
+        {
+          "id": "dawnshift_43",
+          "index": 43,
+          "tier": 5,
+          "name": "Property Sight",
+          "type": "Buff",
+          "effect": "See the material properties and weaknesses of any target."
+        },
+        {
+          "id": "dawnshift_44",
+          "index": 44,
+          "tier": 5,
+          "name": "Swap Properties",
+          "type": "Active",
+          "effect": "Swap hot/cold or heavy/light between a target and an object."
+        },
+        {
+          "id": "dawnshift_45",
+          "index": 45,
+          "tier": 5,
+          "name": "Elemental Form",
+          "type": "Active",
+          "effect": "Become an element for 8s; immune to it."
+        },
+        {
+          "id": "dawnshift_46",
+          "index": 46,
+          "tier": 5,
+          "name": "Transmute Terrain",
+          "type": "Active",
+          "effect": "Reshape an area for 20s, such as stone to water."
+        },
+        {
+          "id": "dawnshift_47",
+          "index": 47,
+          "tier": 5,
+          "name": "Fluid Aura",
+          "type": "Buff",
+          "effect": "Property changes last 50% longer."
+        },
+        {
+          "id": "dawnshift_48",
+          "index": 48,
+          "tier": 5,
+          "name": "Rewrite Lesser",
+          "type": "Active",
+          "effect": "Permanently change one property of a minor object."
+        },
+        {
+          "id": "dawnshift_49",
+          "index": 49,
+          "tier": 5,
+          "name": "Resonant Change",
+          "type": "Buff",
+          "effect": "Changes ignore 25% of resistance."
+        },
+        {
+          "id": "dawnshift_50",
+          "index": 50,
+          "tier": 5,
+          "name": "REWRITE",
+          "type": "Pinnacle",
+          "effect": "Change one property of any target in range outright and permanently, within the limits of the target's size."
+        }
+      ]
+    },
+    {
+      "branch": "Dawnreach",
+      "role": "Ranged, projectiles, emission",
+      "pinnacle": "Horizonfall",
+      "theme": "Range, precision, and finally distance that doesn't matter.",
+      "nodes": [
+        {
+          "id": "dawnreach_01",
+          "index": 1,
+          "tier": 1,
+          "name": "Aura Shot",
+          "type": "Active",
+          "effect": "Fire a bolt of aura."
+        },
+        {
+          "id": "dawnreach_02",
+          "index": 2,
+          "tier": 1,
+          "name": "Steady Aim",
+          "type": "Buff",
+          "effect": "+10% projectile accuracy."
+        },
+        {
+          "id": "dawnreach_03",
+          "index": 3,
+          "tier": 1,
+          "name": "Charged Shot",
+          "type": "Active",
+          "effect": "Hold to charge for more damage."
+        },
+        {
+          "id": "dawnreach_04",
+          "index": 4,
+          "tier": 1,
+          "name": "Long Breath",
+          "type": "Buff",
+          "effect": "+10% range."
+        },
+        {
+          "id": "dawnreach_05",
+          "index": 5,
+          "tier": 1,
+          "name": "Aura Pulse",
+          "type": "Active",
+          "effect": "Short burst around you pushes enemies back."
+        },
+        {
+          "id": "dawnreach_06",
+          "index": 6,
+          "tier": 1,
+          "name": "Quick Draw",
+          "type": "Buff",
+          "effect": "Shots fire 10% faster."
+        },
+        {
+          "id": "dawnreach_07",
+          "index": 7,
+          "tier": 1,
+          "name": "Twin Shot",
+          "type": "Active",
+          "effect": "Two bolts in a spread."
+        },
+        {
+          "id": "dawnreach_08",
+          "index": 8,
+          "tier": 1,
+          "name": "Mana Flow",
+          "type": "Buff",
+          "effect": "Emission costs 10% less mana."
+        },
+        {
+          "id": "dawnreach_09",
+          "index": 9,
+          "tier": 1,
+          "name": "Snap Fire",
+          "type": "Active",
+          "effect": "Instant weak shot while moving."
+        },
+        {
+          "id": "dawnreach_10",
+          "index": 10,
+          "tier": 1,
+          "name": "Clear Eye",
+          "type": "Buff",
+          "effect": "+5% crit chance on ranged attacks."
+        },
+        {
+          "id": "dawnreach_11",
+          "index": 11,
+          "tier": 2,
+          "name": "Piercing Bolt",
+          "type": "Active",
+          "effect": "Passes through up to 3 enemies."
+        },
+        {
+          "id": "dawnreach_12",
+          "index": 12,
+          "tier": 2,
+          "name": "Arc Shot",
+          "type": "Active",
+          "effect": "Lob a shot over cover."
+        },
+        {
+          "id": "dawnreach_13",
+          "index": 13,
+          "tier": 2,
+          "name": "Bounce Shot",
+          "type": "Active",
+          "effect": "Ricochets between targets."
+        },
+        {
+          "id": "dawnreach_14",
+          "index": 14,
+          "tier": 2,
+          "name": "Rapid Fire",
+          "type": "Active",
+          "effect": "Burst of 5 quick shots."
+        },
+        {
+          "id": "dawnreach_15",
+          "index": 15,
+          "tier": 2,
+          "name": "Swift Bolts",
+          "type": "Buff",
+          "effect": "Projectile speed +20%."
+        },
+        {
+          "id": "dawnreach_16",
+          "index": 16,
+          "tier": 2,
+          "name": "Kneeling Focus",
+          "type": "Buff",
+          "effect": "+20% damage while stationary."
+        },
+        {
+          "id": "dawnreach_17",
+          "index": 17,
+          "tier": 2,
+          "name": "Aura Beam",
+          "type": "Active",
+          "effect": "Channel a sustained beam."
+        },
+        {
+          "id": "dawnreach_18",
+          "index": 18,
+          "tier": 2,
+          "name": "Marksman",
+          "type": "Buff",
+          "effect": "+15% damage at long range."
+        },
+        {
+          "id": "dawnreach_19",
+          "index": 19,
+          "tier": 2,
+          "name": "Scatter Burst",
+          "type": "Active",
+          "effect": "Wide spread, strong up close."
+        },
+        {
+          "id": "dawnreach_20",
+          "index": 20,
+          "tier": 2,
+          "name": "Overflow",
+          "type": "Buff",
+          "effect": "Above 80% mana, +10% emission damage."
+        },
+        {
+          "id": "dawnreach_21",
+          "index": 21,
+          "tier": 3,
+          "name": "Homing Shot",
+          "type": "Active",
+          "effect": "Bolts curve toward the target."
+        },
+        {
+          "id": "dawnreach_22",
+          "index": 22,
+          "tier": 3,
+          "name": "Explosive Round",
+          "type": "Active",
+          "effect": "Shot detonates on impact in an area."
+        },
+        {
+          "id": "dawnreach_23",
+          "index": 23,
+          "tier": 3,
+          "name": "Lightstream",
+          "type": "Buff",
+          "effect": "Beams grow stronger the longer they're held."
+        },
+        {
+          "id": "dawnreach_24",
+          "index": 24,
+          "tier": 3,
+          "name": "Overcharge",
+          "type": "Active",
+          "effect": "Full-charge piercing shot; huge mana cost."
+        },
+        {
+          "id": "dawnreach_25",
+          "index": 25,
+          "tier": 3,
+          "name": "Chain Volley",
+          "type": "Active",
+          "effect": "Hit up to 5 enemies at once."
+        },
+        {
+          "id": "dawnreach_26",
+          "index": 26,
+          "tier": 3,
+          "name": "Eagle Sight",
+          "type": "Buff",
+          "effect": "Highlights enemy weak points at range."
+        },
+        {
+          "id": "dawnreach_27",
+          "index": 27,
+          "tier": 3,
+          "name": "Far Reach",
+          "type": "Buff",
+          "effect": "+25% range."
+        },
+        {
+          "id": "dawnreach_28",
+          "index": 28,
+          "tier": 3,
+          "name": "Running Fire",
+          "type": "Buff",
+          "effect": "Move at full speed while charging."
+        },
+        {
+          "id": "dawnreach_29",
+          "index": 29,
+          "tier": 3,
+          "name": "Suppression",
+          "type": "Active",
+          "effect": "Continuous fire pins enemies: -25% their movement."
+        },
+        {
+          "id": "dawnreach_30",
+          "index": 30,
+          "tier": 3,
+          "name": "Splinter",
+          "type": "Buff",
+          "effect": "Shots split in two when they kill."
+        },
+        {
+          "id": "dawnreach_31",
+          "index": 31,
+          "tier": 4,
+          "name": "Horizon Line",
+          "type": "Active",
+          "effect": "Mark a line; everything that crosses it is struck."
+        },
+        {
+          "id": "dawnreach_32",
+          "index": 32,
+          "tier": 4,
+          "name": "Skyfall",
+          "type": "Active",
+          "effect": "Rain aura bolts on a marked area."
+        },
+        {
+          "id": "dawnreach_33",
+          "index": 33,
+          "tier": 4,
+          "name": "Seeker Swarm",
+          "type": "Active",
+          "effect": "Release tiny shots that track targets independently."
+        },
+        {
+          "id": "dawnreach_34",
+          "index": 34,
+          "tier": 4,
+          "name": "Long Echo",
+          "type": "Buff",
+          "effect": "20% chance each shot repeats."
+        },
+        {
+          "id": "dawnreach_35",
+          "index": 35,
+          "tier": 4,
+          "name": "Piercing Gaze",
+          "type": "Buff",
+          "effect": "Shots ignore 20% of defense."
+        },
+        {
+          "id": "dawnreach_36",
+          "index": 36,
+          "tier": 4,
+          "name": "Sniper's Hour",
+          "type": "Active",
+          "effect": "One perfect shot after an 8s charge; huge damage."
+        },
+        {
+          "id": "dawnreach_37",
+          "index": 37,
+          "tier": 4,
+          "name": "Boundless Reserve",
+          "type": "Buff",
+          "effect": "+25% mana regeneration while firing."
+        },
+        {
+          "id": "dawnreach_38",
+          "index": 38,
+          "tier": 4,
+          "name": "Overwatch",
+          "type": "Active",
+          "effect": "10s: auto-fire on enemies entering a zone."
+        },
+        {
+          "id": "dawnreach_39",
+          "index": 39,
+          "tier": 4,
+          "name": "Lens of Dawn",
+          "type": "Buff",
+          "effect": "Shots through light or glass are amplified."
+        },
+        {
+          "id": "dawnreach_40",
+          "index": 40,
+          "tier": 4,
+          "name": "Reach Beyond",
+          "type": "Buff",
+          "effect": "Maximum range doubles with line of sight."
+        },
+        {
+          "id": "dawnreach_41",
+          "index": 41,
+          "tier": 5,
+          "name": "True Flight",
+          "type": "Buff",
+          "effect": "Your shots can't be blocked by non-magical guards."
+        },
+        {
+          "id": "dawnreach_42",
+          "index": 42,
+          "tier": 5,
+          "name": "Unerring",
+          "type": "Active",
+          "effect": "The next shot can't miss."
+        },
+        {
+          "id": "dawnreach_43",
+          "index": 43,
+          "tier": 5,
+          "name": "Beyond Sight",
+          "type": "Active",
+          "effect": "Hit a target you can't see, spotted by an ally."
+        },
+        {
+          "id": "dawnreach_44",
+          "index": 44,
+          "tier": 5,
+          "name": "Dawn Lance",
+          "type": "Active",
+          "effect": "A piercing beam that crosses the whole screen."
+        },
+        {
+          "id": "dawnreach_45",
+          "index": 45,
+          "tier": 5,
+          "name": "Gravity of Distance",
+          "type": "Buff",
+          "effect": "Damage keeps rising with distance, uncapped."
+        },
+        {
+          "id": "dawnreach_46",
+          "index": 46,
+          "tier": 5,
+          "name": "Pinpoint",
+          "type": "Buff",
+          "effect": "Crits at max range deal +50%."
+        },
+        {
+          "id": "dawnreach_47",
+          "index": 47,
+          "tier": 5,
+          "name": "Phantom Volley",
+          "type": "Active",
+          "effect": "Many shots arrive from every direction."
+        },
+        {
+          "id": "dawnreach_48",
+          "index": 48,
+          "tier": 5,
+          "name": "Cross the Horizon",
+          "type": "Active",
+          "effect": "Fire a shot that travels across the map to a marked target."
+        },
+        {
+          "id": "dawnreach_49",
+          "index": 49,
+          "tier": 5,
+          "name": "Lock On",
+          "type": "Buff",
+          "effect": "Marks on a target persist until it dies."
+        },
+        {
+          "id": "dawnreach_50",
+          "index": 50,
+          "tier": 5,
+          "name": "HORIZONFALL",
+          "type": "Pinnacle",
+          "effect": "One emission that can't be dodged or blocked, crossing any distance to hit anything you can see."
+        }
+      ]
+    },
+    {
+      "branch": "Dawnforge",
+      "role": "Constructs, summoned gear",
+      "pinnacle": "Daybreak Domain",
+      "theme": "From a dagger of aura to a whole world you build.",
+      "nodes": [
+        {
+          "id": "dawnforge_01",
+          "index": 1,
+          "tier": 1,
+          "name": "Aura Blade",
+          "type": "Active",
+          "effect": "Form a dagger of aura."
+        },
+        {
+          "id": "dawnforge_02",
+          "index": 2,
+          "tier": 1,
+          "name": "Aura Shield",
+          "type": "Active",
+          "effect": "Form a small shield."
+        },
+        {
+          "id": "dawnforge_03",
+          "index": 3,
+          "tier": 1,
+          "name": "Steady Hands",
+          "type": "Buff",
+          "effect": "Constructs last 20% longer."
+        },
+        {
+          "id": "dawnforge_04",
+          "index": 4,
+          "tier": 1,
+          "name": "Spike Wall",
+          "type": "Active",
+          "effect": "Raise a brief wall of spikes."
+        },
+        {
+          "id": "dawnforge_05",
+          "index": 5,
+          "tier": 1,
+          "name": "Quick Forge",
+          "type": "Buff",
+          "effect": "Create constructs 10% faster."
+        },
+        {
+          "id": "dawnforge_06",
+          "index": 6,
+          "tier": 1,
+          "name": "Aura Rope",
+          "type": "Active",
+          "effect": "Forge a line to grapple or pull."
+        },
+        {
+          "id": "dawnforge_07",
+          "index": 7,
+          "tier": 1,
+          "name": "Hammer Strike",
+          "type": "Active",
+          "effect": "Forge a hammer for one heavy blow."
+        },
+        {
+          "id": "dawnforge_08",
+          "index": 8,
+          "tier": 1,
+          "name": "Dense Aura",
+          "type": "Buff",
+          "effect": "Construct durability +15%."
+        },
+        {
+          "id": "dawnforge_09",
+          "index": 9,
+          "tier": 1,
+          "name": "Stepping Stone",
+          "type": "Active",
+          "effect": "Form a platform in midair."
+        },
+        {
+          "id": "dawnforge_10",
+          "index": 10,
+          "tier": 1,
+          "name": "Clean Lines",
+          "type": "Buff",
+          "effect": "Construct upkeep cost -10%."
+        },
+        {
+          "id": "dawnforge_11",
+          "index": 11,
+          "tier": 2,
+          "name": "Armor Plate",
+          "type": "Active",
+          "effect": "Forge armor pieces onto yourself."
+        },
+        {
+          "id": "dawnforge_12",
+          "index": 12,
+          "tier": 2,
+          "name": "Barricade",
+          "type": "Active",
+          "effect": "Large wall for cover."
+        },
+        {
+          "id": "dawnforge_13",
+          "index": 13,
+          "tier": 2,
+          "name": "Twin Blades",
+          "type": "Buff",
+          "effect": "Wield two forged weapons at once."
+        },
+        {
+          "id": "dawnforge_14",
+          "index": 14,
+          "tier": 2,
+          "name": "Turret",
+          "type": "Active",
+          "effect": "Forge a small auto-firing turret."
+        },
+        {
+          "id": "dawnforge_15",
+          "index": 15,
+          "tier": 2,
+          "name": "Shatter Burst",
+          "type": "Buff",
+          "effect": "Broken constructs explode for damage."
+        },
+        {
+          "id": "dawnforge_16",
+          "index": 16,
+          "tier": 2,
+          "name": "Spear Wall",
+          "type": "Active",
+          "effect": "A line of piercing spears."
+        },
+        {
+          "id": "dawnforge_17",
+          "index": 17,
+          "tier": 2,
+          "name": "Reforge",
+          "type": "Buff",
+          "effect": "Constructs slowly repair themselves."
+        },
+        {
+          "id": "dawnforge_18",
+          "index": 18,
+          "tier": 2,
+          "name": "Chain Whip",
+          "type": "Active",
+          "effect": "Forge chains that lash at range."
+        },
+        {
+          "id": "dawnforge_19",
+          "index": 19,
+          "tier": 2,
+          "name": "Staircase",
+          "type": "Active",
+          "effect": "Create stairs or ramps instantly."
+        },
+        {
+          "id": "dawnforge_20",
+          "index": 20,
+          "tier": 2,
+          "name": "Sturdy Mold",
+          "type": "Buff",
+          "effect": "+1 simultaneous construct."
+        },
+        {
+          "id": "dawnforge_21",
+          "index": 21,
+          "tier": 3,
+          "name": "Greatsword",
+          "type": "Active",
+          "effect": "Forge a massive weapon for a sweeping strike."
+        },
+        {
+          "id": "dawnforge_22",
+          "index": 22,
+          "tier": 3,
+          "name": "Golem Shell",
+          "type": "Active",
+          "effect": "Forge a golem ally for 20s."
+        },
+        {
+          "id": "dawnforge_23",
+          "index": 23,
+          "tier": 3,
+          "name": "Aura Bridge",
+          "type": "Active",
+          "effect": "Form a long bridge across gaps."
+        },
+        {
+          "id": "dawnforge_24",
+          "index": 24,
+          "tier": 3,
+          "name": "Field Forge",
+          "type": "Buff",
+          "effect": "Repair gear while resting."
+        },
+        {
+          "id": "dawnforge_25",
+          "index": 25,
+          "tier": 3,
+          "name": "Mirror Shield",
+          "type": "Active",
+          "effect": "Reflective shield that returns projectiles."
+        },
+        {
+          "id": "dawnforge_26",
+          "index": 26,
+          "tier": 3,
+          "name": "Pillar Cage",
+          "type": "Active",
+          "effect": "Trap enemies between rising pillars."
+        },
+        {
+          "id": "dawnforge_27",
+          "index": 27,
+          "tier": 3,
+          "name": "Layered Construction",
+          "type": "Buff",
+          "effect": "Constructs have two layers; the outer one absorbs a hit."
+        },
+        {
+          "id": "dawnforge_28",
+          "index": 28,
+          "tier": 3,
+          "name": "Armory",
+          "type": "Active",
+          "effect": "Forge a weapon rack; allies who grab one gain a temporary weapon."
+        },
+        {
+          "id": "dawnforge_29",
+          "index": 29,
+          "tier": 3,
+          "name": "Siege Cannon",
+          "type": "Active",
+          "effect": "Forge a cannon with a long reload."
+        },
+        {
+          "id": "dawnforge_30",
+          "index": 30,
+          "tier": 3,
+          "name": "Efficient Craft",
+          "type": "Buff",
+          "effect": "Constructs cost 20% less mana."
+        },
+        {
+          "id": "dawnforge_31",
+          "index": 31,
+          "tier": 4,
+          "name": "Fortress Wall",
+          "type": "Active",
+          "effect": "Raise a huge wall across the battlefield."
+        },
+        {
+          "id": "dawnforge_32",
+          "index": 32,
+          "tier": 4,
+          "name": "Living Construct",
+          "type": "Buff",
+          "effect": "Constructs act independently for longer."
+        },
+        {
+          "id": "dawnforge_33",
+          "index": 33,
+          "tier": 4,
+          "name": "Titan Golem",
+          "type": "Active",
+          "effect": "Forge a large golem for 30s."
+        },
+        {
+          "id": "dawnforge_34",
+          "index": 34,
+          "tier": 4,
+          "name": "Dome",
+          "type": "Active",
+          "effect": "Seal a dome shield over an area for 10s."
+        },
+        {
+          "id": "dawnforge_35",
+          "index": 35,
+          "tier": 4,
+          "name": "Trap Field",
+          "type": "Active",
+          "effect": "Forge a zone of hidden traps."
+        },
+        {
+          "id": "dawnforge_36",
+          "index": 36,
+          "tier": 4,
+          "name": "Anchor Point",
+          "type": "Buff",
+          "effect": "Constructs mark territory: allies inside gain +10% to all stats."
+        },
+        {
+          "id": "dawnforge_37",
+          "index": 37,
+          "tier": 4,
+          "name": "Mass Production",
+          "type": "Buff",
+          "effect": "Forge three constructs at once."
+        },
+        {
+          "id": "dawnforge_38",
+          "index": 38,
+          "tier": 4,
+          "name": "Weapon Master",
+          "type": "Buff",
+          "effect": "Switch between forged weapon types freely."
+        },
+        {
+          "id": "dawnforge_39",
+          "index": 39,
+          "tier": 4,
+          "name": "Foundry",
+          "type": "Active",
+          "effect": "Forge a stationary structure that produces turrets over time."
+        },
+        {
+          "id": "dawnforge_40",
+          "index": 40,
+          "tier": 4,
+          "name": "Blueprint",
+          "type": "Buff",
+          "effect": "Save a construct design and recall it instantly."
+        },
+        {
+          "id": "dawnforge_41",
+          "index": 41,
+          "tier": 5,
+          "name": "Boundary Line",
+          "type": "Active",
+          "effect": "Draw a circle; enemies can't cross it for 5s."
+        },
+        {
+          "id": "dawnforge_42",
+          "index": 42,
+          "tier": 5,
+          "name": "Sealed Room",
+          "type": "Active",
+          "effect": "Wall enemies into a small arena."
+        },
+        {
+          "id": "dawnforge_43",
+          "index": 43,
+          "tier": 5,
+          "name": "Forged Terrain",
+          "type": "Active",
+          "effect": "Raise cliffs and pits across an area."
+        },
+        {
+          "id": "dawnforge_44",
+          "index": 44,
+          "tier": 5,
+          "name": "Arena Floor",
+          "type": "Active",
+          "effect": "Reshape the ground into a combat arena."
+        },
+        {
+          "id": "dawnforge_45",
+          "index": 45,
+          "tier": 5,
+          "name": "Gatekeeper",
+          "type": "Buff",
+          "effect": "Your constructs decide who can pass them."
+        },
+        {
+          "id": "dawnforge_46",
+          "index": 46,
+          "tier": 5,
+          "name": "Imposed Law",
+          "type": "Buff",
+          "effect": "Constructs in an area enforce one rule, such as no flying."
+        },
+        {
+          "id": "dawnforge_47",
+          "index": 47,
+          "tier": 5,
+          "name": "Home Ground",
+          "type": "Buff",
+          "effect": "+25% to everything inside your forged areas."
+        },
+        {
+          "id": "dawnforge_48",
+          "index": 48,
+          "tier": 5,
+          "name": "Pocket Seal",
+          "type": "Active",
+          "effect": "Seal a bubble that shields allies from the outside."
+        },
+        {
+          "id": "dawnforge_49",
+          "index": 49,
+          "tier": 5,
+          "name": "Lasting Mold",
+          "type": "Buff",
+          "effect": "Forged structures persist until destroyed."
+        },
+        {
+          "id": "dawnforge_50",
+          "index": 50,
+          "tier": 5,
+          "name": "DAYBREAK DOMAIN",
+          "type": "Pinnacle",
+          "effect": "Forge a sealed pocket arena with its own rules for terrain, gravity and who may enter."
+        }
+      ]
+    },
+    {
+      "branch": "Dawnbind",
+      "role": "Control, tethers, crowd control",
+      "pinnacle": "Stilldawn",
+      "theme": "From a thread on one enemy to binding time itself.",
+      "nodes": [
+        {
+          "id": "dawnbind_01",
+          "index": 1,
+          "tier": 1,
+          "name": "Thread",
+          "type": "Active",
+          "effect": "Tether one enemy; slows them 15%."
+        },
+        {
+          "id": "dawnbind_02",
+          "index": 2,
+          "tier": 1,
+          "name": "Steady Grip",
+          "type": "Buff",
+          "effect": "Binds last 15% longer."
+        },
+        {
+          "id": "dawnbind_03",
+          "index": 3,
+          "tier": 1,
+          "name": "Pull",
+          "type": "Active",
+          "effect": "Yank an enemy toward you."
+        },
+        {
+          "id": "dawnbind_04",
+          "index": 4,
+          "tier": 1,
+          "name": "Tether Range",
+          "type": "Buff",
+          "effect": "+15% bind range."
+        },
+        {
+          "id": "dawnbind_05",
+          "index": 5,
+          "tier": 1,
+          "name": "Snare",
+          "type": "Active",
+          "effect": "Plant a trap that roots."
+        },
+        {
+          "id": "dawnbind_06",
+          "index": 6,
+          "tier": 1,
+          "name": "Tangle",
+          "type": "Active",
+          "effect": "Bind an enemy's legs so they stumble."
+        },
+        {
+          "id": "dawnbind_07",
+          "index": 7,
+          "tier": 1,
+          "name": "Anchor Self",
+          "type": "Active",
+          "effect": "Tether yourself to terrain to resist knockback."
+        },
+        {
+          "id": "dawnbind_08",
+          "index": 8,
+          "tier": 1,
+          "name": "Fine Threads",
+          "type": "Buff",
+          "effect": "Bind cost -10% mana."
+        },
+        {
+          "id": "dawnbind_09",
+          "index": 9,
+          "tier": 1,
+          "name": "Taunt",
+          "type": "Active",
+          "effect": "Bind an enemy's attention; they must target you."
+        },
+        {
+          "id": "dawnbind_10",
+          "index": 10,
+          "tier": 1,
+          "name": "Light Touch",
+          "type": "Buff",
+          "effect": "Tethered enemies have -10% accuracy."
+        },
+        {
+          "id": "dawnbind_11",
+          "index": 11,
+          "tier": 2,
+          "name": "Rooting Cord",
+          "type": "Active",
+          "effect": "Root an enemy fully for 3s."
+        },
+        {
+          "id": "dawnbind_12",
+          "index": 12,
+          "tier": 2,
+          "name": "Puppet Hand",
+          "type": "Active",
+          "effect": "Control one weak enemy's movement for 4s."
+        },
+        {
+          "id": "dawnbind_13",
+          "index": 13,
+          "tier": 2,
+          "name": "Web",
+          "type": "Active",
+          "effect": "Strands across an area slow everyone in it."
+        },
+        {
+          "id": "dawnbind_14",
+          "index": 14,
+          "tier": 2,
+          "name": "Link Damage",
+          "type": "Active",
+          "effect": "Tethered targets share damage."
+        },
+        {
+          "id": "dawnbind_15",
+          "index": 15,
+          "tier": 2,
+          "name": "Strained Bind",
+          "type": "Buff",
+          "effect": "Targets who struggle against a bind take damage."
+        },
+        {
+          "id": "dawnbind_16",
+          "index": 16,
+          "tier": 2,
+          "name": "Rope Swing",
+          "type": "Active",
+          "effect": "Grapple to traverse terrain."
+        },
+        {
+          "id": "dawnbind_17",
+          "index": 17,
+          "tier": 2,
+          "name": "Disarm Thread",
+          "type": "Active",
+          "effect": "Snatch an enemy's weapon."
+        },
+        {
+          "id": "dawnbind_18",
+          "index": 18,
+          "tier": 2,
+          "name": "Sapping Cord",
+          "type": "Active",
+          "effect": "Drain stamina through a tether."
+        },
+        {
+          "id": "dawnbind_19",
+          "index": 19,
+          "tier": 2,
+          "name": "Double Bind",
+          "type": "Buff",
+          "effect": "Tether two targets at once."
+        },
+        {
+          "id": "dawnbind_20",
+          "index": 20,
+          "tier": 2,
+          "name": "Calm Mind",
+          "type": "Buff",
+          "effect": "+10% resistance to being controlled."
+        },
+        {
+          "id": "dawnbind_21",
+          "index": 21,
+          "tier": 3,
+          "name": "Chain Pull",
+          "type": "Active",
+          "effect": "Drag a group of enemies together."
+        },
+        {
+          "id": "dawnbind_22",
+          "index": 22,
+          "tier": 3,
+          "name": "Silence Bind",
+          "type": "Active",
+          "effect": "Stop a target from casting for 4s."
+        },
+        {
+          "id": "dawnbind_23",
+          "index": 23,
+          "tier": 3,
+          "name": "Heavy Chains",
+          "type": "Active",
+          "effect": "Slow a target 50% for 6s."
+        },
+        {
+          "id": "dawnbind_24",
+          "index": 24,
+          "tier": 3,
+          "name": "Puppetmaster",
+          "type": "Active",
+          "effect": "Command a normal enemy to attack its allies for 6s."
+        },
+        {
+          "id": "dawnbind_25",
+          "index": 25,
+          "tier": 3,
+          "name": "Gravity Knot",
+          "type": "Active",
+          "effect": "Pin a target to the ground."
+        },
+        {
+          "id": "dawnbind_26",
+          "index": 26,
+          "tier": 3,
+          "name": "Share the Burden",
+          "type": "Buff",
+          "effect": "Allies tethered to you share your buffs."
+        },
+        {
+          "id": "dawnbind_27",
+          "index": 27,
+          "tier": 3,
+          "name": "Stubborn Knots",
+          "type": "Buff",
+          "effect": "Binds resist dispelling by 25%."
+        },
+        {
+          "id": "dawnbind_28",
+          "index": 28,
+          "tier": 3,
+          "name": "Ripple Tether",
+          "type": "Buff",
+          "effect": "Tethers spread to nearby enemies."
+        },
+        {
+          "id": "dawnbind_29",
+          "index": 29,
+          "tier": 3,
+          "name": "Hold Fast",
+          "type": "Active",
+          "effect": "Stop projectiles in midair."
+        },
+        {
+          "id": "dawnbind_30",
+          "index": 30,
+          "tier": 3,
+          "name": "Fear Thread",
+          "type": "Active",
+          "effect": "Send a target fleeing."
+        },
+        {
+          "id": "dawnbind_31",
+          "index": 31,
+          "tier": 4,
+          "name": "Dragging Seconds",
+          "type": "Active",
+          "effect": "A target moves in slow motion for 5s."
+        },
+        {
+          "id": "dawnbind_32",
+          "index": 32,
+          "tier": 4,
+          "name": "Delay",
+          "type": "Active",
+          "effect": "Postpone damage: hits land 3s later."
+        },
+        {
+          "id": "dawnbind_33",
+          "index": 33,
+          "tier": 4,
+          "name": "Stasis Thread",
+          "type": "Active",
+          "effect": "Freeze one target completely for 3s."
+        },
+        {
+          "id": "dawnbind_34",
+          "index": 34,
+          "tier": 4,
+          "name": "Time Debt",
+          "type": "Buff",
+          "effect": "Bound targets take stored damage when released."
+        },
+        {
+          "id": "dawnbind_35",
+          "index": 35,
+          "tier": 4,
+          "name": "Threadsense",
+          "type": "Buff",
+          "effect": "See every thread and bind in the area."
+        },
+        {
+          "id": "dawnbind_36",
+          "index": 36,
+          "tier": 4,
+          "name": "Held Breath",
+          "type": "Active",
+          "effect": "Stop an enemy's action mid-motion."
+        },
+        {
+          "id": "dawnbind_37",
+          "index": 37,
+          "tier": 4,
+          "name": "Binding Field",
+          "type": "Active",
+          "effect": "An area where all enemies move 40% slower."
+        },
+        {
+          "id": "dawnbind_38",
+          "index": 38,
+          "tier": 4,
+          "name": "Puppet Legion",
+          "type": "Buff",
+          "effect": "Control up to 3 enemies at once."
+        },
+        {
+          "id": "dawnbind_39",
+          "index": 39,
+          "tier": 4,
+          "name": "Reverse Fall",
+          "type": "Active",
+          "effect": "Rewind an enemy's position by 2s."
+        },
+        {
+          "id": "dawnbind_40",
+          "index": 40,
+          "tier": 4,
+          "name": "Weaver's Patience",
+          "type": "Buff",
+          "effect": "Bind duration +30%."
+        },
+        {
+          "id": "dawnbind_41",
+          "index": 41,
+          "tier": 5,
+          "name": "Moment Catch",
+          "type": "Active",
+          "effect": "Store an enemy's last second of movement and replay it against them."
+        },
+        {
+          "id": "dawnbind_42",
+          "index": 42,
+          "tier": 5,
+          "name": "Frozen Instant",
+          "type": "Active",
+          "effect": "Freeze all projectiles in an area for 4s."
+        },
+        {
+          "id": "dawnbind_43",
+          "index": 43,
+          "tier": 5,
+          "name": "Stillness",
+          "type": "Buff",
+          "effect": "Bound enemies can't use abilities."
+        },
+        {
+          "id": "dawnbind_44",
+          "index": 44,
+          "tier": 5,
+          "name": "Pause",
+          "type": "Active",
+          "effect": "Stop one target completely for 5s."
+        },
+        {
+          "id": "dawnbind_45",
+          "index": 45,
+          "tier": 5,
+          "name": "Borrowed Beat",
+          "type": "Buff",
+          "effect": "+15% movement and action speed while any enemy is bound."
+        },
+        {
+          "id": "dawnbind_46",
+          "index": 46,
+          "tier": 5,
+          "name": "Unmoving Room",
+          "type": "Active",
+          "effect": "Freeze a small area and everything in it."
+        },
+        {
+          "id": "dawnbind_47",
+          "index": 47,
+          "tier": 5,
+          "name": "Long Pause",
+          "type": "Buff",
+          "effect": "Stasis lasts 50% longer."
+        },
+        {
+          "id": "dawnbind_48",
+          "index": 48,
+          "tier": 5,
+          "name": "Quiet World",
+          "type": "Active",
+          "effect": "Mute the area and slow all enemies in sight to 10% speed."
+        },
+        {
+          "id": "dawnbind_49",
+          "index": 49,
+          "tier": 5,
+          "name": "One Held Breath",
+          "type": "Active",
+          "effect": "Full time stop on one target for 8s."
+        },
+        {
+          "id": "dawnbind_50",
+          "index": 50,
+          "tier": 5,
+          "name": "STILLDAWN",
+          "type": "Pinnacle",
+          "effect": "Tether every target in sight to a single moment: they freeze while you move freely."
+        }
+      ]
+    }
+  ]
+}

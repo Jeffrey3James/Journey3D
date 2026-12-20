@@ -66,6 +66,8 @@ namespace GameUnity
             if (brain == null) brain = GetComponent<BrainHost>();
             CombatWorld.EnsureExists();
 
+            if (GetComponent<StatusPresenter>() == null) gameObject.AddComponent<StatusPresenter>();   // shows time stop, holds the resistance
+
             Combatant = new EnemyCombatant3D(this);
             Combatant.Health.BaseMax = maxHealth;
             Combatant.Health.SetFull();
@@ -97,6 +99,7 @@ namespace GameUnity
             StopAllCoroutines();
             Dead = false;
             knock = Vector3.zero;
+            Combatant.Status.Clear();
             Combatant.Health.Revive(1f);
             puppet.Revive();
 
@@ -113,7 +116,12 @@ namespace GameUnity
 
         void Update()
         {
-            if (Dead || knock.sqrMagnitude < 0.0001f) return;
+            // Statuses tick here (this class did not tick its Combatant before); paused while a menu or conversation is open.
+            var engine = EngineBootstrap.Engine;
+            bool paused = engine != null && (engine.UiBlocking || engine.Conversation.Active);
+            if (!Dead && !paused) Combatant.Tick(Time.deltaTime);
+
+            if (Dead || Combatant.IsStilled || knock.sqrMagnitude < 0.0001f) return;
             var step = knock * Time.deltaTime;
             if (cc != null && cc.enabled) cc.Move(step);
             else transform.position += step;
@@ -195,6 +203,7 @@ namespace GameUnity
 
             public void ApplyKnockback(Vec2 impulse)
             {
+                if (IsStilled) return;   // frozen in time: nothing pushes it
                 owner.knock += new Vector3(impulse.X, 0f, impulse.Y);
             }
         }

@@ -60,8 +60,8 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
     <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\SourceGenerator\SourceGenerators.dll" />
-    <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\SourceGenerators\netstandard2.0\EnumToLowerCase.dll" />
     <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Analyzers\IlInterpreterAnalyzer.dll" />
+    <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\SourceGenerators\netstandard2.0\EnumToLowerCase.dll" />
     <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\SourceGenerators\netstandard2.0\MVVMSourceGenerators.dll" />
   </ItemGroup>
   <ItemGroup>
@@ -769,6 +769,22 @@
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.StandardEvents">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">
       <HintPath>C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\PlaybackEngines\iOSSupport\UnityEditor.iOS.Extensions.Xcode.dll</HintPath>
       <Private>False</Private>
@@ -1279,33 +1295,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="JadedBelles.Game.Quests.csproj">
-      <Project>{D3D24A0A-3D30-607A-E3AD-5CF7EF42EB35}</Project>
-      <Name>JadedBelles.Game.Quests</Name>
+    <ProjectReference Include="Unity.InferenceEngine.csproj">
+      <Project>{C1AA00FE-4CBA-6F50-D9A5-C85168695176}</Project>
+      <Name>Unity.InferenceEngine</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.InferenceEngine.ONNX.Editor.csproj">
-      <Project>{BCC7EC43-548D-4015-8734-47B519187654}</Project>
-      <Name>Unity.InferenceEngine.ONNX.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Core.Editor.csproj">
-      <Project>{99453261-91E0-1CD0-F0A1-E025E244C668}</Project>
-      <Name>Unity.RenderPipelines.Core.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.Navigation.csproj">
-      <Project>{F0F7468B-A854-34FE-0DE0-D37AAA8B1B9D}</Project>
-      <Name>Unity.AppUI.Navigation</Name>
-    </ProjectReference>
-    <ProjectReference Include="StroTheGoat.Senses.Unity.csproj">
-      <Project>{11606E36-6027-1439-F783-1D1F19A30C25}</Project>
-      <Name>StroTheGoat.Senses.Unity</Name>
-    </ProjectReference>
-    <ProjectReference Include="UnityEditor.UI.Analytics.csproj">
-      <Project>{27A303D4-B563-5103-2969-205E6554F638}</Project>
-      <Name>UnityEditor.UI.Analytics</Name>
-    </ProjectReference>
-    <ProjectReference Include="JadedBelles.Save.Core.csproj">
-      <Project>{387C77CA-B943-E955-34D4-B9C8437F2122}</Project>
-      <Name>JadedBelles.Save.Core</Name>
+    <ProjectReference Include="Unity.2D.Sprite.Editor.csproj">
+      <Project>{4AB220AA-0C63-9320-477D-6C47DC7A78F1}</Project>
+      <Name>Unity.2D.Sprite.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.TextMeshPro.csproj">
       <Project>{4E524106-BE1B-E364-2A53-AA3A7C1A0D9C}</Project>
@@ -1315,29 +1311,21 @@
       <Project>{D0A84EEA-972D-474F-808E-0C4A0447CA23}</Project>
       <Name>JadedBelles.Cutscenes.Core</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.Game.WeaponLink.csproj">
-      <Project>{B1A70FA2-79E7-31FC-2B74-1987D19BF9F2}</Project>
-      <Name>JadedBelles.Game.WeaponLink</Name>
+    <ProjectReference Include="UnityEngine.SpatialTracking.csproj">
+      <Project>{58D77319-6BED-46F2-65FB-42D317BF7D0F}</Project>
+      <Name>UnityEngine.SpatialTracking</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Rendering.LightTransport.Editor.csproj">
       <Project>{73120BE5-9C55-30A8-522A-8FF6281627C2}</Project>
       <Name>Unity.Rendering.LightTransport.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.Game.Vitals.csproj">
-      <Project>{FBBDAA44-1EAC-6961-5008-F2BCAC9AD84B}</Project>
-      <Name>JadedBelles.Game.Vitals</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AI.Navigation.csproj">
-      <Project>{D535EAD3-4DBB-18D7-CB86-AE1CE29D4E0D}</Project>
-      <Name>Unity.AI.Navigation</Name>
+    <ProjectReference Include="Unity.Services.Core.csproj">
+      <Project>{C43F2489-6371-4FEB-5D77-40C4C05ED65B}</Project>
+      <Name>Unity.Services.Core</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.ShaderLibrary.csproj">
       <Project>{45EE377E-7F11-C748-F95C-EF0F6BA54FD3}</Project>
       <Name>Unity.RenderPipelines.Core.ShaderLibrary</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.InputSystem.ForUI.Editor.csproj">
-      <Project>{EE5CC78A-2AAF-44CF-E3E2-5A927D86AE1A}</Project>
-      <Name>Unity.InputSystem.ForUI.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.SettingsProvider.Editor.csproj">
       <Project>{EF45A966-93A2-079A-80C0-1C45A21FB238}</Project>
@@ -1351,21 +1339,13 @@
       <Project>{277C00B9-B58E-AA8D-EE62-DA22353A6AB3}</Project>
       <Name>Unity.Splines.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj">
-      <Project>{9EF8A733-0C67-0461-F6AA-F51D2285FFEF}</Project>
-      <Name>Unity.RenderPipelines.Universal.2D.Editor.Overrides</Name>
-    </ProjectReference>
-    <ProjectReference Include="JadedBelles.Scenes.Flow.csproj">
-      <Project>{03BCE8B1-CC3F-6A5D-DBFA-AD01B7D09977}</Project>
-      <Name>JadedBelles.Scenes.Flow</Name>
+    <ProjectReference Include="PPv2URPConverters.csproj">
+      <Project>{BB0E844F-EB02-6E00-8A14-C1814409A12F}</Project>
+      <Name>PPv2URPConverters</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.AI.Navigation.Updater.csproj">
       <Project>{32ABDF42-E5EB-6C2D-E800-97D5410955C3}</Project>
       <Name>Unity.AI.Navigation.Updater</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Timeline.csproj">
-      <Project>{44E38FE7-DEF2-232B-92D6-31C976762FB8}</Project>
-      <Name>Unity.Timeline</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Spawning.csproj">
       <Project>{788B06D9-35CD-03EA-5DFA-8824FDA4B01C}</Project>
@@ -1375,21 +1355,13 @@
       <Project>{6F3F6917-CD6F-43DB-4523-3D01DECF0E4C}</Project>
       <Name>Unity.Pipeline.IlInterpreter</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Universal.Editor.csproj">
-      <Project>{F11266B1-A88F-745B-6A9A-FFD3DF0E05A0}</Project>
-      <Name>Unity.RenderPipelines.Universal.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="StroTheGoat.Distraction.Core.csproj">
-      <Project>{6B43BE6C-E29F-7CD0-92EA-5F91F6F6858B}</Project>
-      <Name>StroTheGoat.Distraction.Core</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.AI.Navigation.Editor.csproj">
       <Project>{10116225-13AC-AA25-DEB0-465840D6A11C}</Project>
       <Name>Unity.AI.Navigation.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="PPv2URPConverters.csproj">
-      <Project>{BB0E844F-EB02-6E00-8A14-C1814409A12F}</Project>
-      <Name>PPv2URPConverters</Name>
+    <ProjectReference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.csproj">
+      <Project>{67B5DC1E-71E2-4EEA-EA49-E9FAA00ECBFF}</Project>
+      <Name>Unity.TestTools.CodeCoverage.Editor.OpenCover.Model</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Shared.csproj">
       <Project>{C83E3269-F4DE-86E1-0AD1-AC6B26725B2C}</Project>
@@ -1403,29 +1375,9 @@
       <Project>{40C4C7BB-E7F6-6171-EC25-731FFFC30913}</Project>
       <Name>Unity.RenderPipelines.Universal.2D.Runtime</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Shared.Editor.csproj">
-      <Project>{A994D8F3-1C98-8489-0A36-116556DDE19E}</Project>
-      <Name>Unity.VisualScripting.Shared.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Inventory.csproj">
       <Project>{21CE0E16-100B-98D0-C478-775247D9757B}</Project>
       <Name>JadedBelles.Game.Inventory</Name>
-    </ProjectReference>
-    <ProjectReference Include="UnityUtils.Hotkeys.csproj">
-      <Project>{65279922-9CB4-684C-7079-CD702DAB3C65}</Project>
-      <Name>UnityUtils.Hotkeys</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Searcher.Editor.csproj">
-      <Project>{68A4C0DB-D264-5AE9-C76C-DFF56F4BD48B}</Project>
-      <Name>Unity.Searcher.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.PlasticSCM.Editor.csproj">
-      <Project>{7D210C49-0E50-BEE0-7D2C-493B43FE9344}</Project>
-      <Name>Unity.PlasticSCM.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="KBCore.Refs.csproj">
-      <Project>{A0E7C240-17A7-B365-C578-E1BF225861E9}</Project>
-      <Name>KBCore.Refs</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Cutscenes.Editor.csproj">
       <Project>{9A000A4B-CC02-13B4-340F-CF1B6FA5FB03}</Project>
@@ -1435,25 +1387,21 @@
       <Project>{A8672662-C36C-F6F3-D5C2-283F4DAB2A96}</Project>
       <Name>JadedBelles.Maps.Unity</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Burst.Editor.csproj">
-      <Project>{CFCBA0CE-9BB7-60F8-D735-C00F1E1D923F}</Project>
-      <Name>Unity.Burst.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.AppUI.Undo.csproj">
       <Project>{D910AFF0-E3F3-1DEE-0B7C-0BA01ED1838E}</Project>
       <Name>Unity.AppUI.Undo</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Core.csproj">
-      <Project>{F3381796-FA2C-8041-06A6-D540F69EC3EA}</Project>
-      <Name>Unity.VisualScripting.Core</Name>
+    <ProjectReference Include="Unity.Bindings.OpenImageIO.Editor.csproj">
+      <Project>{5C68B803-DE3E-F0B3-30C0-CD106E4613A4}</Project>
+      <Name>Unity.Bindings.OpenImageIO.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Mathematics.Editor.csproj">
-      <Project>{2265BB7D-B9FD-D514-B313-B0B80C0EA822}</Project>
-      <Name>Unity.Mathematics.Editor</Name>
+    <ProjectReference Include="Unity.Recorder.Base.csproj">
+      <Project>{87B8D83A-4A65-2CA8-3E73-29536A7CE5A9}</Project>
+      <Name>Unity.Recorder.Base</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Cinemachine.Editor.csproj">
-      <Project>{B71FF6C0-0F3C-A5F0-E0BA-D20C1E397119}</Project>
-      <Name>Unity.Cinemachine.Editor</Name>
+    <ProjectReference Include="Unity.Services.Core.Components.csproj">
+      <Project>{6C43044C-6D5D-5F8E-2E78-FAF14C67861E}</Project>
+      <Name>Unity.Services.Core.Components</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Maps.Core.csproj">
       <Project>{59C51F05-E8AF-E75F-554A-C5005D8E4BA5}</Project>
@@ -1467,13 +1415,13 @@
       <Project>{8DB14A34-6D56-77A4-9351-11B840251C3A}</Project>
       <Name>JadedBelles.Game.Interaction</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.Save.Unity.csproj">
-      <Project>{1CC5EF80-022E-F075-9654-FA0103C89FCB}</Project>
-      <Name>JadedBelles.Save.Unity</Name>
+    <ProjectReference Include="UnityEditor.SpatialTracking.csproj">
+      <Project>{F840DB53-F800-44A8-0BCA-4368084F124F}</Project>
+      <Name>UnityEditor.SpatialTracking</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Cinemachine.csproj">
-      <Project>{2143C339-C3EB-2E1D-4785-A1B26F11E6D9}</Project>
-      <Name>Unity.Cinemachine</Name>
+    <ProjectReference Include="UnityEngine.Advertisements.csproj">
+      <Project>{A83A219B-EC44-9112-9BD0-DB730850F72A}</Project>
+      <Name>UnityEngine.Advertisements</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.csproj">
       <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
@@ -1499,13 +1447,17 @@
       <Project>{C8D80AC9-21F5-2CE9-81F5-28D05E814639}</Project>
       <Name>Unity.AI.Navigation.Editor.ConversionSystem</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.Trail.Unity.csproj">
-      <Project>{F004700A-5388-33F0-7E6E-53F59F881950}</Project>
-      <Name>JadedBelles.Trail.Unity</Name>
+    <ProjectReference Include="UnityEngine.Purchasing.SecurityCore.csproj">
+      <Project>{C09F7219-2509-827D-9333-30D5746923B8}</Project>
+      <Name>UnityEngine.Purchasing.SecurityCore</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Pipeline.Attributes.csproj">
-      <Project>{7246FBCF-B45C-AB21-78FD-D31BDF791D08}</Project>
-      <Name>Unity.Pipeline.Attributes</Name>
+    <ProjectReference Include="Unity.Analytics.DataPrivacy.csproj">
+      <Project>{891DF756-044B-88E5-BD27-8FD9995FDEED}</Project>
+      <Name>Unity.Analytics.DataPrivacy</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Unity.csproj">
+      <Project>{64BC72C3-A1D7-3653-F364-6EBC666FA705}</Project>
+      <Name>JadedBelles.Game.Unity</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.Editor.csproj">
       <Project>{6B090774-0F69-DC19-4B35-26D498DC3296}</Project>
@@ -1515,17 +1467,13 @@
       <Project>{666CEFBF-D3E3-EDDC-68A8-F5B592569EE9}</Project>
       <Name>JadedBelles.Game.Engine</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.Cutscenes.Runtime.csproj">
-      <Project>{CD0A5C8B-F256-1A05-8F0B-AFB35A3C6AC0}</Project>
-      <Name>JadedBelles.Cutscenes.Runtime</Name>
+    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj">
+      <Project>{884985C2-3600-FF35-0C7F-0D0AA9CB4E7D}</Project>
+      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.Game.Unity.csproj">
-      <Project>{64BC72C3-A1D7-3653-F364-6EBC666FA705}</Project>
-      <Name>JadedBelles.Game.Unity</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.csproj">
-      <Project>{3A33C310-FAC7-AC19-9D37-AE399A38C393}</Project>
-      <Name>Unity.RenderPipelines.Core.Runtime</Name>
+    <ProjectReference Include="Unity.Recorder.csproj">
+      <Project>{D9CAAE3B-E512-ACC3-0060-8AE2531110BB}</Project>
+      <Name>Unity.Recorder</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Pipeline.csproj">
       <Project>{362959A8-E221-EAEE-1E23-769ED20294C0}</Project>
@@ -1535,10 +1483,6 @@
       <Project>{A2FFDE58-ECFD-B80D-7D15-C0A62069F4F0}</Project>
       <Name>Unity.VisualScripting.Flow</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.MVVM.csproj">
-      <Project>{FA0A5330-B36A-F33B-0EB8-E3AB2AA4949D}</Project>
-      <Name>Unity.AppUI.MVVM</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.TextMeshPro.Editor.csproj">
       <Project>{151F7BC4-6FF4-3D44-4D1A-DF838CB57263}</Project>
       <Name>Unity.TextMeshPro.Editor</Name>
@@ -1547,85 +1491,49 @@
       <Project>{607C273A-769C-5F84-8037-259AF438F84B}</Project>
       <Name>JadedBelles.Game.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.Controllers.csproj">
-      <Project>{3DE76E96-1662-4A5C-AB94-C616DC7537C5}</Project>
-      <Name>JadedBelles.Controllers</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.PlasticSCM.Editor.Assistant.csproj">
-      <Project>{35DFF69A-CAC9-DD8C-2611-DB7B1DE30618}</Project>
-      <Name>Unity.PlasticSCM.Editor.Assistant</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Flow.Editor.csproj">
-      <Project>{C4D97A7F-D7BF-325C-6F74-D1A9586FD5EC}</Project>
-      <Name>Unity.VisualScripting.Flow.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj">
-      <Project>{884985C2-3600-FF35-0C7F-0D0AA9CB4E7D}</Project>
-      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary</Name>
-    </ProjectReference>
-    <ProjectReference Include="JadedBelles.Game.Progression.csproj">
-      <Project>{F57A9EE3-0F95-8668-9518-F63BD7C400AD}</Project>
-      <Name>JadedBelles.Game.Progression</Name>
+    <ProjectReference Include="UnityEngine.XR.LegacyInputHelpers.csproj">
+      <Project>{3F5078C6-C207-85C3-2E51-049D31712FB6}</Project>
+      <Name>UnityEngine.XR.LegacyInputHelpers</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualStudio.Editor.csproj">
       <Project>{744BAA7C-D737-21FC-D8FF-86BF16D8EA5F}</Project>
       <Name>Unity.VisualStudio.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="UnityUtils.csproj">
-      <Project>{8F00B546-F87D-A45E-59C7-CE1BA9C9C2C7}</Project>
-      <Name>UnityUtils</Name>
-    </ProjectReference>
     <ProjectReference Include="JadedBelles.Maps.Editor.csproj">
       <Project>{F92E0814-12EC-9BD9-E95F-C8BE3B0B8FA6}</Project>
       <Name>JadedBelles.Maps.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="StroTheGoat.Vision.Unity.csproj">
-      <Project>{52725AFB-9C64-A88C-9779-6A0D5E547C5E}</Project>
-      <Name>StroTheGoat.Vision.Unity</Name>
+    <ProjectReference Include="Unity.2D.Tilemap.Editor.csproj">
+      <Project>{4143045C-BD54-38FA-BCCD-0F132FA4E96B}</Project>
+      <Name>Unity.2D.Tilemap.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.Redux.Editor.csproj">
-      <Project>{E8CD209D-1899-BA5C-7664-4DAB924A9B3D}</Project>
-      <Name>Unity.AppUI.Redux.Editor</Name>
+    <ProjectReference Include="UnityEngine.Purchasing.SecurityStub.csproj">
+      <Project>{AA55D62F-AAE8-41D8-EDF9-D5850A8339CD}</Project>
+      <Name>UnityEngine.Purchasing.SecurityStub</Name>
     </ProjectReference>
-    <ProjectReference Include="StroTheGoat.Senses.Core.csproj">
-      <Project>{3F54D05B-F830-D382-CB09-7D045D79158C}</Project>
-      <Name>StroTheGoat.Senses.Core</Name>
+    <ProjectReference Include="UnityEditor.XR.LegacyInputHelpers.csproj">
+      <Project>{0561105A-9A12-8805-BE8E-642459FC7B11}</Project>
+      <Name>UnityEditor.XR.LegacyInputHelpers</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Puzzles.csproj">
       <Project>{41462744-25D3-B6B8-E62A-370193A0A775}</Project>
       <Name>JadedBelles.Game.Puzzles</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Collections.csproj">
-      <Project>{7E04213B-625F-3689-7529-0C651D0B809B}</Project>
-      <Name>Unity.Collections</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.GPUDriven.Runtime.csproj">
       <Project>{505219C0-97A3-0D39-3EBD-04F4A7C96371}</Project>
       <Name>Unity.RenderPipelines.GPUDriven.Runtime</Name>
-    </ProjectReference>
-    <ProjectReference Include="JadedBelles.Input.3D.csproj">
-      <Project>{E8653F24-1EDF-D4D8-C98D-FD56B153D9E8}</Project>
-      <Name>JadedBelles.Input.3D</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Pipeline.ScenePreview.csproj">
       <Project>{E95C9AEC-9F63-A229-A493-5A2238CDEAB5}</Project>
       <Name>Unity.Pipeline.ScenePreview</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Timeline.Editor.csproj">
-      <Project>{5C32D790-5936-B90E-1994-FBBFE9EFD840}</Project>
-      <Name>Unity.Timeline.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.Editor.csproj">
-      <Project>{36373607-22E2-5EBA-8B7F-6F93EFC9995E}</Project>
-      <Name>Unity.AppUI.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.State.Editor.csproj">
       <Project>{F3281EA6-E072-77F3-4D72-5A9E0655E773}</Project>
       <Name>Unity.VisualScripting.State.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Mathematics.csproj">
-      <Project>{1AD7FACD-3302-B64A-E60F-F84C010BCF44}</Project>
-      <Name>Unity.Mathematics</Name>
+    <ProjectReference Include="Purchasing.Common.csproj">
+      <Project>{CD99BD7E-04FE-EB1C-3F31-EA570F320937}</Project>
+      <Name>Purchasing.Common</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Shaders.csproj">
       <Project>{090D4D27-B0B8-3430-B508-717922F2200C}</Project>
@@ -1639,53 +1547,33 @@
       <Project>{1EE07D59-29DB-3452-A165-2B7CAB7A82E1}</Project>
       <Name>Unity.InputSystem.ForUI</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Multiplayer.Center.Common.csproj">
-      <Project>{90DAD9C2-DE09-0454-338D-9C3C814B780F}</Project>
-      <Name>Unity.Multiplayer.Center.Common</Name>
-    </ProjectReference>
     <ProjectReference Include="UnityEngine.UI.csproj">
       <Project>{1F4EC281-56CF-DE54-9703-BE03CFDEF55B}</Project>
       <Name>UnityEngine.UI</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Burst.csproj">
-      <Project>{D26D495B-D107-A684-EEF3-01D6A598DC40}</Project>
-      <Name>Unity.Burst</Name>
+    <ProjectReference Include="Unity.Services.Core.Environments.csproj">
+      <Project>{7A2D0B80-45A6-4FA9-EDCA-19F121078F85}</Project>
+      <Name>Unity.Services.Core.Environments</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Model.csproj">
       <Project>{8C110222-9A20-BAE7-24A3-DD01C410AC1B}</Project>
       <Name>JadedBelles.Game.Model</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Core.Editor.csproj">
-      <Project>{AB3817B4-7B39-D6CB-A6C4-96B2FDE0B1A7}</Project>
-      <Name>Unity.VisualScripting.Core.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Weapons.csproj">
       <Project>{3C7166CA-C375-F3D8-0BBE-46DD5B780D3F}</Project>
       <Name>JadedBelles.Game.Weapons</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.InternalAPIEngineBridge.004.csproj">
-      <Project>{C271D7B9-543D-501E-E311-A1333F5A9587}</Project>
-      <Name>Unity.InternalAPIEngineBridge.004</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Multiplayer.Center.Editor.csproj">
-      <Project>{253F3ECB-C638-4306-3E4B-7383713ACB80}</Project>
-      <Name>Unity.Multiplayer.Center.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Input.2D.csproj">
       <Project>{261C56E5-5CD6-6B2C-6E1B-8C4419A0F715}</Project>
       <Name>JadedBelles.Input.2D</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.InferenceEngine.Tokenization.csproj">
-      <Project>{552BA289-38C6-1236-69E9-DDA9CA760466}</Project>
-      <Name>Unity.InferenceEngine.Tokenization</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Runtime.csproj">
       <Project>{7D2ED9CA-A783-ED5F-906C-AF4C7CBA54CC}</Project>
       <Name>Unity.RenderPipelines.Universal.Runtime</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.State.csproj">
-      <Project>{CAD37A9A-B98C-EA5B-52D1-9CD7F21B4290}</Project>
-      <Name>Unity.VisualScripting.State</Name>
+    <ProjectReference Include="UnityEngine.Advertisements.Editor.csproj">
+      <Project>{5AD602EE-E0E4-FF05-5036-E9A247109F90}</Project>
+      <Name>UnityEngine.Advertisements.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Config.Runtime.csproj">
       <Project>{13137AA6-CEC7-0A19-D73F-4CD96A068A2C}</Project>
@@ -1695,17 +1583,9 @@
       <Project>{929301C6-F627-248B-6622-E5290C278C22}</Project>
       <Name>Unity.AppUI</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.Navigation.Editor.csproj">
-      <Project>{C221D656-99E8-9F9E-FDF4-6631C4166D7C}</Project>
-      <Name>Unity.AppUI.Navigation.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="JadedBelles.AI.csproj">
       <Project>{82FCD092-BA5D-F095-0E12-E568A5A5A4EB}</Project>
       <Name>JadedBelles.AI</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Collections.Editor.csproj">
-      <Project>{F9C93F14-1F5A-6251-F0A8-06AFEB9D6FE0}</Project>
-      <Name>Unity.Collections.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Scenes.Flow.Unity.csproj">
       <Project>{FF54CD6D-363E-EF1C-0EAE-611B238ABD1F}</Project>
@@ -1715,21 +1595,301 @@
       <Project>{13AFB12B-714D-7D1F-830C-7F52A94F009F}</Project>
       <Name>UnityUtils.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.Editor.Shared.csproj">
+      <Project>{75DF9A65-6B09-CEEB-BB84-A7D9DD20F321}</Project>
+      <Name>Unity.RenderPipelines.Core.Editor.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.csproj">
+      <Project>{A5639CC1-7098-4690-7E35-DEE76D680A5C}</Project>
+      <Name>Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Combat.csproj">
+      <Project>{C9009FC7-9CE1-F2F2-5DF9-9F4C3FF1F4EC}</Project>
+      <Name>JadedBelles.Game.Combat</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InputSystem.csproj">
+      <Project>{6B2532C3-9E4A-E780-A704-6C4B6CD16B60}</Project>
+      <Name>Unity.InputSystem</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Distraction.Unity.csproj">
+      <Project>{65F06C2B-5CBD-6CC7-EE6D-F95EBD9ADEDC}</Project>
+      <Name>StroTheGoat.Distraction.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Splines.csproj">
+      <Project>{5C3C4BE2-5E1C-1B66-C8AD-D7F6D2C9E364}</Project>
+      <Name>Unity.Splines</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Trail.Core.csproj">
+      <Project>{F35AA7A5-2F0A-EF90-1F1F-8F71290AB676}</Project>
+      <Name>JadedBelles.Trail.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.Redux.csproj">
+      <Project>{839A63AA-8D87-2B88-66A2-6D342B0D938F}</Project>
+      <Name>Unity.AppUI.Redux</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InferenceEngine.ONNX.Editor.csproj">
+      <Project>{BCC7EC43-548D-4015-8734-47B519187654}</Project>
+      <Name>Unity.InferenceEngine.ONNX.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.Editor.csproj">
+      <Project>{99453261-91E0-1CD0-F0A1-E025E244C668}</Project>
+      <Name>Unity.RenderPipelines.Core.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.Navigation.csproj">
+      <Project>{F0F7468B-A854-34FE-0DE0-D37AAA8B1B9D}</Project>
+      <Name>Unity.AppUI.Navigation</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Unity.csproj">
+      <Project>{11606E36-6027-1439-F783-1D1F19A30C25}</Project>
+      <Name>StroTheGoat.Senses.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEditor.UI.Analytics.csproj">
+      <Project>{27A303D4-B563-5103-2969-205E6554F638}</Project>
+      <Name>UnityEditor.UI.Analytics</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Save.Core.csproj">
+      <Project>{387C77CA-B943-E955-34D4-B9C8437F2122}</Project>
+      <Name>JadedBelles.Save.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.WeaponLink.csproj">
+      <Project>{B1A70FA2-79E7-31FC-2B74-1987D19BF9F2}</Project>
+      <Name>JadedBelles.Game.WeaponLink</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Vitals.csproj">
+      <Project>{FBBDAA44-1EAC-6961-5008-F2BCAC9AD84B}</Project>
+      <Name>JadedBelles.Game.Vitals</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Navigation.csproj">
+      <Project>{D535EAD3-4DBB-18D7-CB86-AE1CE29D4E0D}</Project>
+      <Name>Unity.AI.Navigation</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InputSystem.ForUI.Editor.csproj">
+      <Project>{EE5CC78A-2AAF-44CF-E3E2-5A927D86AE1A}</Project>
+      <Name>Unity.InputSystem.ForUI.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEditor.Purchasing.csproj">
+      <Project>{C949DF56-654D-B958-3C18-EB9A53BD4572}</Project>
+      <Name>UnityEditor.Purchasing</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Recorder.Editor.csproj">
+      <Project>{2457A25A-4282-DA45-46B1-75A13B84D43D}</Project>
+      <Name>Unity.Recorder.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj">
+      <Project>{9EF8A733-0C67-0461-F6AA-F51D2285FFEF}</Project>
+      <Name>Unity.RenderPipelines.Universal.2D.Editor.Overrides</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Scenes.Flow.csproj">
+      <Project>{03BCE8B1-CC3F-6A5D-DBFA-AD01B7D09977}</Project>
+      <Name>JadedBelles.Scenes.Flow</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Universal.Editor.csproj">
+      <Project>{F11266B1-A88F-745B-6A9A-FFD3DF0E05A0}</Project>
+      <Name>Unity.RenderPipelines.Universal.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Save.Unity.csproj">
+      <Project>{1CC5EF80-022E-F075-9654-FA0103C89FCB}</Project>
+      <Name>JadedBelles.Save.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Timeline.csproj">
+      <Project>{44E38FE7-DEF2-232B-92D6-31C976762FB8}</Project>
+      <Name>Unity.Timeline</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Distraction.Core.csproj">
+      <Project>{6B43BE6C-E29F-7CD0-92EA-5F91F6F6858B}</Project>
+      <Name>StroTheGoat.Distraction.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.VSCode.Editor.csproj">
+      <Project>{E8627FE2-06A4-C1D0-D6A3-23CCB0699207}</Project>
+      <Name>Unity.VSCode.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.TestTools.CodeCoverage.Editor.csproj">
+      <Project>{33E3FA1C-166E-A406-A2A1-7F910DD3CE42}</Project>
+      <Name>Unity.TestTools.CodeCoverage.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEngine.Purchasing.Codeless.csproj">
+      <Project>{D2D14769-B4AE-7807-50C0-48AF2E7E8D94}</Project>
+      <Name>UnityEngine.Purchasing.Codeless</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Abilities.csproj">
+      <Project>{DA635766-FB25-8AB4-EE37-FB3681536AAD}</Project>
+      <Name>JadedBelles.Game.Abilities</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.VisualScripting.Shared.Editor.csproj">
+      <Project>{A994D8F3-1C98-8489-0A36-116556DDE19E}</Project>
+      <Name>Unity.VisualScripting.Shared.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Searcher.Editor.csproj">
+      <Project>{68A4C0DB-D264-5AE9-C76C-DFF56F4BD48B}</Project>
+      <Name>Unity.Searcher.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityUtils.Hotkeys.csproj">
+      <Project>{65279922-9CB4-684C-7079-CD702DAB3C65}</Project>
+      <Name>UnityUtils.Hotkeys</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.PlasticSCM.Editor.csproj">
+      <Project>{7D210C49-0E50-BEE0-7D2C-493B43FE9344}</Project>
+      <Name>Unity.PlasticSCM.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="KBCore.Refs.csproj">
+      <Project>{A0E7C240-17A7-B365-C578-E1BF225861E9}</Project>
+      <Name>KBCore.Refs</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Burst.Editor.csproj">
+      <Project>{CFCBA0CE-9BB7-60F8-D735-C00F1E1D923F}</Project>
+      <Name>Unity.Burst.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.VisualScripting.Core.csproj">
+      <Project>{F3381796-FA2C-8041-06A6-D540F69EC3EA}</Project>
+      <Name>Unity.VisualScripting.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Mathematics.Editor.csproj">
+      <Project>{2265BB7D-B9FD-D514-B313-B0B80C0EA822}</Project>
+      <Name>Unity.Mathematics.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Cinemachine.Editor.csproj">
+      <Project>{B71FF6C0-0F3C-A5F0-E0BA-D20C1E397119}</Project>
+      <Name>Unity.Cinemachine.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Cinemachine.csproj">
+      <Project>{2143C339-C3EB-2E1D-4785-A1B26F11E6D9}</Project>
+      <Name>Unity.Cinemachine</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Pipeline.Attributes.csproj">
+      <Project>{7246FBCF-B45C-AB21-78FD-D31BDF791D08}</Project>
+      <Name>Unity.Pipeline.Attributes</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Services.Core.Analytics.csproj">
+      <Project>{3CEF2940-1677-BEA0-70C9-CCC6DA5BBC38}</Project>
+      <Name>Unity.Services.Core.Analytics</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Trail.Unity.csproj">
+      <Project>{F004700A-5388-33F0-7E6E-53F59F881950}</Project>
+      <Name>JadedBelles.Trail.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Cutscenes.Runtime.csproj">
+      <Project>{CD0A5C8B-F256-1A05-8F0B-AFB35A3C6AC0}</Project>
+      <Name>JadedBelles.Cutscenes.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="Analytics.csproj">
+      <Project>{C9446314-C252-1B3F-8939-DC498C94506C}</Project>
+      <Name>Analytics</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.csproj">
+      <Project>{3A33C310-FAC7-AC19-9D37-AE399A38C393}</Project>
+      <Name>Unity.RenderPipelines.Core.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.MVVM.csproj">
+      <Project>{FA0A5330-B36A-F33B-0EB8-E3AB2AA4949D}</Project>
+      <Name>Unity.AppUI.MVVM</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.PlasticSCM.Editor.Assistant.csproj">
+      <Project>{35DFF69A-CAC9-DD8C-2611-DB7B1DE30618}</Project>
+      <Name>Unity.PlasticSCM.Editor.Assistant</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Controllers.csproj">
+      <Project>{3DE76E96-1662-4A5C-AB94-C616DC7537C5}</Project>
+      <Name>JadedBelles.Controllers</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.VisualScripting.Flow.Editor.csproj">
+      <Project>{C4D97A7F-D7BF-325C-6F74-D1A9586FD5EC}</Project>
+      <Name>Unity.VisualScripting.Flow.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Progression.csproj">
+      <Project>{F57A9EE3-0F95-8668-9518-F63BD7C400AD}</Project>
+      <Name>JadedBelles.Game.Progression</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityUtils.csproj">
+      <Project>{8F00B546-F87D-A45E-59C7-CE1BA9C9C2C7}</Project>
+      <Name>UnityUtils</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Vision.Unity.csproj">
+      <Project>{52725AFB-9C64-A88C-9779-6A0D5E547C5E}</Project>
+      <Name>StroTheGoat.Vision.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.Redux.Editor.csproj">
+      <Project>{E8CD209D-1899-BA5C-7664-4DAB924A9B3D}</Project>
+      <Name>Unity.AppUI.Redux.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="StroTheGoat.Senses.Core.csproj">
+      <Project>{3F54D05B-F830-D382-CB09-7D045D79158C}</Project>
+      <Name>StroTheGoat.Senses.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Input.3D.csproj">
+      <Project>{E8653F24-1EDF-D4D8-C98D-FD56B153D9E8}</Project>
+      <Name>JadedBelles.Input.3D</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Collections.csproj">
+      <Project>{7E04213B-625F-3689-7529-0C651D0B809B}</Project>
+      <Name>Unity.Collections</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEngine.Purchasing.Stores.csproj">
+      <Project>{4EAAFCDF-A51A-F9C8-E6DC-3D6F0B4D61B3}</Project>
+      <Name>UnityEngine.Purchasing.Stores</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Timeline.Editor.csproj">
+      <Project>{5C32D790-5936-B90E-1994-FBBFE9EFD840}</Project>
+      <Name>Unity.Timeline.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.Editor.csproj">
+      <Project>{36373607-22E2-5EBA-8B7F-6F93EFC9995E}</Project>
+      <Name>Unity.AppUI.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Mathematics.csproj">
+      <Project>{1AD7FACD-3302-B64A-E60F-F84C010BCF44}</Project>
+      <Name>Unity.Mathematics</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Multiplayer.Center.Common.csproj">
+      <Project>{90DAD9C2-DE09-0454-338D-9C3C814B780F}</Project>
+      <Name>Unity.Multiplayer.Center.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Burst.csproj">
+      <Project>{D26D495B-D107-A684-EEF3-01D6A598DC40}</Project>
+      <Name>Unity.Burst</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEngine.Purchasing.csproj">
+      <Project>{1704F02E-3A2C-05B6-0260-FCF5CE6A7DE0}</Project>
+      <Name>UnityEngine.Purchasing</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.VisualScripting.Core.Editor.csproj">
+      <Project>{AB3817B4-7B39-D6CB-A6C4-96B2FDE0B1A7}</Project>
+      <Name>Unity.VisualScripting.Core.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InternalAPIEngineBridge.004.csproj">
+      <Project>{C271D7B9-543D-501E-E311-A1333F5A9587}</Project>
+      <Name>Unity.InternalAPIEngineBridge.004</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Multiplayer.Center.Editor.csproj">
+      <Project>{253F3ECB-C638-4306-3E4B-7383713ACB80}</Project>
+      <Name>Unity.Multiplayer.Center.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InferenceEngine.Tokenization.csproj">
+      <Project>{552BA289-38C6-1236-69E9-DDA9CA760466}</Project>
+      <Name>Unity.InferenceEngine.Tokenization</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.VisualScripting.State.csproj">
+      <Project>{CAD37A9A-B98C-EA5B-52D1-9CD7F21B4290}</Project>
+      <Name>Unity.VisualScripting.State</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.Navigation.Editor.csproj">
+      <Project>{C221D656-99E8-9F9E-FDF4-6631C4166D7C}</Project>
+      <Name>Unity.AppUI.Navigation.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.csproj">
       <Project>{A751A511-E874-CAF8-B684-BBED6F9E29EE}</Project>
       <Name>Unity.RenderPipeline.Universal.ShaderLibrary</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.Game.Core.csproj">
-      <Project>{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}</Project>
-      <Name>JadedBelles.Game.Core</Name>
+    <ProjectReference Include="Unity.Collections.Editor.csproj">
+      <Project>{F9C93F14-1F5A-6251-F0A8-06AFEB9D6FE0}</Project>
+      <Name>Unity.Collections.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.ShaderGraph.Editor.csproj">
       <Project>{F8C6B07D-9E6A-3EC4-161C-00F36E46A9C2}</Project>
       <Name>Unity.ShaderGraph.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Core.Editor.Shared.csproj">
-      <Project>{75DF9A65-6B09-CEEB-BB84-A7D9DD20F321}</Project>
-      <Name>Unity.RenderPipelines.Core.Editor.Shared</Name>
+    <ProjectReference Include="JadedBelles.Game.Core.csproj">
+      <Project>{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}</Project>
+      <Name>JadedBelles.Game.Core</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.iOSBLAS.csproj">
       <Project>{E7A5B015-924C-5766-1A10-1B60348AA269}</Project>
@@ -1739,41 +1899,21 @@
       <Project>{43434432-3253-61AF-51DC-89B7D51D660C}</Project>
       <Name>JadedBelles.Game.SceneBridge</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.InputSystem.csproj">
-      <Project>{6B2532C3-9E4A-E780-A704-6C4B6CD16B60}</Project>
-      <Name>Unity.InputSystem</Name>
-    </ProjectReference>
-    <ProjectReference Include="JadedBelles.Game.Combat.csproj">
-      <Project>{C9009FC7-9CE1-F2F2-5DF9-9F4C3FF1F4EC}</Project>
-      <Name>JadedBelles.Game.Combat</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.Settings.Editor.csproj">
       <Project>{63357E53-55A4-F334-B31C-89E060D5BFD8}</Project>
       <Name>Unity.Settings.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Splines.csproj">
-      <Project>{5C3C4BE2-5E1C-1B66-C8AD-D7F6D2C9E364}</Project>
-      <Name>Unity.Splines</Name>
-    </ProjectReference>
-    <ProjectReference Include="StroTheGoat.Distraction.Unity.csproj">
-      <Project>{65F06C2B-5CBD-6CC7-EE6D-F95EBD9ADEDC}</Project>
-      <Name>StroTheGoat.Distraction.Unity</Name>
-    </ProjectReference>
-    <ProjectReference Include="JadedBelles.Trail.Core.csproj">
-      <Project>{F35AA7A5-2F0A-EF90-1F1F-8F71290AB676}</Project>
-      <Name>JadedBelles.Trail.Core</Name>
     </ProjectReference>
     <ProjectReference Include="UnityEditor.UI.csproj">
       <Project>{F280CF27-0CB7-FA3B-14D2-C48A8EEA56B6}</Project>
       <Name>UnityEditor.UI</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.Redux.csproj">
-      <Project>{839A63AA-8D87-2B88-66A2-6D342B0D938F}</Project>
-      <Name>Unity.AppUI.Redux</Name>
+    <ProjectReference Include="Unity.Services.Analytics.csproj">
+      <Project>{FD1D4FDA-6FB6-6ABA-1986-3345C5DACEA8}</Project>
+      <Name>Unity.Services.Analytics</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.InferenceEngine.csproj">
-      <Project>{C1AA00FE-4CBA-6F50-D9A5-C85168695176}</Project>
-      <Name>Unity.InferenceEngine</Name>
+    <ProjectReference Include="JadedBelles.Game.Quests.csproj">
+      <Project>{D3D24A0A-3D30-607A-E3AD-5CF7EF42EB35}</Project>
+      <Name>JadedBelles.Game.Quests</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -18,6 +18,7 @@
         "JadedBelles.Game.Engine",
         "Unity.TextMeshPro",
         "JadedBelles.Game.Combat",
+        "JadedBelles.Game.Abilities",
         "JadedBelles.Game.Vitals",
         "JadedBelles.Game.Progression",
         "JadedBelles.Input.2D",

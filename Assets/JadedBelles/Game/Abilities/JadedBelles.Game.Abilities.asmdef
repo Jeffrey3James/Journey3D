@@ -1,0 +1,19 @@
+{
+    "name": "JadedBelles.Game.Abilities",
+    "rootNamespace": "Game.Abilities",
+    "references": [
+        "JadedBelles.Game.Core",
+        "JadedBelles.Game.Vitals",
+        "JadedBelles.Game.Weapons",
+        "JadedBelles.Game.Progression"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

@@ -68,6 +68,8 @@ namespace GameUnity
             rb.gravityScale = 0f;
             rb.freezeRotation = true;
 
+            if (GetComponent<StatusPresenter>() == null) gameObject.AddComponent<StatusPresenter>();   // shows time stop, holds the resistance
+
             Combatant = new EnemyCombatant(this);
             Combatant.Health.BaseMax = maxHealth;
             Combatant.Health.SetFull();
@@ -105,6 +107,7 @@ namespace GameUnity
             knock = Vector2.zero;
             facing = Vector2.right;
 
+            Combatant.Status.Clear();
             Weapon.CancelAttack();
             Combatant.Health.Revive(1f);
 
@@ -130,6 +133,7 @@ namespace GameUnity
             if (frozen) return;
 
             Combatant.Tick(dt);
+            if (Combatant.IsStilled) { knock = Vector2.zero; return; }   // time stop: no thinking, no swinging, no sliding
             Weapon.Tick(dt);
             knock = Vector2.MoveTowards(knock, Vector2.zero, knockbackDecay * dt);
 
@@ -161,7 +165,7 @@ namespace GameUnity
 
         void FixedUpdate()
         {
-            var v = desired + knock;
+            var v = desired * Combatant.MoveScale + knock;
 #if UNITY_6000_0_OR_NEWER
             rb.linearVelocity = v;
 #else
@@ -227,6 +231,7 @@ namespace GameUnity
 
             public void ApplyKnockback(Vec2 impulse)
             {
+                if (IsStilled) return;   // frozen in time: nothing pushes it
                 owner.knock += new Vector2(impulse.X, impulse.Y);
             }
         }

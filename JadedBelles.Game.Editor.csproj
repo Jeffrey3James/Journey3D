@@ -64,6 +64,7 @@
     <Compile Include="Assets\JadedBelles\Game\Editor\ConversationAssetExporter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\VoiceScriptMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\SerializableGuidDrawer.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Editor\AbilitySelfTestMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\SpawnSelfTestMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\GameEngineWindow.cs" />
   </ItemGroup>
@@ -715,6 +716,42 @@
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.StandardEvents">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.PackageManagerResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">
       <HintPath>C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\PlaybackEngines\iOSSupport\UnityEditor.iOS.Extensions.Xcode.dll</HintPath>
       <Private>False</Private>
@@ -1277,6 +1314,18 @@
       <Project>{3C7166CA-C375-F3D8-0BBE-46DD5B780D3F}</Project>
       <Name>JadedBelles.Game.Weapons</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Abilities.csproj">
+      <Project>{DA635766-FB25-8AB4-EE37-FB3681536AAD}</Project>
+      <Name>JadedBelles.Game.Abilities</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Combat.csproj">
+      <Project>{C9009FC7-9CE1-F2F2-5DF9-9F4C3FF1F4EC}</Project>
+      <Name>JadedBelles.Game.Combat</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Progression.csproj">
+      <Project>{F57A9EE3-0F95-8668-9518-F63BD7C400AD}</Project>
+      <Name>JadedBelles.Game.Progression</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.WeaponLink.csproj">
       <Project>{B1A70FA2-79E7-31FC-2B74-1987D19BF9F2}</Project>
       <Name>JadedBelles.Game.WeaponLink</Name>
@@ -1301,13 +1350,13 @@
       <Project>{1F4EC281-56CF-DE54-9703-BE03CFDEF55B}</Project>
       <Name>UnityEngine.UI</Name>
     </ProjectReference>
-    <ProjectReference Include="UnityEditor.TestRunner.csproj">
-      <Project>{84512647-CD2F-E1A2-3F17-4EFF121982E0}</Project>
-      <Name>UnityEditor.TestRunner</Name>
-    </ProjectReference>
     <ProjectReference Include="UnityEngine.TestRunner.csproj">
       <Project>{5EF096A9-3F70-C191-4DB6-54E3FAF7AAB5}</Project>
       <Name>UnityEngine.TestRunner</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEditor.TestRunner.csproj">
+      <Project>{84512647-CD2F-E1A2-3F17-4EFF121982E0}</Project>
+      <Name>UnityEditor.TestRunner</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
