@@ -46,6 +46,37 @@ namespace GameUnity
         string _toast;
         float _toastTime;
 
+        [Tooltip("Testing: this key swaps the four slots to the next page of Tier I abilities.")]
+        public KeyCode pageKey = KeyCode.RightBracket;
+        int _page = -1;
+
+        static readonly string[][] TestPages =
+        {
+            new[] { AbilityIds.Thread, AbilityIds.Pull, AbilityIds.Tangle, AbilityIds.Stilldawn },
+            new[] { AbilityIds.AuraShot, AbilityIds.TwinShot, AbilityIds.SnapFire, AbilityIds.AuraPulse },
+            new[] { AbilityIds.IronStance, AbilityIds.GuardBreak, AbilityIds.AuraBlade, AbilityIds.HammerStrike },
+            new[] { AbilityIds.StickyPalm }
+        };
+
+        // Testing only: puts the abilities in any scene with no setup. Delete once the skill tree hands them out.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void AutoCreate()
+        {
+            if (FindAnyObjectByType<PlayerAbilities>() != null) return;
+            var go = new GameObject("PlayerAbilities (test)");
+            DontDestroyOnLoad(go);
+            go.AddComponent<PlayerAbilities>().NextPage();
+        }
+
+        public void NextPage()
+        {
+            _page = (_page + 1) % TestPages.Length;
+            foreach (var page in TestPages)
+                foreach (var id in page) Book.Grant(id);
+            for (int i = 0; i < Book.SlotCount; i++) Book.ClearSlot(i);
+            for (int i = 0; i < TestPages[_page].Length; i++) Book.Assign(i, TestPages[_page][i]);
+        }
+
         void Awake()
         {
             Instance = this;
@@ -84,6 +115,7 @@ namespace GameUnity
 #if ENABLE_LEGACY_INPUT_MANAGER
             for (int i = 0; i < Book.SlotCount && i < 9; i++)
                 if (Input.GetKeyDown(KeyCode.Alpha1 + i)) PressSlot(i);
+            if (Input.GetKeyDown(pageKey)) NextPage();
 #endif
             if (_los != null) _los.Height = eyeHeight;
         }

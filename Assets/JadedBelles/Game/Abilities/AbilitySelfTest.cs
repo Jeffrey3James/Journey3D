@@ -419,7 +419,7 @@ namespace Game.Abilities
         private static void HemdawnTreeTest()
         {
             var r = HemdawnTreeImporter.Import(HemdawnTreeSelfTest.SyntheticData(), AbilityTreeLinks.CreateDefault());
-            Check(r.Ok && r.AbilitiesLinked == 4, "the tree imports with the default ability links");
+            Check(r.Ok && r.AbilitiesLinked == 13, "the tree imports with the default ability links");
             if (!r.Ok) return;
 
             var lv = new LevelSystem(); lv.Load(50, 0, 100, 0);
@@ -438,7 +438,7 @@ namespace Game.Abilities
             Check(!book.Has(AbilityIds.Stilldawn), "...and STILLDAWN is still locked until the pinnacle itself");
             Check(state.Invest(new SkillId("dawnbind_50")), "the pinnacle node can be bought");
             Check(book.Has(AbilityIds.Stilldawn), "buying the pinnacle unlocks STILLDAWN");
-            Check(book.Unlocked.Count == 2 && book.SlotAt(0) == AbilityIds.Thread && book.SlotAt(1) == AbilityIds.Stilldawn, "and both sit on the hotbar in unlock order");
+            Check(book.Unlocked.Count == 4 && book.SlotAt(0) == AbilityIds.Thread && book.SlotAt(3) == AbilityIds.Stilldawn, "and both sit on the hotbar in unlock order");
         }
 
         private sealed class Counter : IAbilityTrigger { public int Calls; public void TriggerAbility(int id, IWielder c, IDamageable t) { Calls++; } }

@@ -15,6 +15,7 @@ namespace Game.Abilities
         public const int Slowed = 1;
         public const int Stilled = 2;   // time stopped: the target does nothing at all
         public const int Braced = 3;
+        public const int Rooted = 4;    // cannot move, can still think and swing
     }
 
     /// <summary>
@@ -87,6 +88,7 @@ namespace Game.Abilities
             var braced = new StatusDef(StatusIds.Braced, "Braced");
             braced.Stats.Add(new StatusStat(StatId.Defense, 30f));
             r.Register(braced);
+            r.Register(new StatusDef(StatusIds.Rooted, "Rooted") { MoveScale = 0f });
             return r;
         }
     }

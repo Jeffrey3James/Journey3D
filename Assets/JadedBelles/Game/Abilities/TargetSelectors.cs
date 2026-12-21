@@ -80,6 +80,8 @@ namespace Game.Abilities
     {
         public float Range = 3f;
         public float ArcDegrees = 90f;
+        /// <summary>0 = everyone in the wedge. Otherwise only the closest this many.</summary>
+        public int MaxTargets;
 
         public override void Select(AbilityContext ctx, List<IDamageable> results)
         {
@@ -92,6 +94,10 @@ namespace Game.Abilities
                 var to = (results[i].Position - ctx.Caster.Position).Normalized;
                 if (to.SqrLength > 0.0001f && Vec2.Dot(aim, to) < minDot) results.RemoveAt(i);
             }
+            if (MaxTargets <= 0 || results.Count <= MaxTargets) return;
+            var from = ctx.Caster.Position;
+            results.Sort((a, b) => Vec2.Distance(from, a.Position).CompareTo(Vec2.Distance(from, b.Position)));
+            results.RemoveRange(MaxTargets, results.Count - MaxTargets);
         }
     }
 
