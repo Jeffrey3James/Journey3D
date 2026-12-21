@@ -62,91 +62,91 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Networking\HttpResponse.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\UnityServicesInitializer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Configuration\IProjectConfiguration.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Telemetry\IDiagnostics.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Environments\IEnvironments.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IAccessToken.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\PackageRegistry\PackageRegistry.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\MissingComponent.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Configuration\ICloudProjectId.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Wire\SubscriptionState.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\CoreRegistration.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Vivox\IVivox.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\HashExceptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Telemetry\IDiagnosticsFactory.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\DependencyTreeExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\AsyncOperationAwaiter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Networking\HttpRequest.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\IInitializablePackage.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\ComponentRegistry\ComponentRegistry.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\CircularDependencyException.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Wire\IWire.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\CoreRegistryInitializer.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\AsyncOperationBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Utils\DictionaryExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\CoreRegistry.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\PackageRegistry\LockedPackageRegistry.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Telemetry\IDiagnosticsComponentProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\TaskAsyncOperation.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\AsyncOperationExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\CoreInternalResetter.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\DependencyTreeExceptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IPlayerId.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\DependencyTree.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IPlayerNameComponent.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IServerAccessToken.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Utils\UnityWebRequestUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\IServiceComponent.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Analytics\IAnalyticsUserId.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Wire\IChannel.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\AsyncOperation.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Networking\ReadOnlyHttpRequest.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\PackageInitializationInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\ServiceRegistry\LockedServiceRegistry.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Serialization\NewtonsoftSerializer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\UnityServicesInternal.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\DependencyTreeInitializeOrderSorter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Scheduler\IActionScheduler.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\ServiceRegistry\IServiceRegistry.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IServerEnvironmentId.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\ComponentRegistry\IComponentRegistry.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Telemetry\CoreMetrics.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\IInitializablePackageV2.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IReleaseContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Wire\ChannelToken.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Networking\IHttpClient.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Networking\HttpOptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Networking\HttpRequestExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Telemetry\CoreDiagnostics.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Attributes\VisibilityAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\ServicesType.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\ITargetingActivation.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Logging\CoreLogger.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Telemetry\IMetricsFactory.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\ComponentRegistry\LockedComponentRegistry.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Qos\IQosResults.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Threading\IUnityThreadUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\AsyncOperationStatus.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Serialization\IJsonSerializer.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\PackageRegistry\IPackageRegistry.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Configuration\IExternalUserId.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Vivox\IVivoxTokenProviderInternal.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Device\IEngineInstallationId.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\UnityServicesEditorInitializer.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Analytics\IAnalyticsStandardEventComponent.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Wire\IChannelTokenProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IEnvironmentId.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\ServiceRegistry\ServiceRegistry.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\CorePackageRegistry.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\UnityServicesInitializer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Configuration\IProjectConfiguration.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Telemetry\IDiagnostics.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Environments\IEnvironments.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IAccessToken.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\MissingComponent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\CoreRegistration.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Vivox\IVivox.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\DependencyTreeExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\AsyncOperationAwaiter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Networking\HttpRequest.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\ComponentRegistry\ComponentRegistry.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\CircularDependencyException.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\CoreRegistry.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Telemetry\IDiagnosticsComponentProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IPlayerNameComponent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\IServiceComponent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Wire\IChannel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\UnityServicesInternal.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\DependencyTreeInitializeOrderSorter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AssemblyInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\ComponentRegistry\IComponentRegistry.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Networking\HttpOptions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Logging\CoreLogger.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Telemetry\IMetricsFactory.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Qos\IQosResults.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\AsyncOperationStatus.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Serialization\IJsonSerializer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Configuration\IExternalUserId.cs" />
-    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Device\IEngineInstallationId.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\IAccessTokenObserver.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Authentication\ITargetingContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Telemetry\IMetrics.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\IAsyncOperation.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\ServiceRegistry\ServiceRegistry.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\AsyncOperation\IAsyncOperationAwaiter.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Networking\ReadOnlyHttpResponse.cs" />
     <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Components\Device\IInstallationId.cs" />
+    <Compile Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Registry\CorePackageRegistry.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Core.Internal\Unity.Services.Core.Internal.asmdef" />
@@ -716,12 +716,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -734,6 +758,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -780,44 +808,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

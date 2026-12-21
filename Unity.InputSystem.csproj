@@ -63,272 +63,131 @@
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\EnhancedTouch\TouchSimulation.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\StringHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventPtr.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\DpadControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Vector3Control.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\OnScreen\OnScreenStick.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XInput\IXboxOneRumble.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Interactions\HoldInteractionEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\WarpMousePositionCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\InputStateWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\iOS\InputSettingsiOS.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\DualShock\DualShockGamepadHID.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\Selectors.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\QuaternionControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Android\AndroidKeyCode.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Steam\SteamSupport.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\ExceptionHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\IViewStateCollection.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\DisableDeviceCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\EnableDeviceCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\SelectObservable.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\MiscHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\PlayerInput\PlayerInputManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Steam\SteamController.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\iOS\iOSPostProcessBuild.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\TrackedDeviceRaycaster.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\ExtendedSubmitCancelEventData.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Users\InputUserPairingOptions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Composites\AxisCompositeEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\IInputControlPickerLayout.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputSystemPluginControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\ExpressionUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\InputActionPropertiesView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Settings\InputSettingsBuildProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\VirtualMouseInput.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\Observable.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\NormalizeVector3Processor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\NamedValue.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\TrackedPoseDriver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\SpriteUtilities.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\InputActionsEditorState.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlList.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\CallbackArray.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\VirtualMouseInputEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\InputActionSerializationHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionState.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\PlayerInput\PlayerInputEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Interactions\TapInteraction.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\PlayerInput\PlayerJoinBehavior.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\InputDeviceDescription.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\IInputUpdateCallbackReceiver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\RequestResetCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\MemoryHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\CompositeBindingPropertiesView.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ProjectWideActions\ProjectWideActionsBuildProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetImporter\InputActionImporterEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Commands\ControlSchemeCommands.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\EditorWindowSpaceProcessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Users\InputUserSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Substring.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\IEventPreProcessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\NormalizeProcessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\IInputStateChangeMonitor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\BuildPipeline\LinkFileGenerator.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\InputDevice.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Settings\EditorPlayerSettingHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ControlSchemesView.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Precompiled\FastKeyboard.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputControlScheme.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\HID\HIDParser.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\OSX\OSXGameController.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Actions\InputActionStateMonitorIndex.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\DualShock\DualShockGamepad.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryDimensionsCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetImporter\InputActionAssetEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\EnableIMECompositionCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Haptics\BufferedRumble.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\DualShock\DualShockGamepad.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\InputActionsTreeViewItem.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\InputStateBuffers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\PlayerInputManagerEditorAnalytic.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\InputActionTreeView.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputUpdateType.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\InputControlPicker.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\ActionEvent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\DeviceConfigurationEvent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\InputExitPlayModeAnalytic.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryPairedUserAccountCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Precompiled\FastTouchscreen.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\Layouts\TouchscreenControlPickerLayout.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Debugger\SampleFrequencyCalculator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\SavedState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\IInputInteraction.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\InvertVector2Processor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\IMECompositionEvent.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\OnScreen\OnScreenSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\iOS\InputSettingsiOSProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputSystemStateManager.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\UnityRemote\UnityRemoteSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\ReactiveProperty.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\RequestSyncCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\DeferBindingResolutionContext.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\IInputDeviceCommandInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\InvertProcessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSystem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\NameAndParameterListView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionType.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Composites\ButtonWithTwoModifiers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\HID\HID.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\IntegerControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionRebindingExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputManager.LegacyFocusHandling.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\IEventMerger.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryUserIdCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Haptics\GetCurrentHapticStateCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\XRSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputParameterEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Interactions\SlowTapInteractionEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XInput\XInputControllerWindows.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlPath.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Android\AndroidGameController.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputManager.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\SelectManyObservable.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlLayoutAttribute.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ViewStateCollection.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputLayoutCodeGenerator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Haptics\SendHapticImpulseCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionTrace.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QuerySamplingFrequencyCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Composites\Vector2Composite.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\AdvancedDropdown.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\BaseInputOverride.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventStream.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventListener.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\InputDeviceBuilder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Dialog.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\UI\InputSystemUIInputModuleEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\EnhancedTouch\EnhancedTouchSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\ScaleVector2Processor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Android\AndroidSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\InputSystemUIInputModule.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputProcessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Comparers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionReference.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\Steam\SteamIGAConverter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\TouchPressControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventBuffer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetImporter\IInputActionAssetEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Haptics\GetHapticCapabilitiesCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\InputEventTreeView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\SerializedPropertyLinqExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\StateContainer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\EnumerableExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\InputState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\ForDeviceEventObservable.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\ExtendedAxisEventData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\NameAndParameters.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\MultiLevelDataSource.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionAsset.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\InputDeviceChange.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\WebGL\WebGLSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XInput\XInputController.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Debugger\InputDebuggerWindow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\AdvancedDropdownItem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryKeyNameCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\PlayerInput\DefaultInputActions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\BuildProviderHelpers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Mouse.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Steam\SteamControllerType.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\IInputEventTypeInfo.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\OneOrMore.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Composites\Vector3CompositeEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\DownloadableSample.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\KeyControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Interactions\PressInteractionEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\InvertVector3Processor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Steam\SteamHandle.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\DeviceSimulator\InputSystemPlugin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\UISupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputControlPathDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\AdvancedDropdownGUI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventTrace.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Debugger\InputDeviceDebuggerWindow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionReferencePropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\DualShock\DualShockSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ViewBase.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputBindingResolver.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XInput\XInputSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\NavigationModel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionChange.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Steam\IStreamControllerAPI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\EnhancedTouch\TouchHistory.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\Observer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\NativeInputRuntime.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Linux\LinuxSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\InputActionTreeViewItems.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Devices\Remote\RemoteInputPlayerConnectionEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Interactions\TapInteractionEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\TakeNObservable.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\NameAndParametersListView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Controls\PoseControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\CommonUsages.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\CompositePartBindingPropertiesView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\JsonParser.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\ICustomDeviceReset.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlLayout.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\ScaleVector3Processor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\WebGL\WebGLGamepad.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputManagerStateMonitors.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\InputControlPathEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Interactions\HoldInteraction.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ActionMapsView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\XRLayoutBuilder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Composites\ButtonWithOneModifier.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSystemState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Users\InputUserChange.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\InputControlTreeView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\InputStateBlock.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Linux\SDLDeviceBuilder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputBinding.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\iOS\iOSStepCounter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputBindingComposite.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\PlayerInputEditorAnalytic.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\HID\HIDSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\TreeViewHelpers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\TouchPhaseControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\InputDeviceCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Sensor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Utilities\DirtyAssetTracker.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionAssetSearchProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\ITextInputReceiver.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Pen.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSystemTestHooks.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\TouchControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\AnyKeyControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlLayoutChange.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\InputActionsEditorSettingsProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\PredictiveParser.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Interactions\MultiTapInteractionEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventPtr.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Vector3Control.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\WarpMousePositionCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\InputStateWindow.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\Selectors.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\QuaternionControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Steam\SteamSupport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\DisableDeviceCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\EnableDeviceCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\SelectObservable.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\MiscHelpers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\TrackedDeviceRaycaster.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\ExtendedSubmitCancelEventData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Composites\AxisCompositeEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputSystemPluginControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\ExpressionUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\InputActionPropertiesView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Settings\InputSettingsBuildProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\VirtualMouseInput.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\NormalizeVector3Processor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\TrackedPoseDriver.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\SpriteUtilities.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\InputActionsEditorState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlList.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControl.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\PlayerInput\PlayerInputEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Interactions\TapInteraction.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\RequestResetCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\MemoryHelpers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\CompositeBindingPropertiesView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetImporter\InputActionImporterEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\IInputStateChangeMonitor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\BuildPipeline\LinkFileGenerator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ControlSchemesView.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryDimensionsCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\InputActionsTreeViewItem.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ProjectWideActions\ProjectWideActionsAsset.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\CompensateDirectionProcessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\iOS\IOSGameController.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Joystick.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\InputControlPicker.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\ScaleProcessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\ActionEvent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\DeviceConfigurationEvent.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\DoubleControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\InputExitPlayModeAnalytic.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryPairedUserAccountCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Precompiled\FastTouchscreen.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\Layouts\TouchscreenControlPickerLayout.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\InternedString.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Debugger\SampleFrequencyCalculator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\SavedState.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\IInputActionCollection.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\OSX\OSXSupport.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryKeyboardLayoutCommand.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\TypeHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\TrackedDevice.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\TypeHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\DeviceResetEvent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\IInputInteraction.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Touchscreen.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\VisualElementExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\InvertVector2Processor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\IMECompositionEvent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\OnScreen\OnScreenSupport.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\InputComponentEditorAnalytic.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\iOS\InputSettingsiOSProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputSystemStateManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryCanRunInBackground.cs" />
-    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\MatchingControlPaths.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\HID\HIDDescriptorWindow.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\MatchingControlPaths.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\UnityRemote\UnityRemoteSupport.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\ReactiveProperty.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\CompensateRotationProcessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\DisplayStringFormatAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\PrimitiveValue.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\WebGL\WebGLJoystick.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Remote\RemoteInputPlayerConnection.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\RequestSyncCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\WhereObservable.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEvent.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\MultiplayerEventSystem.cs" />
@@ -336,114 +195,213 @@
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\InputActionsEditorWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\GenericXRDevice.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Vector2Control.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\DeferBindingResolutionContext.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\IInputDeviceCommandInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\TextEvent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\InvertProcessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSystem.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\NameAndParameterListView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionType.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Composites\ButtonWithTwoModifiers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputBindingCompositeContext.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\iOS\iOSSupport.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\PlayerInput\PlayerInputManagerEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\InputBuildAnalytic.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\HID\HID.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\IntegerControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionRebindingExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\AdvancedDropdownState.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ActionPropertiesView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputManager.LegacyFocusHandling.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\IEventMerger.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\EnhancedTouch\TouchSimulationEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputAssetEditorUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\BindingPropertiesView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryUserIdCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Haptics\GetCurrentHapticStateCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Composites\Vector2CompositeEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Keyboard.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\XRSupport.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\AdvancedDropdownDataSource.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputParameterEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Interactions\SlowTapInteractionEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\InputBindingPropertiesView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XInput\XInputControllerWindows.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Gamepad.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Composites\TwoModifiersComposite.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlPath.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\EditorHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Android\AndroidGameController.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\InitiateUserAccountPairingCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlAttribute.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Haptics\DualMotorRumbleCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\SelectManyObservable.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlLayoutAttribute.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Android\AndroidAxis.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ViewStateCollection.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputLayoutCodeGenerator.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputFeatureNames.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Haptics\IDualMotorRumble.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Haptics\SendHapticImpulseCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\PropertiesView.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\PropertiesViewBase.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionTrace.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\OnScreen\OnScreenButtonEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\OnScreen\OnScreenControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\DeltaStateEvent.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\DiscreteButtonControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Interactions\PressInteraction.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QuerySamplingFrequencyCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Composites\Vector2Composite.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\AdvancedDropdown.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Devices\WindowsMR.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Pointer.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\SerializedPropertyHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\BaseInputOverride.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventStream.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventListener.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\PlayerInput\PlayerNotifications.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\InputDeviceBuilder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Dialog.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryEditorWindowCoordinatesCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\UI\InputSystemUIInputModuleEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\InputControlDropdownItem.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\INavigationEventData.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputDiagnostics.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Composites\AxisComposite.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\IInputStateTypeInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionProperty.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\EnhancedTouch\EnhancedTouchSupport.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\ScaleVector2Processor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\CSharpCodeHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Debugger\InputLatencyCalculator.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Android\AndroidSensors.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Android\AndroidSupport.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Composites\OneModifierComposite.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\InputSystemUIInputModule.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputProcessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Comparers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionMapDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\PointerModel.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\InputControlSchemeEditorExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionReference.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\Steam\SteamIGAConverter.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\OnScreen\OnScreenStickEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ActionsTreeView.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\SerializedInputActionMap.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\TouchPressControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ContextMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\GUIHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Users\InputUser.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventBuffer.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Remote\InputRemoting.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\InputActionAssetManager.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetImporter\IInputActionAssetEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\DualShock\IDualShockHaptics.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Haptics\GetHapticCapabilitiesCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Interactions\SlowTapInteraction.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\InputEventTreeView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\SerializedPropertyLinqExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\DeltaControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\StateContainer.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionReferenceSearchProviders.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\IInputStateCallbackReceiver.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Settings\InputSettingsProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\OnScreen\OnScreenButton.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\EnumerableExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\StickControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\InputState.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Commands\Commands.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\ExtendedPointerEventData.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputInteractionContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\EnhancedTouch\Touch.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\ForDeviceEventObservable.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Controls\Processors\StickDeadzoneProcessorEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\ExtendedAxisEventData.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\InlinedArray.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\NameAndParameters.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Switch\SwitchSupportHID.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputSystemPackageControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Precompiled\FastMouse.partial.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\PlayerInput\InputValue.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\MultiLevelDataSource.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionAsset.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\InputDeviceChange.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\CopyPasteHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\AdvancedDropdownWindow.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\WebGL\WebGLSupport.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XInput\XInputController.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Debugger\InputDebuggerWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\DropManipulator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\AdvancedDropdownItem.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryKeyNameCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\UI\StandaloneInputModuleEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\CollectionViewSelectionChangeFilter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\PlayerInput\DefaultInputActions.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\SerializedInputBinding.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetImporter\InputActionCodeGenerator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\BuildProviderHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Mouse.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Steam\SteamControllerType.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\OnScreenStickEditorAnalytic.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetImporter\InputActionAssetIconLoader.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\IInputEventTypeInfo.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\OneOrMore.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Interactions\MultiTapInteraction.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Composites\Vector3CompositeEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\DynamicBitfield.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\DownloadableSample.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\KeyControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\InputStateHistory.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Interactions\PressInteractionEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\InvertVector3Processor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Haptics\IHaptics.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\ArrayHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\InputActionsEditorConstants.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\StateEvent.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionPhase.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Devices\GoogleVR.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Steam\SteamHandle.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\FourCC.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\DeviceSimulator\InputSystemPlugin.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\UISupport.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputControlPathDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\AdvancedDropdownGUI.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventTrace.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\AxisDeadzoneProcessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\ButtonControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Debugger\InputDeviceDebuggerWindow.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionReferencePropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\DualShock\DualShockSupport.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ViewBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Haptics\DualMotorRumble.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputBindingResolver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XInput\XInputSupport.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputAction.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\UI\NavigationModel.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputSystemEditorInitializer.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\InputEventHandledPolicy.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionChange.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\InputDeviceMatcher.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionDrawerBase.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Steam\IStreamControllerAPI.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\TypeTable.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionMap.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputAnalytics.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\EnhancedTouch\TouchHistory.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\AdvancedDropdown\CallbackDataSource.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\Observer.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\ReadOnlyArray.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\NativeInputRuntime.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\InputActionTreeViewItems.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Linux\LinuxSupport.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\IInputRuntime.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Devices\Remote\RemoteInputPlayerConnectionEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Debugger\InputActionDebuggerWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\PlayerInput\PlayerInput.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\InputActionMapsTreeViewItem.cs" />
@@ -452,42 +410,84 @@
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Haptics\SendBufferedHapticsCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\AxisControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\EnhancedTouch\Finger.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Interactions\TapInteractionEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\Layouts\DefaultInputControlPickerLayout.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\InputActionsEditorWindowUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\Observables\TakeNObservable.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionAssetDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\OnScreen\UGUIOnScreenControlEditorUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\NameAndParametersListView.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\IInputDiagnostics.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Users\InputUserAccountHandle.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\InputSystemObject.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Controls\PoseControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\CommonUsages.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\CompositePartBindingPropertiesView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\JsonParser.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\ICustomDeviceReset.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlLayout.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Switch\SwitchProControllerHID.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\ScaleVector3Processor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\WebGL\WebGLGamepad.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputManagerStateMonitors.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Switch\SwitchProController.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\InputControlPathEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetImporter\InputActionImporter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Interactions\HoldInteraction.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\ActionMapsView.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\EditorInputControlLayoutCache.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\InputControlPickerDropdown.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\XRLayoutBuilder.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\Composites\ButtonWithOneModifier.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSystemState.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\NumberHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Users\InputUserChange.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\InputControlTreeView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\State\InputStateBlock.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Plugins\HID\HIDSupportEditorInitializer.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Devices\Oculus.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\VirtualMouseInputEditorAnalytic.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XR\Devices\OpenVR.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\GamepadButtonPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\Linux\SDLDeviceBuilder.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\ClampProcessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputBinding.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\iOS\iOSStepCounter.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\SetSamplingFrequencyCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputBindingComposite.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\PlayerInputEditorAnalytic.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionSetupExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\HID\HIDSupport.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Internal\TreeViewHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputMetrics.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\TouchPhaseControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\InputDeviceCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Sensor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputEditorUserSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\AssetEditor\ParameterListView.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\DelegateHelpers.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Controls\Processors\AxisDeadzoneProcessorEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\InputEditorAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Precompiled\FastMouse.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Utilities\DirtyAssetTracker.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\SetIMECursorPositionCommand.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\PropertyDrawers\InputActionAssetSearchProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\ITextInputReceiver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Pen.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\Processors\NormalizeVector2Processor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSystemTestHooks.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\Views\InputActionsEditorView.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\TouchControl.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\AnyKeyControl.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Actions\InputActionParameters.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Controls\InputControlLayoutChange.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\UITKAssetEditor\InputActionsEditorSettingsProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\ControlPicker\InputControlPickerState.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Events\DeviceRemoveEvent.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Devices\Commands\QueryEnabledStateCommand.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Plugins\XInput\XboxGamepadMacOS.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\Utilities\PredictiveParser.cs" />
+    <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Actions\Interactions\MultiTapInteractionEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Editor\Analytics\InputActionsEditorSessionAnalytic.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1071,12 +1071,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -1089,6 +1113,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -1135,44 +1163,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

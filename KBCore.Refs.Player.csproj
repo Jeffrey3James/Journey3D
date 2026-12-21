@@ -61,6 +61,15 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\EnumerableExtensions.cs">
+      <Link>EnumerableExtensions.cs</Link>
+    </Compile>
+    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\ReflectionUtil.cs">
+      <Link>ReflectionUtil.cs</Link>
+    </Compile>
+    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\InterfaceRefPropertyDrawer.cs">
+      <Link>InterfaceRefPropertyDrawer.cs</Link>
+    </Compile>
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\SceneRefFilter.cs">
       <Link>SceneRefFilter.cs</Link>
     </Compile>
@@ -73,23 +82,14 @@
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\InterfaceRef.cs">
       <Link>InterfaceRef.cs</Link>
     </Compile>
+    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\ValidatedMonoBehaviour.cs">
+      <Link>ValidatedMonoBehaviour.cs</Link>
+    </Compile>
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\PrefabUtil.cs">
       <Link>PrefabUtil.cs</Link>
     </Compile>
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\SceneRefAttributePropertyDrawer.cs">
       <Link>SceneRefAttributePropertyDrawer.cs</Link>
-    </Compile>
-    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\EnumerableExtensions.cs">
-      <Link>EnumerableExtensions.cs</Link>
-    </Compile>
-    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\ReflectionUtil.cs">
-      <Link>ReflectionUtil.cs</Link>
-    </Compile>
-    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\InterfaceRefPropertyDrawer.cs">
-      <Link>InterfaceRefPropertyDrawer.cs</Link>
-    </Compile>
-    <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\ValidatedMonoBehaviour.cs">
-      <Link>ValidatedMonoBehaviour.cs</Link>
     </Compile>
     <Compile Include="C:\Users\CEEayeSTRO\Desktop\scene-ref-attribute-main\SceneRefValidatorOnSave.cs">
       <Link>SceneRefValidatorOnSave.cs</Link>

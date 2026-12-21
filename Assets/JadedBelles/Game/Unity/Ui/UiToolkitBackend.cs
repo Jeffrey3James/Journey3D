@@ -22,6 +22,7 @@ namespace GameUnity.Ui
     public sealed class UiToolkitBackend : MonoBehaviour, IUiBackend
     {
         const string ThemeResource = "UI/Theme";
+        const string SkinResource = "UI/Synty";      // the Synty Interface pack look; added to every screen after its own sheets
 
         sealed class Registration
         {
@@ -40,6 +41,7 @@ namespace GameUnity.Ui
         readonly Dictionary<IUiModel, Shown> shown = new Dictionary<IUiModel, Shown>();
         UIDocument document;
         VisualElement layer;
+        VisualElement hudLayer;
 
         public string Name { get { return "UI Toolkit"; } }
 
@@ -56,19 +58,8 @@ namespace GameUnity.Ui
             Registration reg;
             if (!registrations.TryGetValue(model.PanelId, out reg)) return;
 
-            var tree = Resources.Load<VisualTreeAsset>(reg.Uxml);
-            if (tree == null) { Debug.LogError("[UI] Missing UXML at Resources/" + reg.Uxml + ".uxml"); return; }
-
-            var root = tree.Instantiate();
-            root.AddToClassList("panel-root");
-            root.style.position = Position.Absolute;
-            root.style.left = 0; root.style.right = 0; root.style.top = 0; root.style.bottom = 0;
-            for (int i = 0; i < reg.Uss.Length; i++)
-            {
-                var sheet = Resources.Load<StyleSheet>(reg.Uss[i]);
-                if (sheet != null) root.styleSheets.Add(sheet);
-                else Debug.LogWarning("[UI] Missing USS at Resources/" + reg.Uss[i] + ".uss");
-            }
+            var root = BuildRoot(reg.Uxml, reg.Uss);
+            if (root == null) return;
 
             EnsureLayer().Add(root);
             var presenter = reg.Create();
@@ -85,24 +76,90 @@ namespace GameUnity.Ui
             shown.Remove(model);
         }
 
-        // The document's root is rebuilt whenever the UIDocument is enabled again, so the layer is checked every time it is needed.
+        /// <summary>
+        /// Puts an always-on HUD piece (quest tracker, dialogue, health...) under the menus. Unlike a screen it has no model:
+        /// the presenter that binds it reads the engine itself. Returns null when the UXML is missing.
+        /// </summary>
+        public VisualElement MountHud(string uxmlResource, string[] ussResources)
+        {
+            var root = BuildRoot(uxmlResource, ussResources);
+            if (root == null) return null;
+            root.AddToClassList("hud-root");
+            root.pickingMode = PickingMode.Ignore;   // the HUD never blocks clicks; its own buttons still take them
+            EnsureLayer();
+            hudLayer.Add(root);
+            return root;
+        }
+
+        public void UnmountHud(VisualElement root)
+        {
+            if (root != null) root.RemoveFromHierarchy();
+        }
+
+        VisualElement BuildRoot(string uxmlResource, string[] ussResources)
+        {
+            var tree = Resources.Load<VisualTreeAsset>(uxmlResource);
+            if (tree == null) { Debug.LogError("[UI] Missing UXML at Resources/" + uxmlResource + ".uxml"); return null; }
+
+            var root = tree.Instantiate();
+            root.AddToClassList("panel-root");
+            root.style.position = Position.Absolute;
+            root.style.left = 0; root.style.right = 0; root.style.top = 0; root.style.bottom = 0;
+
+            // The screen's own sheets first, the pack skin last, so the skin wins ties without anyone editing the screens.
+            if (ussResources != null)
+            {
+                for (int i = 0; i < ussResources.Length; i++)
+                {
+                    var sheet = Resources.Load<StyleSheet>(ussResources[i]);
+                    if (sheet != null) root.styleSheets.Add(sheet);
+                    else Debug.LogWarning("[UI] Missing USS at Resources/" + ussResources[i] + ".uss");
+                }
+            }
+            var skin = Resources.Load<StyleSheet>(SkinResource);
+            if (skin != null) root.styleSheets.Add(skin);
+            else Debug.LogWarning("[UI] Missing Resources/" + SkinResource + ".uss (the Synty skin). Screens draw unstyled.");
+
+            // Anything marked synty-plate gets the metal frame laid over it.
+            var plates = root.Query<VisualElement>(className: "synty-plate").ToList();
+            for (int i = 0; i < plates.Count; i++)
+            {
+                if (plates[i].Q(className: "synty-frame") != null) continue;
+                var frame = new VisualElement { pickingMode = PickingMode.Ignore };
+                frame.AddToClassList("synty-frame");
+                plates[i].Add(frame);
+            }
+            return root;
+        }
+
+        // The document's root is rebuilt whenever the UIDocument is enabled again, so the layers are checked every time they are needed.
         VisualElement EnsureLayer()
         {
             if (document == null) document = GetComponent<UIDocument>();
             var root = document.rootVisualElement;
-            if (layer == null || layer.parent != root)
+            if (layer == null || layer.parent != root || hudLayer == null || hudLayer.parent != root)
             {
-                layer = new VisualElement { name = "ui-layer", pickingMode = PickingMode.Ignore };
-                layer.AddToClassList("ui-layer");
-                layer.style.position = Position.Absolute;
-                layer.style.left = 0; layer.style.right = 0; layer.style.top = 0; layer.style.bottom = 0;
-
                 var theme = Resources.Load<StyleSheet>(ThemeResource);
                 if (theme != null) root.styleSheets.Add(theme);
                 else Debug.LogWarning("[UI] Missing Resources/" + ThemeResource + ".uss");
+
+                // The HUD sits under the menus, so an open menu always covers it.
+                hudLayer = NewLayer("hud-layer");
+                layer = NewLayer("ui-layer");
+                layer.AddToClassList("ui-layer");
+                hudLayer.AddToClassList("ui-layer");
+                root.Add(hudLayer);
                 root.Add(layer);
             }
             return layer;
+        }
+
+        static VisualElement NewLayer(string name)
+        {
+            var el = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
+            el.style.position = Position.Absolute;
+            el.style.left = 0; el.style.right = 0; el.style.top = 0; el.style.bottom = 0;
+            return el;
         }
     }
 }

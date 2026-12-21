@@ -4,7 +4,7 @@
          The recipe book sits under the table. Add a table by adding a layout file, not by editing this.
          Names the presenter needs: title, close, layout-host, book, inv-grid, info, message. -->
     <ui:VisualElement name="scrim" class="craft-scrim">
-        <ui:VisualElement name="window" class="craft-window">
+        <ui:VisualElement name="window" class="craft-window synty-plate">
 
             <ui:VisualElement class="mc-header">
                 <ui:Label name="title" text="Craft" class="mc-title" />

@@ -13,6 +13,7 @@ namespace GameUnity
 
         void OnGUI()
         {
+            if (GameUnity.Ui.UiBootstrap.HudOwned) return;   // the UI Toolkit HUD draws the health panel
             var e = EngineBootstrap.Engine;
             var p = PlayerCombatLink.Combatant;
             if (e == null || p == null || e.CutsceneActive) return;

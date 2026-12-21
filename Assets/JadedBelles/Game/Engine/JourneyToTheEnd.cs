@@ -6,6 +6,7 @@ using Quests;
 using Items = GameModel.JourneyToTheEndModel.Items;
 using static GameModel.JourneyToTheEndModel;
 using CraftingSystem.Cooking.Kitchen;
+using CraftingSystem;
 
 namespace GameCore
 {
@@ -71,6 +72,7 @@ namespace GameCore
 
     static void AddRecipes ( GameEngine e ) {
       QualityTable<int> journeyWaterQualityTable = new QualityTable<int>(10, 15, 20, 30);
+      e.Recipes.Add(new Recipe("noodle", "Noodle").Give(Items.noodle, 4));
 
       e.Recipes.Add(
           new CookedRecipe(
@@ -83,8 +85,19 @@ namespace GameCore
           .Need(Items.rabbitMeat, 1)
           .Need(Items.potato, 1)
           .NeedLiquid(Liquid.Water, 1)
-          .Give(CraftableConsumables.rabbitStew, 1)
-      );
+          .Give(CraftableConsumables.rabbitStew, 1));
+
+      e.Recipes.Add(
+        new CookedRecipe(
+          "chicken_noodle_soup",
+          "chicken Noodle Soup",
+          10f, 15f, journeyWaterQualityTable)
+        .Need(Items.chickenMeat, 2)
+        .Need(Items.noodle, 2)
+        .NeedLiquid(Liquid.Water, 1)
+        );
+
+
     }
   }
 }

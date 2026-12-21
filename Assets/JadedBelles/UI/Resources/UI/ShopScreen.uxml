@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- The shop. Window, header, columns, list and row styling come from InventoryScreenStyle.uss; ShopScreenStyle.uss adds the little that is its own.
+         Rows are built from ItemRow.uxml by ShopPresenter. -->
+    <ui:VisualElement name="scrim" class="scrim">
+        <ui:VisualElement name="window" class="window shop-window synty-plate">
+
+            <ui:VisualElement class="window-header">
+                <ui:Label name="title" text="Shop" class="window-title" />
+                <ui:Label name="gold" text="0 g" class="gold" />
+                <ui:Button name="close" text="Close" class="btn" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="columns">
+                <ui:VisualElement class="column">
+                    <ui:Label text="Buy" class="section-title" />
+                    <ui:ScrollView name="buy" class="list" />
+                </ui:VisualElement>
+                <ui:VisualElement class="column">
+                    <ui:Label text="Sell" class="section-title" />
+                    <ui:ScrollView name="sell" class="list" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:Label name="message" text="" class="message hidden" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

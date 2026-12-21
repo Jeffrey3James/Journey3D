@@ -61,15 +61,30 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\TimedScope.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\BoolParameterDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\CoreEditorDrawers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\RenderPipelineResourcesEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\SpeedTree9MaterialUpgrader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\LookDevRenderer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\ComparisonGizmoState.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\PropertyDrawers\DefaultVolumeProfileSettingsPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Controls\ToggleDropdown.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Properties\AdvancedPropertiesObserver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\EnvironmentLibrary.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ContextualMenuDispatcher.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumesPreferences.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeGizmoDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeSubdivisionResult.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\Compositor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphViewer.SidePanel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\MaterialUpgrader.Utils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ICoreRenderPipelinePreferencesProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\ShaderStrippingWatcher.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ISerializedLight.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightUnit\LightUnitSliderSettings.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\BuildProcessors\SettingsStrippers\GPUResidentDrawerResourcesStripper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.Dilate.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Analytics\VolumeProfileOverridesAnalytic.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightUnit\LightUnitSlider.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\Deprecated.cs" />
@@ -78,110 +93,19 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Properties\PropertiesPreferencesProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\EditorWindowWithHelpButton.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\FloatParameterDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Upscaling\DLSSOptionsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\QuaternionPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeResourceStripper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphEditorRemoteDebugSession.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PropertyFetcher.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightAnchorEditorTool.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Analytics\VolumeProfileUsageAnalytic.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\CameraController.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeBakingSetEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbePlacement.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\MenuManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeSubdivisionContext.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\IESReader.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\IVariantStripper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeMenuItems.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Rendering.Skin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\SerializedDataParameter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphTestsCore.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightUI.Drawers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Gizmo\GizmoUtility.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\ShaderExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.PhysicalCamera.Skin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\EditorPrefBool.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\SampleDependencyImportSystem\SampleDependencyImporter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Material\MaterialHeaderScopeList.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Output.Drawers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\CoreEditorUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Output.Skin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\SceneRenderPipelineEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphEditorLocalDebugSession.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.RenderingLayers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\SampleDependencyImportSystem\SampleList.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeParameterDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RelativePropertiesDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\MaterialUpgraderEditMenus.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Environment.Skin.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\Stage.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\PropertyDrawers\ShaderStrippingSettingsPropertyDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\Shadow\ShadowCascadeGUI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\EditorMaterialQuality.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\BuildProcessors\CoreBuildData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ScriptTemplates\ScriptTemplates.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.VirtualOffset.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\InspectorCurveEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\ShaderPreprocessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Material\MaterialHeaderScopeItem.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\Environment.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeComponentEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PostProcessing\LensFlareEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\Vector4ParameterDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\ColorParameterDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeProfileEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Analytics\RenderPipelineGraphicsSettingsAnalytics.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeComponentProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Gizmo\HierarchicalSphere.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\EditorPrefBoolFlags.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PostProcessing\LensFlareEditorUtils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Debugging\DebugState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\ShaderStrippingReport.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightAnchorHandles.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\ISerializedCamera.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\BuildProcessors\ShaderStrippers\SRPDisabledComputeShaderVariantStripper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\SerializedBitArray.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ExpandedState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\DisplayWindow.EnvironmentLibrarySidePanel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\SerializedPropertyExtension.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\StringExtensions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumesOptionsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\RenderPipelineGlobalSettingsProvider.deprecated.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.SkyOcclusion.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\LocalizationHelper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\CoreLightEditorUtilities.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Upscaling\UpscalerOptionsEditorCache.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\ComparisonGizmoController.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\DropArea.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Rendering.Drawers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Debugging\DebugUIDrawer.Builtins.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\IMaterialUpgradersProvider.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Properties\AdditionalPropertiesState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\SettingsProviderGUIScope.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeUI.Drawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\CommandBuffers\CommandBufferGenerator\CommandBufferGenerator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Environment.Drawers.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\IESImporter.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\BuildProcessors\CorePreprocessBuild.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolumeMenuItems.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\TimedScope.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\BoolParameterDrawer.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\RenderPipelineResourcesEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\SpeedTree9MaterialUpgrader.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\ComparisonGizmoState.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Properties\AdvancedPropertiesObserver.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\EnvironmentLibrary.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ContextualMenuDispatcher.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumesPreferences.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphViewer.SidePanel.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\MaterialUpgrader.Utils.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\ShaderStrippingWatcher.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ISerializedLight.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\BuildProcessors\SettingsStrippers\GPUResidentDrawerResourcesStripper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.Dilate.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Upscaling\DLSSOptionsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeResourceStripper.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PropertyFetcher.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightAnchorEditorTool.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Analytics\VolumeProfileUsageAnalytic.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\CameraController.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\RenderPipelineGlobalSettingsUI.Drawers.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Debugging\DebugUIDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeProfileUtils.cs" />
@@ -189,84 +113,160 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\IESObject.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeGizmos.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\IVariantStripper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\DefaultVolumeProfileEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphViewer.PlayerConnection.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\IESEngine.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeMenuItems.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\SerializedProbeAdjustmentVolume.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Rendering.Skin.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\SerializedDataParameter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Material\MaterialHeaderScope.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Drawers.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightUnit\TemperatureSlider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphTestsCore.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightUI.Drawers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Gizmo\GizmoUtility.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\ShaderExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.PhysicalCamera.Skin.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\EditorPrefBool.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\SampleDependencyImportSystem\SampleDependencyImporter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\CoreEditorStyles.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Material\MaterialHeaderScopeList.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphUtilsResourceStripper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Output.Drawers.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightAnchorEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\IntParameterDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\CoreEditorUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderGenerator\ShaderGeneratorMenu.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ProjectorEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PostProcessing\LensFlareDataSRPEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Output.Skin.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\SceneRenderPipelineEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphEditorLocalDebugSession.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.RenderingLayers.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Analytics\BuildTargetAnalytic.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\LookDev.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphViewer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\SampleDependencyImportSystem\SampleList.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeParameterDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RelativePropertiesDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PropertyDrawers\VrsLutDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\MaterialUpgraderEditMenus.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Environment.Skin.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.Serialization.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightPlacementTool.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\Stage.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeLightingTab.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\PropertyDrawers\ShaderStrippingSettingsPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\Shadow\ShadowCascadeGUI.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphViewer.PanManipulator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\EditorMaterialQuality.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\BuildProcessors\CoreBuildData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\CameraState.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.Invalidation.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeUI.Skin.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\MaterialUpgraderRegistry.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\CustomRenderTexture\CustomRenderTextureMenuItem.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\DisplayWindow.DebugSidePanel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ScriptTemplates\ScriptTemplates.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.VirtualOffset.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Debugging\DebugWindow.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\InspectorCurveEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\ShaderPreprocessor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeProfileFactory.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.PhysicalCamera.Drawers.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Upscaling\UpscalerOptionsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Gizmo\HierarchicalBox.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\SerializedBitArray.deprecated.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Material\MaterialHeaderScopeItem.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeBakingProcessSettingsDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\Environment.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeComponentEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Debugging\UIFoldoutEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\BuildTargetExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PostProcessing\LensFlareEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\Vector4ParameterDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\ColorParameterDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Skin.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphViewer.PassTitleLabel.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeProfileEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\MaterialUpgrader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\ToolbarRadio.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\RenderPipelineGlobalSettingsEndNameEditAction.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\SerializedProbeVolume.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Analytics\RenderPipelineGraphicsSettingsAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeAdjustmentVolumeEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeComponentProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeAdditionalGizmo.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\SpeedTree8MaterialUpgrader.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\CameraEditorUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PostProcessing\LensFlareComponentSRPEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Gizmo\HierarchicalSphere.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\EditorPrefBoolFlags.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PostProcessing\LensFlareEditorUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Debugging\DebugState.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.LightTransport.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\GenericEditorTool.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderGenerator\ShaderTypeGeneration.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Properties\AdvancedProperties.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\FilterWindow.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderStripping\ShaderStrippingReport.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightAnchorHandles.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\ISerializedCamera.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\BuildProcessors\ShaderStrippers\SRPDisabledComputeShaderVariantStripper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RemoveComponentUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\IESImporterEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\SerializedBitArray.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ExpandedState.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\DisplayWindow.EnvironmentLibrarySidePanel.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\ShaderGenerator\CSharpToHLSL.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\SerializedPropertyExtension.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightIntensitySlider.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Material\DecalPreferences.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\StringExtensions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumesOptionsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Analytics\VolumePriorityUsageAnalytic.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\RenderPipelineGlobalSettingsProvider.deprecated.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.SkyOcclusion.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\PropertyDrawers\RenderPipelineGraphicsSettingsContainerPropertyDrawer.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Utilities\LocalizationHelper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RemoveAdditionalDataUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Deprecated.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\CoreLightEditorUtilities.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\DisplayWindow.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightUI.Skin.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Upscaling\UpscalerOptionsEditorCache.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\ComparisonGizmoController.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\LookDev\DropArea.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Rendering.Drawers.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\STP\STPResourceStripper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeComponentListEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Debugging\DebugUIDrawer.Builtins.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Tools\MaterialUpgrader\IMaterialUpgradersProvider.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Properties\AdditionalPropertiesState.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\CoreRenderPipelinePreferences.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\SettingsProviderGUIScope.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\VolumeComponentCopyPaste.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeUI.Drawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Settings\DefaultVolumeProfileCategories.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\TextureParameterDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\AdaptiveProbeVolumes.BakePipelineDriver.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Debugging\DebugUIHandlerCanvasEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.Placement.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Analytics\AnalyticsUtils.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\CommandBuffers\CommandBufferGenerator\CommandBufferGenerator.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Material\AssetReimportUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\AssetDatabaseHelper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeGIBaking.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Camera\CameraUI.Environment.Drawers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\IESImporter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Material\MaterialEditorExtension.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\HeaderFoldout.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\BuildProcessors\CorePreprocessBuild.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolumeMenuItems.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\UXML\RenderGraphViewer.uxml" />
@@ -882,12 +882,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -900,6 +924,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -946,44 +974,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

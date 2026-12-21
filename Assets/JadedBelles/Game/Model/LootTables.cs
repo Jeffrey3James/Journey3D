@@ -23,6 +23,14 @@ namespace GameModel {
     public static readonly LootTable PotatoPlant = new LootTable()
       .Always(Items.potato,1, 3);
 
+    public static readonly LootTable DireWolfDrops = new LootTable()
+      .Maybe(Items.direWolfPelt, 1, 2)
+      .Maybe(Items.direWolfMeat, 2, 4);
+
+    public static readonly LootTable ChickenDrops = new LootTable()
+      .Always(Items.chickenMeat, 1, 3)
+      .Maybe(Items.chickenFeather, 1, 1);
+
     /// <summary>Finds a table by its field name ("Rabbit", "HerbPlant"), so an Inspector field can name one. Null if there is none.</summary>
     public static LootTable Find ( string name ) {
       if(string.IsNullOrEmpty(name)) return null;

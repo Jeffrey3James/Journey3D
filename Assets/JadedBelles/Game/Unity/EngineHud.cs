@@ -37,7 +37,7 @@ namespace GameUnity {
       e.UiRequested += delegate ( Interactions.UiPanel panel )
       {
         if(panel == Interactions.UiPanel.Craft && !GameUnity.Ui.UiBootstrap.Owns(GameCore.Ui.UiPanelIds.Craft)) { craftOpen = true; OpenMenu(e); }   // the UI Toolkit screen owns it when it is set up
-        if(panel == Interactions.UiPanel.Shop) { shopOpen = true; shopScroll = Vector2.zero; OpenMenu(e); }
+        if(panel == Interactions.UiPanel.Shop && !GameUnity.Ui.UiBootstrap.Owns(GameCore.Ui.UiPanelIds.Shop)) { shopOpen = true; shopScroll = Vector2.zero; OpenMenu(e); }
       };
     }
 
@@ -50,23 +50,26 @@ namespace GameUnity {
       GUI.matrix = Matrix4x4.Scale(new Vector3(s, s, 1f));
       float w = Screen.width / s, h = Screen.height / s;
 
-      GUI.Label(new Rect(8, 8, w * 0.5f, 160), Tracker(e));
+      if(!GameUnity.Ui.UiBootstrap.HudOwned) {   // otherwise the UI Toolkit HUD (Hud.uxml) draws all of this
+        GUI.Label(new Rect(8, 8, w * 0.5f, 160), Tracker(e));
 
-      string canister = e.ActiveCanisterSummary();
-      if(canister != null && !e.Conversation.Active) GUI.Label(new Rect(8, h - 30, 360, 22), canister);
+        string canister = e.ActiveCanisterSummary();
+        if(canister != null && !e.Conversation.Active) GUI.Label(new Rect(8, h - 30, 360, 22), canister);
 
-      var t = e.Interactions.Target;
-      if(t != null && !e.Conversation.Active && !craftOpen && !shopOpen && cam != null) {
-        Vector3 sp = cam.WorldToScreenPoint(new Vector3(t.X, t.Y, 0f));
-        string who = string.IsNullOrEmpty(t.DisplayName) ? t.Kind.ToString() : t.DisplayName;
-        string label = who + (e.Interactions.IsAvailable(t) ? "" : " (not yet)");
-        GUI.Box(new Rect(sp.x / s - 50, (Screen.height - sp.y) / s - 70, 100, 22), label);
+        var t = e.Interactions.Target;
+        if(t != null && !e.Conversation.Active && !craftOpen && !shopOpen && cam != null) {
+          Vector3 sp = cam.WorldToScreenPoint(new Vector3(t.X, t.Y, 0f));
+          string who = string.IsNullOrEmpty(t.DisplayName) ? t.Kind.ToString() : t.DisplayName;
+          string label = who + (e.Interactions.IsAvailable(t) ? "" : " (not yet)");
+          GUI.Box(new Rect(sp.x / s - 50, (Screen.height - sp.y) / s - 70, 100, 22), label);
+        }
+
+        if(Time.time < toastUntil && !string.IsNullOrEmpty(toast))
+          GUI.Box(new Rect(w * 0.5f - 240, h - 46, 480, 34), toast);
+
+        if(e.Conversation.Active && e.Conversation.Current != null) DrawDialogue(e, w, h);
       }
 
-      if(Time.time < toastUntil && !string.IsNullOrEmpty(toast))
-        GUI.Box(new Rect(w * 0.5f - 240, h - 46, 480, 34), toast);
-
-      if(e.Conversation.Active && e.Conversation.Current != null) DrawDialogue(e, w, h);
       if(craftOpen) DrawCraft(e, w, h);
       if(shopOpen) DrawShop(e, w, h);
     }

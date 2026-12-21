@@ -62,8 +62,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityCore\IAPSecurityException.cs" />
-    <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityCore\AppleReceipt.cs" />
     <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityCore\IPurchaseReceipt.cs" />
+    <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityCore\AppleReceipt.cs" />
     <Compile Include="Library\PackageCache\com.unity.purchasing@265595791a69\Runtime\SecurityCore\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

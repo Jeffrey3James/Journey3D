@@ -61,26 +61,26 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\Unity UI Extensions\Editor\CUITextEditor.cs" />
-    <Compile Include="Assets\Unity UI Extensions\Editor\FancyScrollView\ScrollerEditor.cs" />
-    <Compile Include="Assets\Unity UI Extensions\Editor\AccordionElementEditor.cs" />
-    <Compile Include="Assets\Unity UI Extensions\Editor\NonDrawingGraphicEditor.cs" />
-    <Compile Include="Assets\Unity UI Extensions\Editor\BezierLineRendererEditor.cs" />
-    <Compile Include="Assets\Unity UI Extensions\Editor\ColorPickerPresetsEditor.cs" />
-    <Compile Include="Assets\Unity UI Extensions\Editor\MinMaxSliderEditor.cs" />
-    <Compile Include="Assets\Unity UI Extensions\Editor\BoxSliderEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\CanvasGroupActivator.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\UIExtensionsMenuOptions.cs" />
+    <Compile Include="Assets\Unity UI Extensions\Editor\CUITextEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\CUIImageEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\CUIGraphicEditor.cs" />
+    <Compile Include="Assets\Unity UI Extensions\Editor\FancyScrollView\ScrollerEditor.cs" />
+    <Compile Include="Assets\Unity UI Extensions\Editor\AccordionElementEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\RangeSliderEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\ScrollPositionControllerEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\TextPicEditor.cs" />
+    <Compile Include="Assets\Unity UI Extensions\Editor\NonDrawingGraphicEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\ReadOnlyDrawer.cs" />
+    <Compile Include="Assets\Unity UI Extensions\Editor\BezierLineRendererEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\TextPicIconEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\CUIBezierCurveEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\TextPicRenameEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\TextPicIconListCopier.cs" />
+    <Compile Include="Assets\Unity UI Extensions\Editor\ColorPickerPresetsEditor.cs" />
+    <Compile Include="Assets\Unity UI Extensions\Editor\MinMaxSliderEditor.cs" />
+    <Compile Include="Assets\Unity UI Extensions\Editor\BoxSliderEditor.cs" />
     <Compile Include="Assets\Unity UI Extensions\Editor\uGUITools.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -663,12 +663,36 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Google.VersionHandler">
+      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.IOSResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@84e8eb3fc12e\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.VersionHandlerImpl">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
@@ -681,6 +705,10 @@
     </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\unityplastic.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="OnigwrapPlastic">
@@ -727,44 +755,16 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.PackageManagerResolver.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.IOSResolver.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.VersionHandlerImpl.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\MobileDependencyResolver\Editor\1.2.185\Google.JarResolver.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

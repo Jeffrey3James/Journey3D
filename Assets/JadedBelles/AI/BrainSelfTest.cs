@@ -36,6 +36,7 @@ namespace JadedBelles.AI
             PerceptTest();
             HearingTest();
             VisionTest();
+            PhaseTest();
             StationaryTest();
             FactoryTest();
 
@@ -471,6 +472,86 @@ namespace JadedBelles.AI
             near.ClearPercepts();
             near.SenseByProximity(4f);
             Check(!near.SensesTarget, "outside range it does not");
+        }
+
+        static void PhaseTest()
+        {
+            log.AppendLine("enemy phases (Elite / MiniBoss / Boss)");
+
+            // Plain fight first: melee reach 1, walks at 2. Rage (below 60%): reach 3, runs 1.5x. Last stand (below 30%): same fight, 2x.
+            Func<EnemyBrain> make = () =>
+            {
+                var b = new EnemyBrain { AggroRange = 10f, LoseAggroRange = 12f, LeashRange = 0f, ReactionTime = 0f };
+                b.Combat = new AttackBrain { AttackRange = 1f, MoveSpeed = 2f };
+                b.Phases.Add(new EnemyPhase { Name = "Rage", EnterBelowHealth = 0.6f, SpeedMultiplier = 1.5f, Combat = new AttackBrain { AttackRange = 3f, MoveSpeed = 2f } });
+                b.Phases.Add(new EnemyPhase { Name = "Last stand", EnterBelowHealth = 0.3f, SpeedMultiplier = 2f, Combat = null });
+                return b;
+            };
+
+            var brain = make();
+            var changes = new List<int>();
+            brain.PhaseChanged += i => changes.Add(i);
+
+            var c = Ctx(0f, 0f);
+            Target(c, 2f, 0f);
+            var first = Step(brain, c);
+            Check(brain.PhaseIndex == -1 && changes.Count == 0, "full health: no phase has started");
+            Check(!first.Attack && first.Move.X > 0f, "full health: reach is 1, so at distance 2 it walks closer instead of swinging");
+
+            c.SelfHealth01 = 0.5f;
+            var rage = Step(brain, c);
+            Check(brain.PhaseIndex == 0 && changes.Count == 1 && changes[0] == 0, "at 50% the Rage phase starts, once");
+            Check(rage.Attack, "Rage: its reach is 3, so it now swings from distance 2");
+
+            Step(brain, c); Step(brain, c);
+            Check(changes.Count == 1, "staying at 50% does not start the phase again");
+
+            var far = Ctx(0f, 0f);
+            Target(far, 8f, 0f);
+            far.SelfHealth01 = 0.5f;
+            var r2 = make(); Step(r2, far);   // fresh brain, dropped straight into Rage
+            far.Position = new Vec2(0f, 0f);
+            var run = Step(r2, far);
+            Check(Math.Abs(run.Move.Length - 3f) < 0.01f, "Rage: it chases at 2 x 1.5 = 3 units per second (got " + run.Move.Length + ")");
+
+            c.SelfHealth01 = 0.2f;
+            Step(brain, c);
+            Check(brain.PhaseIndex == 1 && changes.Count == 2 && changes[1] == 1, "at 20% the Last stand phase starts");
+            Check(brain.Combat is AttackBrain && ((AttackBrain)brain.Combat).AttackRange == 3f, "a phase with no Combat keeps the previous phase's fight");
+
+            c.SelfHealth01 = 1f;
+            Step(brain, c);
+            Check(brain.PhaseIndex == 1 && changes.Count == 2, "healing back to full does not undo a phase");
+
+            // A fight that skips straight past a phase: health goes from full to 10% in one hit.
+            var jump = make();
+            var jc = Ctx(0f, 0f);
+            Target(jc, 2f, 0f);
+            Step(jump, jc);
+            jc.SelfHealth01 = 0.1f;
+            Step(jump, jc);
+            Check(jump.PhaseIndex == 1, "a big hit lands it in the deepest phase it has reached");
+
+            // Restart (what a parent brain, or a pooled respawn, does) puts everything back.
+            var plainCombat = new AttackBrain();
+            var reset = new EnemyBrain { Combat = plainCombat };
+            reset.Phases.Add(new EnemyPhase { EnterBelowHealth = 0.5f, Combat = new AttackBrain(), SpeedMultiplier = 2f });
+            var rc = Ctx(0f, 0f);
+            Target(rc, 2f, 0f);
+            rc.SelfHealth01 = 0.4f;
+            Step(reset, rc);
+            Check(reset.PhaseIndex == 0 && !ReferenceEquals(reset.Combat, plainCombat), "the phase swapped the Combat brain");
+            reset.Restart();
+            Check(reset.PhaseIndex == -1 && ReferenceEquals(reset.Combat, plainCombat), "Restart goes back to phase -1 and the original Combat brain");
+
+            // Empty and null phases are harmless.
+            var odd = new EnemyBrain();
+            odd.Phases.Add(null);
+            var oc = Ctx(0f, 0f);
+            Target(oc, 2f, 0f);
+            oc.SelfHealth01 = 0.1f;
+            Step(odd, oc);
+            Check(odd.PhaseIndex == -1, "a null phase entry is skipped");
         }
 
         static void StationaryTest()

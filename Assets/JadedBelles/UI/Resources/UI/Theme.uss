@@ -1,17 +1,22 @@
-/* Shared look for every screen in the game. Loaded once by UiToolkitBackend onto the UIDocument root.
-   Change a colour here and every menu on every level follows. Screen-specific rules live in that screen's own .uss. */
+/* Shared palette and basics for every screen in the game. Loaded once by UiToolkitBackend onto the UIDocument root.
+   Change a colour here and every menu on every level follows. The Synty sprites (frames, plates, fonts) live in Synty.uss;
+   screen-specific layout lives in that screen's own .uss. Palette is taken from the Synty Interface Fantasy Warrior pack
+   (dark teal parchment, copper frame, warm cream text). */
 
 :root {
-    --c-scrim: rgba(8, 10, 18, 0.72);
-    --c-panel: rgb(28, 31, 44);
-    --c-panel-2: rgb(40, 44, 62);
-    --c-line: rgb(70, 76, 104);
-    --c-text: rgb(232, 234, 242);
-    --c-muted: rgb(150, 156, 182);
-    --c-accent: rgb(110, 170, 255);
-    --c-accent-dim: rgba(110, 170, 255, 0.18);
-    --c-gold: rgb(240, 200, 100);
-    --c-locked: rgb(92, 96, 118);
+    --c-scrim: rgba(6, 8, 12, 0.78);
+    --c-panel: rgb(37, 50, 54);
+    --c-panel-2: rgb(52, 68, 72);
+    --c-line: rgb(150, 104, 48);
+    --c-text: rgb(237, 232, 214);
+    --c-muted: rgb(168, 164, 146);
+    --c-accent: rgb(224, 170, 80);
+    --c-accent-dim: rgba(224, 170, 80, 0.20);
+    --c-gold: rgb(245, 205, 100);
+    --c-locked: rgb(100, 106, 104);
+    --c-ink: rgb(20, 24, 26);
+    --c-good: rgb(120, 200, 120);
+    --c-bad: rgb(214, 100, 90);
 }
 
 TemplateContainer {
@@ -35,27 +40,9 @@ TemplateContainer {
 }
 
 .btn {
-    background-color: var(--c-panel-2);
     color: var(--c-text);
-    border-width: 1px;
-    border-color: var(--c-line);
-    border-radius: 6px;
     padding: 4px 12px;
     margin: 0 0 0 6px;
-}
-
-.btn:hover {
-    background-color: var(--c-accent-dim);
-    border-color: var(--c-accent);
-}
-
-.btn:active {
-    background-color: var(--c-accent);
-    color: rgb(12, 14, 22);
-}
-
-.btn:focus {
-    border-color: var(--c-accent);
 }
 
 .btn-small {

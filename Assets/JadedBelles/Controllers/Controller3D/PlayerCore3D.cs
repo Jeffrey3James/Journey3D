@@ -44,6 +44,22 @@ namespace Characters
         public bool Locked { get; set; }            // dialogue, menus, cutscenes: no input, but gravity still applies
         public bool Grounded { get; set; }          // written by the Unity wrapper each frame before Update
 
+        // ---- target lock: while focused the body faces the target, and movement strafes around it
+        public bool HasFocus { get; private set; }
+        float focusX, focusZ;
+
+        /// <summary>Keep facing this ground-plane direction (x, z). Call every frame while locked on.</summary>
+        public void SetFocus(float dirX, float dirZ)
+        {
+            float len = (float)Math.Sqrt(dirX * dirX + dirZ * dirZ);
+            if (len < 0.0001f) return;      // standing inside the target: keep the last direction
+            HasFocus = true;
+            focusX = dirX / len;
+            focusZ = dirZ / len;
+        }
+
+        public void ClearFocus() { HasFocus = false; }
+
         // ---- outputs (world space, units per second)
         public float VelocityX { get; private set; }
         public float VelocityY { get; private set; }    // UP
@@ -135,6 +151,8 @@ namespace Characters
             }
             hasFaceOrder = false;
 
+            if (HasFocus) TurnToward(focusX, focusZ, dt);
+
             if (State == PlayerState.Hurt)
             {
                 hurtLeft -= dt;
@@ -206,7 +224,7 @@ namespace Characters
                     break;
 
                 default:
-                    if (moving) TurnToward(dirX, dirZ, dt);
+                    if (moving && !HasFocus) TurnToward(dirX, dirZ, dt);
                     IsSprinting = input.Sprint && moving && Grounded;
                     float top = speed * (IsSprinting ? SprintMultiplier : 1f);
                     Accelerate(wx * top, wz * top, (Grounded ? GroundAcceleration : AirAcceleration) * dt);
@@ -336,7 +354,7 @@ namespace Characters
         void StartRoll(float dx, float dz)
         {
             rollDx = dx; rollDz = dz;
-            SetFacingNow(dx, dz);
+            if (!HasFocus) SetFacingNow(dx, dz);
             rollLeft = RollDuration;
             rollCd = RollCooldown;
             SetState(PlayerState.Roll);
@@ -348,6 +366,7 @@ namespace Characters
             attackLeft = AttackDuration;
             attackCd = AttackCooldown;
             hitFired = false;
+            if (HasFocus) SetFacingNow(focusX, focusZ);     // swing at the target, even mid-turn
             SetState(PlayerState.Attack);
             if (AttackStarted != null) AttackStarted(FacingX, FacingY);
         }

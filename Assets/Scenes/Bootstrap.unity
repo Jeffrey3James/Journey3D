@@ -252,6 +252,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.Ui.UiBootstrap
   persistAcrossScenes: 1
+  useToolkitHud: 1
+  showHealthWhenFlag: hud_health
   bagKey: 105
   cycleCanisterKey: 113
 --- !u!114 &389919523
@@ -350,6 +352,11 @@ MonoBehaviour:
   fullMapKey: 109
   zoomInKey: 61
   zoomOutKey: 45
+--- !u!4 &405260806 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+  m_PrefabInstance: {fileID: 1712546655}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &588312155
 GameObject:
   m_ObjectHideFlags: 0
@@ -365,7 +372,6 @@ GameObject:
   - component: {fileID: 588312160}
   - component: {fileID: 588312161}
   - component: {fileID: 588312162}
-  - component: {fileID: 588312163}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -408,6 +414,9 @@ MonoBehaviour:
   altRollKey: 101
   interactKey: 102
   attackMouseButton: 0
+  lockOnKey: 116
+  lockOnMouseButton: 2
+  cycleTargetKey: 9
   mouseSensitivity: 2
   lockCursor: 1
   releaseCursorKey: 27
@@ -502,12 +511,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
-    are already bound by a Humanoid avatar. These transforms can only be changed
-    by Humanoid clips.\n\tTransform 'Hips'\n\tTransform 'Elbow_R'\n\tTransform 'Ball_L'\n\tTransform
-    'Ball_R'\n\tTransform 'Clavicle_L'\n\tTransform 'Neck'\n\tTransform 'Elbow_L'\n\tTransform
-    'Head'\n\tTransform 'UpperLeg_L'\n\tTransform 'UpperLeg_R'\n\tand more ...\n\tFrom
-    animation clip 'A_Attack_LightCombo01C_ReturnToIdle_Sword'"
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -525,21 +529,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.InteractionAnimationPlayer
   animator: {fileID: 588312161}
---- !u!114 &588312163
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 588312155}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77fd6eba5cc945ff9a82e00f646ce6eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapViewerTarget
-  plane: 0
-  headingSource: {fileID: 1027099026}
-  useHeading: 1
 --- !u!1 &644808807
 GameObject:
   m_ObjectHideFlags: 0
@@ -698,6 +687,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 405260806}
   - {fileID: 1477467135}
   m_Father: {fileID: 588312156}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -888,6 +878,8 @@ MonoBehaviour:
   obstructions:
     serializedVersion: 2
     m_Bits: 4294967295
+  lockPitch: 18
+  lockSmoothing: 8
 --- !u!81 &1027099025
 AudioListener:
   m_ObjectHideFlags: 0
@@ -1210,6 +1202,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 864396917}
     m_Modifications:
+    - target: {fileID: 63443205757892659, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 543095233651721340, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4470224562400980863, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
       propertyPath: m_Controller
       value: 
@@ -1231,6 +1231,14 @@ PrefabInstance:
     - target: {fileID: 7179461242735521727, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
       propertyPath: m_Name
       value: SM_Gen_Chr_Underwear_Male_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7179461242735521727, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201382095170142270, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1271,6 +1279,10 @@ PrefabInstance:
     - target: {fileID: 7559645307028321541, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185022007008588752, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1327,6 +1339,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1712546655
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 864396917}
+    m_Modifications:
+    - target: {fileID: 1679424419653922518, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_Name
+      value: SM_Chr_Witch_Female_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
 --- !u!1 &1840768091
 GameObject:
   m_ObjectHideFlags: 0
@@ -1540,6 +1609,9 @@ MonoBehaviour:
     kind: 0
   - id: 5
     sceneName: BanyorpCastle
+    kind: 1
+  - id: 6
+    sceneName: Crypt_1
     kind: 1
 --- !u!4 &1974316246
 Transform:

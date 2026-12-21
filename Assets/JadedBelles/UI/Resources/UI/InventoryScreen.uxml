@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <!-- One screen for both the Bag and the Stash. The presenter adds the class "at-stash" to this root for the stash version. -->
     <ui:VisualElement name="scrim" class="scrim">
-        <ui:VisualElement name="window" class="window">
+        <ui:VisualElement name="window" class="window synty-plate">
 
             <ui:VisualElement class="window-header">
                 <ui:Label name="title" text="Bag" class="window-title" />

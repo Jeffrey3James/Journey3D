@@ -62,37 +62,37 @@
     <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\SourceGenerators\netstandard2.0\EnumToLowerCase.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\States.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\PartitionedState.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\ThunkStatus.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\DevToolsService.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Thunk.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\DiffGenerator.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Instrument\LiftReducerWith.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Delegates.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Instrument\States.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Subscription.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\AsyncThunkActions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Builder.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Interfaces.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\AsyncThunkAPI.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Exceptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Action.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\DevToolsUI.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Instrument\LiftedSubscription.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\AsyncThunkOptions{T}.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Instrument\Actions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Instrument\InstrumentedStore.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Meta.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\AsyncThunkActionCreator{T,U}.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Slice.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Actions.cs" />
+    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\AsyncThunkOptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\StoreFactory.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\StoreExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Instrument\Enhancer.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\AssemblyInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Contexts.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\States.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\DiffGenerator.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Instrument\LiftReducerWith.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Delegates.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Builder.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\DevToolsUI.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\DevTools\Instrument\Actions.cs" />
-    <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\AsyncThunkOptions.cs" />
     <Compile Include="Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\Redux\Store{TStoreState}.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -639,6 +639,18 @@
       <HintPath>Library\PackageCache\com.unity.ext.nunit@d8c07649098d\net40\unity-custom\nunit.framework.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Unity.Analytics.Tracker">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Analytics.Editor">
+      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
       <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll</HintPath>
       <Private>False</Private>
@@ -667,24 +679,12 @@
       <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
-      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="ReportGeneratorMerged">
-      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@19a841221620\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Analytics.Tracker">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Tracker.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Analytics.StandardEvents">
       <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.Analytics.Editor">
-      <HintPath>Library\PackageCache\com.unity.analytics@c9d14a6bdec6\Unity.Analytics.Editor.dll</HintPath>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@5d81101b7228\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

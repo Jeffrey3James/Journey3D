@@ -63,11 +63,11 @@
   <ItemGroup>
     <Compile Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\CecilExtensions.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\BurstILPostProcessor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\FunctionPointerInvokeTransform.cs" />
-    <Compile Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\ILPostProcessingLegacy.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\AssemblyResolver.cs" />
+    <Compile Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\FunctionPointerInvokeTransform.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\ILPostProcessing.cs" />
     <Compile Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\GenericContext.cs" />
+    <Compile Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\ILPostProcessingLegacy.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.burst@2f3d916873ea\Unity.Burst.CodeGen\Unity.Burst.Cecil.Pdb.dll" />

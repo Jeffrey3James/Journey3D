@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <!-- The food screen. Window, header and list styling come from InventoryScreen.uss (loaded with it); FoodScreen.uss adds the little that is its own. -->
     <ui:VisualElement name="scrim" class="scrim">
-        <ui:VisualElement name="window" class="window food-window">
+        <ui:VisualElement name="window" class="window food-window synty-plate">
 
             <ui:VisualElement class="window-header">
                 <ui:Label name="title" text="Food" class="window-title" />
