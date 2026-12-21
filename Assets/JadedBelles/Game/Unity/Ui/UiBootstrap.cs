@@ -28,6 +28,11 @@ namespace GameUnity.Ui
         public bool useToolkitHud = true;
         [Tooltip("The health bar stays hidden until the story sets this flag (a quest node's .Sets(flag)). Leave empty to always show it.")]
         public string showHealthWhenFlag = "hud_health";
+        [Tooltip("Which corner the health / level / canister panel sits in, and how far in from that corner (x = from the side, y = from the top or bottom).")]
+        public MapsUnity.HudCorner statusCorner = MapsUnity.HudCorner.BottomLeft;
+        public Vector2 statusOffset = new Vector2(16f, 16f);
+        [Tooltip("Folds the mission tab (under the minimap) out of the screen edge and back. The little handle next to it does the same with the mouse.")]
+        public KeyCode missionTabKey = KeyCode.J;
         public KeyCode bagKey = KeyCode.I;
         [Tooltip("Switches to the next equipped canister. Keys 1, 2 and 3 pick a canister slot directly.")]
         public KeyCode cycleCanisterKey = KeyCode.Q;
@@ -86,7 +91,7 @@ namespace GameUnity.Ui
 
             var root = backend.MountHud("UI/Hud", new[] { "UI/Hud" });
             if (root == null) return;
-            hud = new HudPresenter(showHealthWhenFlag);
+            hud = new HudPresenter(showHealthWhenFlag, statusCorner, statusOffset, missionTabKey);
             hud.Bind(root, e);
         }
 
