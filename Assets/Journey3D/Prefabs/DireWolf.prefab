@@ -2228,6 +2228,7 @@ GameObject:
   - component: {fileID: 251048701928421587}
   - component: {fileID: 2180605932205170264}
   - component: {fileID: 5771559253269759891}
+  - component: {fileID: 7700000000000000002}
   m_Layer: 0
   m_Name: DireWolf
   m_TagString: Untagged
@@ -2360,4 +2361,22 @@ MonoBehaviour:
   composeRotation: 0
   hurtSeconds: 0.25
   flashColor: {r: 1, g: 0.3, b: 0.25, a: 1}
+  proceduralAttack: 0
   deathSeconds: 0.8
+--- !u!114 &7700000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9078210626672293502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 568c35e8ec8e43479079282f73e2e811, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  model: {fileID: 1100000000000000002}
+  lungeDistance: 0.45
+  crouchDepth: 0.12
+  rearAngle: 25
+  biteAngle: 30

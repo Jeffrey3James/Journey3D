@@ -122,7 +122,7 @@ Castle town. Walled outer town to the south, a second wall and gatehouse into th
 ## Known limits (please read)
 
 - **I could not open Unity here**, so none of this has been compiled or looked at in the editor. I syntax-checked the C# and verified every Synty prefab name exists on disk, and sized/oriented the pieces from the FBX geometry, but expect to tweak after the first build.
-- Wall, door, roof and pillar sizes come from the FBX files (a wall is 2.5 m wide x 3.0 m tall; roofs slope from a ridge edge). If a roof sits wrong or a door faces the wrong way, the fix is in `TownKit.Bld` / `GableRoof`; every town benefits.
+- Piece sizes and orientation come from the colliders already stored in the Synty prefabs (Unity space). Important: Unity mirrors the FBX X axis, so every Base wall, roof slab, cap, ceiling and road tile extends toward **-X** from its pivot. `TownKit` accounts for that. I checked it with a numeric simulation of walls closing at corners and roofs landing on wall tops, but have not seen it in the editor. If a roof sits wrong or a door faces the wrong way, the fix is in `TownKit.Bld` / `GableRoof`; every town benefits.
 - Gable roofs leave the triangular gable ends open (no end-wall piece was used). Buildings are hollow shells: there are doors you can walk through but no interior floors or furniture.
 - Multi-storey buildings are stacked walls with no upper floors; towers have flat roofs with parapets but no stairs.
 - Layouts use fixed seeds, so rebuilding gives the same towns. Rebuilding **overwrites** the prefabs, so duplicate one (or make a prefab variant) before hand-editing it.

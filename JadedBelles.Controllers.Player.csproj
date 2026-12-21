@@ -62,8 +62,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Controllers\Controller3D\PlayerCore3D.cs" />
+    <Compile Include="Assets\JadedBelles\Controllers\Controller3D\LockOnSelector.cs" />
     <Compile Include="Assets\JadedBelles\Controllers\Controller2D\PlayerCore.cs" />
     <Compile Include="Assets\JadedBelles\Controllers\Core\CharacterTypes.cs" />
+    <Compile Include="Assets\JadedBelles\Controllers\Controller3D\Strafe.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Controllers\JadedBelles.Controllers.asmdef" />

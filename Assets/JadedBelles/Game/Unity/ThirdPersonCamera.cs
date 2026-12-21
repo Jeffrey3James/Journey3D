@@ -26,6 +26,12 @@ namespace GameUnity
         public float collisionRadius = 0.3f;
         public LayerMask obstructions = ~0;
 
+        [Header("Target lock")]
+        public float lockPitch = 18f;
+        [Range(1f, 30f)] public float lockSmoothing = 8f;
+        /// <summary>Set by PlayerTargeting3D. While set, the camera swings behind the player to look at it.</summary>
+        [System.NonSerialized] public Transform lockTarget;
+
         public float Yaw { get { return yaw; } }
 
         float yaw, pitch;
@@ -78,7 +84,14 @@ namespace GameUnity
         {
             if (target == null) return;
 
-            if (input != null)
+            if (lockTarget != null)
+            {
+                Vector3 to = lockTarget.position - target.position;
+                float k = 1f - Mathf.Exp(-lockSmoothing * Time.deltaTime);
+                if (to.x * to.x + to.z * to.z > 0.25f) yaw = Mathf.LerpAngle(yaw, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg, k);
+                pitch = Mathf.Lerp(pitch, lockPitch, k);
+            }
+            else if (input != null)
             {
                 Vector2 look = input.ReadLook();
                 yaw += look.x;

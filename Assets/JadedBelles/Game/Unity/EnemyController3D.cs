@@ -10,13 +10,19 @@ using UnityEngine;
 namespace GameUnity
 {
     /// <summary>
-    /// A 3D target for the weapon system (the 3D sibling of EnemyController, without the attacking). It has health, takes weapon
-    /// damage and knockback, flinches when hit and falls over when it dies (CombatPuppet: the Animator when it has the parameters,
-    /// a procedural flinch and fall otherwise). When it dies it raises the quest Defeat event for its key, drops its loot as a
-    /// WorldPickup (or straight into the bag) and gives the player XP. Put an optional BrainHost on the same object (Wander, Flee...)
-    /// to make it move.
+    /// A 3D enemy for the weapon system (the 3D sibling of EnemyController). It has health, takes weapon damage and knockback,
+    /// flinches when hit and falls over when it dies (CombatPuppet: the Animator when it has the parameters, a procedural flinch
+    /// and fall otherwise). When it dies it raises the quest Defeat event for its key, drops its loot as a WorldPickup (or straight
+    /// into the bag) and gives the player XP. Put an optional BrainHost on the same object (Wander, Flee, Enemy...) to make it move.
     ///
-    /// Needs a Collider (a CharacterController counts) so weapons can find it. It does not attack the player yet.
+    /// It swings a weapon (Weapon Id) with the same weapon system the player uses: when its BrainHost asks to attack, it swings,
+    /// stands still through the wind-up (the dodge window), and the hit lands on the player through PlayerController3D.TakeHit.
+    /// Wander and Flee brains never ask, so a rabbit stays harmless.
+    ///
+    /// Tier makes it an Elite, MiniBoss or Boss: tougher, worth more, with its own default weapon (the numbers are in EnemyTiers).
+    /// Phases (on the BrainHost) make it fight differently as it gets hurt.
+    ///
+    /// Needs a Collider (a CharacterController counts) so weapons can find it.
     /// It is still an IHittable, so PlayerController3D's simple sword (useSimpleSword) keeps working too.
     /// </summary>
     public sealed class EnemyController3D : DamageableBehaviour, IHittable, IPoolable
@@ -24,9 +30,17 @@ namespace GameUnity
         [Header("Identity")]
         [Tooltip("The quest Defeat key, for example rabbit. Must match the Defeat(...) leaf in your quest (case-sensitive).")]
         public string key = "rabbit";
+        [Tooltip("Normal, Elite, MiniBoss or Boss. Multiplies health and XP, adds Attack and Defense, and sets the default weapon (the numbers are in EnemyTiers). Max Health below is the Normal value.")]
+        public EnemyTier tier = EnemyTier.Normal;
         public float maxHealth = 12f;
         [Tooltip("How wide it is to the weapon system: a target is hit when any part of this circle is inside the swing.")]
         public float radius = 0.4f;
+
+        [Header("Combat")]
+        [Tooltip("Weapon id from the WeaponDatabase. 0 = the tier's default (Beast Claw, Elite Rend, Brute Slam, Titan Cleave). Keep the BrainHost's Attack Range a little under the weapon's reach.")]
+        public int weaponId = 0;
+        [Tooltip("The weapon's level, so its damage grows. A spawner's Min/Max Level sets it for pooled enemies.")]
+        public int level = 1;
 
         [Header("Rewards")]
         public int xp = 10;
@@ -39,6 +53,8 @@ namespace GameUnity
         public bool dropToWorld = true;
         [Tooltip("Optional art for the dropped item (the same prefab you use in 2D works: a SpriteRenderer turns to face the camera). Empty = a small coloured dot.")]
         public GameObject pickupPrefab;
+        [Tooltip("Optional. The name of a table in LootTables (a field such as Rabbit). It replaces the single item above, so a Boss can drop several things.")]
+        public string lootTableName;
 
         [Header("Feedback")]
         public float knockbackSpeed = 6f;
@@ -48,7 +64,15 @@ namespace GameUnity
         [Tooltip("Optional. Which child is animated and which Animator plays. Empty = the first child, and an Animator found on this object or below.")]
         public CombatPuppet puppet;
 
+        /// <summary>Set this from code to define drops (it wins over Loot Table Name and the single item).</summary>
+        public LootTable Loot { get; set; }
+
+        /// <summary>Raised when the BrainHost starts a new phase. The argument is its index in the BrainHost's Phases.</summary>
+        public event System.Action<int> PhaseChanged;
+
         public EnemyCombatant3D Combatant { get; private set; }
+        public WeaponController Weapon { get; private set; }
+        public EnemyTierProfile Profile { get; private set; }
         public override IDamageable Damageable { get { return Combatant; } }
 
         public float CurrentHealth { get { return Combatant.Health.Current; } }
@@ -67,10 +91,13 @@ namespace GameUnity
             CombatWorld.EnsureExists();
 
             if (GetComponent<StatusPresenter>() == null) gameObject.AddComponent<StatusPresenter>();   // shows time stop, holds the resistance
+            Profile = EnemyTiers.Get(tier);
 
             Combatant = new EnemyCombatant3D(this);
-            Combatant.Health.BaseMax = maxHealth;
+            Combatant.Health.BaseMax = maxHealth * Profile.HealthMultiplier;
             Combatant.Health.SetFull();
+            Combatant.Stats.SetBase(StatId.Attack, Profile.AttackBonus);
+            Combatant.Stats.SetBase(StatId.Defense, Profile.DefenseBonus);
             Combatant.Health.Damaged += OnDamaged;
             Combatant.Health.Died += Die;
 
@@ -78,10 +105,34 @@ namespace GameUnity
             if (puppet == null) puppet = gameObject.AddComponent<CombatPuppet>();
             puppet.Bind(null, null);
 
+            // The weapon is the player's weapon system, aimed the other way. The puppet shows each swing (its wind-up is the telegraph).
+            Weapon = new WeaponController(Combatant, CombatWorld.Services);
+            Weapon.AttackStarted += (step, comboIndex) => puppet.PlayAttack(step, comboIndex, Weapon.AttackSpeed);
+            EquipWeapon();
+
+            if (brain != null)
+            {
+                brain.AttackRequested += OnBrainAttack;
+                brain.PhaseChanged += OnBrainPhaseChanged;
+                if (!Mathf.Approximately(Profile.SpeedMultiplier, 1f))
+                {
+                    brain.walkSpeed *= Profile.SpeedMultiplier;
+                    brain.runSpeed *= Profile.SpeedMultiplier;
+                    brain.Rebuild();   // the brain was built from the old speeds if its own Awake ran first
+                }
+            }
+
             // Remembered so a pooled enemy gets its colliders back when it is put into the world again.
             colliders = GetComponentsInChildren<Collider>(true);
             colliderWasOn = new bool[colliders.Length];
             for (int i = 0; i < colliders.Length; i++) colliderWasOn[i] = colliders[i].enabled;
+
+            if (Loot == null && !string.IsNullOrEmpty(lootTableName))
+            {
+                Loot = LootTables.Find(lootTableName);
+                if (Loot == null)
+                    Debug.LogError("'" + name + "' has lootTableName '" + lootTableName + "', but LootTables has no field with that name.", this);
+            }
 
             if (!string.IsNullOrEmpty(lootItemId))
             {
@@ -100,7 +151,10 @@ namespace GameUnity
             Dead = false;
             knock = Vector3.zero;
             Combatant.Status.Clear();
+            if (request.Level > 0) level = request.Level;
             Combatant.Health.Revive(1f);
+            Weapon.CancelAttack();
+            EquipWeapon();   // back to the opening weapon: a Boss's last phase must not carry over to its next life
             puppet.Revive();
 
             for (int i = 0; i < colliders.Length; i++)
@@ -116,12 +170,23 @@ namespace GameUnity
 
         void Update()
         {
-            // Statuses tick here (this class did not tick its Combatant before); paused while a menu or conversation is open.
-            var engine = EngineBootstrap.Engine;
-            bool paused = engine != null && (engine.UiBlocking || engine.Conversation.Active);
-            if (!Dead && !paused) Combatant.Tick(Time.deltaTime);
+            if (Dead) return;
 
-            if (Dead || Combatant.IsStilled || knock.sqrMagnitude < 0.0001f) return;
+            var engine = EngineBootstrap.Engine;
+            bool frozen = engine != null && (engine.UiBlocking || engine.Conversation.Active);
+            if (!frozen)
+            {
+                Combatant.Tick(Time.deltaTime);
+                if (!Combatant.IsStilled) Weapon.Tick(Time.deltaTime);   // time stop holds the swing
+            }
+
+            if (brain != null)
+            {
+                brain.SelfHealth01 = Combatant.Health.Fraction;           // phases and Flee Below Health read this
+                brain.HoldPosition = Weapon.State != AttackState.Idle;    // stand still while swinging
+            }
+
+            if (Combatant.IsStilled || knock.sqrMagnitude < 0.0001f) return;
             var step = knock * Time.deltaTime;
             if (cc != null && cc.enabled) cc.Move(step);
             else transform.position += step;
@@ -134,7 +199,7 @@ namespace GameUnity
             if (Dead) return;
 
             var away = new Vector3(transform.position.x - from.x, 0f, transform.position.z - from.y);
-            if (away.sqrMagnitude > 0.0001f) knock = away.normalized * knockbackSpeed;
+            if (away.sqrMagnitude > 0.0001f) knock = away.normalized * knockbackSpeed * Profile.KnockbackMultiplier;
 
             Combatant.Health.Damage(damage);   // the same path a weapon hit takes: Damaged, then Died if it was lethal
         }
@@ -142,7 +207,41 @@ namespace GameUnity
         void OnDamaged(float amount)
         {
             if (brain != null) brain.Provoke();
-            puppet.PlayHurt();
+            if (Profile.Flinches) puppet.PlayHurt();
+        }
+
+        // ------------------------------------------------------------------ attacking
+
+        /// <summary>The weapon this enemy opens with: its Weapon Id, or the tier's default when that is 0.</summary>
+        int OpeningWeaponId { get { return weaponId != 0 ? weaponId : Profile.DefaultWeaponId; } }
+
+        void EquipWeapon() { EquipWeapon(OpeningWeaponId); }
+
+        void EquipWeapon(int id)
+        {
+            var engine = EngineBootstrap.Engine;
+            if (engine == null) return;   // not up yet: the next spawn equips it
+
+            WeaponData data;
+            if (!engine.WeaponDb.TryGet(id, out data))
+            {
+                Debug.LogError("'" + name + "' wants weapon id " + id + ", but no weapon with that id is registered (CombatWorld registers the enemy weapons, see EnemyWeapons).", this);
+                return;
+            }
+            Weapon.Equip(engine.WeaponDb.Create(id, level));   // Equip also cancels a swing in progress
+        }
+
+        void OnBrainAttack(Vector2 aim)
+        {
+            if (Dead || Weapon.State != AttackState.Idle) return;
+            if (Weapon.TryAttack(new Vec2(aim.x, aim.y)) && brain != null) brain.HoldPosition = true;   // this frame already
+        }
+
+        void OnBrainPhaseChanged(int index)
+        {
+            var phase = brain != null ? brain.CurrentPhase : null;
+            if (phase != null && phase.weaponId != 0) EquipWeapon(phase.weaponId);
+            if (PhaseChanged != null) PhaseChanged(index);
         }
 
         void Die()
@@ -153,21 +252,31 @@ namespace GameUnity
             {
                 engine.RaiseQuestEvent(ConditionTypes.Defeat, key);
                 // The Collect quest event is raised when the pickup is collected (WorldPickup calls GiveLoot).
-                if (loot != null && Random.value <= lootChance)
+                if (Loot != null)
                 {
-                    int n = Mathf.Max(1, lootAmount);
-                    if (dropToWorld) WorldPickup.Spawn(loot, n, transform.position, pickupPrefab);
-                    else engine.GiveLoot(loot, n);
+                    foreach (var drop in Loot.Roll()) Drop(engine, drop.Key, drop.Value);
+                }
+                else if (loot != null && Random.value <= lootChance)
+                {
+                    Drop(engine, loot, Mathf.Max(1, lootAmount));
                 }
             }
 
             var player = PlayerCombatLink.Combatant;
-            if (player != null && xp > 0) player.Levels.AddXp(xp);
+            int award = Mathf.RoundToInt(xp * Profile.XpMultiplier);
+            if (player != null && award > 0) player.Levels.AddXp(award);
 
             // It stays in the scene while the death plays, but can't be hit, bumped or walked into any more.
-            if (brain != null) brain.enabled = false;
+            Weapon.CancelAttack();
+            if (brain != null) { brain.enabled = false; brain.HoldPosition = false; }
             foreach (var c in GetComponentsInChildren<Collider>()) c.enabled = false;
             StartCoroutine(ReleaseAfter(puppet.PlayDeath(true)));
+        }
+
+        void Drop(GameEngine engine, Item item, int amount)
+        {
+            if (dropToWorld) WorldPickup.Spawn(item, amount, transform.position, pickupPrefab);
+            else engine.GiveLoot(item, amount);
         }
 
         // Back to the pool when it came from a spawner; destroyed when it was placed by hand. After the death has played.
@@ -204,7 +313,7 @@ namespace GameUnity
             public void ApplyKnockback(Vec2 impulse)
             {
                 if (IsStilled) return;   // frozen in time: nothing pushes it
-                owner.knock += new Vector3(impulse.X, 0f, impulse.Y);
+                owner.knock += new Vector3(impulse.X, 0f, impulse.Y) * owner.Profile.KnockbackMultiplier;
             }
         }
     }

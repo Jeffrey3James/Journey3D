@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Characters;
+using Game.Combat;
 using Game.Core;
 using Game.Weapons;
 using UnityEngine;
@@ -76,7 +77,7 @@ namespace GameUnity {
     public const int TeamEnemy = 1;
 
     /// <summary>Weapon id of the built-in "Beast Claw" that enemies use by default.</summary>
-    public const int BeastClawId = 100;
+    public const int BeastClawId = EnemyWeapons.BeastClaw;
 
     public static CombatWorld Instance { get; private set; }
     public static WeaponServices Services { get { return Instance != null ? Instance.services : null; } }
@@ -164,6 +165,10 @@ namespace GameUnity {
 
     static void RegisterEnemyWeapons ( GameCore.GameEngine engine ) {
       if(engine == null) return;
+
+      // Elite Rend, Brute Slam, Titan Cleave and Titan Fury (ids 101 to 104). Skips any that are already registered.
+      EnemyWeapons.RegisterTiered(engine.WeaponDb);
+
       WeaponData existing;
       if(engine.WeaponDb.TryGet(BeastClawId, out existing)) return;
 

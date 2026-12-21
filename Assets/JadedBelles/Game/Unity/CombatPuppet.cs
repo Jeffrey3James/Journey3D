@@ -31,6 +31,9 @@ namespace GameUnity
         [Tooltip("On when something else sets the visual's rotation every frame (the player's model turns to face you each frame): the motion is added on top of that instead of replacing it.")]
         public bool composeRotation;
 
+        [Tooltip("Off when another component animates the attack (WolfAttackAnimator).")]
+        public bool proceduralAttack = true;
+
         [Header("Procedural motion (used when the Animator has no matching parameter)")]
         public float hurtSeconds = 0.25f;
         public Color flashColor = new Color(1f, 0.3f, 0.25f);
@@ -96,6 +99,8 @@ namespace GameUnity
 
             if (triggerStates && Has("Attack", AnimatorControllerParameterType.Trigger)) { animator.SetTrigger("Attack"); return; }
             if (!triggerStates && Has("Attack", AnimatorControllerParameterType.Trigger)) return;   // the controller already fired it
+
+            if (!proceduralAttack) return;
 
             float total = Mathf.Max(0.05f, (step.WindUp + step.Recovery) / speed);
             swingLen = total;

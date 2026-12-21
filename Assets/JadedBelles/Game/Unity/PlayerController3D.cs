@@ -77,6 +77,7 @@ namespace GameUnity
 
             // The weapon side: nothing swings until a weapon is equipped from the bag. Added here so no scene has to remember it.
             if (GetComponent<PlayerCombat3D>() == null) gameObject.AddComponent<PlayerCombat3D>();
+            if (GetComponent<PlayerTargeting3D>() == null) gameObject.AddComponent<PlayerTargeting3D>();
 
             lastPos = transform.position;
         }

@@ -22,8 +22,10 @@ namespace Journey3D.Towns.EditorTools
 
     /// <summary>
     /// Helpers for assembling a town out of Synty PolygonGeneric prefabs.
-    /// Measured from the FBX files (Unity imports them at 0.01 scale): a Base wall is 2.5 m wide and 3.0 m tall, runs along +X
-    /// from its pivot and is centred on its thickness; a roof slab is 2.5 x 2.5 m with the ridge on its pivot edge sloping down +Z.
+    /// Measured from the Synty prefab colliders (which are in Unity space): a Base wall is 2.5 m wide and 3.0 m tall and runs along
+    /// **-X** from its pivot (Unity mirrors the FBX X axis on import), centred on its thickness. A roof slab is 2.5 x 2.5 m with the
+    /// ridge on its pivot edge, also extending -X, sloping down toward +Z. Ceiling and road tiles extend -X / +Z from their pivot.
+    /// So every "edge-pivot" piece placed at yaw 0 covers [pivot.x - 2.5, pivot.x]; the helpers below account for that.
     /// All coordinates are metres in town space (town centre at 0,0).
     /// </summary>
     public sealed class TownKit
@@ -178,7 +180,7 @@ namespace Journey3D.Towns.EditorTools
             {
                 var c = a + d * (len * i / n);
                 var pf = EnvPf("Road_Small_0" + (1 + Rng.Next(3)));
-                var p = c + q * new Vector3(-2.5f, 0f, -2.5f);
+                var p = c + q * new Vector3(2.5f, 0f, -2.5f);
                 Put(roads, pf, new Vector3(p.x, 0.1f, p.z), yaw);
             }
             blocked.Add(Rect.MinMaxRect(Mathf.Min(a.x, b.x) - 2.5f, Mathf.Min(a.z, b.z) - 2.5f, Mathf.Max(a.x, b.x) + 2.5f, Mathf.Max(a.z, b.z) + 2.5f));
@@ -195,7 +197,7 @@ namespace Journey3D.Towns.EditorTools
             blocked.Add(Footprint(x, z, W, D, yaw, 0.8f));
 
             var starts = new[] { new Vector3(-W / 2, 0, -D / 2), new Vector3(W / 2, 0, -D / 2), new Vector3(W / 2, 0, D / 2), new Vector3(-W / 2, 0, D / 2) };
-            var yaws = new[] { 0f, 270f, 180f, 90f };
+            var yaws = new[] { 180f, 90f, 0f, 270f };
             var dirs = new[] { Vector3.right, Vector3.forward, Vector3.left, Vector3.back };
             var outs = new[] { Vector3.back, Vector3.right, Vector3.forward, Vector3.left };
 
@@ -223,7 +225,7 @@ namespace Journey3D.Towns.EditorTools
                 var ceil = BasePf("Ceiling_01");
                 for (int i = 0; i < cx; i++)
                     for (int j = 0; j < cz; j++)
-                        Put(g, ceil, new Vector3(-W / 2 + i * CELL, baseY, -D / 2 + j * CELL), 0f);
+                        Put(g, ceil, new Vector3(-W / 2 + (i + 1) * CELL, baseY, -D / 2 + j * CELL), 0f);
                 if (o.parapet)
                     for (int s = 0; s < 4; s++)
                     {
@@ -274,9 +276,10 @@ namespace Journey3D.Towns.EditorTools
             var sc = new Vector3(1f, sy, sz);
             for (int i = 0; i < cells; i++)
             {
-                Put(rg, slab, new Vector3(-L / 2 + i * CELL, oy, 0f), 0f, sc);
-                Put(rg, slab, new Vector3(L / 2 - i * CELL, oy, 0f), 180f, sc);
-                Put(rg, cap, new Vector3(-L / 2 + i * CELL, oy, 0f), 0f);
+                // yaw 0 covers [x-2.5, x] and slopes toward +Z; yaw 180 covers [x, x+2.5] and slopes toward -Z.
+                Put(rg, slab, new Vector3(-L / 2 + (i + 1) * CELL, oy, 0f), 0f, sc);
+                Put(rg, slab, new Vector3(L / 2 - (i + 1) * CELL, oy, 0f), 180f, sc);
+                Put(rg, cap, new Vector3(-L / 2 + (i + 1) * CELL, oy, 0f), 0f);
             }
         }
 
@@ -342,7 +345,7 @@ namespace Journey3D.Towns.EditorTools
             var d = b - a; d.y = 0f;
             float len = d.magnitude;
             d /= len;
-            float yaw = Mathf.Atan2(-d.z, d.x) * Mathf.Rad2Deg;
+            float yaw = Mathf.Atan2(d.z, -d.x) * Mathf.Rad2Deg;   // local -X must point along the run
             int n = Mathf.Max(1, Mathf.RoundToInt(len / CELL));
             float step = len / n;
             var sc = new Vector3(step / CELL, 1f, 1f);
@@ -389,7 +392,7 @@ namespace Journey3D.Towns.EditorTools
                 int n = Mathf.Max(1, Mathf.CeilToInt(width / CELL));
                 float step = width / n;
                 for (int i = 0; i < n; i++)
-                    Put(g, BasePf("Wall_Half_01"), new Vector3(-width / 2 + i * step, WALL_H, 0f), 0f, new Vector3(step / CELL, 1f, 1f));
+                    Put(g, BasePf("Wall_Half_01"), new Vector3(-width / 2 + (i + 1) * step, WALL_H, 0f), 0f, new Vector3(step / CELL, 1f, 1f));
             }
             var col = g.gameObject.AddComponent<BoxCollider>();
             col.isTrigger = true; col.size = new Vector3(width, 3f, 2.5f); col.center = new Vector3(0f, 1.5f, 0f);
