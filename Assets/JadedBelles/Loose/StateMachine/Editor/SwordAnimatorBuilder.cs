@@ -35,6 +35,20 @@ public static class SwordAnimatorBuilder
         Add(machine, "Idle", Sword + "Idle/Base/A_Idle_Base_Sword.fbx", true);
         Add(machine, "Run", Move + "Locomotion/Run/A_Run_F_Masc.fbx", true);
         Add(machine, "Sprint", Move + "Locomotion/Sprint/A_Sprint_F_Masc.fbx", true);
+        controller.AddParameter(new AnimatorControllerParameter
+        {
+            name = "MoveRate", type = AnimatorControllerParameterType.Float, defaultFloat = 1f
+        });
+
+        // Locked-on movement: one looping state per direction. The body stays facing the target.
+        foreach (var gait in new[] { "Walk", "Run" })
+            foreach (var (suffix, clipName) in new[] { ("F", "FwdStrafeF"), ("B", "BckStrafeB"), ("L", "FwdStrafeL"), ("R", "FwdStrafeR") })
+            {
+                var strafe = Add(machine, gait + suffix, $"{Move}Locomotion/{gait}/A_{gait}_{clipName}_Masc.fbx", true);
+                strafe.speedParameter = "MoveRate";
+                strafe.speedParameterActive = true;
+            }
+
         Add(machine, "Jump", Move + "InAir/A_Jump_Idle_Masc.fbx", false);
         Add(machine, "Fall", Move + "InAir/A_InAir_FallShort_Masc.fbx", true);
 
@@ -49,6 +63,13 @@ public static class SwordAnimatorBuilder
 
         var roll = Add(machine, "Roll", Sword + "Dodge/A_DodgeRoll_F_Sword.fbx", false);
         roll.speed = ((AnimationClip)roll.motion).length / RollSeconds;   // fit the clip into the roll
+        // "Roll" is the forward roll; these are the other three directions.
+        foreach (var dir in new[] { "B", "L", "R" })
+        {
+            var sideRoll = Add(machine, "Roll" + dir, $"{Sword}Dodge/A_DodgeRoll_{dir}_Sword.fbx", false);
+            sideRoll.speed = ((AnimationClip)sideRoll.motion).length / RollSeconds;
+        }
+
         Add(machine, "Hurt", Sword + "Hit/HitReact/A_Hit_F_React_Sword.fbx", false);
         Add(machine, "Death", Sword + "Death/A_Death_F_01_Sword.fbx", false);
 
@@ -60,6 +81,7 @@ public static class SwordAnimatorBuilder
 
     private static AnimatorState Add(AnimatorStateMachine machine, string name, string path, bool loop)
     {
+        MakeHumanoid(path);   // many Synty clips import as Generic, which cannot retarget onto the character
         if (loop) MakeLoop(path);
         var clip = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>()
                                 .FirstOrDefault(c => !c.name.StartsWith("__preview__"));
@@ -67,6 +89,15 @@ public static class SwordAnimatorBuilder
         var state = machine.AddState(name);
         state.motion = clip;
         return state;
+    }
+
+    private static void MakeHumanoid(string path)
+    {
+        var importer = AssetImporter.GetAtPath(path) as ModelImporter;
+        if (importer == null || importer.animationType == ModelImporterAnimationType.Human) return;
+        importer.animationType = ModelImporterAnimationType.Human;
+        importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+        importer.SaveAndReimport();
     }
 
     private static void MakeLoop(string path)

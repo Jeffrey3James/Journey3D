@@ -13,6 +13,7 @@ public static class RunEngineTests {
   [MenuItem("Tools/Engine/Run self-tests")]
   static void Run () {
     var suites = new List<KeyValuePair<string, Func<string>>>();
+    Add(suites, "Enemy tiers", Game.Combat.EnemyTierSelfTest.Run);
     Add(suites, "Quests", Quests.QuestSelfTest.Run);
     Add(suites, "Engine", GameCore.EngineSelfTest.Run);
     Add(suites, "Brain (AI)", JadedBelles.AI.BrainSelfTest.Run);

@@ -70,6 +70,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\SpumVisual.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ReservoirAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableAuthoring.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\WolfAttackAnimator.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatPuppet.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\QuestMoveEmitter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\PhysicsLineOfSight.cs" />
@@ -92,6 +93,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombat3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerController3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineBootstrap.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\PlayerTargeting3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\ShopPresenter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractionAnimationPlayer.cs" />

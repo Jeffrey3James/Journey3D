@@ -19,6 +19,9 @@ namespace GameUnity
         public KeyCode altRollKey = KeyCode.E;
         public KeyCode interactKey = KeyCode.F;
         public int attackMouseButton = 0;
+        public KeyCode lockOnKey = KeyCode.T;
+        public int lockOnMouseButton = 2;       // middle click
+        public KeyCode cycleTargetKey = KeyCode.Tab;
 
         [Header("Look")]
         public float mouseSensitivity = 2f;
@@ -26,7 +29,7 @@ namespace GameUnity
         public KeyCode releaseCursorKey = KeyCode.Escape;
 
         Vector2 uiMove, uiLook;
-        bool uiAttackHeld, uiJumpHeld, uiSprint, uiRoll, uiJump, uiInteract;
+        bool uiAttackHeld, uiJumpHeld, uiSprint, uiRoll, uiJump, uiInteract, uiLockOn, uiCycleTarget;
 
         public void SetMove(Vector2 move) { uiMove = move; }
         public void SetLook(Vector2 lookDelta) { uiLook = lookDelta; }
@@ -36,6 +39,28 @@ namespace GameUnity
         public void PressJump() { uiJump = true; }
         public void PressRoll() { uiRoll = true; }
         public void PressInteract() { uiInteract = true; }
+        public void PressLockOn() { uiLockOn = true; }
+        public void PressCycleTarget() { uiCycleTarget = true; }
+
+        public bool ConsumeLockOn()
+        {
+            bool pressed = uiLockOn;
+            uiLockOn = false;
+#if ENABLE_LEGACY_INPUT_MANAGER
+            pressed |= Input.GetKeyDown(lockOnKey) || Input.GetMouseButtonDown(lockOnMouseButton);
+#endif
+            return pressed;
+        }
+
+        public bool ConsumeCycleTarget()
+        {
+            bool pressed = uiCycleTarget;
+            uiCycleTarget = false;
+#if ENABLE_LEGACY_INPUT_MANAGER
+            pressed |= Input.GetKeyDown(cycleTargetKey);
+#endif
+            return pressed;
+        }
 
         void Start() { ApplyCursor(lockCursor); }
 
