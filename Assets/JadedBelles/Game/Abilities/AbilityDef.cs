@@ -15,6 +15,15 @@ namespace Game.Abilities
         public const string Stilldawn = "ability.stilldawn";   // Dawnbind pinnacle: time stop
         public const string Thread = "ability.thread";         // Dawnbind tier I
         public const string IronStance = "ability.iron_stance"; // Dawnward tier I
+        public const string GuardBreak = "ability.guard_break";
+        public const string StickyPalm = "ability.sticky_palm";
+        public const string AuraShot = "ability.aura_shot";
+        public const string TwinShot = "ability.twin_shot";
+        public const string SnapFire = "ability.snap_fire";
+        public const string AuraBlade = "ability.aura_blade";
+        public const string HammerStrike = "ability.hammer_strike";
+        public const string Pull = "ability.pull";
+        public const string Tangle = "ability.tangle";
         public const string AuraPulse = "ability.aura_pulse";   // Dawnreach tier I
     }
 

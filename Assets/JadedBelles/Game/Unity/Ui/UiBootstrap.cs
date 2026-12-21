@@ -76,9 +76,9 @@ namespace GameUnity.Ui
             if (e != null && !router.AnyOpen && !MapsUnity.MinimapHud.FullMapOpen && !e.UiBlocking && !e.InteractionBusy && !e.Conversation.Active && !e.CutsceneActive)
             {
                 if (Input.GetKeyDown(cycleCanisterKey)) e.CycleCanister();
-                else if (Input.GetKeyDown(KeyCode.Alpha1)) e.SelectCanister(0);
-                else if (Input.GetKeyDown(KeyCode.Alpha2)) e.SelectCanister(1);
-                else if (Input.GetKeyDown(KeyCode.Alpha3)) e.SelectCanister(2);
+                else if (Input.GetKeyDown(KeyCode.Z)) e.SelectCanister(0);
+                else if (Input.GetKeyDown(KeyCode.X)) e.SelectCanister(1);
+                else if (Input.GetKeyDown(KeyCode.C)) e.SelectCanister(2);
             }
         }
 

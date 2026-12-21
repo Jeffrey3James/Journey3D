@@ -15,7 +15,16 @@ namespace Game.Abilities
                 { "dawnbind_50", AbilityIds.Stilldawn },     // STILLDAWN, pinnacle
                 { "dawnbind_01", AbilityIds.Thread },        // Thread
                 { "dawnward_02", AbilityIds.IronStance },    // Iron Stance
-                { "dawnreach_05", AbilityIds.AuraPulse }     // Aura Pulse
+                { "dawnreach_05", AbilityIds.AuraPulse },    // Aura Pulse
+                { "dawnward_07", AbilityIds.GuardBreak },
+                { "dawnshift_06", AbilityIds.StickyPalm },
+                { "dawnreach_01", AbilityIds.AuraShot },
+                { "dawnreach_07", AbilityIds.TwinShot },
+                { "dawnreach_09", AbilityIds.SnapFire },
+                { "dawnforge_01", AbilityIds.AuraBlade },
+                { "dawnforge_07", AbilityIds.HammerStrike },
+                { "dawnbind_03", AbilityIds.Pull },
+                { "dawnbind_06", AbilityIds.Tangle }
             };
         }
     }
