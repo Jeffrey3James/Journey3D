@@ -185,6 +185,10 @@ namespace GameModel {
     /// <summary>The Defeat keys. Must match the "Quest Key" on each enemy's EnemyController3D in the scene (case-sensitive).</summary>
     public static class EnemyKeys {
       public const string DireWolf = "dire_wolf";   // the DireWolf prefab's Quest Key (the cave's Wolf Spawn makes these)
+      public const string DireWolfElite = "dire_wolf_elite";
+      public const string DireWolfMiniBoss = "dire_wolf_miniboss";
+      public const string DireWolfBoss = "dire_wolf_boss";
+
       public const string Carter = "carter";   // Simone's son, Dawnbind. Twin of Carson
       public const string Carson = "carson";   // Simone's daughter, Dawnreach. Twin of Carter
       public const string BanyorpElite = "banyorp_elite";

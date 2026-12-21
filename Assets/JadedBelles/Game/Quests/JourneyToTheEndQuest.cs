@@ -51,6 +51,7 @@ namespace Quests {
           MakeRations());
     }
 
+
     /// <summary>After the wolves: back home, Dad asks for rations, the player gathers and cooks the stew, Dad says he is ready.</summary>
     public static QuestNodeDef MakeRations () {
       return Q.Group(Steps.MakeRations, "Make Some Food").Sequential().Add(
