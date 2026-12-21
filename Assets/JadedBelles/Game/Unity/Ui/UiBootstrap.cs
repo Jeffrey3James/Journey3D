@@ -89,7 +89,7 @@ namespace GameUnity.Ui
             if (hud != null && hud.Root != null && hud.Root.panel != null) return;
             if (hud != null) { hud.Unbind(); hud = null; }
 
-            var root = backend.MountHud("UI/Hud", new[] { "UI/Hud" });
+            var root = backend.MountHud("UI/Hud", new[] { "UI/HudStyle" });
             if (root == null) return;
             hud = new HudPresenter(showHealthWhenFlag, statusCorner, statusOffset, missionTabKey);
             hud.Bind(root, e);

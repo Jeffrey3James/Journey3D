@@ -119,84 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &118933550
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 118933553}
-  - component: {fileID: 118933552}
-  - component: {fileID: 118933551}
-  m_Layer: 0
-  m_Name: Cutscenne
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &118933551
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 118933550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1c4bb10dbcfa2d43acbfd49463b244c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: JadedBelles.Cutscenes.Runtime::Cutscenes.Runtime.ToolkitCutsceneView
-  panelSettings: {fileID: 11400000, guid: e452c12288ebeaf488f31be19a7e295f, type: 2}
-  sortingOrder: 100
-  activeTint: {r: 1, g: 1, b: 1, a: 1}
-  inactiveTint: {r: 0.4, g: 0.4, b: 0.4, a: 1}
-  activeScale: 1.06
-  inactiveScale: 1
-  transitionSpeed: 12
---- !u!114 &118933552
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 118933550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5fa84653f49b064f9c4817a0f879202, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: JadedBelles.Cutscenes.Runtime::Cutscenes.Runtime.CutsceneBootstrapper
-  view: {fileID: 0}
-  toolkitView: {fileID: 118933551}
-  audioOutput: {fileID: 0}
-  startingCutscene: {fileID: 0}
-  playOnStart: 1
-  charactersPerSecond: 40
-  audioEnabledByDefault: 1
-  advanceButton: {fileID: 0}
-  skipButton: {fileID: 0}
-  audioButton: {fileID: 0}
-  audioButtonLabel: {fileID: 0}
-  onCutsceneEnded:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!4 &118933553
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 118933550}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &363187499
 GameObject:
   m_ObjectHideFlags: 0
@@ -592,7 +514,12 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: 
+  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
+    are already bound by a Humanoid avatar. These transforms can only be changed
+    by Humanoid clips.\n\tTransform 'Hips'\n\tTransform 'IndexFinger_02'\n\tTransform
+    'Elbow_R'\n\tTransform 'Finger_02'\n\tTransform 'Finger_03'\n\tTransform 'Ball_L'\n\tTransform
+    'Thumb_02'\n\tTransform 'Ball_R'\n\tTransform 'Clavicle_L'\n\tTransform 'Finger_01'\n\tand
+    more ..."
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -1420,61 +1347,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1628729960
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1628729962}
-  - component: {fileID: 1628729961}
-  m_Layer: 0
-  m_Name: UnitySceneView
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1628729961
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1628729960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b644c893a20f3b641aa139ea48f4bd80, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: JadedBelles.Cutscenes.Runtime::Cutscenes.Runtime.UnityCutsceneView
-  root: {fileID: 0}
-  leftPortrait: {fileID: 0}
-  rightPortrait: {fileID: 0}
-  nameBox: {fileID: 0}
-  nameText: {fileID: 0}
-  bodyText: {fileID: 0}
-  activeTint: {r: 1, g: 1, b: 1, a: 1}
-  inactiveTint: {r: 0.4, g: 0.4, b: 0.4, a: 1}
-  activeScale: 1.06
-  inactiveScale: 1
-  transitionSpeed: 12
---- !u!4 &1628729962
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1628729960}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1712546655
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1945,5 +1817,3 @@ SceneRoots:
   - {fileID: 1471759045}
   - {fileID: 2124604552}
   - {fileID: 977803869}
-  - {fileID: 118933553}
-  - {fileID: 1628729962}

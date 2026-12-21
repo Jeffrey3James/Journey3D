@@ -149,6 +149,8 @@ namespace GameModel {
       public static readonly QuestId SeekTheTruth = new QuestId("seek_the_truth");
 
       //Dire Wolf Cave
+      public static readonly QuestId DireWolfCave = new QuestId("dire_wolf_cave");
+      
     }
 
     /// <summary>Everyone and everything in the scene the content talks about. The Inspector's id on the object must match one of these.</summary>
