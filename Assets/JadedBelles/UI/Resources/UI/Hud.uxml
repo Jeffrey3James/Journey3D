@@ -1,12 +1,16 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <!-- The always-on HUD, drawn under every menu. HudPresenter fills it from the engine each frame.
-         Names the presenter needs: tracker, tracker-title, tracker-lines, status, health-box, health-fill, health-text, meta-line,
+         Names the presenter needs: tracker, tracker-handle, tracker-title, tracker-lines, status, health-box, health-fill, health-text, meta-line,
          canister-line, toast, toast-text, prompt, prompt-text, dialogue, speaker, line, choices, continue. -->
     <ui:VisualElement name="hud" class="hud-fill" picking-mode="Ignore">
 
-        <ui:VisualElement name="tracker" class="hud-tracker hud-small synty-plate hidden" picking-mode="Ignore">
-            <ui:Label name="tracker-title" text="" class="hud-title" picking-mode="Ignore" />
-            <ui:VisualElement name="tracker-lines" picking-mode="Ignore" />
+        <!-- The mission tab. It hangs under the minimap (HudPresenter places it) and slides out of the screen edge, leaving only the handle. -->
+        <ui:VisualElement name="tracker" class="hud-tracker hidden" picking-mode="Ignore">
+            <ui:Button name="tracker-handle" text="&gt;" class="hud-handle" />
+            <ui:VisualElement name="tracker-body" class="hud-tracker-body hud-small synty-plate" picking-mode="Ignore">
+                <ui:Label name="tracker-title" text="" class="hud-title" picking-mode="Ignore" />
+                <ui:VisualElement name="tracker-lines" picking-mode="Ignore" />
+            </ui:VisualElement>
         </ui:VisualElement>
 
         <ui:VisualElement name="status" class="hud-status hud-small synty-plate hidden" picking-mode="Ignore">

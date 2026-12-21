@@ -178,7 +178,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
     <None Include="Assets\Synty\InterfaceFantasyWarriorHUD\Fonts\Texturina\OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
-    <None Include="Assets\JadedBelles\UI\Resources\UI\Hud.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\HudStyle.uss" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Global.shader" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Armor.uss" />

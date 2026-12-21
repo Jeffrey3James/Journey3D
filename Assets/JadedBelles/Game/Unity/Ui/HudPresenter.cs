@@ -19,9 +19,16 @@ namespace GameUnity.Ui
         const float ToastSeconds = 6f;
         const float SlowTick = 0.25f;
 
+        const string CollapsedPref = "hud.missionTabCollapsed";
+
         readonly string healthFlag;
+        readonly MapsUnity.HudCorner statusCorner;
+        readonly Vector2 statusOffset;
+        readonly KeyCode missionTabKey;
+        bool collapsed;
         GameEngine e;
         VisualElement root, tracker, trackerLines, status, healthBox, healthFill, toast, prompt, dialogue, choicesBox;
+        Button trackerHandle;
         Label trackerTitle, healthText, metaLine, canisterLine, toastText, promptText, speaker, line, continueHint;
 
         string toastMessage;
@@ -32,7 +39,13 @@ namespace GameUnity.Ui
         int shownChoices = -1;
         int shownFrame = -1;
 
-        public HudPresenter(string healthFlag) { this.healthFlag = healthFlag; }
+        public HudPresenter(string healthFlag, MapsUnity.HudCorner statusCorner, Vector2 statusOffset, KeyCode missionTabKey)
+        {
+            this.healthFlag = healthFlag;
+            this.statusCorner = statusCorner;
+            this.statusOffset = statusOffset;
+            this.missionTabKey = missionTabKey;
+        }
 
         public VisualElement Root { get { return root; } }
 
@@ -41,6 +54,7 @@ namespace GameUnity.Ui
             this.root = root;
             e = engine;
             tracker = root.Q<VisualElement>("tracker");
+            trackerHandle = root.Q<Button>("tracker-handle");
             trackerTitle = root.Q<Label>("tracker-title");
             trackerLines = root.Q<VisualElement>("tracker-lines");
             status = root.Q<VisualElement>("status");
@@ -59,6 +73,11 @@ namespace GameUnity.Ui
             choicesBox = root.Q<VisualElement>("choices");
             continueHint = root.Q<Label>("continue");
 
+            collapsed = PlayerPrefs.GetInt(CollapsedPref, 0) == 1;
+            tracker.EnableInClassList("collapsed", collapsed);
+            trackerHandle.clicked += ToggleMissionTab;
+            Layout();
+
             e.Toast += OnToast;
             dialogue.RegisterCallback<ClickEvent>(OnDialogueClick);
         }
@@ -66,6 +85,7 @@ namespace GameUnity.Ui
         public void Unbind()
         {
             if (e != null) e.Toast -= OnToast;
+            if (trackerHandle != null) trackerHandle.clicked -= ToggleMissionTab;
             if (dialogue != null) dialogue.UnregisterCallback<ClickEvent>(OnDialogueClick);
             e = null;
         }
@@ -86,6 +106,8 @@ namespace GameUnity.Ui
             root.style.display = cutscene ? DisplayStyle.None : DisplayStyle.Flex;
             if (cutscene) return;
 
+            if (Input.GetKeyDown(missionTabKey) && !e.Conversation.Active && !e.UiBlocking) ToggleMissionTab();
+
             RefreshDialogue();
             RefreshPrompt();
             RefreshToast();
@@ -93,9 +115,59 @@ namespace GameUnity.Ui
             if (Time.unscaledTime >= nextSlow)
             {
                 nextSlow = Time.unscaledTime + SlowTick;
+                Layout();
                 RefreshTracker();
                 RefreshStatus();
             }
+        }
+
+        // ------------------------------------------------------------------ placement and the mission tab
+
+        void ToggleMissionTab()
+        {
+            collapsed = !collapsed;
+            tracker.EnableInClassList("collapsed", collapsed);
+            PlayerPrefs.SetInt(CollapsedPref, collapsed ? 1 : 0);
+            UpdateHandle();
+        }
+
+        // The mission tab hangs under the minimap, on the same side of the screen; with no minimap it takes the top-right corner.
+        // The status panel goes where the inspector says (UiBootstrap > Status Corner / Status Offset).
+        void Layout()
+        {
+            MapsUnity.HudCorner corner;
+            float margin, reserved;
+            bool hasMap = MapsUnity.MinimapHud.TryGetPlacement(out corner, out margin, out reserved);
+            if (!hasMap) { corner = MapsUnity.HudCorner.TopRight; margin = 16f; reserved = 0f; }
+
+            bool right = corner == MapsUnity.HudCorner.TopRight || corner == MapsUnity.HudCorner.BottomRight;
+            bool top = corner == MapsUnity.HudCorner.TopRight || corner == MapsUnity.HudCorner.TopLeft;
+            Place(tracker, right, top, margin, margin + reserved + (hasMap ? 10f : 0f));
+            tracker.EnableInClassList("at-left", !right);
+            trackerAtRight = right;
+            UpdateHandle();
+
+            bool sRight = statusCorner == MapsUnity.HudCorner.TopRight || statusCorner == MapsUnity.HudCorner.BottomRight;
+            bool sTop = statusCorner == MapsUnity.HudCorner.TopRight || statusCorner == MapsUnity.HudCorner.TopLeft;
+            Place(status, sRight, sTop, statusOffset.x, statusOffset.y);
+        }
+
+        bool trackerAtRight = true;
+
+        // The arrow points the way the tab will move: out of the screen edge when it is open, back in when it is folded away.
+        void UpdateHandle()
+        {
+            trackerHandle.text = (trackerAtRight != collapsed) ? ">" : "<";
+        }
+
+        static void Place(VisualElement el, bool right, bool top, float horizontal, float vertical)
+        {
+            el.style.left = StyleKeyword.Null;
+            el.style.right = StyleKeyword.Null;
+            el.style.top = StyleKeyword.Null;
+            el.style.bottom = StyleKeyword.Null;
+            if (right) el.style.right = horizontal; else el.style.left = horizontal;
+            if (top) el.style.top = vertical; else el.style.bottom = vertical;
         }
 
         // ------------------------------------------------------------------ conversation

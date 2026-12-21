@@ -41,8 +41,26 @@ namespace MapsUnity
         Label miniTitle, fullTitle;
         bool dragging;
 
+        static MinimapHud current;
+
+        void OnEnable() { current = this; }
+
+        /// <summary>
+        /// Where the minimap sits, so other HUD pieces can hang off it (the mission tracker folds under it).
+        /// reservedHeight is the map square plus its title. False when there is no minimap on screen right now.
+        /// </summary>
+        public static bool TryGetPlacement(out HudCorner corner, out float margin, out float reservedHeight)
+        {
+            corner = HudCorner.TopRight; margin = 16f; reservedHeight = 0f;
+            var m = current;
+            if (m == null || m.miniBox == null || m.Locked || m.miniBox.style.display == DisplayStyle.None) return false;
+            corner = m.corner; margin = m.margin; reservedHeight = m.size + 30f;
+            return true;
+        }
+
         void OnDisable()
         {
+            if (current == this) current = null;
             if (FullMapOpen) { FullMapOpen = false; if (FullMapToggled != null) FullMapToggled(false); }
             Teardown();
         }

@@ -46,10 +46,11 @@ namespace Quests {
 
               // Active the moment the axe is picked up, which is also when the wolves start spawning, so every kill counts.
               // The cave's spawner has Total Limit 8, so this can never ask for more than it will ever spawn.
-              Q.Defeat(Steps.DefeatDireWolves, "Defeat The Dire Wolves", EnemyKeys.DireWolf, 8))),
+              Q.Defeat(Steps.DefeatDireWolves, "Defeat The Dire Wolves", EnemyKeys.DireWolf, 8)),
 
-          MakeRations());
+          MakeRations()));
     }
+
 
     /// <summary>After the wolves: back home, Dad asks for rations, the player gathers and cooks the stew, Dad says he is ready.</summary>
     public static QuestNodeDef MakeRations () {

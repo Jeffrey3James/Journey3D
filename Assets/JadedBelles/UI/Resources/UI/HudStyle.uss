@@ -8,12 +8,42 @@
     bottom: 0;
 }
 
+/* The mission tab. HudPresenter sets which corner and offset it sits at; collapsing slides it out of the screen edge. */
 .hud-tracker {
     position: absolute;
-    left: 16px;
-    top: 16px;
-    min-width: 240px;
-    max-width: 400px;
+    width: 270px;
+    transition-property: translate;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+}
+
+.hud-tracker.collapsed {
+    translate: 100% 0;
+}
+
+.hud-tracker.at-left.collapsed {
+    translate: -100% 0;
+}
+
+.hud-tracker-body {
+    min-height: 40px;
+}
+
+.hud-handle {
+    position: absolute;
+    top: 10px;
+    left: -34px;
+    width: 34px;
+    min-width: 34px;
+    height: 52px;
+    padding: 0;
+    margin: 0;
+    font-size: 18px;
+}
+
+.hud-tracker.at-left .hud-handle {
+    left: auto;
+    right: -34px;
 }
 
 .hud-title {
@@ -31,8 +61,6 @@
 
 .hud-status {
     position: absolute;
-    left: 16px;
-    bottom: 16px;
     min-width: 270px;
 }
 
