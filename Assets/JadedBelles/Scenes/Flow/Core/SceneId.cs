@@ -14,6 +14,10 @@ namespace SceneSystem
         SimoneProperty = 4,
         BanyorpCastle = 5,
         Crypt_1 = 6,
+        Chapter2 = 7,
+        Chapter3 = 8,
+        RegainSkojoldborgReach = 9,
+        ReignOfGlory = 10,
     }
 
     /// <summary>

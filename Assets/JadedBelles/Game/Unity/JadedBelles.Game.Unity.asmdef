@@ -11,6 +11,7 @@
         "JadedBelles.Game.Inventory",
         "JadedBelles.Game.Core",
         "JadedBelles.Game.Spawning",
+        "JadedBelles.Game.Puzzles",
         "JadedBelles.Game.Weapons",
         "JadedBelles.Game.WeaponLink",
         "JadedBelles.Cutscenes.Core",

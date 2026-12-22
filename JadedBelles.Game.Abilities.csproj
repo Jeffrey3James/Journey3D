@@ -64,9 +64,13 @@
     <Compile Include="Assets\JadedBelles\Game\Abilities\StatusSystem.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityDef.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityLibrary.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Abilities\AuraField.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Abilities\TierOneBuffs.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\TargetSelectors.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Abilities\WeaponImbue.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityEffects.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityCaster.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Abilities\CombatMoves.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilityTreeLinks.cs" />
     <Compile Include="Assets\JadedBelles\Game\Abilities\AbilitySelfTest.cs" />
   </ItemGroup>

@@ -58,6 +58,7 @@ namespace GameUnity
             }
 
             Tree = result.Tree;
+            TierOneBuffs.AddTo(Tree);
             bound = player;
 
             if (bonusSkillPoints > 0)

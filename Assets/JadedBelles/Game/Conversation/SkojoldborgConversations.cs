@@ -9,6 +9,7 @@ namespace Conversations {
 
     public static class Convos {
       public static readonly ConversationId FeastWalk = new ConversationId("jedburg_feast_walk");
+      public static readonly ConversationId ChristianTowers = new ConversationId("christian_towers");
       public static readonly ConversationId Letter = new ConversationId("jedburg_letter");
       public static readonly ConversationId AnslyGate = new ConversationId("ansly_gate");
       public static readonly ConversationId AnslyShedsPack = new ConversationId("ansly_sheds_pack");
@@ -46,7 +47,15 @@ namespace Conversations {
       var start = Line.Of(Speaker.Narrator, "The feast roars behind you. Jedburg steers you away from the tables and onto the quiet side of the walls.");
       start.Say(jed, "Skojoldborg Reach is ours again. I think you're the one who can turn this war around.").GoTo(ask);
 
-      return new ConversationDef(Convos.FeastWalk, start);
+      return new ConversationDef(Convos.FeastWalk, start)
+        .Then(Effect.Raise(ConditionTypes.Talk, SkojoldborgModel.Who.Jedburg));
+    }
+
+    /// <summary>PLACEHOLDER line: Christian points to the four towers.</summary>
+    public static ConversationDef ChristianTowersConversation () {
+      var line = Line.Of(new Speaker("Christian"), "PLACEHOLDER: Four towers. Clear every one of them.");
+      return new ConversationDef(Convos.ChristianTowers, line)
+        .Then(Effect.Raise(ConditionTypes.Talk, SkojoldborgModel.Who.Christian));
     }
 
     /// <summary>The morning-after letter that sends the player to Stormfang.</summary>

@@ -148,7 +148,15 @@ namespace GameModel {
       public static readonly QuestId SeekTheTruth = new QuestId("seek_the_truth");
 
       //Dire Wolf Cave
-      public static readonly QuestId DireWolfCave = new QuestId("dire_wolf_cave");      
+      public static readonly QuestId DireWolfCave = new QuestId("dire_wolf_cave");
+      public static readonly QuestId AfterBanyorp = new QuestId("after_banyorp");
+      public static readonly QuestId DenBreakSeal = new QuestId("den_break_seal");
+      public static readonly QuestId DenHowlBraziers = new QuestId("den_howl_braziers");
+      public static readonly QuestId DenElites = new QuestId("den_elites");
+      public static readonly QuestId DenBoneStones = new QuestId("den_bone_stones");
+      public static readonly QuestId DenMiniBoss = new QuestId("den_miniboss");
+      public static readonly QuestId DenBoss = new QuestId("den_boss");
+      
     }
 
     /// <summary>Everyone and everything in the scene the content talks about. The Inspector's id on the object must match one of these.</summary>

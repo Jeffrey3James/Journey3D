@@ -17,7 +17,11 @@ namespace Quests {
         Chapter1(),
         Chapter2(),
         Chapter3(),
-        SkojoldborgQuest.Campaign()
+
+        // Opens when Banyorp's fate is decided. The cave dungeon is a side quest: it runs beside the campaign.
+        Q.Group(DireWolfDenModel.Steps.AfterBanyorp, "After Banyorp").Parallel().Add(
+          SkojoldborgQuest.Campaign(),
+          DireWolfDenQuest.TheDenBelow())
         );
     }
 
@@ -47,7 +51,7 @@ namespace Quests {
               // Active the moment the axe is picked up, which is also when the wolves start spawning, so every kill counts.
               // The cave's spawner has Total Limit 8, so this can never ask for more than it will ever spawn.
 
-              Q.Defeat(Steps.DefeatDireWolves, "Defeat The Dire Wolves", EnemyKeys.DireWolf, 8))),
+              Q.Defeat(Steps.DefeatDireWolves, "Defeat The Dire Wolves", EnemyKeys.DireWolf, 3))),
 
           MakeRations());
     }
@@ -61,12 +65,11 @@ namespace Quests {
 
         Q.Group(Steps.GatherFood, "Gather Ingredients").Parallel().Add(
           Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
-          Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1)
-            .UnlocksOpening(Openings.PropertyGate)),
+          Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1),
 
         Q.Leaf(Steps.MakeStew, "Make The Rabbit Stew", JourneyEvents.Craft, "rabbit_stew"),
 
-        Q.Talk(Steps.TalkAbrahamReady, "Talk To Dad", Who.Abraham));
+        Q.Talk(Steps.TalkAbrahamReady, "Talk To Dad", Who.Abraham)));
     }
 
     /// <summary>

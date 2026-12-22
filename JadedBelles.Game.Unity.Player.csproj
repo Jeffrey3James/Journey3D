@@ -75,6 +75,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\QuestMoveEmitter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\PhysicsLineOfSight.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CutsceneAuthoring.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\WerewolfForm.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\SpeakerAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatHud.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombat.cs" />
@@ -82,8 +83,10 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\UseAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineCutsceneBridge.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\HudPresenter.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Den\DenPieceAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\GameObjectSpawnHost.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ScriptedLoss.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ActivateWhileStep.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\InventoryPresenter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\BagHud.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractionAnimation.cs" />
@@ -99,6 +102,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractionAnimationPlayer.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\SpawnerAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\FoodPresenter.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\SkillTreeMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\SpawnWorld.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CameraFollow2D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationLibraryAsset.cs" />
@@ -106,6 +110,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\HemdawnSkillTreeHost.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\GestureInput.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController3D.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Den\DenPuzzleController.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationAssetBuilder.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\HarvestAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ICutsceneLibrary.cs" />
@@ -113,6 +118,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\ThirdPersonCamera.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\MinimapUnlock.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Den\DenStepSwitch.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\WorldPickup.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\WeaponVisualCatalog.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpeningAuthoring.cs" />
@@ -137,6 +143,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\StatusPresenter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableCues.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ControllerModeSelector.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ChapterStart.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Game\Unity\JadedBelles.Game.Unity.asmdef" />
@@ -999,6 +1006,10 @@
     <ProjectReference Include="JadedBelles.Game.Spawning.Player.csproj">
       <Project>{9D1D3348-603D-D229-E150-44B2A1EE8691}</Project>
       <Name>JadedBelles.Game.Spawning.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Puzzles.Player.csproj">
+      <Project>{5A7FF23E-B3E4-654F-1BB2-2581F6C3F615}</Project>
+      <Name>JadedBelles.Game.Puzzles.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Weapons.Player.csproj">
       <Project>{E3733434-4F37-0FEF-3A32-40CE7512C51F}</Project>

@@ -85,7 +85,7 @@ namespace GameUnity
         void Update()
         {
             var engine = EngineBootstrap.Engine;
-            Core.Locked = engine != null && (engine.Conversation.Active || engine.UiBlocking || engine.InteractionBusy);
+            Core.Locked = SkillTreeMenu.IsOpen || engine != null && (engine.Conversation.Active || engine.UiBlocking || engine.InteractionBusy);
 
             // A dialogue interruption: look at whoever is talking (only when they are close; far away it is just a voice).
             // The ground plane is (x, z) in 3D, which is what the core's FaceToward expects.
@@ -117,6 +117,12 @@ namespace GameUnity
                 if (slide.sqrMagnitude > 0.0001f) motion += slide.normalized * tuning.steepSlideSpeed;
             }
 
+            if (dashLeft > 0f)
+            {
+                dashLeft -= Time.deltaTime;
+                if (!Core.Locked) motion += dashVelocity;
+            }
+
             groundContact = false;
             groundNormal = Vector3.up;
             cc.Move(motion * Time.deltaTime);
@@ -128,6 +134,28 @@ namespace GameUnity
                 engine.Interact();
 
             UpdateAnimator();
+        }
+
+        Vector3 dashVelocity;
+        float dashLeft;
+
+        /// <summary>A short burst of extra movement (Shoulder Charge). Walls still stop it.</summary>
+        public void Dash(Vector3 direction, float speed, float duration)
+        {
+            direction.y = 0f;
+            dashVelocity = direction.normalized * speed;
+            dashLeft = duration;
+        }
+
+        public void SetSpeedScale(float scale) { Core.MoveSpeed = tuning.moveSpeed * scale; }
+
+        /// <summary>Swaps the animator being driven (beast forms).</summary>
+        public void SetAnimator(Animator next)
+        {
+            animator = next;
+            animParams.Clear();
+            if (animator != null)
+                foreach (var p in animator.parameters) animParams.Add(p.name);
         }
 
         void OnControllerColliderHit(ControllerColliderHit hit)

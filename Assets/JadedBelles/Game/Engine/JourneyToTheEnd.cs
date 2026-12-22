@@ -37,6 +37,12 @@ namespace GameCore
       e.Register(JourneyToTheEndConversations.PenelopeConversation());
       e.Register(JourneyToTheEndConversations.BanyorpConversation());
       e.Register(JourneyToTheEndConversations.BanyorpAftermathConversation());
+
+      e.Register(SkojoldborgConversations.ChristianTowersConversation());
+      e.Register(SkojoldborgConversations.FeastWalkConversation());
+      e.Register(SkojoldborgConversations.LetterConversation());
+      e.Register(SkojoldborgConversations.AnslyGateConversation());
+      e.Register(SkojoldborgConversations.AnslyDefeatedConversation());
     }
 
     /// <summary>
@@ -52,6 +58,12 @@ namespace GameCore
       e.InterruptWhen(Steps.DefeatPenelope, NodeState.Active, JourneyToTheEndConversations.Convos.Penelope, Who.Penelope);
       e.InterruptWhen(Steps.DefeatBanyorp, NodeState.Active, JourneyToTheEndConversations.Convos.BanyorpTaunt, Who.Banyorp);
       e.InterruptWhen(Steps.DefeatBanyorp, NodeState.Completed, JourneyToTheEndConversations.Convos.BanyorpAftermath, Who.Banyorp);
+
+      // Reign of Glory: the letter arrives by itself, and Ansly speaks as her fight starts and when she falls.
+      // The second one plays the gate cutscene, which completes the raid.
+      e.InterruptWhen(SkojoldborgModel.Steps.ReadLetter, NodeState.Active, SkojoldborgConversations.Convos.Letter);
+      e.InterruptWhen(SkojoldborgModel.Steps.DefeatAnsly, NodeState.Active, SkojoldborgConversations.Convos.AnslyGate, SkojoldborgModel.Who.Ansly);
+      e.InterruptWhen(SkojoldborgModel.Steps.DefeatAnsly, NodeState.Completed, SkojoldborgConversations.Convos.AnslyDefeated, SkojoldborgModel.Who.Ansly);
     }
 
     /// <summary>

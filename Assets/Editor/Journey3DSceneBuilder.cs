@@ -214,7 +214,7 @@ public static class Journey3DSceneBuilder
         enemy.brain = brain;
     }
 
-    static GameObject Prim(PrimitiveType type, string name, Transform parent, Vector3 pos, Vector3 scale, Material m, bool keepCollider)
+    internal static GameObject Prim(PrimitiveType type, string name, Transform parent, Vector3 pos, Vector3 scale, Material m, bool keepCollider)
     {
         var go = GameObject.CreatePrimitive(type);
         go.name = name;
@@ -230,7 +230,7 @@ public static class Journey3DSceneBuilder
         return go;
     }
 
-    static Material Mat(string name, Color c)
+    internal static Material Mat(string name, Color c)
     {
         string path = MatDir + "/" + name + ".mat";
         var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -275,7 +275,7 @@ public static class Journey3DSceneBuilder
     }
 
     // Enum, Vector2 and float fields that are private SerializeFields.
-    static void SetEnum(Object target, string field, System.Enum value)
+    internal static void SetEnum(Object target, string field, System.Enum value)
     {
         var prop = new SerializedObject(target).FindProperty(field);
         if (prop == null) { Debug.LogError("Journey3D builder: " + target.GetType().Name + " has no serialized field '" + field + "'. Set it by hand."); return; }
@@ -284,7 +284,7 @@ public static class Journey3DSceneBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    static void SetVector2(Object target, string field, Vector2 value)
+    internal static void SetVector2(Object target, string field, Vector2 value)
     {
         var so = new SerializedObject(target);
         var prop = so.FindProperty(field);
@@ -312,7 +312,7 @@ public static class Journey3DSceneBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    static void AddToBuildSettings(string path)
+    internal static void AddToBuildSettings(string path)
     {
         var list = new System.Collections.Generic.List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
         foreach (var s in list) if (s.path == path) return;
