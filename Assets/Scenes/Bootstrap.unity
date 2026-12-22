@@ -375,6 +375,8 @@ GameObject:
   - component: {fileID: 588312160}
   - component: {fileID: 588312161}
   - component: {fileID: 588312162}
+  - component: {fileID: 588312164}
+  - component: {fileID: 588312163}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -391,7 +393,7 @@ Transform:
   m_GameObject: {fileID: 588312155}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.05, z: 0}
+  m_LocalPosition: {x: 1000, y: 10000, z: 1000}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -477,7 +479,7 @@ CharacterController:
   m_Height: 1.8
   m_Radius: 0.35
   m_SlopeLimit: 25
-  m_StepOffset: 0.3
+  m_StepOffset: 0.4
   m_SkinWidth: 0.035
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.9, z: 0}
@@ -514,12 +516,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
-    are already bound by a Humanoid avatar. These transforms can only be changed
-    by Humanoid clips.\n\tTransform 'Hips'\n\tTransform 'IndexFinger_02'\n\tTransform
-    'Elbow_R'\n\tTransform 'Finger_02'\n\tTransform 'Finger_03'\n\tTransform 'Ball_L'\n\tTransform
-    'Thumb_02'\n\tTransform 'Ball_R'\n\tTransform 'Clavicle_L'\n\tTransform 'Finger_01'\n\tand
-    more ..."
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -537,6 +534,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.InteractionAnimationPlayer
   animator: {fileID: 588312161}
+--- !u!114 &588312163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588312155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 538f881073a443d990a07c3da693d8e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.HemdawnSkillTreeHost
+  treeJson: {fileID: 4900000, guid: 1a0c8158943a4201b1b877855e6bfea1, type: 3}
+  bonusSkillPoints: 0
+  investOnStart:
+  - 
+--- !u!114 &588312164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588312155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28371381cc91464c974aa05a678f3c5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.PlayerAbilities
+  grantOnStart:
+  - ability.thread
+  - ability.iron_stance
+  - ability.aura_pulse
+  - ability.stilldawn
+  baseMana: 100
+  manaRegenPerSecond: 2
+  requireLineOfSight: 1
+  eyeHeight: 1
+  showHotbar: 1
+  pageKey: 93
+  applyTestBuffs: 0
 --- !u!1 &644808807
 GameObject:
   m_ObjectHideFlags: 0
@@ -1138,6 +1175,54 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &1377942824
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1377942826}
+  - component: {fileID: 1377942825}
+  m_Layer: 0
+  m_Name: MapInterior - Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1377942825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377942824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf888034edb3bda49a03d598d30893a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapInterior
+  areaId: 2051925929
+  title: Player
+  size: {x: 2.0461426, y: 2.4101562, z: 0.5415039}
+  art: {fileID: 0}
+--- !u!4 &1377942826
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377942824}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 999.9997, y: 10000.866, z: 999.9495}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1471759045
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1621,6 +1706,12 @@ MonoBehaviour:
   - id: 6
     sceneName: Crypt_1
     kind: 1
+  - id: 7
+    sceneName: Chapter2
+    kind: 1
+  - id: 8
+    sceneName: Chapter3
+    kind: 1
 --- !u!4 &1974316246
 Transform:
   m_ObjectHideFlags: 0
@@ -1817,3 +1908,4 @@ SceneRoots:
   - {fileID: 1471759045}
   - {fileID: 2124604552}
   - {fileID: 977803869}
+  - {fileID: 1377942826}

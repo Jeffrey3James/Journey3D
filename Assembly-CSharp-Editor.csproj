@@ -66,6 +66,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Journey3D\Towns\Editor\TownBuilderMenu.cs" />
+    <Compile Include="Assets\Editor\DireWolfDenBuilder.cs" />
     <Compile Include="Assets\Journey3D\Towns\Editor\TownKit.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShaderTransparent_UI.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\DatabaseWindow.cs" />
@@ -75,6 +76,7 @@
     <Compile Include="Assets\Journey3D\Towns\Editor\TownLayouts.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\PolygonTransparencyShaderGUI.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Views\NodeWorkView.cs" />
+    <Compile Include="Assets\Editor\ChapterSceneBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\WelcomeWindow.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelperConfig.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Custom Inpector\CutsceneGraphEditor.cs" />
@@ -93,6 +95,7 @@
     <Compile Include="Assets\Editor\MinimapSetup.cs" />
     <Compile Include="Assets\TutorialInfo\Editor\ReadmeEditor.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\PolygonShaderGUI.cs" />
+    <Compile Include="Assets\Editor\DireWolfDenLayout.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\Localization\xdiff.zh-Hant.txt" />

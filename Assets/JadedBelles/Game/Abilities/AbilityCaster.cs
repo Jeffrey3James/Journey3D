@@ -283,6 +283,21 @@ namespace Game.Abilities
 
         public void ResetCooldowns() { _cooldowns.Clear(); }
 
+        /// <summary>Mana this ability costs this character, after branch discounts.</summary>
+        public float CostOf(AbilityDef def)
+        {
+            float off = 0f;
+            if (def.Branch == AuraBranch.Dawnreach) off = _owner.GetStat(StatId.EmissionDiscount);
+            else if (def.Branch == AuraBranch.Dawnbind) off = _owner.GetStat(StatId.BindDiscount);
+            else if (def.Branch == AuraBranch.Dawnforge) off = _owner.GetStat(StatId.ConstructDiscount);
+            return def.ManaCost * Math.Max(0f, 1f - off / 100f);
+        }
+
+        private float BranchBonus(AbilityDef def, AuraBranch branch, StatId stat)
+        {
+            return def.Branch == branch ? _owner.GetStat(stat) / 100f : 0f;
+        }
+
         /// <summary>Why this cast would fail right now, or None. Changes nothing.</summary>
         public CastFail CanCast(string id, Vec2 aim)
         {
@@ -297,8 +312,9 @@ namespace Game.Abilities
             return TryCast(id, aim);
         }
 
-        public CastFail TryCast(string id, Vec2 aim)
+        public CastFail TryCast(string id, Vec2 aim, float charge = 0f)
         {
+            _ctx.Charge = Math.Max(0f, Math.Min(1f, charge));
             AbilityDef def;
             CastFail fail = Check(id, aim, out def);
             if (fail != CastFail.None)
@@ -307,13 +323,13 @@ namespace Game.Abilities
                 return fail;
             }
 
-            Mana.TrySpendMana(def.ManaCost);
-            _cooldowns[def.Id] = def.Cooldown;
+            Mana.TrySpendMana(CostOf(def));
+            _cooldowns[def.Id] = def.Cooldown * (1f - BranchBonus(def, AuraBranch.Dawnreach, StatId.ReachHaste));
 
             if (def.CastTime > 0f)
             {
                 _casting = def;
-                _castTimer = def.CastTime;
+                _castTimer = def.CastTime * (1f - BranchBonus(def, AuraBranch.Dawnforge, StatId.ConstructHaste));
                 _castAim = aim;
                 if (CastStarted != null) CastStarted(def);
             }
@@ -327,7 +343,7 @@ namespace Game.Abilities
             if (_casting == null) return;
             var def = _casting;
             _casting = null;
-            Mana.Restore(def.ManaCost);
+            Mana.Restore(CostOf(def));
             _cooldowns.Remove(def.Id);
             if (CastCancelled != null) CastCancelled(def);
         }
@@ -380,7 +396,7 @@ namespace Game.Abilities
             if (IsStilled()) return CastFail.Stilled;
             if (_casting != null) return CastFail.Busy;
             if (CooldownRemaining(id) > 0f) return CastFail.OnCooldown;
-            if (Mana.Current < def.ManaCost) return CastFail.NotEnoughMana;
+            if (Mana.Current < CostOf(def)) return CastFail.NotEnoughMana;
             if (def.RequireTargets && !AnyTarget(def, aim)) return CastFail.NoTargets;
             return CastFail.None;
         }
@@ -395,6 +411,7 @@ namespace Game.Abilities
         private void Prepare(AbilityDef def, Vec2 aim)
         {
             _ctx.Def = def;
+            _ctx.RangeScale = 1f + BranchBonus(def, AuraBranch.Dawnreach, StatId.ReachRange) + BranchBonus(def, AuraBranch.Dawnbind, StatId.BindRange);
             _ctx.Caster = _owner;
             _ctx.Services = _services;
             _ctx.Aim = aim.SqrLength > 0.0001f ? aim.Normalized : _owner.Facing.Normalized;
@@ -409,7 +426,7 @@ namespace Game.Abilities
             if (def.RequireTargets && _ctx.Targets.Count == 0)
             {
                 // Somebody left while the cast wound up: nothing was cast, so nothing is spent.
-                Mana.Restore(def.ManaCost);
+                Mana.Restore(CostOf(def));
                 _cooldowns.Remove(def.Id);
                 if (CastFailed != null) CastFailed(def.Id, CastFail.NoTargets);
                 return;

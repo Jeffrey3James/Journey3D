@@ -16,7 +16,7 @@ namespace GameUnity
     /// For testing, list ability ids under "Grant on start" (for example ability.stilldawn).
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class PlayerAbilities : MonoBehaviour
+    public sealed class PlayerAbilities : MonoBehaviour, ICasterMover
     {
         public static PlayerAbilities Instance { get; private set; }
 
@@ -49,23 +49,56 @@ namespace GameUnity
         [Tooltip("Testing: this key swaps the four slots to the next page of Tier I abilities.")]
         public KeyCode pageKey = KeyCode.RightBracket;
         int _page = -1;
+        [Tooltip("Testing: give the player every Tier I buff without buying it.")]
+        public bool applyTestBuffs;
+        WeaponImbue _imbue;
+        readonly PerfectGuard _guard = new PerfectGuard();
+        int _chargeSlot = -1;
+        AuraField _field;
+        readonly System.Collections.Generic.Dictionary<AbilityZone, GameObject> _visuals = new System.Collections.Generic.Dictionary<AbilityZone, GameObject>();
+        float _chargeStart;
+        Game.Weapons.WeaponController _weapon;
 
         static readonly string[][] TestPages =
         {
+            new[] { AbilityIds.ManySkins },
+            new[] { AbilityIds.BoneMend, AbilityIds.WardensMantle, AbilityIds.MeteorFist, AbilityIds.SteamBurst },
+            new[] { AbilityIds.Rust, AbilityIds.Quicksand, AbilityIds.HomingShot, AbilityIds.ExplosiveRound },
+            new[] { AbilityIds.Overcharge, AbilityIds.ChainVolley, AbilityIds.Suppression, AbilityIds.Turret },
+            new[] { AbilityIds.Greatsword, AbilityIds.SiegeCannon, AbilityIds.ChainPull, AbilityIds.HeavyChains },
+            new[] { AbilityIds.GravityKnot },
             new[] { AbilityIds.Thread, AbilityIds.Pull, AbilityIds.Tangle, AbilityIds.Stilldawn },
             new[] { AbilityIds.AuraShot, AbilityIds.TwinShot, AbilityIds.SnapFire, AbilityIds.AuraPulse },
             new[] { AbilityIds.IronStance, AbilityIds.GuardBreak, AbilityIds.AuraBlade, AbilityIds.HammerStrike },
-            new[] { AbilityIds.StickyPalm }
+            new[] { AbilityIds.SparkTouch, AbilityIds.EmberEdge, AbilityIds.ChillTouch, AbilityIds.StickyPalm },
+            new[] { AbilityIds.ShoulderCharge, AbilityIds.AnsweringBlock, AbilityIds.ChargedShot },
+            new[] { AbilityIds.SlickPatch, AbilityIds.DullTheEdge, AbilityIds.Snare, AbilityIds.AuraRope },
+            new[] { AbilityIds.AuraShield, AbilityIds.SpikeWall, AbilityIds.SteppingStone },
+            new[] { AbilityIds.Stoneskin, AbilityIds.GroundSlam, AbilityIds.RallyingShout, AbilityIds.CounterStance },
+            new[] { AbilityIds.FlameWave, AbilityIds.ShockChain, AbilityIds.BrittleFrost, AbilityIds.CorrosionTouch },
+            new[] { AbilityIds.MudStep, AbilityIds.PiercingBolt, AbilityIds.ArcShot, AbilityIds.BounceShot },
+            new[] { AbilityIds.RapidFire, AbilityIds.ScatterBurst, AbilityIds.ArmorPlate, AbilityIds.SpearWall },
+            new[] { AbilityIds.ChainWhip, AbilityIds.RootingCord, AbilityIds.Web }
         };
 
-        // Testing only: puts the abilities in any scene with no setup. Delete once the skill tree hands them out.
+        // Testing: puts the abilities and the skill tree menu in any scene with no setup. ] still unlocks everything.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void AutoCreate()
         {
             if (FindAnyObjectByType<PlayerAbilities>() != null) return;
             var go = new GameObject("PlayerAbilities (test)");
             DontDestroyOnLoad(go);
-            go.AddComponent<PlayerAbilities>().NextPage();
+            var abilities = go.AddComponent<PlayerAbilities>();
+#if UNITY_EDITOR
+            // Editor only: load the tree with points to spend, so nothing needs setting up. A build needs a host in the scene.
+            if (FindAnyObjectByType<HemdawnSkillTreeHost>() == null)
+            {
+                var host = go.AddComponent<HemdawnSkillTreeHost>();
+                host.treeJson = UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(
+                    "Assets/JadedBelles/Game/Progression/SkillTree/Data/hemdawn_skill_tree.json");
+                host.bonusSkillPoints = 30;
+            }
+#endif
         }
 
         public void NextPage()
@@ -80,6 +113,8 @@ namespace GameUnity
         void Awake()
         {
             Instance = this;
+            if (GetComponent<SkillTreeMenu>() == null) gameObject.AddComponent<SkillTreeMenu>();
+            if (GetComponent<WerewolfForm>() == null) gameObject.AddComponent<WerewolfForm>();
             for (int i = 0; i < grantOnStart.Length; i++)
                 if (!string.IsNullOrEmpty(grantOnStart[i])) _book.Grant(grantOnStart[i].Trim());
         }
@@ -91,6 +126,58 @@ namespace GameUnity
         {
             _tree = tree;
             _book.BindSkillTree(tree);
+        }
+
+        // Placeholder look: a flat disc for ground zones, a solid slab for Stepping Stone. 3D only.
+        void ShowZone(AbilityZone zone)
+        {
+            var player = PlayerCombat3D.Instance;
+            if (player == null) return;
+            bool solid = zone.Kind == ZoneKind.Platform;
+            var go = GameObject.CreatePrimitive(solid ? PrimitiveType.Cube : PrimitiveType.Cylinder);
+            go.name = "Aura " + zone.Kind;
+            float y = player.transform.position.y + (solid ? 0.8f : 0.05f);
+            go.transform.position = new Vector3(zone.Center.X, y, zone.Center.Y);
+            go.transform.localScale = solid ? new Vector3(zone.Radius * 2f, 0.3f, zone.Radius * 2f)
+                                            : new Vector3(zone.Radius * 2f, 0.03f, zone.Radius * 2f);
+            if (!solid) Destroy(go.GetComponent<Collider>());
+            _visuals[zone] = go;
+        }
+
+        void HideZone(AbilityZone zone)
+        {
+            GameObject go;
+            if (!_visuals.TryGetValue(zone, out go)) return;
+            if (go != null) Destroy(go);
+            _visuals.Remove(zone);
+        }
+
+        // Only the 3D player can dash for now.
+        public void Dash(Vec2 direction, float speed, float duration)
+        {
+            var combat = PlayerCombat3D.Instance;
+            if (combat != null) combat.GetComponent<PlayerController3D>().Dash(new Vector3(direction.X, 0f, direction.Y), speed, duration);
+        }
+
+        // Charged abilities start on press and fire on release; everything else fires on press.
+        void KeyDown(int slot)
+        {
+            AbilityDef def;
+            if (AbilityLibrary.Shared.TryGet(Book.SlotAt(slot), out def) && def.MaxChargeTime > 0f)
+            {
+                _chargeSlot = slot;
+                _chargeStart = Time.time;
+            }
+            else PressSlot(slot);
+        }
+
+        void ReleaseCharge()
+        {
+            string id = Book.SlotAt(_chargeSlot);
+            _chargeSlot = -1;
+            AbilityDef def;
+            if (!AbilityLibrary.Shared.TryGet(id, out def)) return;
+            Caster.TryCast(id, _bound.Facing, (Time.time - _chargeStart) / def.MaxChargeTime);
         }
 
         public void PressSlot(int slot)
@@ -109,13 +196,26 @@ namespace GameUnity
 
             var engine = EngineBootstrap.Engine;
             bool paused = engine != null && (engine.UiBlocking || engine.Conversation.Active);
-            if (paused) return;
+            if (paused || SkillTreeMenu.IsOpen) { _chargeSlot = -1; return; }
+
+            // Follow whichever weapon controller the player is using, so imbues see its hits.
+            var weapon = PlayerCombatLink.Weapon;
+            if (weapon != _weapon)
+            {
+                if (_weapon != null) _weapon.Hit -= OnWeaponHit;
+                _weapon = weapon;
+                if (_weapon != null) _weapon.Hit += OnWeaponHit;
+            }
 
             Caster.Tick(Time.deltaTime);
+            _imbue.Tick(Time.deltaTime);
+            _guard.Tick(Time.deltaTime);
+            _field.Tick(Time.deltaTime);
 #if ENABLE_LEGACY_INPUT_MANAGER
             for (int i = 0; i < Book.SlotCount && i < 9; i++)
-                if (Input.GetKeyDown(KeyCode.Alpha1 + i)) PressSlot(i);
-            if (Input.GetKeyDown(pageKey)) NextPage();
+                if (Input.GetKeyDown(KeyCode.Alpha1 + i)) KeyDown(i);
+            if (_chargeSlot >= 0 && Input.GetKeyUp(KeyCode.Alpha1 + _chargeSlot)) ReleaseCharge();
+            if (Input.GetKeyDown(pageKey)) { _chargeSlot = -1; NextPage(); }
 #endif
             if (_los != null) _los.Height = eyeHeight;
         }
@@ -134,9 +234,25 @@ namespace GameUnity
             Caster = new AbilityCaster(combatant, AbilityLibrary.Shared, services, mana, _book);
             Caster.CastFailed += OnCastFailed;
 
+            _imbue = new WeaponImbue(services);
+            services.Imbue = _imbue;
+            services.Mover = this;
+            services.Guard = _guard;
+            _field = new AuraField(services);
+            services.Field = _field;
+            _field.Added += ShowZone;
+            _field.Removed += HideZone;
+            combatant.Guard = hit => _guard.TryBlock(hit) || _field.TryAbsorb(hit);
+
+            if (applyTestBuffs && HemdawnSkillTreeHost.Instance == null)
+                foreach (var buff in TierOneBuffs.CreateDefault().Values)
+                    combatant.Stats.AddModifier(this, buff.Stat, buff.FlatPerRank, buff.PercentPerRank);
+
             // Weapons with an AbilityProcEffect fire abilities through this.
             if (world != null) world.AbilityTrigger = Caster;
         }
+
+        void OnWeaponHit(Game.Weapons.DamageResult hit) { if (_imbue != null) _imbue.OnHit(hit); }
 
         void OnCastFailed(string id, CastFail fail)
         {
@@ -193,6 +309,9 @@ namespace GameUnity
                 GUI.Label(new Rect(r.x + 3, r.yMax - 16, 20, 16), (i + 1).ToString());
             }
             GUI.color = old;
+
+            if (_imbue != null && _imbue.Active)
+                GUI.Label(new Rect(x0, y - 56f, 300f, 20f), "Imbued: " + _imbue.Element + " " + _imbue.Remaining.ToString("0.0") + "s");
 
             if (_toast != null && Time.time < _toastTime)
                 GUI.Label(new Rect(x0, y - 38f, 300f, 20f), _toast);

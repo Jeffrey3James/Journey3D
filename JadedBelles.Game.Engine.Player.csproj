@@ -64,6 +64,7 @@
     <Compile Include="Assets\JadedBelles\Game\Engine\CanisterBank.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\WinthorpeSelfTest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\StoveCraftSession.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.SkipTo.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\ShopScreenModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\SaturdayWorld.cs" />

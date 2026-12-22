@@ -25,6 +25,7 @@ namespace Game.Abilities
         protected void Gather(AbilityContext ctx, float reach, List<IDamageable> into)
         {
             into.Clear();
+            reach *= ctx.RangeScale;
             var query = ctx.Services.Query;
             if (query == null) return;
             ctx.Scratch.Clear();

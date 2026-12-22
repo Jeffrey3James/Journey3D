@@ -24,6 +24,56 @@ namespace Game.Abilities
         public const string HammerStrike = "ability.hammer_strike";
         public const string Pull = "ability.pull";
         public const string Tangle = "ability.tangle";
+        public const string SparkTouch = "ability.spark_touch";
+        public const string EmberEdge = "ability.ember_edge";
+        public const string ChillTouch = "ability.chill_touch";
+        public const string ShoulderCharge = "ability.shoulder_charge";
+        public const string AnsweringBlock = "ability.answering_block";
+        public const string ChargedShot = "ability.charged_shot";
+        public const string SlickPatch = "ability.slick_patch";
+        public const string DullTheEdge = "ability.dull_the_edge";
+        public const string AuraShield = "ability.aura_shield";
+        public const string SpikeWall = "ability.spike_wall";
+        public const string AuraRope = "ability.aura_rope";
+        public const string SteppingStone = "ability.stepping_stone";
+        public const string Snare = "ability.snare";
+        public const string Stoneskin = "ability.stoneskin";
+        public const string GroundSlam = "ability.ground_slam";
+        public const string RallyingShout = "ability.rallying_shout";
+        public const string CounterStance = "ability.counter_stance";
+        public const string FlameWave = "ability.flame_wave";
+        public const string ShockChain = "ability.shock_chain";
+        public const string BrittleFrost = "ability.brittle_frost";
+        public const string CorrosionTouch = "ability.corrosion_touch";
+        public const string MudStep = "ability.mud_step";
+        public const string PiercingBolt = "ability.piercing_bolt";
+        public const string ArcShot = "ability.arc_shot";
+        public const string BounceShot = "ability.bounce_shot";
+        public const string RapidFire = "ability.rapid_fire";
+        public const string ScatterBurst = "ability.scatter_burst";
+        public const string ArmorPlate = "ability.armor_plate";
+        public const string SpearWall = "ability.spear_wall";
+        public const string ChainWhip = "ability.chain_whip";
+        public const string RootingCord = "ability.rooting_cord";
+        public const string Web = "ability.web";
+        public const string ManySkins = "ability.many_skins";
+        public const string BoneMend = "ability.bone_mend";
+        public const string WardensMantle = "ability.wardens_mantle";
+        public const string MeteorFist = "ability.meteor_fist";
+        public const string SteamBurst = "ability.steam_burst";
+        public const string Rust = "ability.rust";
+        public const string Quicksand = "ability.quicksand";
+        public const string HomingShot = "ability.homing_shot";
+        public const string ExplosiveRound = "ability.explosive_round";
+        public const string Overcharge = "ability.overcharge";
+        public const string ChainVolley = "ability.chain_volley";
+        public const string Suppression = "ability.suppression";
+        public const string Turret = "ability.turret";
+        public const string Greatsword = "ability.greatsword";
+        public const string SiegeCannon = "ability.siege_cannon";
+        public const string ChainPull = "ability.chain_pull";
+        public const string HeavyChains = "ability.heavy_chains";
+        public const string GravityKnot = "ability.gravity_knot";
         public const string AuraPulse = "ability.aura_pulse";   // Dawnreach tier I
     }
 
@@ -52,6 +102,14 @@ namespace Game.Abilities
 
         public Random Rng = new Random();
 
+        /// <summary>Optional. Where imbue abilities put their element; null = imbues do nothing.</summary>
+        public WeaponImbue Imbue;
+
+        /// <summary>Optional. Dashes and blocks need these from the host.</summary>
+        public ICasterMover Mover;
+        public PerfectGuard Guard;
+        public AuraField Field;
+
         /// <summary>Damage from abilities goes through the same Attack / Crit / Defense / Block rules as weapon hits.</summary>
         public DamagePipeline Damage = DamagePipeline.CreateDefault();
 
@@ -71,6 +129,8 @@ namespace Game.Abilities
         public IWielder Caster;
         public AbilityServices Services;
         public Vec2 Aim;
+        public float Charge;   // 0 = tapped, 1 = fully charged
+        public float RangeScale = 1f;
         public readonly List<IDamageable> Targets = new List<IDamageable>();
         internal readonly List<IDamageable> Scratch = new List<IDamageable>();
     }
@@ -91,6 +151,9 @@ namespace Game.Abilities
         public string Name;
         public string Description;
 
+        /// <summary>Set from the tree link; branch buffs (discounts, longer binds) read it. Null = no branch.</summary>
+        public Game.Progression.AuraBranch? Branch;
+
         /// <summary>Optional number so a weapon on-hit proc (AbilityProcEffect, which speaks ints) can fire this ability. 0 = none.</summary>
         public int ProcId;
 
@@ -99,6 +162,9 @@ namespace Game.Abilities
 
         /// <summary>Seconds between pressing the button and the effects landing. The cast can be interrupted in this time.</summary>
         public float CastTime;
+
+        /// <summary>Above 0: hold the button to charge, up to this many seconds; release to cast.</summary>
+        public float MaxChargeTime;
 
         /// <summary>true = the ability that ends a branch. The UI gives it a special slot or colour.</summary>
         public bool Pinnacle;

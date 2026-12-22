@@ -66,6 +66,7 @@
     <Compile Include="Assets\JadedBelles\Game\Puzzles\PuzzleSequence.cs" />
     <Compile Include="Assets\JadedBelles\Game\Puzzles\StateSpaceSolver.cs" />
     <Compile Include="Assets\JadedBelles\Game\Puzzles\ExamplePuzzles.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Puzzles\DenPuzzles.cs" />
     <Compile Include="Assets\JadedBelles\Game\Puzzles\Numbers.cs" />
   </ItemGroup>
   <ItemGroup>

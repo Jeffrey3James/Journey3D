@@ -9,4 +9,10 @@ namespace Game.Core
     {
         void Heal(float amount);
     }
+
+    /// <summary>Something healable that can also say how much health it has at full.</summary>
+    public interface IHealthPool : IHealable
+    {
+        float MaxHealth { get; }
+    }
 }

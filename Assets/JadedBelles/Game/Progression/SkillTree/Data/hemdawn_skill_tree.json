@@ -424,9 +424,9 @@
     },
     {
       "branch": "Dawnshift",
-      "role": "Changing properties: fire, shock, weight, material",
-      "pinnacle": "Rewrite",
-      "theme": "From imbuing a weapon to rewriting what a thing is.",
+      "role": "Changing properties: fire, shock, weight, material, and beast forms",
+      "pinnacle": "Many Skins",
+      "theme": "From imbuing a weapon to becoming something else.",
       "nodes": [
         {
           "id": "dawnshift_01",
@@ -824,9 +824,9 @@
           "id": "dawnshift_50",
           "index": 50,
           "tier": 5,
-          "name": "REWRITE",
+          "name": "MANY SKINS",
           "type": "Pinnacle",
-          "effect": "Change one property of any target in range outright and permanently, within the limits of the target's size."
+          "effect": "Shed your skin and take a beast form for 20s (60s cooldown). First form: the Werewolf, with a claw moveset, +30% move speed and +25% damage, and your imbues apply to your claws. More forms unlock through the story."
         }
       ]
     },
@@ -2053,6 +2053,163 @@
           "effect": "Tether every target in sight to a single moment: they freeze while you move freely."
         }
       ]
+    }
+  ],
+  "resonances": [
+    {
+      "id": "res_ward_shift",
+      "name": "Hardened Hide",
+      "type": "Resonance",
+      "branches": [
+        "Dawnward",
+        "Dawnshift"
+      ],
+      "adjacent": true,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnward",
+        "Dawnshift"
+      ],
+      "effect": "Beast forms and imbued states keep your full defense, and Many Skins gains +20% max HP."
+    },
+    {
+      "id": "res_shift_reach",
+      "name": "Charged Rounds",
+      "type": "Resonance",
+      "branches": [
+        "Dawnshift",
+        "Dawnreach"
+      ],
+      "adjacent": true,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnshift",
+        "Dawnreach"
+      ],
+      "effect": "Your imbued element rides on every shot, and elemental buildup is +25%."
+    },
+    {
+      "id": "res_reach_forge",
+      "name": "Cannon Barrel",
+      "type": "Resonance",
+      "branches": [
+        "Dawnreach",
+        "Dawnforge"
+      ],
+      "adjacent": true,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnreach",
+        "Dawnforge"
+      ],
+      "effect": "Shots fired through your constructs gain +30% damage and pierce."
+    },
+    {
+      "id": "res_forge_bind",
+      "name": "Chained Works",
+      "type": "Resonance",
+      "branches": [
+        "Dawnforge",
+        "Dawnbind"
+      ],
+      "adjacent": true,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnforge",
+        "Dawnbind"
+      ],
+      "effect": "Your constructs tether the nearest enemy and slow it 30%."
+    },
+    {
+      "id": "res_bind_ward",
+      "name": "Borrowed Hurt",
+      "type": "Resonance",
+      "branches": [
+        "Dawnbind",
+        "Dawnward"
+      ],
+      "adjacent": true,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnward",
+        "Dawnbind"
+      ],
+      "effect": "Damage you take lands 3s late, reduced by 25%."
+    },
+    {
+      "id": "res_ward_reach",
+      "name": "Armored Aim",
+      "type": "Resonance",
+      "branches": [
+        "Dawnward",
+        "Dawnreach"
+      ],
+      "adjacent": false,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnshift"
+      ],
+      "effect": "Shots gain damage equal to 10% of your defense, and firing doesn't break your brace."
+    },
+    {
+      "id": "res_ward_forge",
+      "name": "Shared Frame",
+      "type": "Resonance",
+      "branches": [
+        "Dawnward",
+        "Dawnforge"
+      ],
+      "adjacent": false,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnbind"
+      ],
+      "effect": "Your constructs and golems gain 50% of your defense."
+    },
+    {
+      "id": "res_shift_forge",
+      "name": "Material Craft",
+      "type": "Resonance",
+      "branches": [
+        "Dawnshift",
+        "Dawnforge"
+      ],
+      "adjacent": false,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnreach"
+      ],
+      "effect": "Constructs take the element or material of your current imbue."
+    },
+    {
+      "id": "res_shift_bind",
+      "name": "Live Wire",
+      "type": "Resonance",
+      "branches": [
+        "Dawnshift",
+        "Dawnbind"
+      ],
+      "adjacent": false,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnward"
+      ],
+      "effect": "Elemental effects travel along your tethers to every bound target."
+    },
+    {
+      "id": "res_reach_bind",
+      "name": "Held Volley",
+      "type": "Resonance",
+      "branches": [
+        "Dawnreach",
+        "Dawnbind"
+      ],
+      "adjacent": false,
+      "unlock": "Spend 6 nodes in Tier III of both branches.",
+      "available_to_primaries": [
+        "Dawnforge"
+      ],
+      "effect": "Shots fired during a time stop are stored and all land at once when it ends, with +50% damage."
     }
   ]
 }

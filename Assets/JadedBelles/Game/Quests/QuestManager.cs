@@ -231,13 +231,34 @@ namespace Quests
         public void Load(QuestSave save)
         {
             if (save == null) return;
+            var saved = new HashSet<string>();
             for (int i = 0; i < save.Nodes.Count; i++)
             {
+                saved.Add(save.Nodes[i].Id);
                 QuestNode n;
                 if (!byId.TryGetValue(save.Nodes[i].Id, out n)) continue; // quest changed since the save; ignore
                 n.State = save.Nodes[i].State;
                 n.Progress = save.Nodes[i].Progress;
                 n.Ordering = save.Nodes[i].Ordering;
+            }
+            AdoptNewGroups(saved);
+        }
+
+        /// <summary>
+        /// A group added around steps that already existed is not in an older save. If anything inside it had started,
+        /// the group is switched on, so its other (new) children open and its parent can still finish.
+        /// </summary>
+        void AdoptNewGroups(HashSet<string> saved)
+        {
+            if (saved.Count == 0) return;
+            for (int i = all.Count - 1; i >= 0; i--)    // deepest first
+            {
+                var n = all[i];
+                if (n.IsLeaf || saved.Contains(n.Id) || n.State != NodeState.Locked) continue;
+                bool started = n.Children.Exists(c => c.State == NodeState.Active || c.State == NodeState.Completed);
+                if (!started) continue;
+                n.State = NodeState.Active;
+                Refresh(n);
             }
         }
 

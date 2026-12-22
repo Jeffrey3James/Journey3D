@@ -16,6 +16,13 @@ namespace Game.Abilities
         public const int Stilled = 2;   // time stopped: the target does nothing at all
         public const int Braced = 3;
         public const int Rooted = 4;    // cannot move, can still think and swing
+        public const int Chilled = 5;
+        public const int Dulled = 6;    // deals 20% less damage
+        public const int Stoneskin = 7; // takes 25% less, moves slower
+        public const int Sundered = 8;  // takes 10% more
+        public const int Mired = 9;     // 30% slower
+        public const int Shackled = 11; // half speed
+        public const int Beast = 10;    // beast form: deals 25% more
     }
 
     /// <summary>
@@ -89,6 +96,13 @@ namespace Game.Abilities
             braced.Stats.Add(new StatusStat(StatId.Defense, 30f));
             r.Register(braced);
             r.Register(new StatusDef(StatusIds.Rooted, "Rooted") { MoveScale = 0f });
+            r.Register(new StatusDef(StatusIds.Stoneskin, "Stoneskin") { MoveScale = 0.9f });
+            r.Register(new StatusDef(StatusIds.Sundered, "Sundered"));
+            r.Register(new StatusDef(StatusIds.Mired, "Mired") { MoveScale = 0.7f });
+            r.Register(new StatusDef(StatusIds.Beast, "Beast Form"));
+            r.Register(new StatusDef(StatusIds.Shackled, "Shackled") { MoveScale = 0.5f });
+            r.Register(new StatusDef(StatusIds.Dulled, "Dulled"));
+            r.Register(new StatusDef(StatusIds.Chilled, "Chilled") { MoveScale = 0.8f });
             return r;
         }
     }

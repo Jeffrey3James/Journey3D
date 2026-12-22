@@ -14,6 +14,7 @@ namespace Game.Abilities
     {
         public float Damage = 10f;
         public DamageType Type = DamageType.Magic;
+        public float ChargeBonus;   // extra share of Damage at full charge (2 = triple)
 
         public DamageEffect() { }
         public DamageEffect(float damage, DamageType type = DamageType.Magic) { Damage = damage; Type = type; }
@@ -32,7 +33,7 @@ namespace Game.Abilities
                     Target = target,
                     Rng = ctx.Services.Rng,
                     Type = Type,
-                    BaseDamage = Damage
+                    BaseDamage = Damage * (1f + ChargeBonus * ctx.Charge)
                 };
                 target.ApplyDamage(ctx.Services.Damage.Calculate(dc));
             }
@@ -76,16 +77,20 @@ namespace Game.Abilities
         public void Apply(AbilityContext ctx)
         {
             int source = ctx.Caster.EntityId;
+            float duration = Duration;
+            var cast = ctx.Def;
+            if (cast != null && !cast.Pinnacle && cast.Branch == Game.Progression.AuraBranch.Dawnbind)
+                duration *= 1f + ctx.Caster.GetStat(StatId.BindDuration) / 100f;
             if (OnSelf)
             {
                 var self = ctx.Caster as IStatusReceiver;
-                if (self != null) self.ApplyStatus(StatusId, Duration, source);
+                if (self != null) self.ApplyStatus(StatusId, duration, source);
                 return;
             }
             for (int i = 0; i < ctx.Targets.Count; i++)
             {
                 var r = ctx.Targets[i] as IStatusReceiver;
-                if (r != null) r.ApplyStatus(StatusId, Duration, source);
+                if (r != null) r.ApplyStatus(StatusId, duration, source);
             }
         }
     }
