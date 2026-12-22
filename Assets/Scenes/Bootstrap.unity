@@ -1708,7 +1708,7 @@ MonoBehaviour:
     kind: 1
   - id: 7
     sceneName: Chapter2
-    kind: 1
+    kind: 0
   - id: 8
     sceneName: Chapter3
     kind: 1
