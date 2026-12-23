@@ -217,6 +217,11 @@ namespace GameUnity
             if (_chargeSlot >= 0 && Input.GetKeyUp(KeyCode.Alpha1 + _chargeSlot)) ReleaseCharge();
             if (Input.GetKeyDown(pageKey)) { _chargeSlot = -1; NextPage(); }
 #endif
+            // Gamepad: hold LB and press a face button (slots 1-4); LB + RB turns the page.
+            int padSlot = Pad.AbilityDown();
+            if (padSlot >= 0 && padSlot < Book.SlotCount) KeyDown(padSlot);
+            if (_chargeSlot >= 0 && Pad.AbilityReleased(_chargeSlot)) ReleaseCharge();
+            if (Pad.NextAbilityPage) { _chargeSlot = -1; NextPage(); }
             if (_los != null) _los.Height = eyeHeight;
         }
 

@@ -106,7 +106,7 @@ namespace GameUnity.Ui
             root.style.display = cutscene ? DisplayStyle.None : DisplayStyle.Flex;
             if (cutscene) return;
 
-            if (Input.GetKeyDown(missionTabKey) && !e.Conversation.Active && !e.UiBlocking) ToggleMissionTab();
+            if ((Input.GetKeyDown(missionTabKey) || Pad.MissionTab) && !e.Conversation.Active && !e.UiBlocking) ToggleMissionTab();
 
             RefreshDialogue();
             RefreshPrompt();
@@ -185,6 +185,7 @@ namespace GameUnity.Ui
             {
                 shownLine = node;
                 shownChoices = choices.Count;
+                padChoice = 0;
                 shownFrame = Time.frameCount;
 
                 speaker.text = node.Speaker.Name;
@@ -206,6 +207,7 @@ namespace GameUnity.Ui
 
             // Keyboard works too: the mouse may be locked in 3D.
             if (Time.frameCount == shownFrame) return;
+            if (PadDialogue(c, choices.Count)) return;
             if (choices.Count == 0)
             {
                 if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) c.Advance();
@@ -215,6 +217,33 @@ namespace GameUnity.Ui
                 for (int i = 0; i < choices.Count && i < 9; i++)
                     if (Input.GetKeyDown(KeyCode.Alpha1 + i)) { c.Choose(i); break; }
             }
+        }
+
+        int padChoice;
+
+        // A advances; with choices, the d-pad or stick moves between them and A picks. True when the line moved on.
+        bool PadDialogue(ConversationRunner c, int count)
+        {
+            if (!Pad.Connected) return false;
+            if (count > 0)
+            {
+                if (Pad.Down(Pad.Button.Up)) padChoice--;
+                if (Pad.Down(Pad.Button.Down)) padChoice++;
+                padChoice = (padChoice % count + count) % count;
+                for (int i = 0; i < choicesBox.childCount; i++)
+                {
+                    var button = choicesBox[i];
+                    var colour = i == padChoice ? new StyleColor(new Color(1f, 0.82f, 0.15f)) : new StyleColor(StyleKeyword.Null);
+                    button.style.borderLeftColor = button.style.borderRightColor = button.style.borderTopColor = button.style.borderBottomColor = colour;
+                    var width = i == padChoice ? new StyleFloat(3f) : new StyleFloat(StyleKeyword.Null);
+                    button.style.borderLeftWidth = button.style.borderRightWidth = button.style.borderTopWidth = button.style.borderBottomWidth = width;
+                }
+            }
+            if (!Pad.Fresh(Pad.Button.South)) return false;
+            Pad.Consume(Pad.Button.South);
+            if (count > 0) c.Choose(padChoice);
+            else c.Advance();
+            return true;
         }
 
         void OnDialogueClick(ClickEvent evt)

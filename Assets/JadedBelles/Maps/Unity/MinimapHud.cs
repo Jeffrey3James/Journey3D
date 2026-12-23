@@ -1,3 +1,4 @@
+using GameUnity;
 using System;
 using Maps;
 using UnityEngine;
@@ -101,12 +102,16 @@ namespace MapsUnity
 
         void HandleInput(MapSystem map)
         {
-            if (Input.GetKeyDown(fullMapKey)) SetFullMap(map, !FullMapOpen);
-            else if (FullMapOpen && Input.GetKeyDown(KeyCode.Escape)) SetFullMap(map, false);
+            if (Input.GetKeyDown(fullMapKey) || Pad.Map) SetFullMap(map, !FullMapOpen);
+            else if (FullMapOpen && (Input.GetKeyDown(KeyCode.Escape) || Pad.Down(Pad.Button.East)))
+            {
+                Pad.Consume(Pad.Button.East);
+                SetFullMap(map, false);
+            }
 
             var view = FullMapOpen ? map.FullMap : map.Minimap;
-            if (Input.GetKeyDown(zoomInKey) || Input.GetKeyDown(KeyCode.KeypadPlus)) view.ZoomIn();
-            else if (Input.GetKeyDown(zoomOutKey) || Input.GetKeyDown(KeyCode.KeypadMinus)) view.ZoomOut();
+            if (Input.GetKeyDown(zoomInKey) || Input.GetKeyDown(KeyCode.KeypadPlus) || (FullMapOpen && Pad.Down(Pad.Button.RightShoulder))) view.ZoomIn();
+            else if (Input.GetKeyDown(zoomOutKey) || Input.GetKeyDown(KeyCode.KeypadMinus) || (FullMapOpen && Pad.Down(Pad.Button.LeftShoulder))) view.ZoomOut();
         }
 
         void SetFullMap(MapSystem map, bool open)

@@ -49,6 +49,7 @@ namespace GameUnity
 #if ENABLE_LEGACY_INPUT_MANAGER
             pressed |= Input.GetKeyDown(lockOnKey) || Input.GetMouseButtonDown(lockOnMouseButton);
 #endif
+            pressed |= Pad.LockOn;
             return pressed;
         }
 
@@ -59,6 +60,7 @@ namespace GameUnity
 #if ENABLE_LEGACY_INPUT_MANAGER
             pressed |= Input.GetKeyDown(cycleTargetKey);
 #endif
+            pressed |= Pad.CycleTarget;
             return pressed;
         }
 
@@ -101,6 +103,13 @@ namespace GameUnity
             jumpHeld |= Input.GetKey(jumpKey);
             sprint |= Input.GetKey(sprintKey);
 #endif
+            var stick = Pad.Move;
+            if (stick.sqrMagnitude > 0.0001f) move = stick;
+            attack |= Pad.Attack;
+            roll |= Pad.Roll;
+            jump |= Pad.Jump;
+            jumpHeld |= Pad.JumpHeld;
+            sprint |= Pad.Sprint;
             return new PlayerInput
             {
                 MoveX = move.x,
@@ -121,6 +130,7 @@ namespace GameUnity
             if (Cursor.lockState == CursorLockMode.Locked || !lockCursor)
                 look += new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * mouseSensitivity;
 #endif
+            if (!MenuOpen) look += Pad.LookDelta();
             return look;
         }
 
@@ -131,6 +141,7 @@ namespace GameUnity
 #if ENABLE_LEGACY_INPUT_MANAGER
             pressed |= Input.GetKeyDown(interactKey);
 #endif
+            pressed |= Pad.Interact;
             return pressed;
         }
     }

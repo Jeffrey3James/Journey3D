@@ -90,6 +90,7 @@ namespace GameUnity.Ui
                 if (el == null) { Debug.LogError("[UI] Layout " + m.Layout + " is missing slot-" + i); continue; }
                 slotEls[i] = el;
                 el.RegisterCallback<ClickEvent>(evt => m.ClickSlot(index));
+                el.AddToClassList(PadUiNavigator.TargetClass);
                 Hover(el, () => { var s = m.Slot(index); return s.ItemId != null ? s.Name + " x" + s.Quantity : (s.Hint ?? ""); });
             }
 
@@ -100,6 +101,7 @@ namespace GameUnity.Ui
             else
             {
                 outputEl.RegisterCallback<ClickEvent>(evt => m.ClickOutput());
+                outputEl.AddToClassList(PadUiNavigator.TargetClass);
                 Hover(outputEl, () => { var o = m.Output(); return o.HasItem ? o.Name + (string.IsNullOrEmpty(o.Reason) ? "" : "  -  " + o.Reason) : ""; });
             }
 
@@ -112,7 +114,11 @@ namespace GameUnity.Ui
                 var button = el as Button;
                 if (button != null) button.clicked += () => m.Press(id);
                 // The cooking bar is the obvious thing to click when it fills up, so it takes the dish too (the output slot still works).
-                if (id == "progress") el.RegisterCallback<ClickEvent>(evt => m.ClickOutput());
+                if (id == "progress")
+                {
+                    el.RegisterCallback<ClickEvent>(evt => m.ClickOutput());
+                    el.AddToClassList(PadUiNavigator.TargetClass);
+                }
             });
         }
 
@@ -170,6 +176,7 @@ namespace GameUnity.Ui
                 }
                 row.Add(need);
                 row.RegisterCallback<ClickEvent>(evt => m.ClickRecipe(id));
+                row.AddToClassList(PadUiNavigator.TargetClass);
                 Hover(row, () => detail);
                 book.Add(row);
             }
@@ -187,6 +194,7 @@ namespace GameUnity.Ui
                 FillCell(cell, row.ItemId, row.Name, row.Available, null, true);
                 cell.EnableInClassList("dim", row.Available <= 0);
                 cell.RegisterCallback<ClickEvent>(evt => m.ClickInventory(row.ItemId));
+                cell.AddToClassList(PadUiNavigator.TargetClass);
                 Hover(cell, () => row.Name + " x" + row.Available);
                 invGrid.Add(cell);
             }

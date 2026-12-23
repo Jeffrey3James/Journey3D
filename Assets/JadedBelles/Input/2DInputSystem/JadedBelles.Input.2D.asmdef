@@ -2,6 +2,7 @@
     "name": "JadedBelles.Input.2D",
     "rootNamespace": "GameUnity",
     "references": [
+        "JadedBelles.Input.Pad",
         "JadedBelles.Controllers"
     ],
     "includePlatforms": [],

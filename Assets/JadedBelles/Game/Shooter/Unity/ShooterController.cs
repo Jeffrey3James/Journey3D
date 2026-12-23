@@ -184,6 +184,10 @@ namespace GameUnity.Shooter
             reloadPressed |= Input.GetKeyDown(reloadKey);
             nextPressed |= Input.GetKeyDown(nextWeaponKey);
 #endif
+            aimKey |= Pad.Aim;
+            viewPressed |= Pad.ToggleView;
+            reloadPressed |= Pad.Reload;
+            nextPressed |= Pad.NextWeapon;
             if (menu)
             {
                 Aiming = false;

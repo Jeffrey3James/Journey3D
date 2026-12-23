@@ -2,6 +2,7 @@
     "name": "JadedBelles.Game.Shooter.Unity",
     "rootNamespace": "GameUnity.Shooter",
     "references": [
+        "JadedBelles.Input.Pad",
         "JadedBelles.Game.Shooter",
         "JadedBelles.Game.Unity",
         "JadedBelles.Game.Core",
