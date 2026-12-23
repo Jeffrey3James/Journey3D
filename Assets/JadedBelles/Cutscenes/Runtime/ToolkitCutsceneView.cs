@@ -121,7 +121,9 @@ namespace Cutscenes.Runtime
             Step(left, Speaker.Left, ref leftColor, ref leftSize, t);
             Step(right, Speaker.Right, ref rightColor, ref rightSize, t);
 
-            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+            bool pad = GameUnity.Pad.Fresh(GameUnity.Pad.Button.South);
+            if (pad) GameUnity.Pad.Consume(GameUnity.Pad.Button.South);
+            if (pad || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
                 Raise(AdvanceClicked);
         }
 

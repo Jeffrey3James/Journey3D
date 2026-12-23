@@ -103,6 +103,7 @@ namespace GameUnity.Ui
                     if (evt.target is Button || !filledSlot || (m.AtStash && selectedStash >= 0)) return;
                     m.SelectCanister(index);   // click a canister to make it the active one
                 });
+                if (filledSlot) box.AddToClassList(PadUiNavigator.TargetClass);
                 if (!slot.Unlocked)
                 {
                     name.text = "Locked";

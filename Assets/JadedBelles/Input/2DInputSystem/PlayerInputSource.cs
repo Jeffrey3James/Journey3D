@@ -35,6 +35,10 @@ namespace GameUnity
             attack |= Input.GetKey(attackKey);
             roll |= Input.GetKeyDown(rollKey) || Input.GetKeyDown(altRollKey);
 #endif
+            var stick = Pad.Move;
+            if (stick.sqrMagnitude > 0.0001f) move = stick;
+            attack |= Pad.Attack || Pad.JumpHeld;     // 2.5D has no jump, so A swings too (like Space)
+            roll |= Pad.Roll;
             return new PlayerInput { MoveX = move.x, MoveY = move.y, Attack = attack, Roll = roll };
         }
 
@@ -45,6 +49,7 @@ namespace GameUnity
 #if ENABLE_LEGACY_INPUT_MANAGER
             pressed |= Input.GetKeyDown(interactKey);
 #endif
+            pressed |= Pad.Interact;
             return pressed;
         }
     }

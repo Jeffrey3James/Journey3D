@@ -2,6 +2,7 @@
     "name": "JadedBelles.Maps.Unity",
     "rootNamespace": "MapsUnity",
     "references": [
+        "JadedBelles.Input.Pad",
         "JadedBelles.Maps.Core",
         "JadedBelles.Scenes.Flow",
         "JadedBelles.Scenes.Flow.Unity"
