@@ -1024,6 +1024,74 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!1 &1211401995
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1211401998}
+  - component: {fileID: 1211401997}
+  - component: {fileID: 1211401996}
+  m_Layer: 0
+  m_Name: PrologueStory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1211401996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1211401995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 940553644d3847f19f4e03c72b849105, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ScriptedLoss
+  whileStepActive: spar_loss
+  healthFloor: 0.2
+  eventType: Spar
+  eventKey: lost
+  restoreAfterCutscene: kids_beat_you
+--- !u!114 &1211401997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1211401995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e05cb2094ca34a26b943d0ad4afaba61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.SceneBridge::GameUnity.SceneTransitionOnCutscene
+  cutsceneId: bandit_ambush
+  target: 4
+  spawn: 1
+  style: 0
+  thenPlayCutscene: simone_wake
+  alsoWhenSkipped: 1
+--- !u!4 &1211401998
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1211401995}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1297923502
 GameObject:
   m_ObjectHideFlags: 0
@@ -1909,3 +1977,4 @@ SceneRoots:
   - {fileID: 2124604552}
   - {fileID: 977803869}
   - {fileID: 1377942826}
+  - {fileID: 1211401998}

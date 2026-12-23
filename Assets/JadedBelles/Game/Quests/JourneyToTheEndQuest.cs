@@ -67,9 +67,10 @@ namespace Quests {
           Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
           Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1),
 
-        Q.Leaf(Steps.MakeStew, "Make The Rabbit Stew", JourneyEvents.Craft, "rabbit_stew"),
+        Q.Leaf(Steps.MakeStew, "Make The Rabbit Stew", JourneyEvents.Craft, "rabbit_stew")),
 
-        Q.Talk(Steps.TalkAbrahamReady, "Talk To Dad", Who.Abraham)));
+        // Outside the parallel group: Dad only asks "you ready?" once the food is gathered and cooked.
+        Q.Talk(Steps.TalkAbrahamReady, "Talk To Dad", Who.Abraham));
     }
 
     /// <summary>

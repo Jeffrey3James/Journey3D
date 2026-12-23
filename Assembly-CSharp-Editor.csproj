@@ -69,6 +69,7 @@
     <Compile Include="Assets\Editor\DireWolfDenBuilder.cs" />
     <Compile Include="Assets\Journey3D\Towns\Editor\TownKit.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShaderTransparent_UI.cs" />
+    <Compile Include="Assets\Editor\ChapterSceneBuilder.Prologue.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\DatabaseWindow.cs" />
     <Compile Include="Assets\Editor\Journey3DSceneBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\GraphCreateWindow.cs" />
