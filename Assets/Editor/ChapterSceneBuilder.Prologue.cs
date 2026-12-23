@@ -147,7 +147,8 @@ public static partial class ChapterSceneBuilder
         var court = Find("Anchor_GateCourt");
         var keep = Find("Anchor_Door_Keep");
         var gate = Find("Gate_OuterGate");
-        if (square == null || court == null || keep == null || gate == null)
+        var chapel = Find("Anchor_Chapel");
+        if (square == null || court == null || keep == null || gate == null || chapel == null)
         {
             Debug.LogError("Wire Prologue: BanyorpCastle is missing the town's anchors.");
             return;
@@ -172,12 +173,23 @@ public static partial class ChapterSceneBuilder
             Enemy(elites.transform, J.EnemyKeys.BanyorpElite, square.position + inward * (i * 4f - 4f), 30f);
         Gated(root, J.Steps.DefeatElites, elites, false);
 
-        Boss(root, "Penelope", J.EnemyKeys.Penelope, J.Who.Penelope.Value, "penelope_1", J.Steps.DefeatPenelope, court.position, 90f);
-        Vector3 throne = Vector3.Lerp(court.position, keep.position, 0.75f);
+        // The anchors face out of their doorways, so "back" is into the building.
+        ReachPad(root, J.Location.PenelopeChapel.Value, J.Steps.ReachChapel, chapel.position - chapel.forward * 3.3f, new Vector3(1.5f, 0.1f, 3f));
+        Boss(root, "Penelope", J.EnemyKeys.Penelope, J.Who.Penelope.Value, "penelope_1", J.Steps.DefeatPenelope, chapel.position - chapel.forward * 8.8f, 90f);
+
+        ReachPad(root, J.Location.BanyorpThrone.Value, J.Steps.ReachThrone, keep.position - keep.forward * 3.6f, new Vector3(3f, 0.1f, 2f));
+        Vector3 throne = keep.position - keep.forward * 10.1f;
         Boss(root, "Banyorp", J.EnemyKeys.Banyorp, J.Who.Banyorp.Value, "banyorp_1", J.Steps.DefeatBanyorp, throne, 150f);
     }
 
     // ------------------------------------------------------------------ pieces
+
+    static void ReachPad(Transform root, string key, GameModel.QuestId step, Vector3 pos, Vector3 size)
+    {
+        var pad = Kit.Prim(PrimitiveType.Cube, key, root, pos + Vector3.up * 0.05f, size, padMat, true);
+        Emitter(pad, key);
+        Gated(root, step, pad, true);
+    }
 
     static void Boss(Transform root, string name, string key, string id, string conversation, GameModel.QuestId step, Vector3 pos, float health)
     {

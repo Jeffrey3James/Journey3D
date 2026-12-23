@@ -1,0 +1,207 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8669814707297578918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 06 Go and find Sinessa. She used to live on
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 07ddcf8fbbb23764da5d1594de265313, type: 2}
+  text: Go and find Sinessa. She used to live on the path to Dragonmoor. Ask her
+    about Abraham.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter:
+  - kind: 0
+    key: abraham_past_started
+    eventType: Talk
+    amount: 1
+  choices: []
+--- !u!114 &-6021470683711159339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: '03 Tell me about Abraham. What do you know '
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 07ddcf8fbbb23764da5d1594de265313, type: 2}
+  text: Tell me about Abraham. What do you know of him?
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: He's a friend. I trust him.
+    next: {fileID: 7169799851901431219}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+  - text: Not much. He keeps to himself.
+    next: {fileID: 2557228726718904374}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+  - text: Why are you asking?
+    next: {fileID: -1603314991612855027}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+--- !u!114 &-2654752277203500228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 05 He has his secrets, same as everyone els
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 07ddcf8fbbb23764da5d1594de265313, type: 2}
+  text: He has his secrets, same as everyone else. I'd like to know what his are.
+  next: {fileID: -8669814707297578918}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-1603314991612855027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 08 Because he fights like someone with some
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 07ddcf8fbbb23764da5d1594de265313, type: 2}
+  text: Because he fights like someone with something to prove. I've seen it before.
+  next: {fileID: -2654752277203500228}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: jedburg_feast_walk
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: jedburg_feast_walk
+  start: {fileID: 2201610723591473589}
+  onEnd:
+  - kind: 5
+    key: jedburg
+    eventType: Talk
+    amount: 1
+--- !u!114 &2201610723591473589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 01 The feast roars behind you. Jedburg stee
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: The feast roars behind you. Jedburg steers you away from the tables and onto
+    the quiet side of the walls.
+  next: {fileID: 7994282663295711362}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &2557228726718904374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 07 That's about what I know too. Which is t
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 07ddcf8fbbb23764da5d1594de265313, type: 2}
+  text: That's about what I know too. Which is the problem.
+  next: {fileID: -2654752277203500228}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &7169799851901431219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 04 Good. Loyalty counts for a lot in a war.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 07ddcf8fbbb23764da5d1594de265313, type: 2}
+  text: Good. Loyalty counts for a lot in a war. But it doesn't tell you everything
+    about a man.
+  next: {fileID: -2654752277203500228}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &7994282663295711362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 02 Skojoldborg Reach is ours again. I think
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 07ddcf8fbbb23764da5d1594de265313, type: 2}
+  text: Skojoldborg Reach is ours again. I think you're the one who can turn this
+    war around.
+  next: {fileID: -6021470683711159339}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []

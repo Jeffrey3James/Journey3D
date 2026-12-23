@@ -125,11 +125,21 @@ namespace Quests {
     public static QuestNodeDef Chapter3 () {
       return Q.Group(Steps.Chapter3, "Chapter 3").Sequential()
         .Add(
-          Q.Reach(Steps.TravelToCastle, "Travel To Banyorp's Castle", Location.BanyorpCastle.Value),
+          // Part 1: the road and the yard. Ends on the elites.
+          Q.Group(Steps.CastlePart1, "The Road to the Keep").Sequential().Add(
+            Q.Reach(Steps.TravelToCastle, "Travel To Banyorp's Castle", Location.BanyorpCastle.Value),
+            Q.Defeat(Steps.DefeatElites, "Defeat Banyorp's Elites", EnemyKeys.BanyorpElite, 3)
+              .Sets(Flags.CastleGateOpen)),
 
-          Q.Group(Steps.CastleFight, "Fight Through The Castle").Sequential().Add(
-            Q.Defeat(Steps.DefeatElites, "Defeat Banyorp's Elites", EnemyKeys.BanyorpElite, 3),
-            Q.Defeat(Steps.DefeatPenelope, "Defeat Penelope", EnemyKeys.Penelope, 1),
+          // Part 2: the dungeon. Ends on the mini boss.
+          Q.Group(Steps.CastlePart2, "Under the Keep").Sequential().Add(
+            Q.Reach(Steps.ReachChapel, "Find a Way Through the Dungeon", Location.PenelopeChapel.Value),
+            Q.Defeat(Steps.DefeatPenelope, "Defeat Penelope", EnemyKeys.Penelope, 1)
+              .Sets(Flags.CastleInnerOpen)),
+
+          // Finale.
+          Q.Group(Steps.CastleFinale, "Banyorp").Sequential().Add(
+            Q.Reach(Steps.ReachThrone, "Cross to the Throne Hall", Location.BanyorpThrone.Value),
             Q.Defeat(Steps.DefeatBanyorp, "Defeat Banyorp", EnemyKeys.Banyorp, 1)),
 
           Q.Group(Steps.BanyorpFate, "What Now?").Parallel().AtLeast(1).Add(

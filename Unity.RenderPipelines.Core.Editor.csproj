@@ -94,8 +94,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\EditorWindowWithHelpButton.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Volume\Drawers\FloatParameterDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Upscaling\DLSSOptionsEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\QuaternionPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\ProbeVolume\ProbeVolumeResourceStripper.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\QuaternionPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\RenderGraph\RenderGraphEditorRemoteDebugSession.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\PropertyFetcher.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@0bb36005e9ba\Editor\Lighting\LightAnchorEditorTool.cs" />

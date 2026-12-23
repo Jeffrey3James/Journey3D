@@ -182,6 +182,8 @@ namespace GameUnity
                 // TakeHit returns false when the roll's dodge frames (or death) swallow the hit, and raises the quest Dodge event.
                 var enemy = result.Attacker as EnemyController3D.EnemyCombatant3D;
                 if (!owner.player.TakeHit(enemy != null ? enemy.Key : null)) return;
+                var source = result.Attacker as EnemyController3D.EnemyCombatant3D;
+                if (source != null) result.Amount *= source.DamageMultiplier;
                 if (TryGuard(result)) return;   // blocked: no damage, no flinch
                 base.ApplyDamage(result);
                 owner.Puppet.PlayHurt();

@@ -25,3 +25,7 @@ The choice is the two options in `banyorp_aftermath`. Later chapters branch on t
 
 - Elite / mini boss / boss tiers as enemy behaviour. The quest only needs the Defeat keys, so this works with whatever the enemies are.
 - What happens after the choice (the next chapter, or heading home).
+
+
+## Layout change (Dec 2026)
+Chapter 3 is three parts: travel + Elites, dungeon + Penelope, throne hall + Banyorp. The town in BanyorpCastle.unity has a trigger for each part: the outer gate, the chapel and the keep.

@@ -64,6 +64,7 @@
     <Compile Include="Assets\JadedBelles\Game\Model\BouncingBobbiModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\InteractableId.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\DireWolfDenModel.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Model\LaterStoryModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\WinthorpeModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\SkojoldborgModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\QuestId.cs" />

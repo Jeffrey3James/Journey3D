@@ -226,6 +226,12 @@ namespace GameCore
         /// <returns>How many did NOT fit (0 = everything was picked up).</returns>
         public int GiveLoot(Item item, int amount = 1)
         {
+            if (item.IsStoryOnly)
+            {
+                Facts.SetFlag("has_" + item.Id);
+                Quests.Raise(ConditionTypes.Collect, item.GetId(), amount);
+                return 0;
+            }
             int left = Facts.Give(item, amount);
             int added = amount - left;
             if (added > 0) Quests.Raise(ConditionTypes.Collect, item.GetId(), added);
@@ -698,6 +704,10 @@ namespace GameCore
             for (int i = 0; i < s.Flags.Count; i++) Facts.SetFlag(s.Flags[i]);
             for (int i = 0; i < s.ItemIds.Count && i < s.ItemCounts.Count; i++)
             {
+                // Old saves may still carry a story pickup in the bag: keep the fact, drop the item.
+                string savedId;
+                var declared = ItemDb.TryGetId(s.ItemIds[i], out savedId) ? InteractableIds.FindItem(savedId) : null;
+                if (declared != null && declared.IsStoryOnly) { Facts.SetFlag("has_" + declared.Id); continue; }
                 var item = ItemFor(s.ItemIds[i]);
                 if (item == null) continue;   // not registered in this build: see SkippedOnLoad
                 int left = Facts.Give(item, s.ItemCounts[i]);

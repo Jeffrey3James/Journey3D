@@ -12,6 +12,10 @@ public static class SwordAnimatorBuilder
     private const string Output = "Assets/Animations/SwordPlayer.controller";
     private const string Sword = "Assets/Animations/SwordAttack/Polygon/";
     private const string Move = "Assets/Animations/Locomotion/Polygon/Masculine/";
+    // The swing set. HeavyCombo01 is the wider chop for the axe; "LightCombo01" is the old sword set.
+    private const string Combo = "HeavyCombo01";
+    private const float SwingSeconds = 0.45f;  // every swing clip is sped up or slowed down to last this long
+    private const float ReturnSpeed = 1.6f;    // recovery back to idle
     private const float RollSeconds = 0.4f;   // PlayerCore3D.RollDuration
 
     [MenuItem("Tools/Journey3D/Build Sword Animator")]
@@ -54,11 +58,12 @@ public static class SwordAnimatorBuilder
 
         foreach (var step in new[] { "A", "B", "C" })
         {
-            var clips = Sword + "Attack/LightCombo01/A_Attack_LightCombo01" + step;
+            var clips = Sword + "Attack/" + Combo + "/A_Attack_" + Combo + step;
             var attack = Add(machine, "Attack" + step, clips + "_Sword.fbx", false);
             attack.speedParameter = "AttackSpeed";
             attack.speedParameterActive = true;
-            Add(machine, "Attack" + step + "Return", clips + "_ReturnToIdle_Sword.fbx", false);
+            attack.speed = ((AnimationClip)attack.motion).length / SwingSeconds;
+            Add(machine, "Attack" + step + "Return", clips + "_ReturnToIdle_Sword.fbx", false).speed = ReturnSpeed;
         }
 
         var roll = Add(machine, "Roll", Sword + "Dodge/A_DodgeRoll_F_Sword.fbx", false);

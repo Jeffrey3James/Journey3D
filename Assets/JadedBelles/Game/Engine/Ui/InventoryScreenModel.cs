@@ -94,7 +94,21 @@ namespace GameCore.Ui
 
         public void EquipCanister(int stashSlot, int canisterSlot) { Say(Describe(e.Inventory.EquipCanisterFromStash(stashSlot, canisterSlot))); }
 
-        public void UnequipCanister(int canisterSlot) { Say(Describe(e.Inventory.UnequipCanisterToStash(canisterSlot))); }
+        /// <summary>One click from the bag: the first empty unlocked slot, otherwise the active one.</summary>
+        public void EquipCanisterFromBag(int bagSlot)
+        {
+            var c = e.Inventory.Canisters;
+            int target = c.ActiveSlot;
+            for (int i = 0; i < CanisterLoadout.SlotCount; i++)
+                if (c.IsUnlocked(i) && c.Get(i) == null) { target = i; break; }
+            Say(Describe(e.Inventory.EquipCanisterFromBag(bagSlot, target)));
+        }
+
+        /// <summary>At the stash it goes to the stash, anywhere else back to the bag.</summary>
+        public void UnequipCanister(int canisterSlot)
+        {
+            Say(Describe(AtStash ? e.Inventory.UnequipCanisterToStash(canisterSlot) : e.Inventory.UnequipCanisterToBag(canisterSlot)));
+        }
 
         public void Deposit(int bagSlot) { Say(e.Inventory.DepositToStash(bagSlot) ? "" : "Can't store that."); }
 
