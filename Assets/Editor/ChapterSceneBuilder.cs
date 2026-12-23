@@ -17,7 +17,7 @@ using Kit = Journey3DSceneBuilder;
 /// Play: opens Bootstrap, presses Play and travels to that zone. Engine, player, camera and UI all come from Bootstrap.
 /// Stations run north from the spawn point in story order. Grey pads stand in for places, puzzles and minigames.
 /// </summary>
-public static class ChapterSceneBuilder
+public static partial class ChapterSceneBuilder
 {
     const string Dir = "Assets/Scenes/Chapters";
     const string Bootstrap = "Assets/Scenes/Bootstrap.unity";
