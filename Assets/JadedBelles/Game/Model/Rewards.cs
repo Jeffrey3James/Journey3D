@@ -95,6 +95,10 @@ namespace GameModel
         public Item Worth(int gold) { Value = gold < 0 ? 0 : gold; return this; }
         public Item Locked() { IsLocked = true; return this; }
 
+        /// <summary>A story pickup, not a real item: picking it up counts for quests and sets "has_&lt;id&gt;", but it never enters the bag.</summary>
+        public bool IsStoryOnly { get; private set; }
+        public Item NeverInBag() { IsStoryOnly = true; return this; }
+
         /// <summary>Makes this a piece of armor worn in the given place (also sets the kind, and a stack of one).</summary>
         public Item Wears(ArmorPiece piece)
         {

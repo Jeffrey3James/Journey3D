@@ -270,51 +270,70 @@ namespace GameUnity
             else { _toast = text; _toastTime = Time.time + 1.5f; }
         }
 
-        // A tiny IMGUI hotbar in the same spirit as CombatHud: slots, cooldown wipe, mana bar.
+        // IMGUI hotbar in the bottom-right corner: four diamonds that together make one diamond, mana bar above.
+        // Slot order is clockwise from the top: 1 top, 2 right, 3 bottom, 4 left.
+        static readonly Vector2[] Diamond = { new Vector2(0f, -1f), new Vector2(1f, 0f), new Vector2(0f, 1f), new Vector2(-1f, 0f) };
+
         void OnGUI()
         {
             if (!showHotbar || Caster == null) return;
+            var engine = EngineBootstrap.Engine;
+            if (engine != null && (engine.UiBlocking || engine.Conversation.Active || engine.CutsceneActive)) return;
+
             float s = Mathf.Max(1f, Screen.height / 720f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(s, s, 1f));
             float sw = Screen.width / s, sh = Screen.height / s;
 
-            int n = Book.SlotCount;
-            float size = 44f, gap = 6f;
-            float x0 = (sw - (n * size + (n - 1) * gap)) * 0.5f, y = sh - size - 34f;
+            const float side = 54f, margin = 20f, gap = 4f;
+            float half = side * 0.7071f;                 // centre to corner of one diamond
+            float step = half + gap;                     // cluster centre to slot centre
+            float radius = step + half;                  // cluster centre to its outer points
+            var centre = new Vector2(sw - margin - radius, sh - margin - radius);
 
             var old = GUI.color;
             var mana = Caster.Mana;
-            var bar = new Rect(x0, y - 14f, n * size + (n - 1) * gap, 8f);
+            var bar = new Rect(centre.x - radius, centre.y - radius - 14f, radius * 2f, 8f);
             GUI.color = new Color(0f, 0f, 0f, 0.6f); GUI.DrawTexture(bar, Texture2D.whiteTexture);
             GUI.color = new Color(0.25f, 0.5f, 1f); GUI.DrawTexture(new Rect(bar.x + 1, bar.y + 1, (bar.width - 2) * Mathf.Clamp01(mana.Fraction), bar.height - 2), Texture2D.whiteTexture);
 
-            for (int i = 0; i < n; i++)
+            var text = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 10, wordWrap = true };
+
+            for (int i = 0; i < Book.SlotCount && i < Diamond.Length; i++)
             {
-                var r = new Rect(x0 + i * (size + gap), y, size, size);
+                var c = centre + Diamond[i] * step;
+                DrawDiamond(c, side, new Color(0.85f, 0.7f, 0.35f, 0.9f));   // rim
+                DrawDiamond(c, side - 4f, new Color(0f, 0f, 0f, 0.75f));
+
                 string id = Book.SlotAt(i);
-                GUI.color = new Color(0f, 0f, 0f, 0.65f); GUI.DrawTexture(r, Texture2D.whiteTexture);
-                GUI.color = Color.white;
                 AbilityDef def;
                 if (id != null && AbilityLibrary.Shared.TryGet(id, out def))
                 {
                     float cd = Caster.CooldownFraction(id);
-                    if (cd > 0f)
-                    {
-                        GUI.color = new Color(0f, 0f, 0f, 0.6f);
-                        GUI.DrawTexture(new Rect(r.x, r.y, r.width, r.height * cd), Texture2D.whiteTexture);
-                        GUI.color = Color.white;
-                    }
-                    GUI.Label(new Rect(r.x + 2, r.y + 2, size - 4, size - 4), def.Name);
+                    if (cd > 0f) DrawDiamond(c, (side - 4f) * Mathf.Clamp01(cd), new Color(0.35f, 0.35f, 0.35f, 0.85f));
+                    GUI.color = Color.white;
+                    GUI.Label(new Rect(c.x - 28f, c.y - 22f, 56f, 36f), def.Name, text);
                 }
-                GUI.Label(new Rect(r.x + 3, r.yMax - 16, 20, 16), (i + 1).ToString());
+                GUI.color = Color.white;
+                GUI.Label(new Rect(c.x - 10f, c.y + half - 22f, 20f, 16f), (i + 1).ToString(), text);
             }
             GUI.color = old;
 
+            float left = centre.x - radius;
             if (_imbue != null && _imbue.Active)
-                GUI.Label(new Rect(x0, y - 56f, 300f, 20f), "Imbued: " + _imbue.Element + " " + _imbue.Remaining.ToString("0.0") + "s");
+                GUI.Label(new Rect(left, bar.y - 38f, radius * 2f, 20f), "Imbued: " + _imbue.Element + " " + _imbue.Remaining.ToString("0.0") + "s");
 
             if (_toast != null && Time.time < _toastTime)
-                GUI.Label(new Rect(x0, y - 38f, 300f, 20f), _toast);
+                GUI.Label(new Rect(left, bar.y - 20f, radius * 2f, 20f), _toast);
+        }
+
+        static void DrawDiamond(Vector2 centre, float side, Color colour)
+        {
+            var matrix = GUI.matrix;
+            var pivot = new Vector3(centre.x, centre.y, 0f);
+            GUI.matrix = matrix * Matrix4x4.TRS(pivot, Quaternion.Euler(0f, 0f, 45f), Vector3.one) * Matrix4x4.Translate(-pivot);
+            GUI.color = colour;
+            GUI.DrawTexture(new Rect(centre.x - side * 0.5f, centre.y - side * 0.5f, side, side), Texture2D.whiteTexture);
+            GUI.matrix = matrix;
         }
     }
 }

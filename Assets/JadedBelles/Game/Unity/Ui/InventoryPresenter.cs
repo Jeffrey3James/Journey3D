@@ -78,7 +78,7 @@ namespace GameUnity.Ui
             slotsBox.Clear();
             slotsHint.text = m.AtStash
                 ? (selectedStash >= 0 ? "Pick a slot for the selected canister." : "Select a canister in the stash, then pick a slot.")
-                : "Canisters can only be swapped at your stash.";
+                : "Press Equip on a canister in your bag.";
 
             foreach (var slot in m.Slots())
             {
@@ -120,7 +120,7 @@ namespace GameUnity.Ui
                 {
                     name.text = slot.Active ? slot.Name + " (active)" : slot.Name;
                     detail.text = string.IsNullOrEmpty(slot.Detail) ? slot.Contents : slot.Contents + "   " + slot.Detail;
-                    if (!m.AtStash) { if (slot.Active) Hide(action); else Show(action, "Use", () => m.SelectCanister(index)); }
+                    if (!m.AtStash) { if (slot.Active) Show(action, "Unequip", () => m.UnequipCanister(index)); else Show(action, "Use", () => m.SelectCanister(index)); }
                     else if (selectedStash >= 0) Show(action, "Swap", () => EquipSelected(index));
                     else Show(action, "Unequip", () => m.UnequipCanister(index));
                 }
@@ -177,7 +177,8 @@ namespace GameUnity.Ui
                 int index = r.Index;
                 string a1 = null, a2 = null;
                 Action c1 = null, c2 = null;
-                if (r.IsArmor) { a1 = "Equip"; c1 = () => m.EquipArmor(index); }
+                if (r.IsCanister) { a1 = "Equip"; c1 = () => m.EquipCanisterFromBag(index); }
+                else if (r.IsArmor) { a1 = "Equip"; c1 = () => m.EquipArmor(index); }
                 else if (r.IsWeapon) { a1 = "Equip"; c1 = () => m.EquipWeapon(index); }
                 if (m.AtStash && r.Category != "Quest")
                 {

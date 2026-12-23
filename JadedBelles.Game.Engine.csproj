@@ -82,10 +82,12 @@
     <Compile Include="Assets\JadedBelles\Game\Engine\SampleArmor.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\ContentValidator.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\UiRouter.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\LaterStoryContent.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\EngineSelfTest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftSession.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\JourneyToTheEnd.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\InventoryScreenModel.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\LaterStorySelfTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Game\Engine\JadedBelles.Game.Engine.asmdef" />

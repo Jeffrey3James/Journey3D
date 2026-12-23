@@ -42,6 +42,9 @@ namespace GameUnity
         [Tooltip("The weapon's level, so its damage grows. A spawner's Min/Max Level sets it for pooled enemies.")]
         public int level = 1;
 
+        [Tooltip("Multiplies every hit this enemy lands on the player.")]
+        public float damageMultiplier = 1f;
+
         [Header("Rewards")]
         public int xp = 10;
         [Tooltip("An Item id declared in a class marked [InteractableIds], e.g. rabbit_meat. Empty = no drop.")]
@@ -305,6 +308,7 @@ namespace GameUnity
 
             /// <summary>The quest key. PlayerCombat3D reads this so a dodged hit raises the right Dodge event.</summary>
             public string Key { get { return owner.key; } }
+            public float DamageMultiplier { get { return owner.damageMultiplier; } }
 
             public override Vec2 Position { get { return new Vec2(owner.transform.position.x, owner.transform.position.z); } }
             public override Vec2 Facing { get { return new Vec2(owner.transform.forward.x, owner.transform.forward.z); } }

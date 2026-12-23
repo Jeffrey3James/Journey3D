@@ -46,12 +46,14 @@ namespace GameModel {
       public static readonly Item worldMap = new Item("world_map", 
         "World Map")
         .As(ItemKind.Quest)
-        .Stacks(1);
+        .Stacks(1)
+        .NeverInBag();
 
       public static readonly Item dadsList = new Item("dads_list", 
         "Dad's List")
         .As(ItemKind.Quest)
-        .Stacks(1);
+        .Stacks(1)
+        .NeverInBag();
     }
 
     public static class CraftableConsumables {
@@ -85,6 +87,8 @@ namespace GameModel {
       // Chapter 3
       public static readonly Flag TookTheMoney = new Flag("took_the_money");
       public static readonly Flag SeekingTruth = new Flag("seeking_truth");
+      public static readonly Flag CastleGateOpen = new Flag("castle_gate_open");     // the elites are down (end of part 1)
+      public static readonly Flag CastleInnerOpen = new Flag("castle_inner_open");   // Penelope is down (end of part 2)
 
       // HUD reveals: the story turns these on when a piece of the screen should appear. CombatHud reads "hud_health".
       public static readonly Flag HudHealth = new Flag("hud_health");
@@ -139,7 +143,12 @@ namespace GameModel {
       // Chapter 3
       public static readonly QuestId Chapter3 = new QuestId("chapter-3");
       public static readonly QuestId TravelToCastle = new QuestId("travel_to_castle");
-      public static readonly QuestId CastleFight = new QuestId("castle_fight");
+      public static readonly QuestId CastleFight = new QuestId("castle_fight");   // no longer in the tree; kept for old saves
+      public static readonly QuestId CastlePart1 = new QuestId("castle_part_1");
+      public static readonly QuestId CastlePart2 = new QuestId("castle_part_2");
+      public static readonly QuestId ReachChapel = new QuestId("reach_penelope_chapel");
+      public static readonly QuestId CastleFinale = new QuestId("castle_finale");
+      public static readonly QuestId ReachThrone = new QuestId("reach_banyorp_throne");
       public static readonly QuestId DefeatElites = new QuestId("defeat_elites");
       public static readonly QuestId DefeatPenelope = new QuestId("defeat_penelope");
       public static readonly QuestId DefeatBanyorp = new QuestId("defeat_banyorp");
@@ -183,6 +192,8 @@ namespace GameModel {
       public static readonly InteractableId BanditPass = new InteractableId("bandit_pass");
       /// <summary>Arriving at the castle (a QuestEventEmitter at the entrance in the BanyorpCastle scene raises Reach/"banyorp_castle").</summary>
       public static readonly InteractableId BanyorpCastle = new InteractableId("banyorp_castle");
+      public static readonly InteractableId PenelopeChapel = new InteractableId("penelope_chapel");
+      public static readonly InteractableId BanyorpThrone = new InteractableId("banyorp_throne");
     }
 
     /// <summary>Cutscene ids. Must match the cutscene graph's name (see Docs/Fantacode-Cutscenes.md).</summary>

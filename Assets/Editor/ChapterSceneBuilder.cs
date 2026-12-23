@@ -66,7 +66,9 @@ public static partial class ChapterSceneBuilder
 
         Pad(J.Steps.TravelToCastle, "Reach", J.Location.BanyorpCastle.Value);
         Fight(J.Steps.DefeatElites, J.EnemyKeys.BanyorpElite, 3, 30f);
+        Pad(J.Steps.ReachChapel, "Reach", J.Location.PenelopeChapel.Value);
         Fight(J.Steps.DefeatPenelope, J.EnemyKeys.Penelope, 1, 90f);
+        Pad(J.Steps.ReachThrone, "Reach", J.Location.BanyorpThrone.Value);
         Fight(J.Steps.DefeatBanyorp, J.EnemyKeys.Banyorp, 1, 150f);
         // The choice is the banyorp_aftermath conversation, which interrupts by itself.
         End();
@@ -277,6 +279,8 @@ public static partial class ChapterSceneBuilder
         brain.type = BrainType.Enemy;
         var enemy = go.AddComponent<EnemyController3D>();
         enemy.key = key;
+        if (key == "spar_twin" || key == GameModel.JourneyToTheEndModel.EnemyKeys.Carter || key == GameModel.JourneyToTheEndModel.EnemyKeys.Carson)
+            enemy.damageMultiplier = 3f;   // Simone's kids hit hard
         enemy.maxHealth = health;
         enemy.lootItemId = "";
         enemy.brain = brain;

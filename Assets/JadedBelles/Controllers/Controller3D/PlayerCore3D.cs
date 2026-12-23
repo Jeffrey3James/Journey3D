@@ -36,7 +36,8 @@ namespace Characters
         public float RollDuration = 0.4f;
         public float RollCooldown = 0.8f;
         public float AttackDuration = 0.22f;
-        public float AttackCooldown = 0.35f;
+        public float AttackCooldown = 0.3f;
+        public float AttackBufferTime = 0.2f;        // a click this early still swings when the last one ends
         public float AttackMoveFactor = 0.35f;      // slower while swinging
         public float HurtDuration = 0.25f;
 
@@ -91,6 +92,7 @@ namespace Characters
         float coyote, jumpBuffer, fallPeak;
         int airJumpsLeft;
         bool hitFired, wasGrounded, jumpCut, attackHeld;
+        float attackBuffer;
 
         public PlayerCore3D()
         {
@@ -177,12 +179,17 @@ namespace Characters
 
             bool attackPressed = input.Attack && !attackHeld;
             attackHeld = input.Attack;
+            // One click, one swing: remember an early click for a moment instead of dropping it, and don't repeat on hold.
+            attackBuffer = attackPressed ? AttackBufferTime : attackBuffer - dt;
 
             // Roll can cancel an attack; attack cannot interrupt a roll. Both need the ground.
             if (input.Roll && Grounded && rollCd <= 0f && State != PlayerState.Roll)
                 StartRoll(dirX, dirZ);
-            else if (input.Attack && CanAttack && Grounded && attackCd <= 0f && State != PlayerState.Roll && State != PlayerState.Attack)
+            else if (attackBuffer > 0f && CanAttack && Grounded && attackCd <= 0f && State != PlayerState.Roll && State != PlayerState.Attack)
+            {
+                attackBuffer = 0f;
                 StartAttack();
+            }
             else if (attackPressed && !CanAttack && State != PlayerState.Roll && AttackBlocked != null)
                 AttackBlocked();
 

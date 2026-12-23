@@ -172,6 +172,7 @@ MonoBehaviour:
   radius: 0.4
   weaponId: 0
   level: 1
+  damageMultiplier: 3
   xp: 10
   lootItemId: 
   lootAmount: 1
@@ -393,6 +394,7 @@ MonoBehaviour:
   radius: 0.4
   weaponId: 0
   level: 1
+  damageMultiplier: 3
   xp: 10
   lootItemId: 
   lootAmount: 1
@@ -1121,6 +1123,7 @@ MonoBehaviour:
   radius: 0.4
   weaponId: 0
   level: 1
+  damageMultiplier: 3
   xp: 10
   lootItemId: 
   lootAmount: 1
@@ -1566,6 +1569,7 @@ MonoBehaviour:
   radius: 0.4
   weaponId: 0
   level: 1
+  damageMultiplier: 3
   xp: 10
   lootItemId: 
   lootAmount: 1

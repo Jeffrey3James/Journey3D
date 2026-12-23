@@ -563,8 +563,9 @@ namespace GameCore
                 "touch_orb_dawnbind", "orb_reveal", "beat_kids", "beat_carter",
                 "beat_carson", "talk_simone_hideout",
                 // chapter 3
-                "chapter-3", "travel_to_castle", "castle_fight", "defeat_elites",
-                "defeat_penelope", "defeat_banyorp", "banyorp_fate", "take_the_money",
+                "chapter-3", "travel_to_castle", "castle_part_1", "defeat_elites",
+                "castle_part_2", "reach_penelope_chapel", "defeat_penelope",
+                "castle_finale", "reach_banyorp_throne", "defeat_banyorp", "banyorp_fate", "take_the_money",
                 "seek_the_truth" };
             bool allThere = true;
             foreach (var id in saved)
@@ -1404,11 +1405,15 @@ namespace GameCore
 
             for (int i = 0; i < 3; i++) e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.BanyorpElite);
             e.Tick(0.016f, 0f, 0f);
-            Check(StateOf(e, StepIds.DefeatPenelope) == NodeState.Active, "the elites down, Penelope is next");
+            Check(e.Facts.HasFlag("castle_gate_open") && !e.Conversation.Active, "the elites down, the yard gate opens and the dungeon is next");
+            e.RaiseQuestEvent(ConditionTypes.Reach, JourneyToTheEndModel.Location.PenelopeChapel.Value);
+            e.Tick(0.016f, 0f, 0f);
+            Check(StateOf(e, StepIds.DefeatPenelope) == NodeState.Active, "reaching the chapel starts Penelope");
             Check(e.Conversation.Active && e.Conversation.Current.Speaker.Name == "Penelope", "Penelope speaks as her fight begins");
             while (e.Conversation.Active) e.Conversation.Advance();
 
             e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.Penelope);
+            e.RaiseQuestEvent(ConditionTypes.Reach, JourneyToTheEndModel.Location.BanyorpThrone.Value);
             e.Tick(0.016f, 0f, 0f);
             Check(StateOf(e, StepIds.DefeatBanyorp) == NodeState.Active && e.Conversation.Active && e.Conversation.Current.Speaker.Name == "Banyorp", "then Banyorp speaks and the boss fight begins");
             while (e.Conversation.Active) e.Conversation.Advance();

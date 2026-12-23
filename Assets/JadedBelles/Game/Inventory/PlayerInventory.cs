@@ -10,7 +10,7 @@ namespace InventorySystem
         public ItemContainer Bag { get; }
         public Equipment Equipment { get; }
 
-        /// <summary>Home storage. Canisters are swapped in and out of the loadout from here, never straight from the bag.</summary>
+        /// <summary>Home storage. Canisters can be swapped from here or straight from the bag.</summary>
         public ItemContainer Stash { get; }
 
         /// <summary>The canisters being carried (three slots, locked until unlocked).</summary>
@@ -113,6 +113,38 @@ namespace InventorySystem
                 Stash.Add(itemId, 1);
                 return EquipResult.StashFull;
             }
+            return EquipResult.Success;
+        }
+
+        /// <summary>Equips a canister straight from the bag, anywhere. Whatever was in the slot goes back to the bag.</summary>
+        public EquipResult EquipCanisterFromBag(int bagSlot, int canisterSlot)
+        {
+            if (bagSlot < 0 || bagSlot >= Bag.Capacity || Bag[bagSlot].IsEmpty) return EquipResult.EmptySlot;
+
+            string itemId = Bag[bagSlot].ItemId;
+            var check = Canisters.CanEquip(canisterSlot, itemId);
+            if (check != EquipResult.Success) return check;
+
+            Bag.RemoveAt(bagSlot, 1);
+            Canisters.Equip(canisterSlot, itemId, out string replaced);
+
+            if (replaced != null && Bag.Add(replaced, 1) > 0)
+            {
+                Canisters.Equip(canisterSlot, replaced, out _);
+                Bag.Add(itemId, 1);
+                return EquipResult.BagFull;
+            }
+            return EquipResult.Success;
+        }
+
+        public EquipResult UnequipCanisterToBag(int canisterSlot)
+        {
+            string id = Canisters.Get(canisterSlot);
+            if (id == null) return EquipResult.EmptySlot;
+            if (!Bag.CanAdd(id, 1)) return EquipResult.BagFull;
+
+            Canisters.Unequip(canisterSlot, out _);
+            Bag.Add(id, 1);
             return EquipResult.Success;
         }
 
