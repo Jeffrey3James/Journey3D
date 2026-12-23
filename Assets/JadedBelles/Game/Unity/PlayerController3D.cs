@@ -56,6 +56,9 @@ namespace GameUnity
 
         public bool Invulnerable { get { return Core.Invulnerable; } }
 
+        /// <summary>Optional. A module can read and change this frame's input before the core sees it (the shooter does).</summary>
+        public System.Func<PlayerInput, PlayerInput> InputFilter;
+
         void Awake()
         {
             cc = GetComponent<CharacterController>();
@@ -107,6 +110,7 @@ namespace GameUnity
 
             var pi = input != null ? input.Read() : new PlayerInput();
             pi.CameraYaw = CameraYaw();
+            if (InputFilter != null) pi = InputFilter(pi);
             Core.Update(Time.deltaTime, pi);
 
             var motion = new Vector3(Core.VelocityX, Core.VelocityY, Core.VelocityZ);

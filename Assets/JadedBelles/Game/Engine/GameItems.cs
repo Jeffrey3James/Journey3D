@@ -29,6 +29,11 @@ namespace GameCore
             db.Register(new ItemDefinition("hunting_bow", "Hunting Bow", ItemCategory.Weapon, 1, 60));
             db.Register(new ItemDefinition("apprentice_staff", "Apprentice Staff", ItemCategory.Weapon, 1, 70));
 
+            db.Register(new ItemDefinition("boomerang", "Boomerang", ItemCategory.Weapon, 1, 60));
+            db.Register(new ItemDefinition("pistol", "Pistol", ItemCategory.Weapon, 1, 150));
+            db.Register(new ItemDefinition("arrow", "Arrow", ItemCategory.Material, 99, 1));
+            db.Register(new ItemDefinition("pistol_ammo", "Pistol Ammo", ItemCategory.Material, 99, 2));
+
             // Quest rewards that have no weapon data yet: plain bag items until you add WeaponData and a Map line for them.
             db.Register(new ItemDefinition("wooden_sword", "Wooden Sword", ItemCategory.Weapon, 1, 15));
             db.Register(new ItemDefinition("sword", "Sword", ItemCategory.Weapon, 1, 50));
@@ -106,6 +111,8 @@ namespace GameCore
             link.Map("old_sword", ExampleWeapons.RustySword);
             link.Map("hunting_bow", ExampleWeapons.HuntingBow);
             link.Map("apprentice_staff", ExampleWeapons.ApprenticeStaff);
+            link.Map("boomerang", ExampleWeapons.Boomerang);
+            link.Map("pistol", ExampleWeapons.Pistol);
             link.Map("starter_axe", ExampleWeapons.AbrahamsBlade);
         }
 
@@ -123,6 +130,10 @@ namespace GameCore
             shop.AddStock("apprentice_staff", 1);
             shop.AddStock("iron_helm", 2);
             shop.AddStock("iron_boots", 2);
+            shop.AddStock("boomerang", 1);
+            shop.AddStock("pistol", 1);
+            shop.AddInfiniteStock("arrow");
+            shop.AddInfiniteStock("pistol_ammo");
             shop.AddInfiniteStock("jar");
             return shop;
         }

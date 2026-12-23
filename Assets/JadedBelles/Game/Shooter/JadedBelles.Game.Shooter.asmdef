@@ -1,0 +1,17 @@
+{
+    "name": "JadedBelles.Game.Shooter",
+    "rootNamespace": "Game.Shooter",
+    "references": [
+        "JadedBelles.Game.Core",
+        "JadedBelles.Game.Weapons"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}
