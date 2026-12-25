@@ -122,7 +122,7 @@ public static class Journey3DSceneBuilder
 
         // ---------------------------------------------------------------- engine
         var engineGo = new GameObject("Engine");
-        var boot = engineGo.AddComponent<EngineBootstrap>();
+        var boot = engineGo.AddComponent<JTTEBootstrap>();
         boot.useSaturdayTutorial = false;                      // Journey to the End
         boot.controllerMode = ControllerMode.ThirdPerson3D;
         boot.player = player.transform;

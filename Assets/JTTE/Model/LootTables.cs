@@ -1,4 +1,3 @@
-using System.Reflection;
 using static GameModel.JourneyToTheEndModel;
 
 namespace GameModel {
@@ -9,6 +8,7 @@ namespace GameModel {
   ///   .Always(item, min, max)          drops every time, min to max of them
   ///   .Maybe(item, chance, min, max)   drops some of the time (chance 0..1), then min to max of them
   /// </summary>
+  [LootTables]
   public static class LootTables {
     
     // 1 to 3 rabbit meat, every time.
@@ -30,13 +30,6 @@ namespace GameModel {
     public static readonly LootTable ChickenDrops = new LootTable()
       .Always(Items.chickenMeat, 1, 3)
       .Maybe(Items.chickenFeather, 1, 1);
-
-    /// <summary>Finds a table by its field name ("Rabbit", "HerbPlant"), so an Inspector field can name one. Null if there is none.</summary>
-    public static LootTable Find ( string name ) {
-      if(string.IsNullOrEmpty(name)) return null;
-      var f = typeof(LootTables).GetField(name, BindingFlags.Public | BindingFlags.Static);
-      return f == null ? null : f.GetValue(null) as LootTable;
-    }
 
     // A new creature or plant is one more block like this:
     // public static readonly LootTable Boar = new LootTable()

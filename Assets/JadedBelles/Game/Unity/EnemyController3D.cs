@@ -132,9 +132,9 @@ namespace GameUnity
 
             if (Loot == null && !string.IsNullOrEmpty(lootTableName))
             {
-                Loot = LootTables.Find(lootTableName);
+                Loot = ContentTables.FindLootTable(lootTableName);
                 if (Loot == null)
-                    Debug.LogError("'" + name + "' has lootTableName '" + lootTableName + "', but LootTables has no field with that name.", this);
+                    Debug.LogError("'" + name + "' has lootTableName '" + lootTableName + "', but no [LootTables] class has a field with that name.", this);
             }
 
             if (!string.IsNullOrEmpty(lootItemId))

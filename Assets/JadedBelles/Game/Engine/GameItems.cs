@@ -40,11 +40,8 @@ namespace GameCore
             db.Register(ItemDefinition.Armor("iron_boots", "Iron Boots", ArmorSlot.Feet, 60,
                 new Dictionary<string, float> { { "Def", 2 } }));
 
-          //My Actual Creations
-          // Items declared in the content models. One line per model: the Item itself says what it is.
-
-          RegisterDeclared(db, typeof(JourneyToTheEndModel.Items));
-          RegisterDeclared(db,typeof(JourneyToTheEndModel.OneTimeItems));
+          // The game's own items: every class marked [BagItems].
+          foreach (var holder in ContentTables.Marked<BagItemsAttribute>()) RegisterDeclared(db, holder);
 
 
     }

@@ -17,7 +17,7 @@ namespace GameEditor
     /// </summary>
     public static class ConversationAssetExporter
     {
-        const string Root = "Assets/JadedBelles/Game/Content/Conversations";
+        const string Root = "Assets/JTTE/Content/Conversations";
 
         [MenuItem("Journey 3D/Conversations/Export code conversations to assets")]
         public static void ExportAll()

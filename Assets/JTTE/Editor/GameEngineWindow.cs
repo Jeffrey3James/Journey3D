@@ -154,7 +154,7 @@ namespace GameEditor
             {
                 var go = new GameObject("Engine");
                 Undo.RegisterCreatedObjectUndo(go, "Create Engine object");
-                go.AddComponent<EngineBootstrap>();
+                go.AddComponent<JTTEBootstrap>();
                 go.AddComponent<EngineHud>();
             });
             Check(boot != null && boot.player != null, "Player assigned on EngineBootstrap", "Assign", delegate

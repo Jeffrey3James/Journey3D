@@ -33,9 +33,6 @@ namespace GameUnity
         [Tooltip("The object interaction distance is measured from (your player).")]
         public Transform player;
 
-        [Tooltip("Builds the disguised tutorial, 'A Normal Saturday'. Turn off and override CreateEngine for your own game.")]
-        public bool useSaturdayTutorial = true;
-
         [Tooltip("Which pure C# controller engine the player uses. Change it at runtime with EngineBootstrap.Engine.ControllerMode.")]
         public ControllerMode controllerMode = ControllerMode.TopDown2D;
 
@@ -46,8 +43,6 @@ namespace GameUnity
 
         protected virtual GameEngine CreateEngine()
         {
-            if (useSaturdayTutorial) return SaturdayWorld.Create();
-            else return JourneyToTheEnd.Create();
             return new GameEngine(new Quests.QuestNodeDef("root", "Game"));
         }
 

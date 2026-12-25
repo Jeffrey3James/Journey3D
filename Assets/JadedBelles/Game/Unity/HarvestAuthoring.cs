@@ -30,9 +30,9 @@ public class HarvestAuthoring : InteractableAuthoring {
   protected override bool RequiresDeclaredId { get { return false; } }
 
   protected override InteractionAction BuildAction () {
-    var table = LootTables.Find(lootTable);
+    var table = ContentTables.FindLootTable(lootTable);
     if(table == null)
-      throw new System.ArgumentException($"no loot table named '{lootTable}'. Add it to LootTables.cs.");
+      throw new System.ArgumentException($"no loot table named '{lootTable}'. Add it to a class marked [LootTables].");
     return InteractionAction.Custom(it => Harvest(table));
   }
 

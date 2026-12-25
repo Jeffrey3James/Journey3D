@@ -10,6 +10,7 @@ namespace GameModel {
   public static class JourneyToTheEndModel {
     // [InteractableIds] on Items too, so an item can double as an interactable id (InteractableId.Of(Items.potato))
     [InteractableIds]
+    [BagItems]
     public static class Items {
       // As = what it is, Stacks = how many fit in one bag slot, Worth = base gold value. The engine does the rest.
       public static readonly Item rabbitMeat = new Item("rabbit_meat", "Rabbit Meat").As(ItemKind.Material).Worth(8);
@@ -32,6 +33,7 @@ namespace GameModel {
     }
 
     [InteractableIds]
+    [BagItems]
     public static class OneTimeItems {
       // The stored id stays "starter_sword" (saves and the cave pickup use it); only the C# name and display name changed.
       public static readonly Item starterAxe = new Item("starter_axe", "Dad's Axe")
