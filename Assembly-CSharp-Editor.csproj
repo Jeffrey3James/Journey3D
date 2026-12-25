@@ -72,6 +72,7 @@
     <Compile Include="Assets\Editor\ChapterSceneBuilder.Prologue.cs" />
     <Compile Include="Assets\Editor\BorderMountainsBuilder.cs" />
     <Compile Include="Assets\Editor\OpenWorldBuilder.cs" />
+    <Compile Include="Assets\Editor\WinthorpeValleyBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\DatabaseWindow.cs" />
     <Compile Include="Assets\Editor\IceOutpostBuilder.cs" />
     <Compile Include="Assets\Editor\Journey3DSceneBuilder.cs" />
@@ -88,6 +89,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Custom Inpector\CutsceneGraphEditor.cs" />
     <Compile Include="Assets\Editor\SimoneRanchBuilder.cs" />
     <Compile Include="Assets\Editor\DadCutsceneSetup.cs" />
+    <Compile Include="Assets\Editor\StormfangBuilder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\SwordAnimatorBuilder.cs" />
     <Compile Include="Assets\Editor\RunEngineTests.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\NodeEditorWindow.cs" />
@@ -96,6 +98,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Views\ViewBase.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShader_UI.cs" />
     <Compile Include="Assets\Editor\WorldRoadsBuilder.cs" />
+    <Compile Include="Assets\Journey3D\Towns\Editor\HrafnsbyVillage.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Editor\PropBoneBinderEditor.cs" />
     <Compile Include="Assets\Editor\OrbsCutsceneSetup.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Menu\Menu.cs" />

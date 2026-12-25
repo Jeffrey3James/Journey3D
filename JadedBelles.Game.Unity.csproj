@@ -84,6 +84,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\UseAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineCutsceneBridge.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\HudPresenter.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\StepPad.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Den\DenPieceAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\GameObjectSpawnHost.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ScriptedLoss.cs" />
