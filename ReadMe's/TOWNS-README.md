@@ -128,3 +128,7 @@ Castle town. Walled outer town to the south, a second wall and gatehouse into th
 - Layouts use fixed seeds, so rebuilding gives the same towns. Rebuilding **overwrites** the prefabs, so duplicate one (or make a prefab variant) before hand-editing it.
 - Round towers and water were left out because I could not confirm those pieces' pivots without seeing them in Unity.
 - Tuning knobs live in `TownLayouts.cs` (one function per town) and `TownKit.cs` (the placement helpers).
+
+## Wolfmoor and Ironfjord
+
+Run **Journey3D > Towns > Build Wolfmoor and Ironfjord**, then **Place Wolfmoor and Ironfjord in OpenWorld**. Layouts are in `StoryTowns.cs`.

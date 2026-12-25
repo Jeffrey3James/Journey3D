@@ -43,12 +43,12 @@ public static class AmbushCutsceneSetup
     // Draft dialogue: edit here before running, or in the Fantacode window afterwards.
     static readonly Line[] Script =
     {
-        Say("",              "The road narrows. Someone has been waiting.", "AmbushCam_Behind", true),
-        Say("Bandit",        "That's a heavy bag for a man walking alone."),
-        Say("Bandit",        "Set it down. The axe too.", "AmbushCam_Front"),
-        Say("Second Bandit", "Don't make this a long afternoon."),
-        Say("",              "He reaches for the axe. A boot scrapes on the road behind him.", "AmbushCam_Behind"),
-        Say("",              "Something hard meets the back of his head.", null, false),
+        Say("Narrator", "The road narrows. Someone has been waiting.", "AmbushCam_Behind", true),
+        Say("Bandit", "That's a heavy bag for a man walking alone."),
+        Say("Bandit", "Set it down. The axe too.", "AmbushCam_Front"),
+        Say("Second Bandit","Don't make this a long afternoon."),
+        Say("Narrator", "He reaches for the axe. A boot scrapes on the road behind him.", "AmbushCam_Behind"),
+        Say("Narrator", "Something hard meets the back of his head.", null, false),
     };
 
     [MenuItem("Tools/Journey To The End/Set Up Ambush Cutscene")]

@@ -29,6 +29,8 @@ public static class OpenWorldBuilder {
 
   // Sites another builder fills by hand. While any of these objects is in the scene, no generic town goes there.
   static readonly Dictionary<string, string[]> HandBuilt = new Dictionary<string, string[]> {
+    { "Ravnholm Castle", new[] { "FinishedWorld" } }, { "Skojoldborg Hall", new[] { "FinishedWorld" } },
+    { "Wolfmoor", new[] { "FinishedWorld" } }, { "Ironfjord", new[] { "FinishedWorld" } },
     { "Stormfang", new[] { "Stormfang" } }, { "Ironroth", new[] { "Stormfang" } },
     { "Winthorpe Valley", new[] { "WinthorpeValley" } }, { "Hrafnsby", new[] { "Village_Hrafnsby" } },
     { "Thornwatch", new[] { "Region_Thornwatch", "North_Thornwatch" } },
