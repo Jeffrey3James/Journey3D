@@ -67,13 +67,14 @@ namespace InventorySystem
             var check = Equipment.CanEquip(itemId);
             if (check != EquipResult.Success) return check;
 
+            var target = Equipment.SlotFor(itemId);
             Bag.RemoveAt(bagSlot, 1);
-            Equipment.Equip(itemId, out string replaced);
+            Equipment.Equip(target, itemId, out string replaced);
 
             if (replaced != null && Bag.Add(replaced, 1) > 0)
             {
                 // Bag had no room for the old piece: roll everything back.
-                Equipment.Equip(replaced, out _);
+                Equipment.Equip(target, replaced, out _);
                 Bag.Add(itemId, 1);
                 return EquipResult.BagFull;
             }

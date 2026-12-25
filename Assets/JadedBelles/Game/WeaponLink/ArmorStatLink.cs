@@ -13,8 +13,10 @@ namespace Game.WeaponBridge
     /// Make one for the player's combatant and Dispose it when that player goes away (the equipment belongs to the engine
     /// and outlives scenes, so a link that is never disposed keeps listening).
     /// </summary>
-    public sealed class ArmorStatLink : IDisposable
+    public sealed class ArmorStatLink : IDisposable, IStatSource
     {
+        public string StatSourceName { get { return "Gear"; } }
+
         // Item bonus key -> the stat it feeds. Add a line here to give armor a new kind of bonus.
         static readonly Dictionary<string, StatId> Keys = new Dictionary<string, StatId>
         {

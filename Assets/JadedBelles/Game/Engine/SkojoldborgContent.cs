@@ -5,7 +5,7 @@ namespace GameCore
 {
   /// <summary>
   /// Registers the conversations for the Skojoldborg campaign and the Bouncing Bobbi mission.
-  /// Nothing calls it yet: add  SkojoldborgContent.AddConversations(e);  where the campaign's engine is built.
+  /// JourneyToTheEnd.AddContent calls it.
   /// The quests are attached separately: SkojoldborgQuest.Campaign() and BouncingBobbiQuest.Mission() / FoundersBoardQuest().
   /// </summary>
   public static class SkojoldborgContent {

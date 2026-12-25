@@ -77,6 +77,9 @@ namespace GameCore
                 case ArmorPiece.Hands: return ArmorSlot.Hands;
                 case ArmorPiece.Legs: return ArmorSlot.Legs;
                 case ArmorPiece.Feet: return ArmorSlot.Feet;
+                case ArmorPiece.Necklace: return ArmorSlot.Necklace;
+                case ArmorPiece.Ring: return ArmorSlot.Ring;
+                case ArmorPiece.OffHand: return ArmorSlot.OffHand;
                 default: return ArmorSlot.None;
             }
         }

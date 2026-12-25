@@ -71,6 +71,7 @@
     <Compile Include="Assets\JadedBelles\Game\Quests\WinthorpeQuest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Quests\JourneyToTheEndQuest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Quests\QuestSelfTest.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Quests\WestRegionQuest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Quests\QuestDefinitions.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -66,7 +66,7 @@ namespace GameModel
     /// Where an armor item is worn. This assembly cannot see InventorySystem.ArmorSlot, so it has its own list;
     /// GameItems.SlotFor turns one into the other (and a self-test checks that every piece maps).
     /// </summary>
-    public enum ArmorPiece { None, Head, Chest, Hands, Legs, Feet }
+    public enum ArmorPiece { None, Head, Chest, Hands, Legs, Feet, Necklace, Ring, OffHand }   // appended: never reorder
 
     /// <summary>
     /// An item and everything the engine needs to know about it: declare it once, e.g.

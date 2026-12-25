@@ -65,40 +65,60 @@
     <Analyzer Include="D:\3D RG\Library\PackageCache\com.unity.dt.app-ui@8ac7e730dd5d\Runtime\MVVM\SourceGenerators\netstandard2.0\MVVMSourceGenerators.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Journey3D\Towns\Editor\StoryTowns.cs" />
     <Compile Include="Assets\Journey3D\Towns\Editor\TownBuilderMenu.cs" />
     <Compile Include="Assets\Editor\DireWolfDenBuilder.cs" />
+    <Compile Include="Assets\Editor\KidsBeatYouCutsceneSetup.cs" />
     <Compile Include="Assets\Journey3D\Towns\Editor\TownKit.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShaderTransparent_UI.cs" />
     <Compile Include="Assets\Editor\ChapterSceneBuilder.Prologue.cs" />
+    <Compile Include="Assets\Editor\BorderMountainsBuilder.cs" />
+    <Compile Include="Assets\Editor\OpenWorldBuilder.cs" />
+    <Compile Include="Assets\Editor\WinthorpeValleyBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\DatabaseWindow.cs" />
+    <Compile Include="Assets\Editor\IceOutpostBuilder.cs" />
     <Compile Include="Assets\Editor\Journey3DSceneBuilder.cs" />
+    <Compile Include="Assets\Editor\DenSceneBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\GraphCreateWindow.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Editor\Utils\PropBoneToolEditorUtil.cs" />
     <Compile Include="Assets\Journey3D\Towns\Editor\TownLayouts.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\PolygonTransparencyShaderGUI.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Views\NodeWorkView.cs" />
+    <Compile Include="Assets\Editor\WestRegionBuilder.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Editor\BringTheCityAliveWindow.cs" />
     <Compile Include="Assets\Editor\ChapterSceneBuilder.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\AxeShieldAnimatorBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\WelcomeWindow.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelperConfig.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Editor\CityAnimations.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Custom Inpector\CutsceneGraphEditor.cs" />
+    <Compile Include="Assets\Editor\SimoneRanchBuilder.cs" />
     <Compile Include="Assets\Editor\DadCutsceneSetup.cs" />
+    <Compile Include="Assets\Editor\StormfangBuilder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\SwordAnimatorBuilder.cs" />
     <Compile Include="Assets\Editor\RunEngineTests.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Editor\CityLifeBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\NodeEditorWindow.cs" />
     <Compile Include="Assets\Editor\DadsHouseFurnisher.cs" />
     <Compile Include="Assets\Editor\SimoneWakeCutsceneSetup.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Views\ViewBase.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShader_UI.cs" />
+    <Compile Include="Assets\Editor\WorldRoadsBuilder.cs" />
+    <Compile Include="Assets\Journey3D\Towns\Editor\HrafnsbyVillage.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Editor\PropBoneBinderEditor.cs" />
     <Compile Include="Assets\Editor\OrbsCutsceneSetup.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Menu\Menu.cs" />
     <Compile Include="Assets\Editor\AmbushCutsceneSetup.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Editor\PropBoneConfigEditor.cs" />
+    <Compile Include="Assets\Editor\AmbushActionSetup.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelper.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Custom Inpector\FactDBEditor.cs" />
     <Compile Include="Assets\Editor\MinimapSetup.cs" />
+    <Compile Include="Assets\Editor\ThornwatchRegionBuilder.cs" />
+    <Compile Include="Assets\Journey3D\Towns\Editor\FinishWorld.cs" />
     <Compile Include="Assets\TutorialInfo\Editor\ReadmeEditor.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\PolygonShaderGUI.cs" />
+    <Compile Include="Assets\Editor\ThornwatchBuilder.cs" />
     <Compile Include="Assets\Editor\DireWolfDenLayout.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1558,6 +1578,10 @@
       <Project>{A83A219B-EC44-9112-9BD0-DB730850F72A}</Project>
       <Name>UnityEngine.Advertisements</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.CityLife.csproj">
+      <Project>{022B78D1-25FF-8626-C518-77C5C09562A6}</Project>
+      <Name>JadedBelles.Game.CityLife</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.csproj">
       <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
       <Name>JadedBelles.Game.Ids</Name>
@@ -1801,6 +1825,10 @@
     <ProjectReference Include="Unity.Recorder.Editor.csproj">
       <Project>{2457A25A-4282-DA45-46B1-75A13B84D43D}</Project>
       <Name>Unity.Recorder.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Input.Gamepad.csproj">
+      <Project>{BF0610D1-8A23-A77D-2A88-B159DC3082FB}</Project>
+      <Name>JadedBelles.Input.Gamepad</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj">
       <Project>{9EF8A733-0C67-0461-F6AA-F51D2285FFEF}</Project>

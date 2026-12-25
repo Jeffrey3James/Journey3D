@@ -67,8 +67,10 @@
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.SkipTo.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\ShopScreenModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\MainStoryContent.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\SaturdayWorld.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameItems.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\WestRegionContent.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameFacts.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.Presentation.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftItemText.cs" />
@@ -77,6 +79,7 @@
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftScreenModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftStations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\UiContracts.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\MainStorySelfTest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\WinthorpeContent.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\FoodScreenModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\SampleArmor.cs" />

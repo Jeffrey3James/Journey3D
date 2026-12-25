@@ -26,6 +26,8 @@ namespace Game.Vitals
         public float Fraction { get { return _max > 0f ? Current / _max : 0f; } }
 
         public bool Invulnerable;
+        /// <summary>Damage can't take Current below this. 0 = no floor. For fights the player can't die in.</summary>
+        public float Floor;
         public float RegenPerSecond = 0f;
         public float RegenDelay = 3f;   // seconds after taking damage before regen resumes
 
@@ -55,7 +57,8 @@ namespace Game.Vitals
         public float Damage(float amount)
         {
             if (amount <= 0f || !IsAlive || Invulnerable) return 0f;
-            float taken = Math.Min(Current, amount);
+            float taken = Math.Min(Current - Floor, amount);
+            if (taken <= 0f) return 0f;
             Current -= taken;
             _sinceDamage = 0f;
             if (Damaged != null) Damaged(taken);

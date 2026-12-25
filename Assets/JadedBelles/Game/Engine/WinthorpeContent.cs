@@ -32,12 +32,6 @@ namespace GameCore
       e.Register(WinthorpeConversations.SmokeSightedConversation());
       e.Register(WinthorpeConversations.GarrickIntroConversation());
       e.Register(WinthorpeConversations.GarrickConversation());
-      e.Register(WinthorpeConversations.DilysConversation());
-      e.Register(WinthorpeConversations.AnselmConversation());
-      e.Register(WinthorpeConversations.HollisConversation());
-      e.Register(WinthorpeConversations.PerrinConversation());
-      e.Register(WinthorpeConversations.TamsinConversation());
-      e.Register(WinthorpeConversations.MaudConversation());
       e.Register(WinthorpeConversations.BobbiNotHomeConversation());
       e.Register(WinthorpeConversations.JedburgLeaveOfferConversation());
 
@@ -91,7 +85,7 @@ namespace GameCore
       e.InterruptWhen(WSteps.ReachQuarters, NodeState.Completed, WinthorpeConversations.Convos.QuartersArrival, facing: InterruptFacing.Never);
 
       // ---- part 2.2: the doors open, then the Valley chooses ----
-      e.InterruptWhen(WSteps.ConfrontLucille, NodeState.Completed, WinthorpeConversations.Convos.BanishLucille, WWho.Tobias);
+      e.InterruptWhen(new QuestId("hc_inventory"), NodeState.Completed, WinthorpeConversations.Convos.BanishLucille, WWho.Tobias);
       e.InterruptWhen(WSteps.BanishLucille, NodeState.Completed, WinthorpeConversations.Convos.GraceProclaimed, WWho.Grace);
     }
   }

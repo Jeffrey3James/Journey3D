@@ -61,6 +61,7 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\JadedBelles\Game\Model\WestRegionLayout.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\BouncingBobbiModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\InteractableId.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\DireWolfDenModel.cs" />
@@ -69,11 +70,14 @@
     <Compile Include="Assets\JadedBelles\Game\Model\SkojoldborgModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\QuestId.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\LootTable.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Model\WestRegionModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\Flag.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Model\MainStoryModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\JourneyToTheEndModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\ItemCatalog.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\RewardsDataBase.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\Rewards.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Model\WorldSites.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\LootTables.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\ConditionTypes.cs" />
   </ItemGroup>

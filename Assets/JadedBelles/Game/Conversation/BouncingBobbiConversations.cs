@@ -38,7 +38,8 @@ namespace Conversations {
       var start = Line.Of(jed, "We lost Jebediah at Ironfjord, and Christian came back hurt.");
       start.Say(jed, "Every one of the founders is captured. Without them we are a fraction of what we were.").GoTo(blame);
 
-      return new ConversationDef(Convos.JedburgBoard, start);
+      return new ConversationDef(Convos.JedburgBoard, start)
+        .Then(Effect.Raise(ConditionTypes.Talk, SkojoldborgModel.Who.Jedburg));
     }
 
     /// <summary>The mole's letter: Bobby has been moved.</summary>
@@ -105,7 +106,8 @@ namespace Conversations {
       var start = Line.Of(bobby, "Another one they threw in here. You don't look like the usual kind.");
       start.GoTo(q1);
 
-      return new ConversationDef(Convos.BobbyCell, start);
+      return new ConversationDef(Convos.BobbyCell, start)
+        .Then(Effect.Raise(ConditionTypes.Talk, BouncingBobbiModel.Who.Bobbi));
     }
   }
 }

@@ -99,7 +99,7 @@ namespace GameCore {
 
       int convoCount = 0;
       foreach(var kv in e.ConversationLibrary) convoCount++;
-      Check(convoCount == 30, "all 30 conversations are registered (found " + convoCount + ")");
+      Check(convoCount == 24, "all 24 conversations are registered (found " + convoCount + ")");
     }
 
     static void FullPlaythrough () {
@@ -113,16 +113,21 @@ namespace GameCore {
       Reach(e, WPlace.BurningTown);
       Check(played.Contains(WConvos.GarrickIntro.Value), "Garrick's intro plays when the fire fight starts");
 
-      var keys = new[] { WPuzzle.Tenement, WPuzzle.Almshouse, WPuzzle.Stable, WPuzzle.Flock, WPuzzle.Firebreak, WPuzzle.BucketLine };
-      for(int i = 0; i < keys.Length; i++) {
-        e.RaiseQuestEvent(WEvents.Puzzle, keys[i]);
-        Check(i < 5 ? !Done(e, WSteps.FightFire) : Done(e, WSteps.FightFire), "puzzle " + (i + 1) + " of 6 (" + keys[i] + ")" + (i < 5 ? ": the fire is not out yet" : ": the fire is out"));
-      }
-      Check(Done(e, WSteps.SavePeople) && Done(e, WSteps.SaveAnimals) && Done(e, WSteps.SaveProperty), "people, animals and property groups each complete");
+      var keys = new[] { WPuzzle.SchoolDoor, WPuzzle.PumpHouse, WPuzzle.WaterLines, WPuzzle.WaterLines, WPuzzle.WaterLines,
+        WPuzzle.HouseSmoke, WPuzzle.HouseFloor, WPuzzle.HouseGrease, WPuzzle.HouseGrandparent, WPuzzle.Stables, WPuzzle.TownGates };
+      for(int i = 0; i < keys.Length; i++) e.RaiseQuestEvent(WEvents.Puzzle, keys[i]);
+      Check(Done(e, WSteps.FightFire), "the fire is out");
 
       // Before the fire is out an NPC pleads; after it, thanks.
       Talk(e, WConvos.Garrick);
       Check(Done(e, WSteps.TownThanks), "talking to Garrick after the fire completes his step");
+
+      foreach(var site in new[] { "burn_site_tannery", "burn_site_granary", "burn_site_mill" }) e.RaiseQuestEvent(ConditionTypes.Reach, site);
+      for(int i = 0; i < 6; i++) e.RaiseQuestEvent(ConditionTypes.Defeat, "fire_sprite");
+      e.RaiseQuestEvent(ConditionTypes.Reach, "maddrick_manor");
+      e.RaiseQuestEvent(WEvents.Puzzle, "manor_rooms");
+      e.RaiseQuestEvent(ConditionTypes.Reach, "maddrick_summoning_room");
+      e.RaiseQuestEvent(ConditionTypes.Defeat, "valeria");
 
       Talk(e, WConvos.BobbiNotHome);
       Check(Done(e, WSteps.BobbiOpensUp), "Bobbi's 'haven't been home' talk completes");
@@ -178,11 +183,14 @@ namespace GameCore {
       Reach(e, WPlace.BurgomasterQuarters);
       Check(played.Contains(WConvos.QuartersArrival.Value), "the quarters have their arrival notice");
 
+      e.RaiseQuestEvent(WEvents.Puzzle, "lucille_second_books");
       Talk(e, WConvos.Lucille);
       Check(e.Facts.HasFlag(WFlags.PresentedPages) && e.Facts.HasFlag(WFlags.PresentedDecree) && e.Facts.HasFlag(WFlags.PresentedInvoice), "all three papers were put in front of Lucille");
       Check(Done(e, WSteps.ConfrontLucille) && Done(e, WSteps.Part21), "part 2.1 is complete");
 
       // ---- part 2.2 ----
+      e.RaiseQuestEvent(WEvents.Puzzle, "lucille_inventory");
+      Drain(e);
       Check(played.Contains(WConvos.BanishLucille.Value), "the banishment plays after the confrontation");
       Check(Done(e, WSteps.BanishLucille) && e.Facts.HasFlag(WFlags.LucilleBanished), "Lucille is banished (flag set)");
       Check(played.Contains(WConvos.GraceProclaimed.Value), "the Valley proclaims Grace");

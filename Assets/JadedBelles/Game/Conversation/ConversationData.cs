@@ -223,26 +223,36 @@ namespace Conversations
         // so a loop made only of those would repeat forever (the runner would give up after 64 steps and quietly end the talk).
         void CheckNoSilentLoops()
         {
-            var state = new Dictionary<ConversationNode, int>();   // 1 = on the current path, 2 = finished
-            CheckNoSilentLoops(Start, state);
+            var state = new Dictionary<ConversationNode, int>();   // 1 = on the current silent path, 2 = finished
+            var seen = new HashSet<ConversationNode>();
+            var pending = new Stack<ConversationNode>();
+            pending.Push(Start);
+            while (pending.Count > 0)
+            {
+                var node = pending.Pop();
+                if (node == null || !seen.Add(node)) continue;
+                CheckNoSilentLoops(node, state);
+
+                var branch = node as Branch;
+                if (branch != null)
+                {
+                    for (int i = 0; i < branch.Cases.Count; i++) pending.Push(branch.Cases[i].Next);
+                    continue;
+                }
+                var line = (Line)node;
+                pending.Push(line.Next);
+                for (int i = 0; i < line.Choices.Count; i++) pending.Push(line.Choices[i].Next);
+            }
         }
 
+        // Follows only nodes that can be passed through without showing anything. A shown line ends the path,
+        // so a hub that loops back through a Branch after the player picks an option is allowed.
         void CheckNoSilentLoops(ConversationNode node, Dictionary<ConversationNode, int> state)
         {
             if (node == null) return;
             var branch = node as Branch;
             var line = node as Line;
-            bool passesThrough = branch != null || (line.ShowIf != null && line.Choices.Count == 0);
-
-            if (!passesThrough)
-            {
-                // Something is shown here, so any loop through it is fine; still check what lies beyond for its own loops.
-                if (state.ContainsKey(node)) return;
-                state[node] = 2;
-                CheckNoSilentLoops(line.Next, state);
-                for (int i = 0; i < line.Choices.Count; i++) CheckNoSilentLoops(line.Choices[i].Next, state);
-                return;
-            }
+            if (branch == null && !(line.ShowIf != null && line.Choices.Count == 0)) return;
 
             int seen;
             if (state.TryGetValue(node, out seen))

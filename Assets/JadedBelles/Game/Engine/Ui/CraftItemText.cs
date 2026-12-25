@@ -35,7 +35,7 @@ namespace GameCore.Ui
         public static string WornNow(GameEngine e, ItemDefinition armor)
         {
             if (e == null || armor == null || armor.Category != ItemCategory.Armor) return "";
-            string wornId = e.Inventory.Equipment.Get(armor.ArmorSlot);
+            string wornId = e.Inventory.Equipment.Get(e.Inventory.Equipment.SlotFor(armor.Id));
             ItemDefinition worn;
             if (wornId == null || !e.ItemDb.TryGet(wornId, out worn)) return "Worn now: nothing";
             string bonuses = Bonuses(worn);

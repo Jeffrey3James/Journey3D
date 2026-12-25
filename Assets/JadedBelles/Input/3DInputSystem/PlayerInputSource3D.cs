@@ -19,23 +19,27 @@ namespace GameUnity
         public KeyCode altRollKey = KeyCode.E;
         public KeyCode interactKey = KeyCode.F;
         public int attackMouseButton = 0;
+        public int blockMouseButton = 1;        // right mouse, held
         public KeyCode lockOnKey = KeyCode.T;
         public int lockOnMouseButton = 2;       // middle click
         public KeyCode cycleTargetKey = KeyCode.Tab;
 
         [Header("Look")]
         public float mouseSensitivity = 2f;
+        [Tooltip("Controller camera speed at full stick, in degrees per second (x = turn, y = up/down).")]
+        public Vector2 stickLookSpeed = new Vector2(180f, 110f);
         public bool lockCursor = true;
         public KeyCode releaseCursorKey = KeyCode.Escape;
 
         Vector2 uiMove, uiLook;
-        bool uiAttackHeld, uiJumpHeld, uiSprint, uiRoll, uiJump, uiInteract, uiLockOn, uiCycleTarget;
+        bool uiAttackHeld, uiJumpHeld, uiSprint, uiBlock, uiRoll, uiJump, uiInteract, uiLockOn, uiCycleTarget;
 
         public void SetMove(Vector2 move) { uiMove = move; }
         public void SetLook(Vector2 lookDelta) { uiLook = lookDelta; }
         public void SetAttackHeld(bool held) { uiAttackHeld = held; }
         public void SetJumpHeld(bool held) { uiJumpHeld = held; }
         public void SetSprint(bool held) { uiSprint = held; }
+        public void SetBlockHeld(bool held) { uiBlock = held; }
         public void PressJump() { uiJump = true; }
         public void PressRoll() { uiRoll = true; }
         public void PressInteract() { uiInteract = true; }
@@ -46,6 +50,7 @@ namespace GameUnity
         {
             bool pressed = uiLockOn;
             uiLockOn = false;
+            pressed |= !MenuOpen && GamepadInput.LockOn;
 #if ENABLE_LEGACY_INPUT_MANAGER
             pressed |= Input.GetKeyDown(lockOnKey) || Input.GetMouseButtonDown(lockOnMouseButton);
 #endif
@@ -56,6 +61,7 @@ namespace GameUnity
         {
             bool pressed = uiCycleTarget;
             uiCycleTarget = false;
+            pressed |= !MenuOpen && GamepadInput.NextTarget;
 #if ENABLE_LEGACY_INPUT_MANAGER
             pressed |= Input.GetKeyDown(cycleTargetKey);
 #endif
@@ -87,6 +93,7 @@ namespace GameUnity
             bool jump = uiJump;
             bool jumpHeld = uiJumpHeld;
             bool sprint = uiSprint;
+            bool block = uiBlock;
             uiRoll = false;
             uiJump = false;
 
@@ -100,7 +107,18 @@ namespace GameUnity
             jump |= Input.GetKeyDown(jumpKey);
             jumpHeld |= Input.GetKey(jumpKey);
             sprint |= Input.GetKey(sprintKey);
+            block |= mouseActive && Input.GetMouseButton(blockMouseButton);
 #endif
+            if (!MenuOpen)
+            {
+                var stick = GamepadInput.Move;
+                if (stick.sqrMagnitude > 0.01f) move = stick;
+                attack |= GamepadInput.AttackHeld;
+                roll |= GamepadInput.Roll;
+                jump |= GamepadInput.Jump;
+                jumpHeld |= GamepadInput.JumpHeld;
+                sprint |= GamepadInput.SprintHeld;
+            }
             return new PlayerInput
             {
                 MoveX = move.x,
@@ -109,7 +127,8 @@ namespace GameUnity
                 Roll = roll,
                 Jump = jump,
                 JumpHeld = jumpHeld || jump,
-                Sprint = sprint
+                Sprint = sprint,
+                Block = block
             };
         }
 
@@ -121,6 +140,7 @@ namespace GameUnity
             if (Cursor.lockState == CursorLockMode.Locked || !lockCursor)
                 look += new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * mouseSensitivity;
 #endif
+            if (!MenuOpen) look += Vector2.Scale(GamepadInput.Look, stickLookSpeed) * Time.deltaTime;
             return look;
         }
 
@@ -128,6 +148,7 @@ namespace GameUnity
         {
             bool pressed = uiInteract;
             uiInteract = false;
+            pressed |= !MenuOpen && GamepadInput.Interact;
 #if ENABLE_LEGACY_INPUT_MANAGER
             pressed |= Input.GetKeyDown(interactKey);
 #endif

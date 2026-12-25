@@ -31,6 +31,7 @@ namespace GameModel {
       City("wolfmoor", "Wolfmoor", 145, 489),
       City("thornwatch", "Thornwatch", 567, 398),
       City("ironroth", "Ironroth", 633, 901),
+      City("ice_outpost", "Ice Outpost", 582, 231),
 
       // The orange triangles, A-01 to A-24.
       Den(1, 917, 877), Den(2, 852, 514), Den(3, 898, 1008), Den(4, 778, 934), Den(5, 646, 386), Den(6, 584, 462),
@@ -50,6 +51,7 @@ namespace GameModel {
       new float[] { 347,602, 265,552, 200,508, 145,489 },                                       // Wolfmoor
       new float[] { 600,636, 556,700, 528,774 },                                                // Winthorpe Valley
       new float[] { 690,731, 648,812, 633,901 },                                                // Ironroth
+      new float[] { 420,402, 440,335, 515,280, 582,231 },                                       // Ice Outpost (causeway over the inlet)
     };
   }
 }

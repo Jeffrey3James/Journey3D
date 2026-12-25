@@ -1,0 +1,9 @@
+{
+    "name": "JadedBelles.Input.Gamepad",
+    "rootNamespace": "GameUnity",
+    "references": [
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

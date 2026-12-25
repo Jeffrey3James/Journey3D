@@ -38,6 +38,7 @@ namespace GameUnity.Ui
         Line shownLine;
         int shownChoices = -1;
         int shownFrame = -1;
+        int padChoice = -1;   // choice highlighted with the D-pad; -1 = none yet
 
         public HudPresenter(string healthFlag, MapsUnity.HudCorner statusCorner, Vector2 statusOffset, KeyCode missionTabKey)
         {
@@ -106,7 +107,7 @@ namespace GameUnity.Ui
             root.style.display = cutscene ? DisplayStyle.None : DisplayStyle.Flex;
             if (cutscene) return;
 
-            if (Input.GetKeyDown(missionTabKey) && !e.Conversation.Active && !e.UiBlocking) ToggleMissionTab();
+            if ((Input.GetKeyDown(missionTabKey) || GamepadInput.MissionTab) && !e.Conversation.Active && !e.UiBlocking) ToggleMissionTab();
 
             RefreshDialogue();
             RefreshPrompt();
@@ -186,6 +187,7 @@ namespace GameUnity.Ui
                 shownLine = node;
                 shownChoices = choices.Count;
                 shownFrame = Time.frameCount;
+                padChoice = -1;
 
                 speaker.text = node.Speaker.Name;
                 SetShown(speaker, !string.IsNullOrEmpty(node.Speaker.Name));
@@ -198,6 +200,7 @@ namespace GameUnity.Ui
                     var button = new Button { text = (i + 1) + ".  " + choices[i].Text };
                     button.AddToClassList("btn");
                     button.AddToClassList("hud-choice");
+                    button.focusable = false;   // the D-pad highlight below does the selecting, so A is not handled twice
                     button.clicked += () => e.Conversation.Choose(index);
                     choicesBox.Add(button);
                 }
@@ -208,12 +211,35 @@ namespace GameUnity.Ui
             if (Time.frameCount == shownFrame) return;
             if (choices.Count == 0)
             {
-                if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) c.Advance();
+                bool pad = GamepadInput.Confirm;
+                if (pad) GamepadInput.ClaimConfirm();
+                if (pad || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) c.Advance();
             }
             else
             {
                 for (int i = 0; i < choices.Count && i < 9; i++)
-                    if (Input.GetKeyDown(KeyCode.Alpha1 + i)) { c.Choose(i); break; }
+                    if (Input.GetKeyDown(KeyCode.Alpha1 + i)) { c.Choose(i); return; }
+
+                int step = GamepadInput.DpadDown ? 1 : GamepadInput.DpadUp ? -1 : 0;
+                if (step != 0) Highlight(padChoice < 0 ? 0 : (padChoice + step + choices.Count) % choices.Count);
+                if (GamepadInput.Confirm)
+                {
+                    GamepadInput.ClaimConfirm();
+                    if (padChoice < 0) Highlight(0);          // first press only shows the highlight
+                    else c.Choose(padChoice);
+                }
+            }
+        }
+
+        void Highlight(int index)
+        {
+            padChoice = index;
+            for (int i = 0; i < choicesBox.childCount; i++)
+            {
+                var el = choicesBox[i];
+                var colour = new StyleColor(new Color(1f, 0.82f, 0.3f));
+                el.style.borderLeftWidth = i == index ? new StyleFloat(6f) : new StyleFloat(StyleKeyword.Null);
+                el.style.borderLeftColor = i == index ? colour : new StyleColor(StyleKeyword.Null);
             }
         }
 

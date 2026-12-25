@@ -34,6 +34,7 @@ namespace GameCore {
       var def = quest();
       var e = new GameEngine(def);
       LaterStoryContent.AddContent(e);
+      MainStoryContent.AddContent(e);
       var problems = ContentValidator.Validate(e);
       e.StartGame();
       var queue = new Queue<ConversationId>(walkUps);
@@ -44,7 +45,7 @@ namespace GameCore {
         e.Tick(0.016f, 0f, 0f);
         if (e.Conversation.Active) {
           var c = e.Conversation;
-          if (c.VisibleChoices.Count > 0) c.Choose(c.VisibleChoices.Count > 1 ? choice : 0);
+          if (c.VisibleChoices.Count > 0) c.Choose(System.Math.Min(choice, c.VisibleChoices.Count - 1));
           else c.Advance();
           continue;
         }
@@ -52,7 +53,7 @@ namespace GameCore {
         if (step == null) continue;
         var w = step.Condition;
         bool walkUp = w.Type == ConditionTypes.Talk || step.Id == "pc_choice";
-        if (walkUp && queue.Count > 0 && step.Id != "ln_junberg") e.StartConversation(queue.Dequeue());
+        if (walkUp && queue.Count > 0 && step.Id != "ln_get_up") e.StartConversation(queue.Dequeue());
         else if (w.Type != ConditionTypes.Talk) e.RaiseQuestEvent(w.Type, w.Key);
       }
 

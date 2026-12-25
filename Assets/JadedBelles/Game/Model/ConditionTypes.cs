@@ -11,6 +11,7 @@ namespace GameModel
         public const string Talk = "Talk";
         public const string Reach = "Reach";
         public const string Use = "Use";
+        public const string Accept = "Accept";       // a conversation starts a side quest (QuestManager.AddSideQuest)
         public const string Cutscene = "Cutscene";   // raised by the engine when a cutscene ends (watched or skipped)
     }
 }

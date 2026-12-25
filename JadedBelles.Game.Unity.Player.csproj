@@ -65,6 +65,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConditionSpec.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpenAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CueAudio.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\StatsMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\BranchAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\UiToolkitBackend.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\SpumVisual.cs" />
@@ -83,6 +84,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\UseAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineCutsceneBridge.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\HudPresenter.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\StepPad.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Den\DenPieceAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\GameObjectSpawnHost.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ScriptedLoss.cs" />
@@ -93,6 +95,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\PooledObject.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpeningView.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineHud.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Ui\EnemyHud.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombat3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerController3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineBootstrap.cs" />
@@ -107,6 +110,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\CameraFollow2D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationLibraryAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\LineAsset.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Armor\ArmorVisuals.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\HemdawnSkillTreeHost.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\GestureInput.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController3D.cs" />
@@ -143,7 +147,9 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\StatusPresenter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableCues.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ControllerModeSelector.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Ui\PlayerDollPreview.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ChapterStart.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Armor\ArmorVisualCatalog.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Game\Unity\JadedBelles.Game.Unity.asmdef" />
@@ -971,6 +977,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="JadedBelles.Input.Gamepad.Player.csproj">
+      <Project>{E1FC33EF-30B5-44A1-494E-35FC19BBE520}</Project>
+      <Name>JadedBelles.Input.Gamepad.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Model.Player.csproj">
       <Project>{ABFEF776-125E-177D-D557-8B7B87F72321}</Project>
       <Name>JadedBelles.Game.Model.Player</Name>

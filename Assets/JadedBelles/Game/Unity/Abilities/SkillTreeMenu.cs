@@ -20,7 +20,7 @@ namespace GameUnity
 
         void Update()
         {
-            if (Input.GetKeyDown(toggleKey)) SetOpen(!IsOpen);
+            if (Input.GetKeyDown(toggleKey) && !StatsMenu.IsOpen) SetOpen(!IsOpen);
             else if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) SetOpen(false);
         }
 

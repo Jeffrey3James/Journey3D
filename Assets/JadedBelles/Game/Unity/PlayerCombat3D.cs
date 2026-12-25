@@ -30,6 +30,8 @@ namespace GameUnity
 
         [Header("Vitals")]
         public float maxHealth = 100f;
+        [Tooltip("Damage a held block stops before it breaks. 0 = the player cannot block.")]
+        public float guardStrength = 40f;
         public float respawnDelay = 2.5f;
 
         public PlayerCombatant3D Combatant { get; private set; }
@@ -79,6 +81,11 @@ namespace GameUnity
 
             player.Core.AttackStarted += OnSwingStarted;
 
+            // Held block. It comes up the moment the button does; a hit that breaks it staggers the player.
+            var shield = new ShieldGuard { Strength = guardStrength, RaiseDelay = 0f };
+            shield.GuardBroken += () => player.Core.TryHit();
+            Combatant.Shield = guardStrength > 0f ? shield : null;
+
             // No weapon in the main hand, no swing.
             Weapon.WeaponChanged += (oldWeapon, newWeapon) => player.Core.CanAttack = newWeapon != null;
             player.Core.CanAttack = false;
@@ -123,6 +130,12 @@ namespace GameUnity
             {
                 Combatant.Tick(dt);
                 Weapon.Tick(dt);
+                var guard = Combatant.Shield;
+                if (guard != null)
+                {
+                    player.Core.CanBlock = Weapon.Weapon != null && !guard.Broken;
+                    guard.Tick(dt, player.Core.IsBlocking);
+                }
             }
 
             if (autoEquipFromBag && engine != null && Weapon.Weapon == null && !IsDead)
@@ -164,6 +177,7 @@ namespace GameUnity
             player.Warp(spawnPoint);
             Combatant.Health.Revive(1f);
             player.Core.Revive();
+            if (Combatant.Shield != null) Combatant.Shield.Reset();
             Puppet.Revive();
         }
 
@@ -181,6 +195,10 @@ namespace GameUnity
             {
                 // TakeHit returns false when the roll's dodge frames (or death) swallow the hit, and raises the quest Dodge event.
                 var enemy = result.Attacker as EnemyController3D.EnemyCombatant3D;
+                // Before TakeHit, which flinches: a blocked hit must leave the guard up.
+                var from = result.Attacker as CombatantBase;
+                if (Shield != null && from != null && !IsStilled &&
+                    Shield.TryBlock(Position, Facing, from.Position, result.Amount * (enemy != null ? enemy.DamageMultiplier : 1f))) return;
                 if (!owner.player.TakeHit(enemy != null ? enemy.Key : null)) return;
                 var source = result.Attacker as EnemyController3D.EnemyCombatant3D;
                 if (source != null) result.Amount *= source.DamageMultiplier;

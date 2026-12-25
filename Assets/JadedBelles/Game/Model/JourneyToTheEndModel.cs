@@ -29,6 +29,7 @@ namespace GameModel {
 
       public static readonly Item direWolfMeat = new Item("dire_wolf_meat", "Dire Wolf Meat").As(ItemKind.Material).Worth(20);
       public static readonly Item direWolfPelt = new Item("dire_wolf_pelt", "Dire Wolf Pelt").As(ItemKind.Material).Worth(15);
+      public static readonly Item oldSilver = new Item("old_silver", "Old Silver").As(ItemKind.Material).Worth(40);
     }
 
     [InteractableIds]

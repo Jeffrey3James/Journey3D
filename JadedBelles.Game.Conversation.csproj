@@ -65,11 +65,13 @@
     <Compile Include="Assets\JadedBelles\Game\Conversation\BouncingBobbiConversations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\SkojoldborgConversations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\ConversationData.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Conversation\WestRegionConversations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\VoiceScriptExport.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\WinthorpeConversations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\LaterStoryConversations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\ConversationTypes.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\JourneyToTheEndConversations.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Conversation\MainStoryConversations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\ConversationRunner.cs" />
   </ItemGroup>
   <ItemGroup>

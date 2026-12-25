@@ -377,6 +377,7 @@ GameObject:
   - component: {fileID: 588312162}
   - component: {fileID: 588312164}
   - component: {fileID: 588312163}
+  - component: {fileID: 588312165}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -419,10 +420,12 @@ MonoBehaviour:
   altRollKey: 101
   interactKey: 102
   attackMouseButton: 0
+  blockMouseButton: 1
   lockOnKey: 116
   lockOnMouseButton: 2
   cycleTargetKey: 9
   mouseSensitivity: 2
+  stickLookSpeed: {x: 180, y: 110}
   lockCursor: 1
   releaseCursorKey: 27
 --- !u!114 &588312158
@@ -443,7 +446,7 @@ MonoBehaviour:
   modelRoot: {fileID: 864396917}
   animator: {fileID: 588312161}
   tuning:
-    moveSpeed: 4.25
+    moveSpeed: 2.5
     sprintMultiplier: 1.6
     jumpHeight: 1.3
     gravity: 28
@@ -457,7 +460,7 @@ MonoBehaviour:
   hittable:
     serializedVersion: 2
     m_Bits: 4294967295
-  useSimpleSword: 1
+  useSimpleSword: 0
 --- !u!143 &588312159
 CharacterController:
   m_ObjectHideFlags: 0
@@ -562,11 +565,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28371381cc91464c974aa05a678f3c5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.PlayerAbilities
-  grantOnStart:
-  - ability.thread
-  - ability.iron_stance
-  - ability.aura_pulse
-  - ability.stilldawn
+  grantOnStart: []
   baseMana: 100
   manaRegenPerSecond: 2
   requireLineOfSight: 1
@@ -574,6 +573,20 @@ MonoBehaviour:
   showHotbar: 1
   pageKey: 93
   applyTestBuffs: 0
+--- !u!114 &588312165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588312155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50a479c2682767f4699a2725e9fd4935, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ArmorVisuals
+  catalog: {fileID: 11400000, guid: e1b9b8e01cee6ae4498da23f24f82d8d, type: 2}
+  model: {fileID: 405260806}
 --- !u!1 &644808807
 GameObject:
   m_ObjectHideFlags: 0
@@ -1024,74 +1037,6 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
---- !u!1 &1211401995
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1211401998}
-  - component: {fileID: 1211401997}
-  - component: {fileID: 1211401996}
-  m_Layer: 0
-  m_Name: PrologueStory
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1211401996
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1211401995}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 940553644d3847f19f4e03c72b849105, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ScriptedLoss
-  whileStepActive: spar_loss
-  healthFloor: 0.2
-  eventType: Spar
-  eventKey: lost
-  restoreAfterCutscene: kids_beat_you
---- !u!114 &1211401997
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1211401995}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e05cb2094ca34a26b943d0ad4afaba61, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: JadedBelles.Game.SceneBridge::GameUnity.SceneTransitionOnCutscene
-  cutsceneId: bandit_ambush
-  target: 4
-  spawn: 1
-  style: 0
-  thenPlayCutscene: simone_wake
-  alsoWhenSkipped: 1
---- !u!4 &1211401998
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1211401995}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1297923502
 GameObject:
   m_ObjectHideFlags: 0
@@ -1512,6 +1457,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Chr_Witch_Female_01
       objectReference: {fileID: 0}
+    - target: {fileID: 1679424419653922518, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2019111473605178476, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1552,7 +1501,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5396860347973578262, guid: 20d542776ec1c654e9ac1fa0b28352fc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1694,6 +1644,76 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 160}
   m_SizeDelta: {x: 800, y: 70}
   m_Pivot: {x: 0.5, y: 0}
+--- !u!1 &1931533642
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1931533645}
+  - component: {fileID: 1931533644}
+  - component: {fileID: 1931533643}
+  m_Layer: 0
+  m_Name: PrologueStory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1931533643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1931533642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 940553644d3847f19f4e03c72b849105, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ScriptedLoss
+  whileStepActive: spar_loss
+  healthFloor: 0.2
+  eventType: Spar
+  eventKey: lost
+  restoreAfterCutscene: kids_beat_you
+  opponentKey: spar_twin
+  maxSeconds: 25
+--- !u!114 &1931533644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1931533642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e05cb2094ca34a26b943d0ad4afaba61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.SceneBridge::GameUnity.SceneTransitionOnCutscene
+  cutsceneId: bandit_ambush
+  target: 4
+  spawn: 1
+  style: 0
+  thenPlayCutscene: simone_wake
+  alsoWhenSkipped: 1
+--- !u!4 &1931533645
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1931533642}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1974316242
 GameObject:
   m_ObjectHideFlags: 0
@@ -1779,6 +1799,84 @@ MonoBehaviour:
     kind: 0
   - id: 8
     sceneName: Chapter3
+    kind: 1
+  - id: 9
+    sceneName: RegainSkojoldborgReach
+    kind: 1
+  - id: 10
+    sceneName: ReignOfGlory
+    kind: 1
+  - id: 11
+    sceneName: Den_A01
+    kind: 1
+  - id: 12
+    sceneName: Den_A02
+    kind: 1
+  - id: 13
+    sceneName: Den_A03
+    kind: 1
+  - id: 14
+    sceneName: Den_A04
+    kind: 1
+  - id: 15
+    sceneName: Den_A05
+    kind: 1
+  - id: 16
+    sceneName: Den_A06
+    kind: 1
+  - id: 17
+    sceneName: Den_A07
+    kind: 1
+  - id: 18
+    sceneName: Den_A08
+    kind: 1
+  - id: 19
+    sceneName: Den_A09
+    kind: 1
+  - id: 20
+    sceneName: Den_A10
+    kind: 1
+  - id: 21
+    sceneName: Den_A11
+    kind: 1
+  - id: 22
+    sceneName: Den_A12
+    kind: 1
+  - id: 23
+    sceneName: Den_A13
+    kind: 1
+  - id: 24
+    sceneName: Den_A14
+    kind: 1
+  - id: 25
+    sceneName: Den_A15
+    kind: 1
+  - id: 26
+    sceneName: Den_A16
+    kind: 1
+  - id: 27
+    sceneName: Den_A17
+    kind: 1
+  - id: 28
+    sceneName: Den_A18
+    kind: 1
+  - id: 29
+    sceneName: Den_A19
+    kind: 1
+  - id: 30
+    sceneName: Den_A20
+    kind: 1
+  - id: 31
+    sceneName: Den_A21
+    kind: 1
+  - id: 32
+    sceneName: Den_A22
+    kind: 1
+  - id: 33
+    sceneName: Den_A23
+    kind: 1
+  - id: 34
+    sceneName: Den_A24
     kind: 1
 --- !u!4 &1974316246
 Transform:
@@ -1977,4 +2075,4 @@ SceneRoots:
   - {fileID: 2124604552}
   - {fileID: 977803869}
   - {fileID: 1377942826}
-  - {fileID: 1211401998}
+  - {fileID: 1931533645}

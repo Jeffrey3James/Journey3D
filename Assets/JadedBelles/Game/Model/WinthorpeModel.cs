@@ -54,17 +54,15 @@ namespace GameModel {
       public static readonly QuestId FollowSmoke = new QuestId("embers_follow_smoke");
       public static readonly QuestId FightFire = new QuestId("embers_fight_fire");
 
-      public static readonly QuestId SavePeople = new QuestId("embers_save_people");
-      public static readonly QuestId SaveTenement = new QuestId("embers_save_tenement");
-      public static readonly QuestId SaveAlmshouse = new QuestId("embers_save_almshouse");
-
-      public static readonly QuestId SaveAnimals = new QuestId("embers_save_animals");
-      public static readonly QuestId SaveStable = new QuestId("embers_save_stable");
-      public static readonly QuestId SaveFlock = new QuestId("embers_save_flock");
-
-      public static readonly QuestId SaveProperty = new QuestId("embers_save_property");
-      public static readonly QuestId SaveGranary = new QuestId("embers_save_granary");
-      public static readonly QuestId SaveMill = new QuestId("embers_save_mill");
+      public static readonly QuestId SchoolDoor = new QuestId("tf_school_door");
+      public static readonly QuestId PumpHouse = new QuestId("tf_pump_house");
+      public static readonly QuestId WaterLines = new QuestId("tf_water_lines");
+      public static readonly QuestId HouseSmoke = new QuestId("tf_house_smoke");
+      public static readonly QuestId HouseFloor = new QuestId("tf_house_floor");
+      public static readonly QuestId HouseGrease = new QuestId("tf_house_grease");
+      public static readonly QuestId HouseGrandparent = new QuestId("tf_house_grandparent");
+      public static readonly QuestId Stables = new QuestId("tf_stables");
+      public static readonly QuestId TownGates = new QuestId("tf_town_gates");
 
       public static readonly QuestId TownThanks = new QuestId("embers_town_thanks");
       public static readonly QuestId BobbiOpensUp = new QuestId("embers_bobbi_opens_up");
@@ -114,12 +112,6 @@ namespace GameModel {
     public static class Who {
       // The burning town
       public static readonly InteractableId Garrick = new InteractableId("garrick");   // the town's reeve
-      public static readonly InteractableId Dilys = new InteractableId("dilys");       // the tenement
-      public static readonly InteractableId Anselm = new InteractableId("anselm");     // the almshouse
-      public static readonly InteractableId Hollis = new InteractableId("hollis");     // the stable
-      public static readonly InteractableId Perrin = new InteractableId("perrin");     // the flock
-      public static readonly InteractableId Tamsin = new InteractableId("tamsin");     // the granary
-      public static readonly InteractableId Maud = new InteractableId("maud");         // the mill
 
       // Winthorpe Valley
       public static readonly InteractableId Fenn = new InteractableId("fenn");         // the thief
@@ -150,12 +142,15 @@ namespace GameModel {
 
     /// <summary>The Key of each Puzzle event. The puzzle's Unity adapter raises StoryEvents.Puzzle with the key when the puzzle is solved.</summary>
     public static class PuzzleKeys {
-      public const string Tenement = "fire_tenement";
-      public const string Almshouse = "fire_almshouse";
-      public const string Stable = "fire_stable";
-      public const string Flock = "fire_flock";
-      public const string Firebreak = "fire_firebreak";
-      public const string BucketLine = "fire_bucket_line";
+      public const string SchoolDoor = "fire_school_door";
+      public const string PumpHouse = "fire_pump_house";
+      public const string WaterLines = "fire_water_lines";
+      public const string HouseSmoke = "fire_house_smoke";
+      public const string HouseFloor = "fire_house_floor";
+      public const string HouseGrease = "fire_house_grease";
+      public const string HouseGrandparent = "fire_house_grandparent";
+      public const string Stables = "fire_stables";
+      public const string TownGates = "fire_town_gates";
     }
 
     public static class StoryEvents {

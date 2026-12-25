@@ -17,7 +17,6 @@ using UnityEngine;
 public class SwordAnimationDriver : MonoBehaviour
 {
     private const int ComboLength = 3;
-    private const float WalkShare = 0.4f;   // the walk clips are timed for this share of MoveSpeed
 
     [Tooltip("Empty = the first Animator found on this object or below.")]
     [SerializeField] private Animator animator;
@@ -36,8 +35,9 @@ public class SwordAnimationDriver : MonoBehaviour
     private PlayerController3D player;
     private WeaponController weapon;
     private AnimState idleState;
-    private StrafeDirection moveDir, rollDir;
-    private bool walking, hasStrafe;
+    private readonly LocomotionBlend blend = new LocomotionBlend();
+    private StrafeDirection rollDir;
+    private bool carrying = true;   // false while a full-body sword clip (swing, roll, hit, death) plays
 
     private PlayerCore3D Core => player.Core;
 
@@ -55,8 +55,8 @@ public class SwordAnimationDriver : MonoBehaviour
         animator.applyRootMotion = false;   // the CharacterController moves the player
 
         BuildStates();
-        hasStrafe = animator.HasState(0, Animator.StringToHash("RunL"));
-        if (!hasStrafe) Debug.LogWarning("SwordAnimationDriver: no strafe states. Run Tools > Journey3D > Build Sword Animator.", this);
+        if (!animator.HasState(0, Animator.StringToHash("Locomotion")))
+            Debug.LogWarning("SwordAnimationDriver: no Locomotion state. Run Tools > Journey3D > Build Sword Animator.", this);
         Core.RollStarted += OnRollStarted;
 
         var combat = GetComponent<PlayerCombat3D>();
@@ -82,19 +82,38 @@ public class SwordAnimationDriver : MonoBehaviour
 
     private void Update()
     {
-        UpdateStrafe();
+        UpdateBlend();
         machine.Update();
+        UpdateSwordLayers();
     }
 
-    private void UpdateStrafe()
+    private void UpdateBlend()
     {
-        moveDir = Strafe.Pick(Core.VelocityX, Core.VelocityZ, Core.YawDegrees, moveDir);
-        if (!hasStrafe) return;
+        blend.Update(Core.VelocityX, Core.VelocityZ, Core.YawDegrees, Core.MoveSpeed * Core.SpeedScale,
+                     Core.SprintMultiplier, Core.HasFocus || Core.IsBlocking, Time.deltaTime);
+        animator.SetFloat("MoveSpeed", blend.MoveSpeed);
+        animator.SetFloat("StrafeDirectionX", blend.DirectionX);
+        animator.SetFloat("StrafeDirectionZ", blend.DirectionZ);
+        animator.SetFloat("ForwardStrafe", blend.ForwardStrafe);
+        animator.SetFloat("IsStrafing", blend.Strafing);
+        animator.SetFloat("MoveRate", blend.PlayRate);
+    }
 
-        float full = Mathf.Max(0.01f, Core.MoveSpeed * Core.SpeedScale);
-        float share = Core.HorizontalSpeed / full;
-        walking = share < (walking ? 0.6f : 0.45f);    // two thresholds, so it does not flicker between gaits
-        animator.SetFloat("MoveRate", Mathf.Clamp(walking ? share / WalkShare : share, 0.6f, 1.6f));
+    // Synty's two sword layers: the right arm and hand hold the sword over the locomotion clips.
+    private void UpdateSwordLayers()
+    {
+        bool armed = weapon != null && weapon.Weapon != null;
+        blend.UpdateSwordPose(armed && carrying, Time.deltaTime);
+        SetLayer("SwordArm", blend.SwordArmWeight);
+        SetLayer("SwordHand", blend.SwordHandWeight);
+        blend.UpdateGuardPose(Core.IsBlocking, Time.deltaTime);
+        SetLayer("Guard", blend.GuardWeight);   // above the sword layers, so it wins over the carry pose
+    }
+
+    private void SetLayer(string layer, float weight)
+    {
+        int index = animator.GetLayerIndex(layer);
+        if (index >= 0) animator.SetLayerWeight(index, weight);
     }
 
     // Latched when the roll begins, so the clip does not change half way through. Unlocked rolls face their
@@ -105,20 +124,15 @@ public class SwordAnimationDriver : MonoBehaviour
     {
         var idle = State("Idle", 0.15f);
         idleState = idle;
-        var run = State("Run", 0.15f);
-        var sprint = State("Sprint", 0.15f);
+        var move = State("Locomotion", 0.15f);   // Synty's blend tree: walk, run, sprint and strafing
         var jump = State("Jump");
         var fall = State("Fall", 0.2f);
         // Indexed by StrafeDirection: forward, back, left, right.
         var suffixes = new[] { "F", "B", "L", "R" };
         var rolls = new AnimState[4];
-        var walks = new AnimState[4];
-        var runs = new AnimState[4];
         for (int i = 0; i < 4; i++)
         {
             rolls[i] = State(i == 0 ? "Roll" : "Roll" + suffixes[i], 0.05f);
-            walks[i] = State("Walk" + suffixes[i], 0.15f);
-            runs[i] = State("Run" + suffixes[i], 0.15f);
         }
         var hurt = State("Hurt", 0.05f);
         var death = State("Death");
@@ -129,14 +143,11 @@ public class SwordAnimationDriver : MonoBehaviour
         for (int i = 0; i < 4; i++)
         {
             var dir = (StrafeDirection)i;
-            // Without the strafe states, every roll uses the forward one.
-            machine.AddAnyTransition(rolls[i], When(() => Core.State == PlayerState.Roll && (hasStrafe ? rollDir == dir : dir == StrafeDirection.Forward)));
+            machine.AddAnyTransition(rolls[i], When(() => Core.State == PlayerState.Roll && rollDir == dir));
         }
 
         var idling = When(() => Core.State == PlayerState.Idle);
-        bool Strafing() => hasStrafe && Core.HasFocus;
-        var running = When(() => Core.State == PlayerState.Move && !Core.IsSprinting && !Strafing());
-        var sprinting = When(() => Core.State == PlayerState.Move && Core.IsSprinting && !Strafing());
+        var moving = When(() => Core.State == PlayerState.Move);
         // The speed thresholds stop steps and slopes from flickering into the air clips.
         var jumping = When(() => Core.State == PlayerState.Airborne && Core.VelocityY > 0.5f);
         var falling = When(() => Core.State == PlayerState.Airborne && Core.VelocityY < -4f);
@@ -149,19 +160,10 @@ public class SwordAnimationDriver : MonoBehaviour
                 if (from != to) machine.AddTransition(from, to, When(() => ready() && condition()));
             }
 
-            To(run, () => running.Evaluate());
-            To(sprint, () => sprinting.Evaluate());
-            for (int i = 0; i < 4; i++)
-            {
-                var dir = (StrafeDirection)i;
-                To(walks[i], () => Core.State == PlayerState.Move && Strafing() && walking && moveDir == dir);
-                To(runs[i], () => Core.State == PlayerState.Move && Strafing() && !walking && moveDir == dir);
-            }
+            To(move, () => moving.Evaluate());
         }
 
-        var ground = new System.Collections.Generic.List<AnimState> { idle, run, sprint };
-        ground.AddRange(walks);
-        ground.AddRange(runs);
+        var ground = new[] { idle, move };
 
         // Ground movement and the air.
         foreach (var from in ground)
@@ -210,6 +212,7 @@ public class SwordAnimationDriver : MonoBehaviour
 
         machine.AddTransition(death, idle, When(() => Core.State != PlayerState.Dead));
 
+        machine.StateChanged += (from, to) => carrying = to == idle || to == move || to == jump || to == fall;
         if (logStates) machine.StateChanged += (from, to) => Debug.Log($"Sword anim: {from?.StateName} -> {to.StateName}");
         machine.SetState(idle);
     }

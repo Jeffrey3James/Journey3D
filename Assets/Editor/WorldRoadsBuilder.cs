@@ -85,7 +85,7 @@ public static class WorldRoadsBuilder {
   }
 
   // Catmull-Rom through the points, sampled about every 3 metres.
-  static List<Vector3> Smooth(List<Vector3> p) {
+  internal static List<Vector3> Smooth(List<Vector3> p) {
     var result = new List<Vector3>();
     for (int i = 0; i < p.Count - 1; i++) {
       Vector3 a = p[Mathf.Max(i - 1, 0)], b = p[i], c = p[i + 1], d = p[Mathf.Min(i + 2, p.Count - 1)];
@@ -99,7 +99,7 @@ public static class WorldRoadsBuilder {
     return result;
   }
 
-  static Mesh Ribbon(List<Vector3> line, float height) {
+  internal static Mesh Ribbon(List<Vector3> line, float height) {
     var vertices = new Vector3[line.Count * 2];
     var triangles = new int[(line.Count - 1) * 6];
     for (int i = 0; i < line.Count; i++) {

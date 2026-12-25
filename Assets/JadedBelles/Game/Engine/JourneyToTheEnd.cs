@@ -23,6 +23,10 @@ namespace GameCore
           AddInterruptions(e);
           AddCutscenes(e);
           AddRecipes(e);
+          WestRegionContent.AddContent(e);
+          WinthorpeContent.AddContent(e);
+          LaterStoryContent.AddContent(e);
+          MainStoryContent.AddContent(e);
         }
 
     static void AddConversations ( GameEngine e ) {
@@ -39,10 +43,7 @@ namespace GameCore
       e.Register(JourneyToTheEndConversations.BanyorpAftermathConversation());
 
       e.Register(SkojoldborgConversations.ChristianTowersConversation());
-      e.Register(SkojoldborgConversations.FeastWalkConversation());
-      e.Register(SkojoldborgConversations.LetterConversation());
-      e.Register(SkojoldborgConversations.AnslyGateConversation());
-      e.Register(SkojoldborgConversations.AnslyDefeatedConversation());
+      SkojoldborgContent.AddConversations(e);
     }
 
     /// <summary>

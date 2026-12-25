@@ -20,9 +20,18 @@ namespace Quests {
 
         // Opens when Banyorp's fate is decided. The cave dungeon is a side quest: it runs beside the campaign.
         Q.Group(DireWolfDenModel.Steps.AfterBanyorp, "After Banyorp").Parallel().Add(
-          SkojoldborgQuest.Campaign(),
+          MainStory(),
           DireWolfDenQuest.TheDenBelow())
         );
+    }
+
+    /// <summary>The numbered tabs of the story doc, in order. Tab 4 lives inside WinthorpeQuest.Campaign().</summary>
+    public static QuestNodeDef MainStory () {
+      return Q.Group(new QuestId("main_story"), "The Resistance").Sequential().Add(
+        SkojoldborgQuest.Campaign(),              // 1, 2
+        BouncingBobbiQuest.Mission(),             // 3
+        WinthorpeQuest.Campaign(),                // 4, 5
+        LaterStoryQuest.Campaign());              // 6, 7, 8
     }
 
     /// <summary>

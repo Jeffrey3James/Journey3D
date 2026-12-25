@@ -3401,7 +3401,7 @@ MonoBehaviour:
   cutsceneEditorManager: {fileID: 1614581675}
   groups: []
   selectedNode:
-    rid: 7662744370295341134
+    rid: 7662744370295341135
   windowRect:
     serializedVersion: 2
     x: 0
@@ -3624,7 +3624,7 @@ MonoBehaviour:
             height: 24
           id: 76718992-22d1-4dc2-8d0c-d11b80a14a70
         nodeID: 994e64a6-cec8-4f77-9355-b248377944b3
-        isSelected: 1
+        isSelected: 0
         nodeRect:
           serializedVersion: 2
           x: 581.7857
@@ -3705,7 +3705,7 @@ MonoBehaviour:
             height: 24
           id: 69f5e438-5efd-4586-bced-5043bbd932be
         nodeID: ed0b9945-c41c-4bd9-b821-c712bed0b7d7
-        isSelected: 0
+        isSelected: 1
         nodeRect:
           serializedVersion: 2
           x: 860
@@ -3738,13 +3738,13 @@ MonoBehaviour:
         localizationTemp: []
         wantToPlayAnm: 1
         animator: {fileID: 960120116}
-        anmName: PointrIGHT
+        anmName: PointRight
         anmLayerIndex: 0
         crossFadeTime: 0.25
         objectSource: 0
         useCharacter: 0
         speakerPopupIndex: 0
-        foldout1: 0
+        foldout1: 1
         foldout2: 1
         foldout3: 0
     - rid: 7662744370295341136

@@ -12,6 +12,14 @@ namespace GameUnity {
   /// </summary>
   public abstract class DamageableBehaviour : MonoBehaviour {
     public abstract IDamageable Damageable { get; }
+
+    // Everything damageable that is in the world right now (a pooled enemy leaves when it is parked).
+    // UI listens to these. A subclass with its own OnEnable/OnDisable replaces these two (PlayerCombat3D does, which is fine).
+    public static readonly List<DamageableBehaviour> Live = new List<DamageableBehaviour>();
+    public static event System.Action<DamageableBehaviour> Entered, Left;
+
+    void OnEnable () { Live.Add(this); if(Entered != null) Entered(this); }
+    void OnDisable () { if(Live.Remove(this) && Left != null) Left(this); }
   }
 
   /// <summary>The weapon system's "who is in this circle?" question, answered with a Physics2D overlap.</summary>

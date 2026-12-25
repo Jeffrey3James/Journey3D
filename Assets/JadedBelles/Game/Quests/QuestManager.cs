@@ -106,7 +106,27 @@ namespace Quests
             return n;
         }
 
+        readonly Dictionary<string, QuestNode> sideQuests = new Dictionary<string, QuestNode>();
+
         // ------------------------------------------------------------------ public API
+
+        /// <summary>
+        /// Adds an optional quest beside the main tree. It stays Locked (and out of the tracker) until an
+        /// Accept event carries its id. Add it before Start() or Load() so saves restore it.
+        /// </summary>
+        public void AddSideQuest(QuestNodeDef def)
+        {
+            if (def == null) throw new ArgumentNullException("def");
+            def.Validate();
+            CheckNewIds(def);
+            sideQuests[def.Id] = Build(def, null);
+        }
+
+        void CheckNewIds(QuestNodeDef def)
+        {
+            if (byId.ContainsKey(def.Id)) throw new ArgumentException("A quest step with id '" + def.Id + "' already exists.");
+            for (int i = 0; i < def.Children.Count; i++) CheckNewIds(def.Children[i]);
+        }
 
         /// <summary>Begin the root quest. Skip this when restoring a save with Load().</summary>
         public void Start()
@@ -118,6 +138,13 @@ namespace Quests
         public void Raise(QuestEvent e)
         {
             if (e == null) return;
+
+            if (e.Type == GameModel.ConditionTypes.Accept)
+            {
+                QuestNode side;
+                if (e.Key != null && sideQuests.TryGetValue(e.Key, out side) && side.State == NodeState.Locked) Activate(side);
+                return;
+            }
 
             // Snapshot first: completing a node changes states while we iterate.
             List<QuestNode> hits = null;

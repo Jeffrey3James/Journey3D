@@ -24,11 +24,13 @@ namespace Game.Combat
         public const int BruteSlam = 102;
         public const int TitanCleave = 103;
         public const int TitanFury = 104;
+        public const int AxeAndShield = 105;
 
         /// <summary>Adds the tier weapons to the database. Safe to call again: ids that already exist are left alone.</summary>
         public static void RegisterTiered(WeaponDatabase db)
         {
             Add(db, EliteRendData());
+            Add(db, AxeAndShieldData());
             Add(db, BruteSlamData());
             Add(db, TitanData(TitanCleave, "Titan Cleave", 12f, 2.5f, 1f));
             Add(db, TitanData(TitanFury, "Titan Fury", 14f, 3f, 1.35f));
@@ -50,6 +52,23 @@ namespace Game.Combat
                 {
                     Swing(cone: 1.4f, arc: 120f, mult: 1f,   windUp: 0.35f, recovery: 0.30f, comboWindow: 0.5f, knockback: 0f),
                     Swing(cone: 1.4f, arc: 140f, mult: 1.3f, windUp: 0.30f, recovery: 0.80f, comboWindow: 0f,   knockback: 3f)
+                }
+            };
+        }
+
+        // Timed to the Brutal Axe & Shield clips combo01_1 to combo01_3: WindUp is when the axe connects,
+        // WindUp + Recovery is the clip's length. AttackSpeed slows clip and hit together.
+        static WeaponData AxeAndShieldData()
+        {
+            return new WeaponData
+            {
+                Id = AxeAndShield, DisplayName = "Axe and Shield", Type = WeaponType.Axe,
+                BaseDamage = 7f, DamagePerLevel = 1.5f, AttackSpeed = 0.85f,
+                Combo = new List<AttackStep>
+                {
+                    Swing(cone: 1.9f, arc: 120f, mult: 1f,   windUp: 0.42f, recovery: 0.85f, comboWindow: 0.5f, knockback: 1f),
+                    Swing(cone: 1.9f, arc: 140f, mult: 1.1f, windUp: 0.28f, recovery: 0.92f, comboWindow: 0.5f, knockback: 1f),
+                    Swing(cone: 1.9f, arc: 110f, mult: 1.5f, windUp: 0.68f, recovery: 0.85f, comboWindow: 0f,   knockback: 4f)
                 }
             };
         }

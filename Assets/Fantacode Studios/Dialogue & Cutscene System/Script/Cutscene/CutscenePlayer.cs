@@ -49,6 +49,7 @@ namespace FC_CutsceneSystem
         int setChoiceBG = 0;
         float choiceListRectHeight;
         int letterPerSecond;
+        Coroutine typing;
 
         void Update()
         {
@@ -286,8 +287,10 @@ namespace FC_CutsceneSystem
             PlayDialogueDefaultAudio();
 
 
-            StartCoroutine(TypeText(dialogText, dialog,letterPerSecond, currentNode));
+            if (typing != null) StopCoroutine(typing);   // an older line must not keep typing into this one
+            typing = StartCoroutine(TypeText(dialogText, dialog,letterPerSecond, currentNode));
             yield return SkipDialogueTextTyping(dialogText, dialog, currentNode);
+            if (typing != null) StopCoroutine(typing);
             var choices = currentNode.output.connections.Where(p => p.Node.nodeType == NodeType.Choice && CheckSatisfied(p)).ToList();
 
             //set choice

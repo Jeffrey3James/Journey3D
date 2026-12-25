@@ -40,6 +40,7 @@ namespace Characters
         public float AttackBufferTime = 0.2f;        // a click this early still swings when the last one ends
         public float AttackMoveFactor = 0.35f;      // slower while swinging
         public float HurtDuration = 0.25f;
+        public float BlockMoveFactor = 0.4f;        // slower while the guard is up
 
         public float SpeedScale { get; set; }       // plug the Speed stat in here: scales movement and cooldown recovery
         public bool Locked { get; set; }            // dialogue, menus, cutscenes: no input, but gravity still applies
@@ -69,6 +70,10 @@ namespace Characters
         public float FacingX { get; private set; }      // ground-plane heading: world X ...
         public float FacingY { get; private set; }      // ... and world Z (the ICharacterCore convention)
         public bool IsSprinting { get; private set; }
+        /// <summary>The guard is up: block held, on the ground, and not swinging, rolling or flinching.</summary>
+        public bool IsBlocking { get; private set; }
+        /// <summary>The game turns this off with nothing to block with, or while the guard is broken.</summary>
+        public bool CanBlock = true;
         public PlayerState State { get; private set; }
         public bool Invulnerable { get { return State == PlayerState.Roll; } }
         public float RollCooldownLeft { get { return rollCd; } }
@@ -133,6 +138,7 @@ namespace Characters
 
         void Step(float dt, PlayerInput input)
         {
+            IsBlocking = false;
             if (State == PlayerState.Dead)
             {
                 StopHorizontal();
@@ -231,9 +237,12 @@ namespace Characters
                     break;
 
                 default:
-                    if (moving && !HasFocus) TurnToward(dirX, dirZ, dt);
-                    IsSprinting = input.Sprint && moving && Grounded;
-                    float top = speed * (IsSprinting ? SprintMultiplier : 1f);
+                    IsBlocking = input.Block && CanBlock && Grounded;
+                    // Guarding faces where the camera looks, so the shield can be aimed; otherwise face the way you walk.
+                    if (IsBlocking) { if (!HasFocus) TurnToward(sin, cos, dt); }
+                    else if (moving && !HasFocus) TurnToward(dirX, dirZ, dt);
+                    IsSprinting = input.Sprint && moving && Grounded && !IsBlocking;
+                    float top = speed * (IsSprinting ? SprintMultiplier : IsBlocking ? BlockMoveFactor : 1f);
                     Accelerate(wx * top, wz * top, (Grounded ? GroundAcceleration : AirAcceleration) * dt);
                     SetState(Grounded ? (moving ? PlayerState.Move : PlayerState.Idle) : PlayerState.Airborne);
                     break;

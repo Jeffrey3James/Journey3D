@@ -22,6 +22,7 @@ namespace Characters
         public bool Jump;           // pressed this frame (buffered by the core)
         public bool JumpHeld;       // still held: releasing early cuts the jump short
         public bool Sprint;         // held
+        public bool Block;          // held: guard up
         public float CameraYaw;     // degrees, the camera's heading. 0 = looking along +Z, 90 = along +X
     }
 

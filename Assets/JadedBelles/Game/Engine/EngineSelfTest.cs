@@ -59,6 +59,7 @@ namespace GameCore
             GoldAndArmorSaveTest();
             ArmorDeclarationTest();
             ArmorStatTest();
+            EquipmentSlotsTest();
             ArmorDamageTest();
             GuidTest();
             GuidSaveTest();
@@ -1753,6 +1754,48 @@ namespace GameCore
             e.Inventory.Bag.Add("t_helm", 1);
             for (int i = 0; i < e.Inventory.Bag.Capacity; i++) if (e.Inventory.Bag[i].ItemId == "t_helm") { e.Inventory.EquipFromBag(i); break; }
             Check(sheet.GetStat(D) == before, "and a disposed link no longer listens");
+        }
+
+        static void EquipmentSlotsTest()
+        {
+            log.AppendLine("rings, necklace and off hand");
+            var e = new GameEngine(new QuestNodeDef("root", "Game"));
+            e.StartGame();
+            var inv = e.Inventory;
+            var worn = inv.Equipment;
+            var copper = new Item("t_copper", "Copper").Wears(ArmorPiece.Ring).Bonus("Atk", 1);
+            var iron = new Item("t_iron", "Iron").Wears(ArmorPiece.Ring).Bonus("Def", 1);
+            var gold = new Item("t_gold", "Gold Ring").Wears(ArmorPiece.Ring);
+            var amulet = new Item("t_amulet", "Amulet").Wears(ArmorPiece.Necklace).Bonus("Def", 2);
+            var shield = new Item("t_shield", "Shield").Wears(ArmorPiece.OffHand).Bonus("Def", 3);
+            foreach (var item in new[] { copper, iron, gold, amulet, shield }) e.Facts.Give(item, 1);
+
+            System.Func<string, int> at = id =>
+            {
+                for (int i = 0; i < inv.Bag.Capacity; i++) if (inv.Bag[i].ItemId == id && !inv.Bag[i].IsEmpty) return i;
+                return -1;
+            };
+            foreach (var id in new[] { "t_copper", "t_iron", "t_amulet", "t_shield" }) inv.EquipFromBag(at(id));
+            Check(worn.Get(InventorySystem.ArmorSlot.Ring) == "t_copper" && worn.Get(InventorySystem.ArmorSlot.Ring2) == "t_iron",
+                "the second ring goes on the second finger");
+            Check(worn.Get(InventorySystem.ArmorSlot.Necklace) == "t_amulet" && worn.Get(InventorySystem.ArmorSlot.OffHand) == "t_shield",
+                "necklace and off hand are worn");
+            Check(inv.EquipFromBag(at("t_gold")) == InventorySystem.EquipResult.Success && worn.Get(InventorySystem.ArmorSlot.Ring) == "t_gold"
+                  && inv.Bag.CountOf("t_copper") == 1, "a third ring swaps with the first");
+
+            var screen = new GameCore.Ui.InventoryScreenModel(e, false);
+            Check(screen.Doll().Count == InventorySystem.Equipment.Slots.Length, "the equipment screen lists every slot, empty ones too");
+            Check(screen.WornTotals() == "Def +6", "worn bonuses are added up");
+
+            var save = e.Save();
+            var b = new GameEngine(new QuestNodeDef("root", "Game"));
+            foreach (var item in new[] { copper, iron, gold, amulet, shield }) b.ItemDb.Register(GameItems.DefinitionFor(item));
+            b.Load(save);
+            Check(b.Inventory.Equipment.Get(InventorySystem.ArmorSlot.Ring) == "t_gold" && b.Inventory.Equipment.Get(InventorySystem.ArmorSlot.Ring2) == "t_iron"
+                  && b.Inventory.Equipment.Get(InventorySystem.ArmorSlot.OffHand) == "t_shield", "the new slots survive a save and load");
+
+            screen.TakeOff(InventorySystem.ArmorSlot.Ring2);
+            Check(worn.Get(InventorySystem.ArmorSlot.Ring2) == null && inv.Bag.CountOf("t_iron") == 1, "a ring comes off into the bag");
         }
 
         /// <summary>Something that can be hit and has stats, like the player's combatant (CombatantBase is both: IWielder extends IStatProvider).</summary>

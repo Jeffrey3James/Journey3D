@@ -889,6 +889,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="JadedBelles.Input.Gamepad.Player.csproj">
+      <Project>{E1FC33EF-30B5-44A1-494E-35FC19BBE520}</Project>
+      <Name>JadedBelles.Input.Gamepad.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Controllers.Player.csproj">
       <Project>{3D5007A3-1F46-E64A-F44D-83E53D4E6C19}</Project>
       <Name>JadedBelles.Controllers.Player</Name>

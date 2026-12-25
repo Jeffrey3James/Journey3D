@@ -31,7 +31,7 @@ namespace Journey3D.Towns.EditorTools
                 Debug.LogWarning("[Towns] These Synty prefabs were not found and were skipped:\n" + string.Join("\n", new List<string>(missing)));
         }
 
-        static bool BuildOne(TownLayouts.Def def, HashSet<string> missing)
+        internal static bool BuildOne(TownLayouts.Def def, HashSet<string> missing)
         {
             try
             {
