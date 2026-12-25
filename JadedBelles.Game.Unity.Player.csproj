@@ -109,6 +109,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\CameraFollow2D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationLibraryAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\LineAsset.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Armor\ArmorVisuals.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\HemdawnSkillTreeHost.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\GestureInput.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController3D.cs" />
@@ -147,6 +148,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\ControllerModeSelector.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\PlayerDollPreview.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ChapterStart.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Armor\ArmorVisualCatalog.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Game\Unity\JadedBelles.Game.Unity.asmdef" />
