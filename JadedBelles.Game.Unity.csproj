@@ -65,6 +65,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConditionSpec.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpenAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CueAudio.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\StatsMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\BranchAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\UiToolkitBackend.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\SpumVisual.cs" />
@@ -144,6 +145,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\StatusPresenter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableCues.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ControllerModeSelector.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Ui\PlayerDollPreview.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ChapterStart.cs" />
   </ItemGroup>
   <ItemGroup>

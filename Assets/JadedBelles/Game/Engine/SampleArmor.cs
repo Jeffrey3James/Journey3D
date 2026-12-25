@@ -25,6 +25,27 @@ namespace GameCore
             public static readonly Item furBoots = new Item("fur_boots", "Fur Boots").Wears(ArmorPiece.Feet).Bonus("Def", 1).Worth(20);
         }
 
+        /// <summary>Test pieces for the slots that have no real content yet. Not part of any recipe.</summary>
+        public static class Trinkets
+        {
+            public static readonly Item boneAmulet = new Item("bone_amulet", "Bone Amulet").Wears(ArmorPiece.Necklace).Bonus("Def", 1).Worth(40);
+            public static readonly Item copperRing = new Item("copper_ring", "Copper Ring").Wears(ArmorPiece.Ring).Bonus("Atk", 1).Worth(30);
+            public static readonly Item wolfRing = new Item("wolf_ring", "Wolf Ring").Wears(ArmorPiece.Ring).Bonus("Def", 1).Worth(35);
+            public static readonly Item woodShield = new Item("wood_shield", "Wooden Shield").Wears(ArmorPiece.OffHand).Bonus("Def", 2).Worth(50);
+        }
+
+        /// <summary>Puts one of every sample piece in the bag, for trying the equipment screen. Returns how many did not fit.</summary>
+        public static int GiveAll(GameEngine e)
+        {
+            int left = 0;
+            foreach (var holder in new[] { typeof(Pieces), typeof(Trinkets) })
+            {
+                GameItems.RegisterDeclared(e.ItemDb, holder);
+                foreach (var item in ItemCatalog.In(holder)) left += e.Inventory.Bag.Add(item.Id, 1);
+            }
+            return left;
+        }
+
         public static void AddTo(GameEngine e)
         {
             // The bag has to know the items before a recipe can hand one over.

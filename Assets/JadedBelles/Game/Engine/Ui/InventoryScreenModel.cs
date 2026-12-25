@@ -20,6 +20,16 @@ namespace GameCore.Ui
         public ArmorSlot ArmorSlot;  // only for worn armor and armor in the bag
     }
 
+    /// <summary>One box on the equipment screen, filled or not.</summary>
+    public sealed class EquipSlotRow
+    {
+        public ArmorSlot Slot;
+        public string Label;         // "Helmet"
+        public string ItemId;        // null when empty
+        public string Name;
+        public string Detail;
+    }
+
     /// <summary>One canister slot in the loadout.</summary>
     public sealed class CanisterSlotRow
     {
@@ -85,6 +95,60 @@ namespace GameCore.Ui
                 list.Add(new ItemRow { Id = id, Name = NameOf(id), Quantity = 1, Category = hand ? "Weapon" : "Armor", Detail = Bonuses(id), IsArmor = !hand, IsWeapon = hand, ArmorSlot = slot });
             }
             return list;
+        }
+
+        /// <summary>Every equipment slot, empty ones included, in Equipment.Slots order.</summary>
+        public List<EquipSlotRow> Doll()
+        {
+            var list = new List<EquipSlotRow>();
+            foreach (ArmorSlot slot in InventorySystem.Equipment.Slots)
+            {
+                string id = e.Inventory.Equipment.Get(slot);
+                var row = new EquipSlotRow { Slot = slot, Label = LabelFor(slot), ItemId = id };
+                if (id != null) { row.Name = NameOf(id); row.Detail = Bonuses(id); }
+                list.Add(row);
+            }
+            return list;
+        }
+
+        /// <summary>The bonuses of everything worn in the armor slots, added up: "Def +8  Atk +1".</summary>
+        public string WornTotals()
+        {
+            var totals = new SortedDictionary<string, float>(StringComparer.Ordinal);
+            foreach (var kv in e.Inventory.Equipment.Worn)
+            {
+                if (kv.Key == ArmorSlot.MainHand) continue;   // weapon numbers come from the weapon system
+                var def = e.ItemDb.Get(kv.Value);
+                if (def == null) continue;
+                foreach (var bonus in def.StatBonuses)
+                {
+                    float had;
+                    totals.TryGetValue(bonus.Key, out had);
+                    totals[bonus.Key] = had + bonus.Value;
+                }
+            }
+            var sb = new StringBuilder();
+            foreach (var kv in totals)
+            {
+                if (sb.Length > 0) sb.Append("  ");
+                sb.Append(kv.Key).Append(kv.Value >= 0 ? " +" : " ").Append(kv.Value);
+            }
+            return sb.ToString();
+        }
+
+        static string LabelFor(ArmorSlot slot)
+        {
+            switch (slot)
+            {
+                case ArmorSlot.Head: return "Helmet";
+                case ArmorSlot.Chest: return "Chestplate";
+                case ArmorSlot.Feet: return "Boots";
+                case ArmorSlot.Ring:
+                case ArmorSlot.Ring2: return "Ring";
+                case ArmorSlot.MainHand: return "Main Hand";
+                case ArmorSlot.OffHand: return "Off Hand";
+                default: return slot.ToString();   // Hands, Legs, Necklace
+            }
         }
 
         // ------------------------------------------------------------------ commands

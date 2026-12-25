@@ -64,6 +64,7 @@
     <Compile Include="Assets\JadedBelles\Game\Editor\ConversationAssetExporter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\VoiceScriptMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\SerializableGuidDrawer.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Editor\SampleGearMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\WinthorpeSelfTestMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\AbilitySelfTestMenu.cs" />
     <Compile Include="Assets\JadedBelles\Game\Editor\SpawnSelfTestMenu.cs" />

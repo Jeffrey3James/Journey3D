@@ -36,8 +36,10 @@ namespace Game.Progression
     /// Skill points come from (and go back to) the LevelSystem, so levelling stays the single source of points.
     /// Pass a StatSheet to have node effects applied to it automatically.
     /// </summary>
-    public sealed class SkillTreeState
+    public sealed class SkillTreeState : IStatSource
     {
+        public string StatSourceName { get { return "Skills"; } }
+
         private readonly SkillTreeDef _tree;
         private readonly LevelSystem _levels;
         private readonly StatSheet _stats;

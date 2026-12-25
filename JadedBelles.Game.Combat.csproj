@@ -64,6 +64,7 @@
     <Compile Include="Assets\JadedBelles\Game\Combat\ShieldGuard.cs" />
     <Compile Include="Assets\JadedBelles\Game\Combat\CombatStatusSelfTest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Combat\CombatantBase.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Combat\StatReport.cs" />
     <Compile Include="Assets\JadedBelles\Game\Combat\EnemyTierSelfTest.cs" />
     <Compile Include="Assets\JadedBelles\Game\Combat\EnemyTier.cs" />
     <Compile Include="Assets\JadedBelles\Game\Combat\EnemyWeapons.cs" />

@@ -203,3 +203,88 @@
 .at-stash .tabs {
     display: none;
 }
+
+/* ---- equipment doll: slots down both sides, the character in the middle, weapons underneath ---- */
+
+/* Two classes plus .panel-root, so this wins over the skin's general window size. */
+.panel-root .window.inventory-window {
+    max-width: 1240px;
+    max-height: 780px;
+}
+
+.equipment-column {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: auto;
+    width: 440px;
+}
+
+.doll {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.doll-side {
+    width: 116px;
+    justify-content: center;
+}
+
+.doll-preview {
+    flex-grow: 1;
+    margin: 3px 6px;
+    background-color: rgb(14, 18, 20);
+    border-width: 1px;
+    border-color: rgba(150, 104, 48, 0.55);
+    border-radius: 4px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.doll-weapons {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.panel-root .equip-slot {
+    width: 110px;
+    height: 70px;
+    margin: 3px;
+    padding: 3px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.38);
+    border-width: 2px;
+    border-color: rgba(150, 104, 48, 0.55);
+    border-radius: 4px;
+}
+
+.panel-root .equip-slot.filled {
+    background-color: rgba(224, 170, 80, 0.16);
+    border-color: var(--c-accent);
+}
+
+.panel-root .equip-slot:hover,
+.panel-root .equip-slot:focus {
+    border-color: var(--c-gold);
+}
+
+.equip-slot-label {
+    font-size: 11px;
+    color: var(--c-muted);
+}
+
+.equip-slot-name {
+    font-size: 14px;
+    color: var(--c-text);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.doll-info {
+    min-height: 20px;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--c-muted);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}

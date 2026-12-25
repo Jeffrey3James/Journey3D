@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <!-- One screen for both the Bag and the Stash. The presenter adds the class "at-stash" to this root for the stash version. -->
     <ui:VisualElement name="scrim" class="scrim">
-        <ui:VisualElement name="window" class="window synty-plate">
+        <ui:VisualElement name="window" class="window inventory-window synty-plate">
 
             <ui:VisualElement class="window-header">
                 <ui:Label name="title" text="Bag" class="window-title" />
@@ -16,12 +16,15 @@
 
             <ui:VisualElement class="columns">
 
-                <ui:VisualElement name="column-loadout" class="column">
-                    <ui:Label text="Canisters" class="section-title" />
-                    <ui:Label name="slots-hint" text="" class="hint" />
-                    <ui:VisualElement name="slots" class="slots" />
-                    <ui:Label text="Worn" class="section-title" />
-                    <ui:ScrollView name="worn" class="list" />
+                <ui:VisualElement name="column-equipment" class="column equipment-column">
+                    <ui:Label text="Equipment" class="section-title" />
+                    <ui:VisualElement class="doll">
+                        <ui:VisualElement name="doll-left" class="doll-side" />
+                        <ui:VisualElement name="doll-preview" class="doll-preview" />
+                        <ui:VisualElement name="doll-right" class="doll-side" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="doll-weapons" class="doll-weapons" />
+                    <ui:Label name="doll-info" text="" class="doll-info" />
                 </ui:VisualElement>
 
                 <ui:VisualElement name="column-stash" class="column stash-only">
@@ -30,6 +33,9 @@
                 </ui:VisualElement>
 
                 <ui:VisualElement name="column-bag" class="column">
+                    <ui:Label text="Canisters" class="section-title" />
+                    <ui:Label name="slots-hint" text="" class="hint" />
+                    <ui:VisualElement name="slots" class="slots" />
                     <ui:Label text="Bag" class="section-title" />
                     <ui:ScrollView name="bag" class="list" />
                 </ui:VisualElement>

@@ -101,8 +101,10 @@ namespace Game.Progression
     }
 
     /// <summary>Per-level stat gains applied to a StatSheet: gain = perLevel * (level - 1).</summary>
-    public sealed class LevelStatGrowth
+    public sealed class LevelStatGrowth : IStatSource
     {
+        public string StatSourceName { get { return "Level"; } }
+
         private readonly float[] _perLevel = new float[Enum.GetValues(typeof(StatId)).Length];
 
         public void Set(StatId stat, float perLevel) { _perLevel[(int)stat] = perLevel; }

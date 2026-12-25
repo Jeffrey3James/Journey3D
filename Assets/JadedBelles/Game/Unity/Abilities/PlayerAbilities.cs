@@ -16,8 +16,10 @@ namespace GameUnity
     /// For testing, list ability ids under "Grant on start" (for example ability.stilldawn).
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class PlayerAbilities : MonoBehaviour, ICasterMover
+    public sealed class PlayerAbilities : MonoBehaviour, ICasterMover, IStatSource
     {
+        string IStatSource.StatSourceName { get { return "Test buffs"; } }
+
         public static PlayerAbilities Instance { get; private set; }
 
         [Header("Testing")]
@@ -114,6 +116,7 @@ namespace GameUnity
         {
             Instance = this;
             if (GetComponent<SkillTreeMenu>() == null) gameObject.AddComponent<SkillTreeMenu>();
+            if (GetComponent<StatsMenu>() == null) gameObject.AddComponent<StatsMenu>();
             if (GetComponent<WerewolfForm>() == null) gameObject.AddComponent<WerewolfForm>();
             for (int i = 0; i < grantOnStart.Length; i++)
                 if (!string.IsNullOrEmpty(grantOnStart[i])) _book.Grant(grantOnStart[i].Trim());
@@ -196,7 +199,7 @@ namespace GameUnity
 
             var engine = EngineBootstrap.Engine;
             bool paused = engine != null && (engine.UiBlocking || engine.Conversation.Active);
-            if (paused || SkillTreeMenu.IsOpen) { _chargeSlot = -1; return; }
+            if (paused || SkillTreeMenu.IsOpen || StatsMenu.IsOpen) { _chargeSlot = -1; return; }
 
             // Follow whichever weapon controller the player is using, so imbues see its hits.
             var weapon = PlayerCombatLink.Weapon;

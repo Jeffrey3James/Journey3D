@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using GameCore.Ui;
+using InventorySystem;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -16,7 +17,14 @@ namespace GameUnity.Ui
         VisualElement root;
         Label title, gold, message, slotsHint;
         VisualElement slotsBox;
-        ScrollView wornList, stashList, bagList;
+        ScrollView stashList, bagList;
+        readonly Dictionary<ArmorSlot, Button> equipSlots = new Dictionary<ArmorSlot, Button>();
+        readonly Dictionary<ArmorSlot, EquipSlotRow> equipRows = new Dictionary<ArmorSlot, EquipSlotRow>();
+        VisualElement previewBox;
+        Label dollInfo;
+        PlayerDollPreview preview;
+        IVisualElementScheduledItem previewRebuild;
+        string shownLoadout;
         Button closeButton, tabFood;
         VisualTreeAsset rowTemplate, slotTemplate;
         int selectedStash = -1;
@@ -33,7 +41,6 @@ namespace GameUnity.Ui
             message = root.Q<Label>("message");
             slotsHint = root.Q<Label>("slots-hint");
             slotsBox = root.Q<VisualElement>("slots");
-            wornList = root.Q<ScrollView>("worn");
             stashList = root.Q<ScrollView>("stash");
             bagList = root.Q<ScrollView>("bag");
             closeButton = root.Q<Button>("close");
@@ -42,6 +49,7 @@ namespace GameUnity.Ui
             tabFood = root.Q<Button>("tab-food");
             closeButton.clicked += m.RequestClose;
             if (tabFood != null) tabFood.clicked += OpenFood;
+            BuildDoll();
             m.Changed += Refresh;
             Refresh();
         }
@@ -49,6 +57,8 @@ namespace GameUnity.Ui
         public override void Unbind()
         {
             m.Changed -= Refresh;
+            if (previewRebuild != null) previewRebuild.Pause();
+            if (preview != null) { preview.Dispose(); preview = null; }
             closeButton.clicked -= m.RequestClose;
             if (tabFood != null) tabFood.clicked -= OpenFood;
         }
@@ -66,9 +76,95 @@ namespace GameUnity.Ui
             if (selectedStash >= 0 && !stash.Exists(r => r.Index == selectedStash && r.IsCanister)) selectedStash = -1;
 
             BuildSlots();
-            BuildWorn();
+            RefreshDoll();
             BuildStash(stash);
             BuildBag();
+        }
+
+        // ------------------------------------------------------------------ equipment doll
+
+        static readonly ArmorSlot[] LeftSlots = { ArmorSlot.Head, ArmorSlot.Chest, ArmorSlot.Hands, ArmorSlot.Legs, ArmorSlot.Feet };
+        static readonly ArmorSlot[] RightSlots = { ArmorSlot.Necklace, ArmorSlot.Ring, ArmorSlot.Ring2 };
+        static readonly ArmorSlot[] WeaponSlots = { ArmorSlot.MainHand, ArmorSlot.OffHand };
+
+        // The boxes are made once and only relabelled afterwards, so hover and focus survive a redraw.
+        void BuildDoll()
+        {
+            equipSlots.Clear();
+            dollInfo = root.Q<Label>("doll-info");
+            previewBox = root.Q<VisualElement>("doll-preview");
+            AddSlots(root.Q<VisualElement>("doll-left"), LeftSlots);
+            AddSlots(root.Q<VisualElement>("doll-right"), RightSlots);
+            AddSlots(root.Q<VisualElement>("doll-weapons"), WeaponSlots);
+
+            preview = PlayerDollPreview.Create();
+            shownLoadout = null;
+            if (preview == null) { previewBox.Add(EmptyLabel("(no player in this scene)")); return; }
+            previewBox.style.backgroundImage = Background.FromRenderTexture(preview.Texture);
+            previewBox.RegisterCallback<PointerDownEvent>(evt => previewBox.CapturePointer(evt.pointerId));
+            previewBox.RegisterCallback<PointerUpEvent>(evt => previewBox.ReleasePointer(evt.pointerId));
+            previewBox.RegisterCallback<PointerMoveEvent>(evt =>
+            {
+                if (preview != null && previewBox.HasPointerCapture(evt.pointerId)) preview.Turn(-evt.deltaPosition.x * 0.6f);
+            });
+        }
+
+        void AddSlots(VisualElement parent, ArmorSlot[] slots)
+        {
+            foreach (var s in slots)
+            {
+                var slot = s;
+                var box = new Button();
+                box.AddToClassList("equip-slot");
+                var label = new Label { name = "equip-label", pickingMode = PickingMode.Ignore };
+                label.AddToClassList("equip-slot-label");
+                var name = new Label { name = "equip-name", pickingMode = PickingMode.Ignore };
+                name.AddToClassList("equip-slot-name");
+                box.Add(label);
+                box.Add(name);
+                box.clicked += () => { if (equipRows[slot].ItemId != null) m.TakeOff(slot); };
+                box.RegisterCallback<PointerEnterEvent>(evt => Describe(slot));
+                box.RegisterCallback<FocusEvent>(evt => Describe(slot));
+                box.RegisterCallback<PointerLeaveEvent>(evt => ShowTotals());
+                equipSlots[slot] = box;
+                parent.Add(box);
+            }
+        }
+
+        void RefreshDoll()
+        {
+            var loadout = "";
+            foreach (var row in m.Doll())
+            {
+                equipRows[row.Slot] = row;
+                var box = equipSlots[row.Slot];
+                box.Q<Label>("equip-label").text = row.Label;
+                box.Q<Label>("equip-name").text = row.ItemId == null ? "-" : row.Name;
+                box.EnableInClassList("filled", row.ItemId != null);
+                loadout += row.ItemId + "|";
+            }
+            ShowTotals();
+
+            // The held weapon changes on the real player, so copy the model again. A moment later: the weapon's
+            // visual is swapped by its own listener, and the old one is only destroyed at the end of the frame.
+            if (preview == null || loadout == shownLoadout) return;
+            shownLoadout = loadout;
+            if (previewRebuild != null) previewRebuild.Pause();
+            previewRebuild = root.schedule.Execute(() => { if (preview != null) preview.Rebuild(); }).StartingIn(50);
+        }
+
+        void Describe(ArmorSlot slot)
+        {
+            var row = equipRows[slot];
+            dollInfo.text = row.ItemId == null
+                ? row.Label + ": empty"
+                : row.Name + (string.IsNullOrEmpty(row.Detail) ? "" : "   " + row.Detail) + "   (click to take off)";
+        }
+
+        void ShowTotals()
+        {
+            var totals = m.WornTotals();
+            dollInfo.text = totals.Length == 0 ? "" : "Worn: " + totals;
         }
 
         // ------------------------------------------------------------------ canister slots
@@ -136,18 +232,6 @@ namespace GameUnity.Ui
         }
 
         // ------------------------------------------------------------------ lists
-
-        void BuildWorn()
-        {
-            wornList.contentContainer.Clear();
-            var worn = m.Worn();
-            if (worn.Count == 0) wornList.Add(EmptyLabel("(nothing worn)"));
-            foreach (var r in worn)
-            {
-                var slot = r.ArmorSlot;
-                wornList.Add(Row(r, "Take off", () => m.TakeOff(slot), null, null, false));
-            }
-        }
 
         void BuildStash(List<ItemRow> stash)
         {

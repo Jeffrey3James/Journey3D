@@ -5,7 +5,7 @@ namespace InventorySystem
 {
     public enum ItemCategory { Misc, Consumable, Material, Weapon, Armor, Quest, Canister }   // appended: never reorder
 
-    public enum ArmorSlot { None, Head, Chest, Hands, Legs, Feet, Back, MainHand }   // appended: never reorder. Back is no longer worn (see Equipment.Slots).
+    public enum ArmorSlot { None, Head, Chest, Hands, Legs, Feet, Back, MainHand, Necklace, Ring, Ring2, OffHand }   // appended: never reorder. Back is no longer worn (see Equipment.Slots).
 
     /// <summary>Immutable description of an item type. Inventories only store item ids + quantities.</summary>
     public sealed class ItemDefinition

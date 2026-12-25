@@ -9,9 +9,11 @@ namespace InventorySystem
     /// <summary>Currently worn armor, one item per ArmorSlot, with type checking.</summary>
     public sealed class Equipment
     {
-        /// <summary>The six worn slots, in display order. MainHand takes a weapon (set by WeaponLink); the rest take armor.</summary>
+        /// <summary>The ten worn slots, in display order. MainHand takes a weapon (set by WeaponLink); the rest take armor.
+        /// A ring is declared as ArmorSlot.Ring and can be worn in Ring or Ring2.</summary>
         public static readonly ArmorSlot[] Slots =
-            { ArmorSlot.MainHand, ArmorSlot.Head, ArmorSlot.Chest, ArmorSlot.Hands, ArmorSlot.Legs, ArmorSlot.Feet };
+            { ArmorSlot.MainHand, ArmorSlot.Head, ArmorSlot.Chest, ArmorSlot.Hands, ArmorSlot.Legs, ArmorSlot.Feet,
+              ArmorSlot.Necklace, ArmorSlot.Ring, ArmorSlot.Ring2, ArmorSlot.OffHand };
 
         private readonly ItemDatabase _db;
         private readonly Dictionary<ArmorSlot, string> _worn = new Dictionary<ArmorSlot, string>();
@@ -31,8 +33,19 @@ namespace InventorySystem
             if (!_db.TryGet(itemId, out var def)) return EquipResult.UnknownItem;
             if (def.Category != ItemCategory.Armor) return EquipResult.NotArmor;
             if (Array.IndexOf(Slots, def.ArmorSlot) < 0 || def.ArmorSlot == ArmorSlot.MainHand) return EquipResult.WrongSlot;
-            if (slot.HasValue && def.ArmorSlot != slot.Value) return EquipResult.WrongSlot;
+            if (slot.HasValue && !Fits(def.ArmorSlot, slot.Value)) return EquipResult.WrongSlot;
             return EquipResult.Success;
+        }
+
+        static bool Fits(ArmorSlot item, ArmorSlot slot) => item == slot || (item == ArmorSlot.Ring && slot == ArmorSlot.Ring2);
+
+        /// <summary>Where Equip would put this item: its own slot, except that a ring takes the second ring slot when
+        /// the first is taken and the second is free. ArmorSlot.None for an unknown item.</summary>
+        public ArmorSlot SlotFor(string itemId)
+        {
+            if (!_db.TryGet(itemId, out var def)) return ArmorSlot.None;
+            if (def.ArmorSlot == ArmorSlot.Ring && Get(ArmorSlot.Ring) != null && Get(ArmorSlot.Ring2) == null) return ArmorSlot.Ring2;
+            return def.ArmorSlot;
         }
 
         /// <summary>Equips into the item's own slot. 'replaced' is whatever was worn there before.</summary>
@@ -41,7 +54,7 @@ namespace InventorySystem
             replaced = null;
             var check = CanEquip(itemId);
             if (check != EquipResult.Success) return check;
-            return Equip(_db.Get(itemId).ArmorSlot, itemId, out replaced);
+            return Equip(SlotFor(itemId), itemId, out replaced);
         }
 
         /// <summary>Equips into an explicit slot; fails with WrongSlot if the item doesn't belong there.</summary>

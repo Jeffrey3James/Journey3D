@@ -113,8 +113,9 @@ namespace Game.Abilities
     /// </summary>
     public sealed class StatusHost : IStatusReceiver, IStatusReadout
     {
-        private sealed class Active
+        private sealed class Active : IStatSource
         {
+            public string StatSourceName { get { return Def.Name; } }
             public StatusDef Def;
             public float Remaining;
             public int SourceId;
@@ -148,6 +149,14 @@ namespace Game.Abilities
         public event Action<float> DamageReleased;
 
         public bool Has(int statusId) { return Find(statusId) != null; }
+
+        /// <summary>Name and seconds left of every status on this character.</summary>
+        public List<KeyValuePair<string, float>> Snapshot()
+        {
+            var list = new List<KeyValuePair<string, float>>(_active.Count);
+            for (int i = 0; i < _active.Count; i++) list.Add(new KeyValuePair<string, float>(_active[i].Def.Name, _active[i].Remaining));
+            return list;
+        }
 
         public float RemainingOf(int statusId)
         {
