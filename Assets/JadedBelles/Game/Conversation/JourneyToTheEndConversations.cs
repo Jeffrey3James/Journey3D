@@ -174,10 +174,13 @@ namespace Conversations {
     /// </summary>
     public static ConversationDef BanyorpAftermathConversation () {
       var chest = Line.Of(Speaker.Narrator, "Banyorp's strongbox is open behind his chair. More gold than your family has ever seen.");
+      // DRAFT endings: one line after each choice, so the Prologue does not just stop.
+      var home = Line.Of(Speaker.Narrator, "You shoulder the gold and think of Dad. Whoever wanted you stopped can keep wondering.");
+      var truth = Line.Of(Speaker.Narrator, "You leave the gold where it lies. Someone sent them, and you mean to find out who.");
       chest
-        .Option("Take the money and go home to Dad.", null,
+        .Option("Take the money and go home to Dad.", home,
           Effect.Raise(StoryEvents.Ending, StoryEvents.TakeMoney))
-        .Option("Someone sent his crew after me. I want to know why.", null,
+        .Option("Someone sent his crew after me. I want to know why.", truth,
           Effect.Raise(StoryEvents.Ending, StoryEvents.SeekTruth));
       return new ConversationDef(Convos.BanyorpAftermath, chest);
     }

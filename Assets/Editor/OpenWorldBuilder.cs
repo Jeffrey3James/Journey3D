@@ -27,6 +27,13 @@ public static class OpenWorldBuilder {
     { "Ironroth", "Town_11_Deepdelve" },
   };
 
+  // Sites another builder fills by hand. While any of these objects is in the scene, no generic town goes there.
+  static readonly Dictionary<string, string[]> HandBuilt = new Dictionary<string, string[]> {
+    { "Stormfang", new[] { "Stormfang" } }, { "Ironroth", new[] { "Stormfang" } },
+    { "Winthorpe Valley", new[] { "WinthorpeValley" } }, { "Hrafnsby", new[] { "Village_Hrafnsby" } },
+    { "Thornwatch", new[] { "Region_Thornwatch", "North_Thornwatch" } },
+  };
+
   static Vector3 centre;
   static Vector2 size;
   static float[,] open; // 0 = keep flat and clear, 1 = wild. Indexed [z, x].
@@ -45,13 +52,22 @@ public static class OpenWorldBuilder {
     centre = area.transform.position + new Vector3(offset.x, 0f, offset.y);
 
     var old = GameObject.Find("OpenWorldGen");
-    if (old != null) Object.DestroyImmediate(old);
+    var switchedOff = new HashSet<string>(); // towns turned off by hand stay off after a rebuild
+    if (old != null) {
+      foreach (Transform child in old.transform) if (!child.gameObject.activeSelf) switchedOff.Add(child.name);
+      Object.DestroyImmediate(old);
+    }
     var mask = LoadPng(Folder + "/OpenWorld_mask.png");
     var art = LoadPng("Assets/JadedBelles/Maps/Art/OpenWorld_map.png");
 
     open = new float[Res, Res];
     for (int z = 0; z < Res; z++) for (int x = 0; x < Res; x++) open[z, x] = 1f;
     KeepExisting(sites);
+    // KeepExisting caps each object at 40 m, which is too small for the Winthorpe land mesh.
+    var valley = GameObject.Find("WinthorpeValley");
+    if (valley != null)
+      foreach (var r in valley.GetComponentsInChildren<Renderer>())
+        Clear(r.bounds.center, Mathf.Max(r.bounds.extents.x, r.bounds.extents.z));
     foreach (var road in WorldSites.Roads)
       for (int i = 0; i + 3 < road.Length; i += 2) {
         Vector3 a = World(road[i], road[i + 1]), b = World(road[i + 2], road[i + 3]);
@@ -60,7 +76,7 @@ public static class OpenWorldBuilder {
       }
 
     var root = new GameObject("OpenWorldGen").transform;
-    PlaceTowns(root);
+    PlaceTowns(root, switchedOff);
     foreach (var site in WorldSites.All)
       Clear(World(site.X, site.Y), site.Id == "ice_outpost" ? 30f : site.Kind == WorldSites.SiteKind.City ? 16f : 9f);
 
@@ -120,9 +136,10 @@ public static class OpenWorldBuilder {
     }
   }
 
-  static void PlaceTowns(Transform root) {
+  static void PlaceTowns(Transform root, HashSet<string> switchedOff) {
     foreach (var site in WorldSites.All) {
       if (!TownFor.TryGetValue(site.Name, out var file)) continue;
+      if (HandBuilt.TryGetValue(site.Name, out var builtBy) && System.Array.Exists(builtBy, n => GameObject.Find(n) != null)) continue;
       var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Towns + file + ".prefab");
       if (prefab == null) { Debug.LogWarning("Open world: missing town " + file); continue; }
       var town = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
@@ -138,6 +155,7 @@ public static class OpenWorldBuilder {
       var bounds = renderers[0].bounds;
       foreach (var r in renderers) bounds.Encapsulate(r.bounds);
       Clear(bounds.center, Mathf.Max(bounds.extents.x, bounds.extents.z));
+      if (switchedOff.Contains(town.name)) town.SetActive(false);
     }
   }
 

@@ -24,8 +24,14 @@ namespace GameUnity
         [Tooltip("The player is healed and hittable again when this cutscene ends.")]
         public string restoreAfterCutscene = "kids_beat_you";
 
+        [Tooltip("The opponents' Quest Key. They can't be hurt during this fight, so it can't be won.")]
+        public string opponentKey = "spar_twin";
+        [Tooltip("The loss happens after this many seconds of fighting, even if the player is never hit enough.")]
+        public float maxSeconds = 25f;
+
         GameEngine engine;
         bool waiting;
+        float fought;
 
         void OnDestroy()
         {
@@ -39,10 +45,26 @@ namespace GameUnity
             if (e == null || player == null || waiting) return;
 
             var step = e.Quests.Get(whileStepActive);
-            if (step == null || step.State != NodeState.Active) return;
-            if (player.Health.Fraction > healthFloor) return;
+            if (step == null || step.State != NodeState.Active) { fought = 0f; return; }
+
+            // The opponents take no damage. They are only found once their scene is loaded and they are switched on.
+            bool fighting = false;
+            foreach (var enemy in FindObjectsByType<EnemyController3D>(FindObjectsSortMode.None))
+            {
+                if (enemy.key != opponentKey || enemy.Combatant == null) continue;
+                enemy.Combatant.Health.Invulnerable = true;
+                if (enemy.brain != null) enemy.brain.Provoke();   // hits no longer do it, so they come at him anyway
+                fighting = true;
+            }
+            if (!fighting) return;
+
+            // One big hit can't kill him before the loss is noticed.
+            player.Health.Floor = player.Health.Max * healthFloor * 0.5f;
+            if (!e.UiBlocking) fought += Time.deltaTime;
+            if (player.Health.Fraction > healthFloor && fought < maxSeconds) return;
 
             waiting = true;
+            fought = 0f;
             player.Health.Invulnerable = true;
             engine = e;
             engine.CutsceneEnded += OnCutsceneEnded;
@@ -59,6 +81,7 @@ namespace GameUnity
             var player = PlayerCombatLink.Combatant;
             if (player == null) return;
             player.Health.Invulnerable = false;
+            player.Health.Floor = 0f;
             player.Health.SetFull();
         }
     }

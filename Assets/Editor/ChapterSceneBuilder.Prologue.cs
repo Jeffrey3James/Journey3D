@@ -41,8 +41,16 @@ public static partial class ChapterSceneBuilder
     static void WireScene(string name, System.Action<Transform> build)
     {
         var s = EditorSceneManager.OpenScene(ScenesDir + name + ".unity", OpenSceneMode.Single);
-        foreach (var old in s.GetRootGameObjects())
-            if (old.name == Root) Object.DestroyImmediate(old);
+        // The old copy may have been moved under another object (a room centre), so look at every depth,
+        // or a second copy gets built beside it. The new one goes back under the same parent.
+        Transform parent = null;
+        foreach (var top in s.GetRootGameObjects())
+            foreach (var old in top.GetComponentsInChildren<Transform>(true))
+            {
+                if (old == null || old.name != Root) continue;
+                if (old.parent != null) parent = old.parent;
+                Object.DestroyImmediate(old.gameObject);
+            }
 
         npcMat = Kit.Mat("Dad", new Color(0.30f, 0.40f, 0.70f));
         padMat = Kit.Mat("Steel", new Color(0.72f, 0.76f, 0.82f));
@@ -50,7 +58,9 @@ public static partial class ChapterSceneBuilder
         bossMat = Kit.Mat("Boss", new Color(0.45f, 0.15f, 0.50f));
 
         Physics.SyncTransforms();
-        build(new GameObject(Root).transform);
+        var root = new GameObject(Root).transform;
+        build(root);
+        if (parent != null) root.SetParent(parent, true);
 
         EditorSceneManager.MarkSceneDirty(s);
         EditorSceneManager.SaveScene(s);

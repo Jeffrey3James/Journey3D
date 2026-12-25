@@ -67,6 +67,7 @@
   <ItemGroup>
     <Compile Include="Assets\Journey3D\Towns\Editor\TownBuilderMenu.cs" />
     <Compile Include="Assets\Editor\DireWolfDenBuilder.cs" />
+    <Compile Include="Assets\Editor\KidsBeatYouCutsceneSetup.cs" />
     <Compile Include="Assets\Journey3D\Towns\Editor\TownKit.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShaderTransparent_UI.cs" />
     <Compile Include="Assets\Editor\ChapterSceneBuilder.Prologue.cs" />
@@ -76,6 +77,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\DatabaseWindow.cs" />
     <Compile Include="Assets\Editor\IceOutpostBuilder.cs" />
     <Compile Include="Assets\Editor\Journey3DSceneBuilder.cs" />
+    <Compile Include="Assets\Editor\DenSceneBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\GraphCreateWindow.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Editor\Utils\PropBoneToolEditorUtil.cs" />
     <Compile Include="Assets\Journey3D\Towns\Editor\TownLayouts.cs" />

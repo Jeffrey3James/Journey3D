@@ -1679,6 +1679,8 @@ MonoBehaviour:
   eventType: Spar
   eventKey: lost
   restoreAfterCutscene: kids_beat_you
+  opponentKey: spar_twin
+  maxSeconds: 25
 --- !u!114 &1931533644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1803,6 +1805,78 @@ MonoBehaviour:
     kind: 1
   - id: 10
     sceneName: ReignOfGlory
+    kind: 1
+  - id: 11
+    sceneName: Den_A01
+    kind: 1
+  - id: 12
+    sceneName: Den_A02
+    kind: 1
+  - id: 13
+    sceneName: Den_A03
+    kind: 1
+  - id: 14
+    sceneName: Den_A04
+    kind: 1
+  - id: 15
+    sceneName: Den_A05
+    kind: 1
+  - id: 16
+    sceneName: Den_A06
+    kind: 1
+  - id: 17
+    sceneName: Den_A07
+    kind: 1
+  - id: 18
+    sceneName: Den_A08
+    kind: 1
+  - id: 19
+    sceneName: Den_A09
+    kind: 1
+  - id: 20
+    sceneName: Den_A10
+    kind: 1
+  - id: 21
+    sceneName: Den_A11
+    kind: 1
+  - id: 22
+    sceneName: Den_A12
+    kind: 1
+  - id: 23
+    sceneName: Den_A13
+    kind: 1
+  - id: 24
+    sceneName: Den_A14
+    kind: 1
+  - id: 25
+    sceneName: Den_A15
+    kind: 1
+  - id: 26
+    sceneName: Den_A16
+    kind: 1
+  - id: 27
+    sceneName: Den_A17
+    kind: 1
+  - id: 28
+    sceneName: Den_A18
+    kind: 1
+  - id: 29
+    sceneName: Den_A19
+    kind: 1
+  - id: 30
+    sceneName: Den_A20
+    kind: 1
+  - id: 31
+    sceneName: Den_A21
+    kind: 1
+  - id: 32
+    sceneName: Den_A22
+    kind: 1
+  - id: 33
+    sceneName: Den_A23
+    kind: 1
+  - id: 34
+    sceneName: Den_A24
     kind: 1
 --- !u!4 &1974316246
 Transform:
