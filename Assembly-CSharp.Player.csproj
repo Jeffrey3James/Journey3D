@@ -66,7 +66,9 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Enums\NodeEnum.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Transition.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTriggerWithKeyDown.cs" />
+    <Compile Include="Assets\Journey3D\Ambush\AmbushStage.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger2D.cs" />
+    <Compile Include="Assets\Synty\AnimationBaseLocomotion\Samples\Scripts\SampleCameraController.cs" />
     <Compile Include="Assets\Journey3D\Towns\Runtime\TownBuilding.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\PlayAnimationAction.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleAnimatorActionData.cs" />
@@ -87,9 +89,12 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\CineMachineCamAction.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\SwordAnimationDriver.cs" />
+    <Compile Include="Assets\Synty\AnimationBaseLocomotion\Samples\Scripts\InputSystem\Controls.cs" />
     <Compile Include="Assets\Journey3D\Towns\Runtime\TownGate.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleCountdownLabel.cs" />
+    <Compile Include="Assets\Synty\AnimationBaseLocomotion\Samples\Scripts\SamplePlayerAnimationController.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Utils\TransformUtil.cs" />
+    <Compile Include="Assets\Synty\AnimationBaseLocomotion\Samples\Scripts\InputSystem\InputReader.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutSceneNode.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\EditorZoom.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\StartNode.cs" />
@@ -103,6 +108,7 @@
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBoneBinder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimPredicates.cs" />
     <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneBridge.cs" />
+    <Compile Include="Assets\Journey3D\Ranch\RanchLocomotion.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeTransformAction.cs" />
     <Compile Include="Assets\Journey3D\Towns\Runtime\TownAnchor.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Prefab\Trigger\CutsceneTrigger.cs" />
@@ -130,6 +136,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutsceneManager.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\MoveAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\SetFactNode.cs" />
+    <Compile Include="Assets\Journey3D\Ranch\RanchCast.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\WaitAction.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Types\PropBoneBinding.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\DialogueNode.cs" />
@@ -143,6 +150,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\WarningPopup.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\Database\FactDB.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBoneConfig.cs" />
+    <Compile Include="Assets\Synty\AnimationBaseLocomotion\Samples\Scripts\SampleObjectLockOn.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Input Manager\InputManager.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\OnMouseOverChecker.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Localization\CutsceneSystemDatabase.cs" />
@@ -173,6 +181,7 @@
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditor.uss" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Object.shader" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\Theme.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\EnemyHudStyle.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftScreen.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
@@ -190,6 +199,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\EnemyHud.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditorLight.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Armor.uxml" />
@@ -1251,6 +1261,10 @@
     <ProjectReference Include="Unity.AI.Navigation.Player.csproj">
       <Project>{99E0302B-A986-9CF6-EE8C-C73A2A7A8090}</Project>
       <Name>Unity.AI.Navigation.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Input.Gamepad.Player.csproj">
+      <Project>{E1FC33EF-30B5-44A1-494E-35FC19BBE520}</Project>
+      <Name>JadedBelles.Input.Gamepad.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Scenes.Flow.Player.csproj">
       <Project>{62F55047-2389-4E0B-C7E9-59BDED8DDEF5}</Project>

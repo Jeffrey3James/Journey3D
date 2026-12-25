@@ -217,6 +217,15 @@ namespace GameUnity
             if (_chargeSlot >= 0 && Input.GetKeyUp(KeyCode.Alpha1 + _chargeSlot)) ReleaseCharge();
             if (Input.GetKeyDown(pageKey)) { _chargeSlot = -1; NextPage(); }
 #endif
+            if (!PlayerInputSource3D.MenuOpen)
+            {
+                for (int i = 0; i < Book.SlotCount && i < 4; i++)
+                {
+                    if (GamepadInput.AbilityPressed(i)) KeyDown(i);
+                    if (_chargeSlot == i && GamepadInput.AbilityReleased(i)) ReleaseCharge();
+                }
+                if (GamepadInput.NextAbilityPage) { _chargeSlot = -1; NextPage(); }
+            }
             if (_los != null) _los.Height = eyeHeight;
         }
 

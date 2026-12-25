@@ -23,6 +23,7 @@ namespace GameCore
           AddInterruptions(e);
           AddCutscenes(e);
           AddRecipes(e);
+          WestRegionContent.AddContent(e);
         }
 
     static void AddConversations ( GameEngine e ) {

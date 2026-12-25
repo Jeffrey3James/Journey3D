@@ -8,3 +8,9 @@
 .vs/
 .vscode/
 .DS_Store
+
+*.zip
+/Assets/Brutal_axe_shieldSet/
+/Assets/Brutal_axe_shieldSet.meta
+/Assets/Synty/
+/Assets/Synty.meta

@@ -69,6 +69,9 @@ namespace Game.Combat
         public System.Func<DamageResult, bool> Guard;
         public bool TryGuard(DamageResult result) { return Guard != null && Guard(result); }
 
+        /// <summary>A held shield, if this combatant carries one.</summary>
+        public ShieldGuard Shield;
+
         public virtual void ApplyDamage(DamageResult result)
         {
             var source = result.Attacker as CombatantBase;
@@ -77,6 +80,7 @@ namespace Game.Combat
             if (Status.Has(StatusIds.Stoneskin)) result.Amount *= 0.75f;
             if (Status.Has(StatusIds.Sundered)) result.Amount *= 1.1f;
             if (TryGuard(result)) return;
+            if (Shield != null && source != null && !IsStilled && Shield.TryBlock(Position, Facing, source.Position, result.Amount)) return;
             if (Status.TryBankDamage(result.Amount)) return;   // stilled: banked until time resumes
             Health.Damage(result.Amount);
         }

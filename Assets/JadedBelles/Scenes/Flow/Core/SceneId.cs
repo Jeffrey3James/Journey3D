@@ -34,5 +34,10 @@ namespace SceneSystem
         FromSouth = 5,
         CavernEntrance = 6,
         CavernExit = 7,
+        RavnholmCastle = 8,
+        Wolfmoor = 9,
+        Ironfjord = 10,
+        Fjordgate = 11,
+        WestGate = 12,
     }
 }

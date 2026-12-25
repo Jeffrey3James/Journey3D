@@ -47,6 +47,7 @@ namespace GameUnity.Ui
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
             backend = GetComponent<UiToolkitBackend>();
+            if (GetComponent<EnemyHud>() == null) gameObject.AddComponent<EnemyHud>();   // enemy health bars and damage numbers
             if (persistAcrossScenes) DontDestroyOnLoad(gameObject);
 
           // UXML + USS (Resources paths) and the presenter that binds them. Add one line per migrated screen.
@@ -69,13 +70,14 @@ namespace GameUnity.Ui
             if (router == null) return;
 
             router.Update();
-            if (Input.GetKeyDown(bagKey) && !MapsUnity.MinimapHud.FullMapOpen) { if (router.AnyOpen) router.CloseTop(); else router.Open(UiPanelIds.Bag); }
+            if ((Input.GetKeyDown(bagKey) || GamepadInput.Bag) && !MapsUnity.MinimapHud.FullMapOpen) { if (router.AnyOpen) router.CloseTop(); else router.Open(UiPanelIds.Bag); }
             else if (Input.GetKeyDown(KeyCode.Escape)) router.CloseTop();
+            else if (router.AnyOpen && GamepadInput.Back) { GamepadInput.ClaimBack(); router.CloseTop(); }
 
             // Out in the world: pick which canister liquids go into (the loadout itself is only swapped at the stash).
             if (e != null && !router.AnyOpen && !MapsUnity.MinimapHud.FullMapOpen && !e.UiBlocking && !e.InteractionBusy && !e.Conversation.Active && !e.CutsceneActive)
             {
-                if (Input.GetKeyDown(cycleCanisterKey)) e.CycleCanister();
+                if (Input.GetKeyDown(cycleCanisterKey) || GamepadInput.NextCanister) e.CycleCanister();
                 else if (Input.GetKeyDown(KeyCode.Z)) e.SelectCanister(0);
                 else if (Input.GetKeyDown(KeyCode.X)) e.SelectCanister(1);
                 else if (Input.GetKeyDown(KeyCode.C)) e.SelectCanister(2);

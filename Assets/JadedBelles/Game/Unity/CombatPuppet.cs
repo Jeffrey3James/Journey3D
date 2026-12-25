@@ -109,13 +109,26 @@ namespace GameUnity
             swingT = 0f;
         }
 
+        /// <summary>Shield up or down. Needs a "Blocking" bool; without one nothing shows.</summary>
+        public void SetBlocking(bool on)
+        {
+            if (Has("Blocking", AnimatorControllerParameterType.Bool)) animator.SetBool("Blocking", on);
+        }
+
+        /// <summary>The shield was knocked aside.</summary>
+        public void PlayGuardBroken()
+        {
+            if (Has("GuardBroken", AnimatorControllerParameterType.Trigger)) animator.SetTrigger("GuardBroken");
+        }
+
         /// <summary>It took a hit.</summary>
         public void PlayHurt()
         {
             if (IsDying) return;
             if (Has("Hurt", AnimatorControllerParameterType.Trigger))
             {
-                if (triggerStates) animator.SetTrigger("Hurt");
+                // A controller that tags its swing states "Attack" keeps swinging: the hit still lands, so it must be seen.
+                if (triggerStates && !animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack")) animator.SetTrigger("Hurt");
                 return;
             }
             hurtT = 0f;
@@ -152,10 +165,26 @@ namespace GameUnity
 
         // ------------------------------------------------------------------ procedural pose
 
+        Vector3 lastPosition;
+
+        // For controllers with a "Speed" float: how fast this object is moving over the ground.
+        void FeedSpeed(float dt)
+        {
+            if (dt <= 0f || !Has("Speed", AnimatorControllerParameterType.Float)) return;
+            var moved = transform.position - lastPosition;
+            lastPosition = transform.position;
+            moved.y = 0f;
+            float speed = moved.magnitude / dt;
+            if (speed > 20f) speed = 0f;   // a spawn or teleport, not walking
+            animator.applyRootMotion = false;
+            animator.SetFloat("Speed", speed, 0.1f, dt);
+        }
+
         void LateUpdate()
         {
             if (!bound) return;
             float dt = Time.deltaTime;
+            FeedSpeed(dt);
 
             Vector3 pos = Vector3.zero, euler = Vector3.zero, scale = Vector3.one;
             float flash = 0f;

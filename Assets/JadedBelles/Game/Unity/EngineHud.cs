@@ -25,7 +25,9 @@ namespace GameUnity {
       var e = EngineBootstrap.Engine;
       if(e == null) return;
       if(subscribed) {
-        if(Input.GetKeyDown(KeyCode.Escape)) {
+        bool padBack = (craftOpen || shopOpen) && GamepadInput.Back;
+        if(padBack) GamepadInput.ClaimBack();
+        if(padBack || Input.GetKeyDown(KeyCode.Escape)) {
           if(craftOpen) CloseMenus(e);
           else if(shopOpen) { e.CloseShop(); CloseMenus(e); }
         }

@@ -69,6 +69,7 @@
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\SaturdayWorld.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameItems.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Engine\WestRegionContent.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameFacts.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\GameEngine.Presentation.cs" />
     <Compile Include="Assets\JadedBelles\Game\Engine\Ui\CraftItemText.cs" />

@@ -45,6 +45,12 @@ namespace GameUnity
         [Tooltip("Multiplies every hit this enemy lands on the player.")]
         public float damageMultiplier = 1f;
 
+        [Header("Shield (Axe and Shield weapon only)")]
+        [Tooltip("Damage the shield stops before it breaks. Multiplied by the tier's health multiplier. 0 = no blocking.")]
+        public float guardStrength = 30f;
+        [Tooltip("The shield comes up when the player is this close.")]
+        public float guardRange = 3.5f;
+
         [Header("Rewards")]
         public int xp = 10;
         [Tooltip("An Item id declared in a class marked [InteractableIds], e.g. rabbit_meat. Empty = no drop.")]
@@ -154,6 +160,7 @@ namespace GameUnity
             Dead = false;
             knock = Vector3.zero;
             Combatant.Status.Clear();
+            if (Combatant.Shield != null) Combatant.Shield.Reset();
             if (request.Level > 0) level = request.Level;
             Combatant.Health.Revive(1f);
             Weapon.CancelAttack();
@@ -181,12 +188,13 @@ namespace GameUnity
             {
                 Combatant.Tick(Time.deltaTime);
                 if (!Combatant.IsStilled) Weapon.Tick(Time.deltaTime);   // time stop holds the swing
+                if (!Combatant.IsStilled) TickShield(Time.deltaTime);
             }
 
             if (brain != null)
             {
                 brain.SelfHealth01 = Combatant.Health.Fraction;           // phases and Flee Below Health read this
-                brain.HoldPosition = Weapon.State != AttackState.Idle;    // stand still while swinging
+                brain.HoldPosition = Weapon.State != AttackState.Idle || GuardIsBroken;    // stand still while swinging or stunned
             }
 
             if (Combatant.IsStilled || knock.sqrMagnitude < 0.0001f) return;
@@ -232,11 +240,39 @@ namespace GameUnity
                 return;
             }
             Weapon.Equip(engine.WeaponDb.Create(id, level));   // Equip also cancels a swing in progress
+            EquipShield(id);
+        }
+
+        bool GuardIsBroken { get { return Combatant.Shield != null && Combatant.Shield.Broken; } }
+
+        // Only the axe and shield weapon carries a shield, so a phase that swaps weapons drops it too.
+        void EquipShield(int id)
+        {
+            if (id != EnemyWeapons.AxeAndShield || guardStrength <= 0f)
+            {
+                Combatant.Shield = null;
+                puppet.SetBlocking(false);
+                return;
+            }
+            var shield = new ShieldGuard { Strength = guardStrength * Profile.HealthMultiplier };
+            shield.Blocked += () => { if (brain != null) brain.Provoke(); };
+            shield.GuardBroken += () => puppet.PlayGuardBroken();
+            Combatant.Shield = shield;
+        }
+
+        void TickShield(float dt)
+        {
+            var shield = Combatant.Shield;
+            if (shield == null) return;
+            var player = PlayerCombatLink.Combatant;
+            bool near = player != null && player.IsAlive && (player.Position - Combatant.Position).Length <= guardRange;
+            shield.Tick(dt, near && Weapon.State == AttackState.Idle);
+            puppet.SetBlocking(shield.Raised);
         }
 
         void OnBrainAttack(Vector2 aim)
         {
-            if (Dead || Weapon.State != AttackState.Idle) return;
+            if (Dead || Weapon.State != AttackState.Idle || GuardIsBroken) return;
             if (Weapon.TryAttack(new Vec2(aim.x, aim.y)) && brain != null) brain.HoldPosition = true;   // this frame already
         }
 

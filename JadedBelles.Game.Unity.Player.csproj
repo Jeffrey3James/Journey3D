@@ -93,6 +93,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\PooledObject.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpeningView.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineHud.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Ui\EnemyHud.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombat3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerController3D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EngineBootstrap.cs" />
@@ -971,6 +972,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="JadedBelles.Input.Gamepad.Player.csproj">
+      <Project>{E1FC33EF-30B5-44A1-494E-35FC19BBE520}</Project>
+      <Name>JadedBelles.Input.Gamepad.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Model.Player.csproj">
       <Project>{ABFEF776-125E-177D-D557-8B7B87F72321}</Project>
       <Name>JadedBelles.Game.Model.Player</Name>
