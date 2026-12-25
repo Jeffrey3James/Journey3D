@@ -62,7 +62,7 @@ public static class OpenWorldBuilder {
     var root = new GameObject("OpenWorldGen").transform;
     PlaceTowns(root);
     foreach (var site in WorldSites.All)
-      Clear(World(site.X, site.Y), site.Kind == WorldSites.SiteKind.City ? 16f : 9f);
+      Clear(World(site.X, site.Y), site.Id == "ice_outpost" ? 30f : site.Kind == WorldSites.SiteKind.City ? 16f : 9f);
 
     var terrain = MakeTerrain(root, mask, art);
     PlantTrees(terrain, mask);

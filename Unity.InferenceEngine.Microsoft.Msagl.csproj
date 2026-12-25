@@ -65,8 +65,8 @@
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\ThirdParty\Microsoft.Msagl\Core\Routing\EdgeRoutingMode.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\ThirdParty\Microsoft.Msagl\Routing\Spline\ConeSpanner\Cone.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\ThirdParty\Microsoft.Msagl\Core\Geometry\OverlapRemoval\OverlapRemovalNode.cs" />
-    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\ThirdParty\Microsoft.Msagl\Miscellaneous\LayoutEditing\GraphRestoreData.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\ThirdParty\Microsoft.Msagl\Routing\Spline\Bundling\MetroGraphData.cs" />
+    <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\ThirdParty\Microsoft.Msagl\Miscellaneous\LayoutEditing\GraphRestoreData.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\ThirdParty\Microsoft.Msagl\Routing\Spline\ConeSpanner\ConeRightSide.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\ThirdParty\Microsoft.Msagl\Routing\Spline\Bundling\TimeMeasurer.cs" />
     <Compile Include="Library\PackageCache\com.unity.ai.inference@9a123aee5df7\ThirdParty\Microsoft.Msagl\Routing\Rectilinear\LookaheadScan.cs" />

@@ -70,8 +70,10 @@
     <Compile Include="Assets\Journey3D\Towns\Editor\TownKit.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShaderTransparent_UI.cs" />
     <Compile Include="Assets\Editor\ChapterSceneBuilder.Prologue.cs" />
+    <Compile Include="Assets\Editor\BorderMountainsBuilder.cs" />
     <Compile Include="Assets\Editor\OpenWorldBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\DatabaseWindow.cs" />
+    <Compile Include="Assets\Editor\IceOutpostBuilder.cs" />
     <Compile Include="Assets\Editor\Journey3DSceneBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\GraphCreateWindow.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Editor\Utils\PropBoneToolEditorUtil.cs" />
@@ -106,6 +108,7 @@
     <Compile Include="Assets\Editor\ThornwatchRegionBuilder.cs" />
     <Compile Include="Assets\TutorialInfo\Editor\ReadmeEditor.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\PolygonShaderGUI.cs" />
+    <Compile Include="Assets\Editor\ThornwatchBuilder.cs" />
     <Compile Include="Assets\Editor\DireWolfDenLayout.cs" />
   </ItemGroup>
   <ItemGroup>
