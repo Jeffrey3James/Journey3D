@@ -237,6 +237,9 @@ namespace GameUnity
 
         void OnChanged(WeaponInstance oldWeapon, WeaponInstance newWeapon) { Show(newWeapon); }
 
+        /// <summary>Shows another weapon in the hand (or nothing) without equipping it: the side blade while a boomerang is out.</summary>
+        public void ShowInstead(WeaponInstance weapon) { Show(weapon); }
+
         void Show(WeaponInstance weapon)
         {
             if (shown != null) Destroy(shown);
@@ -308,6 +311,8 @@ namespace GameUnity
                 case WeaponType.Wand: return 0.1f;
                 case WeaponType.Bow:
                 case WeaponType.Crossbow: return 0.4f;
+                case WeaponType.Boomerang: return 0.05f;
+                case WeaponType.Gun: return 0.04f;
                 default: return 0.07f;   // Sword
             }
         }
@@ -349,6 +354,14 @@ namespace GameUnity
                 case WeaponType.Crossbow:
                     Part(root, PrimitiveType.Cube, new Vector3(0f, 0.4f, 0f), new Vector3(0.04f, 1.0f, 0.06f), wood);
                     Part(root, PrimitiveType.Cube, new Vector3(0f, 0.4f, 0.05f), new Vector3(0.01f, 0.95f, 0.01f), steel);   // the string
+                    break;
+                case WeaponType.Boomerang:
+                    Part(root, PrimitiveType.Cube, new Vector3(0f, 0.22f, 0f), new Vector3(0.09f, 0.45f, 0.03f), wood);
+                    Part(root, PrimitiveType.Cube, new Vector3(0.18f, 0.42f, 0f), new Vector3(0.4f, 0.09f, 0.03f), wood);
+                    break;
+                case WeaponType.Gun:
+                    Part(root, PrimitiveType.Cube, new Vector3(0f, 0.04f, 0f), new Vector3(0.05f, 0.14f, 0.07f), wood);
+                    Part(root, PrimitiveType.Cube, new Vector3(0f, 0.14f, 0.08f), new Vector3(0.06f, 0.08f, 0.26f), steel);
                     break;
                 default:   // Sword
                     Part(root, PrimitiveType.Cube, new Vector3(0f, 0.07f, 0f), new Vector3(0.05f, 0.16f, 0.05f), wood);

@@ -153,6 +153,17 @@ namespace Game.Weapons
             }
         }
 
+        /// <summary>
+        /// Runs a hit the host detected itself (the 3D shooter's raycasts and flights) through the same damage pipeline,
+        /// knockback and on-hit effects as a melee swing. The weapon is passed in so a shot still counts as the weapon that
+        /// fired it if the player has switched since.
+        /// </summary>
+        public void ApplyHit(WeaponInstance weapon, IDamageable target, float damageMultiplier, float knockback, Vec2 direction)
+        {
+            if (target == null || !target.IsAlive || target.Team == _owner.Team) return;
+            HitTarget(weapon, target, damageMultiplier, knockback, direction);
+        }
+
         // ------------------------------------------------------------------
 
         private bool StartAttack(Vec2 aim)

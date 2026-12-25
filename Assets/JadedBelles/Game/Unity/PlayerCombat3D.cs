@@ -38,6 +38,9 @@ namespace GameUnity
         public WeaponSocket Socket { get; private set; }
         public bool IsDead { get { return !Combatant.IsAlive; } }
 
+        /// <summary>When set, sword swings use this controller instead of the main hand (the blade used while a boomerang is out).</summary>
+        public WeaponController SwingWeapon { get; set; }
+
         public override IDamageable Damageable { get { return Combatant; } }
 
         PlayerController3D player;
@@ -140,7 +143,7 @@ namespace GameUnity
         void OnSwingStarted(float facingX, float facingZ)
         {
             // The core's swing starts now; the weapon resolves the hit after its own wind-up. (x, z) is the ground plane.
-            Weapon.TryAttack(new Vec2(facingX, facingZ));
+            (SwingWeapon ?? Weapon).TryAttack(new Vec2(facingX, facingZ));
         }
 
         void OnAttackBlocked()

@@ -1,0 +1,32 @@
+{
+    "name": "JadedBelles.Game.Shooter.Unity",
+    "rootNamespace": "GameUnity.Shooter",
+    "references": [
+        "JadedBelles.Game.Shooter",
+        "JadedBelles.Game.Unity",
+        "JadedBelles.Game.Core",
+        "JadedBelles.Game.Weapons",
+        "JadedBelles.Game.WeaponLink",
+        "JadedBelles.Game.Combat",
+        "JadedBelles.Game.Vitals",
+        "JadedBelles.Game.Progression",
+        "JadedBelles.Game.Abilities",
+        "JadedBelles.Game.Engine",
+        "JadedBelles.Game.Conversation",
+        "JadedBelles.Game.Interaction",
+        "JadedBelles.Game.Inventory",
+        "JadedBelles.Game.Model",
+        "JadedBelles.Game.Quests",
+        "JadedBelles.Controllers",
+        "JadedBelles.Input.3D"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

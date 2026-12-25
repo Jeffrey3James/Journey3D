@@ -34,6 +34,18 @@ namespace GameUnity
 
         public float Yaw { get { return yaw; } }
 
+        // ---- set by the shooter module; the defaults leave the orbit camera as it was
+        [System.NonSerialized] public bool firstPerson;
+        [System.NonSerialized] public bool freeAim;                 // wider up/down range, for aiming
+        [System.NonSerialized] public float eyeHeight = 1.62f;
+        [System.NonSerialized] public Vector2 shoulderOffset;       // x = right, y = up
+        [System.NonSerialized] public float distanceScale = 1f;
+        [System.NonSerialized] public float fovOverride;            // 0 = the camera's own
+        bool fovChanged;
+
+        /// <summary>Recoil: kicks the view up and sideways, in degrees.</summary>
+        public void Kick(float up, float right) { pitch -= up; yaw += right; }
+
         float yaw, pitch;
         Vector3 focus;
 
@@ -89,26 +101,57 @@ namespace GameUnity
                 Vector3 to = lockTarget.position - target.position;
                 float k = 1f - Mathf.Exp(-lockSmoothing * Time.deltaTime);
                 if (to.x * to.x + to.z * to.z > 0.25f) yaw = Mathf.LerpAngle(yaw, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg, k);
-                pitch = Mathf.Lerp(pitch, lockPitch, k);
+                float wantPitch = lockPitch;
+                if (firstPerson)   // from the eyes, look right at the target
+                {
+                    float height = lockTarget.position.y + 1f - (target.position.y + eyeHeight);
+                    wantPitch = -Mathf.Atan2(height, Mathf.Sqrt(to.x * to.x + to.z * to.z)) * Mathf.Rad2Deg;
+                }
+                pitch = Mathf.Lerp(pitch, wantPitch, k);
             }
             else if (input != null)
             {
                 Vector2 look = input.ReadLook();
                 yaw += look.x;
-                pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
+                float lo = firstPerson ? -80f : freeAim ? Mathf.Min(minPitch, -60f) : minPitch;
+                float hi = firstPerson ? 80f : maxPitch;
+                pitch = Mathf.Clamp(pitch - look.y, lo, hi);
             }
 
             Vector3 want = target.position + targetOffset;
             focus = followSmoothing <= 0f ? want : Vector3.Lerp(focus, want, 1f - Mathf.Exp(-followSmoothing * Time.deltaTime));
 
             Quaternion rot = Quaternion.Euler(pitch, yaw, 0f);
-            Vector3 back = rot * Vector3.back;
-            float dist = distance;
-            RaycastHit hit;
-            if (Physics.SphereCast(focus, collisionRadius, back, out hit, distance, obstructions, QueryTriggerInteraction.Ignore))
-                dist = Mathf.Max(0.3f, hit.distance);
+            Vector3 pos;
+            if (firstPerson) pos = target.position + Vector3.up * eyeHeight;
+            else
+            {
+                // Over the shoulder: slide the pivot sideways first (stopping at walls), then pull back from there.
+                Vector3 pivot = focus;
+                Vector3 side = Quaternion.Euler(0f, yaw, 0f) * Vector3.right * shoulderOffset.x + Vector3.up * shoulderOffset.y;
+                float reach = side.magnitude;
+                RaycastHit hit;
+                if (reach > 0.001f)
+                {
+                    if (Physics.SphereCast(focus, collisionRadius, side / reach, out hit, reach, obstructions, QueryTriggerInteraction.Ignore))
+                        reach = hit.distance;
+                    pivot = focus + side.normalized * reach;
+                }
 
-            Vector3 pos = focus + back * dist;
+                Vector3 back = rot * Vector3.back;
+                float boom = distance * distanceScale;
+                float dist = boom;
+                if (Physics.SphereCast(pivot, collisionRadius, back, out hit, boom, obstructions, QueryTriggerInteraction.Ignore))
+                    dist = Mathf.Max(0.3f, hit.distance);
+                pos = pivot + back * dist;
+            }
+
+            if (cam != null && !blending && (fovOverride > 0f || fovChanged))
+            {
+                float goal = fovOverride > 0f ? fovOverride : baseFov;
+                cam.fieldOfView = Mathf.MoveTowards(cam.fieldOfView, goal, 120f * Time.deltaTime);
+                fovChanged = fovOverride > 0f || !Mathf.Approximately(cam.fieldOfView, baseFov);
+            }
 
             if (blending)
             {

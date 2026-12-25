@@ -22,6 +22,7 @@ public static class RunEngineTests {
     Add(suites, "Trail", JadedBelles.Trail.TrailSelfTest.Run);
     Add(suites, "Maps", Maps.MapSelfTest.Run);
     Add(suites, "Spawning", Game.Spawning.SpawnSelfTest.Run);
+    Add(suites, "Shooter", Game.Shooter.ShooterSelfTest.Run);
     Add(suites, "Skill tree", Game.Progression.SkillTreeSelfTest.Run);
     Add(suites, "Save (file data service)", SaveSystem.FileDataServiceSelfTest.Run);
 

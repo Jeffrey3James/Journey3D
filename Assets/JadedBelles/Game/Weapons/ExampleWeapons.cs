@@ -11,6 +11,8 @@ namespace Game.Weapons
         public const int HuntingBow = 2;
         public const int ApprenticeStaff = 3;
         public const int AbrahamsBlade = 4;
+        public const int Boomerang = 5;
+        public const int Pistol = 6;
 
         public static void RegisterAll(WeaponDatabase db)
         {
@@ -61,6 +63,30 @@ namespace Game.Weapons
                         Projectile = new ProjectileData { Speed = 14f, Range = 11f, Radius = 0.2f } }
                 },
                 StatBonuses = new List<StatBonus> { new StatBonus { Stat = StatId.CritChance, Flat = 5f } }
+            });
+
+            // Boomerang and pistol. The Projectile step is what the 2.5D game uses; in 3D the shooter module's
+            // RangedProfile for the id decides how they fly.
+            db.Register(new WeaponData
+            {
+                Id = Boomerang, DisplayName = "Boomerang", Type = WeaponType.Boomerang,
+                BaseDamage = 7f, DamagePerLevel = 1.5f, AttackSpeed = 1f,
+                Combo = new List<AttackStep>
+                {
+                    new AttackStep { Style = AttackStyle.Projectile, WindUp = 0.15f, Recovery = 0.5f, ComboWindow = 0f,
+                        Projectile = new ProjectileData { Speed = 10f, Range = 7f, Radius = 0.35f, Pierce = 2 } }
+                }
+            });
+
+            db.Register(new WeaponData
+            {
+                Id = Pistol, DisplayName = "Pistol", Type = WeaponType.Gun,
+                BaseDamage = 9f, DamagePerLevel = 1.5f, AttackSpeed = 1f,
+                Combo = new List<AttackStep>
+                {
+                    new AttackStep { Style = AttackStyle.Projectile, WindUp = 0.02f, Recovery = 0.2f, ComboWindow = 0f,
+                        Projectile = new ProjectileData { Speed = 30f, Range = 14f, Radius = 0.1f } }
+                }
             });
 
             // Mana-costing magic bolt with a chance to proc bonus fire damage.
