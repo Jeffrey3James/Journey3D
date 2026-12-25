@@ -377,6 +377,7 @@ GameObject:
   - component: {fileID: 588312162}
   - component: {fileID: 588312164}
   - component: {fileID: 588312163}
+  - component: {fileID: 588312165}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -445,7 +446,7 @@ MonoBehaviour:
   modelRoot: {fileID: 864396917}
   animator: {fileID: 588312161}
   tuning:
-    moveSpeed: 4.25
+    moveSpeed: 2.5
     sprintMultiplier: 1.6
     jumpHeight: 1.3
     gravity: 28
@@ -459,7 +460,7 @@ MonoBehaviour:
   hittable:
     serializedVersion: 2
     m_Bits: 4294967295
-  useSimpleSword: 1
+  useSimpleSword: 0
 --- !u!143 &588312159
 CharacterController:
   m_ObjectHideFlags: 0
@@ -572,6 +573,20 @@ MonoBehaviour:
   showHotbar: 1
   pageKey: 93
   applyTestBuffs: 0
+--- !u!114 &588312165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588312155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50a479c2682767f4699a2725e9fd4935, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ArmorVisuals
+  catalog: {fileID: 11400000, guid: e1b9b8e01cee6ae4498da23f24f82d8d, type: 2}
+  model: {fileID: 405260806}
 --- !u!1 &644808807
 GameObject:
   m_ObjectHideFlags: 0
@@ -1782,6 +1797,12 @@ MonoBehaviour:
     kind: 0
   - id: 8
     sceneName: Chapter3
+    kind: 1
+  - id: 9
+    sceneName: RegainSkojoldborgReach
+    kind: 1
+  - id: 10
+    sceneName: ReignOfGlory
     kind: 1
 --- !u!4 &1974316246
 Transform:

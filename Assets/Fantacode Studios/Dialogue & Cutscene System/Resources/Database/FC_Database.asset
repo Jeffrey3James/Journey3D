@@ -22,8 +22,8 @@ MonoBehaviour:
   choiceListBG: {fileID: 0}
   choiceTextColor: {r: 1, g: 1, b: 1, a: 1}
   selectedChoiceColor: {r: 0.06666667, g: 0.83137256, b: 1, a: 1}
-  useNewInputSystem: 0
-  useDefaultInputSystem: 1
+  useNewInputSystem: 1
+  useDefaultInputSystem: 0
   choiceDown: 12010000
   choiceUp: 11010000
   selectChoice: 0d00000020000000
