@@ -10,7 +10,7 @@ namespace Conversations {
       public static readonly ConversationId Ferry = new ConversationId("bjorndale_1");
       public static readonly ConversationId Artifact = new ConversationId("artifact_choice");
       public static readonly ConversationId DockReturn = new ConversationId("bjorndale_2");
-      public static readonly ConversationId Junberg = new ConversationId("junberg_request");
+      public static readonly ConversationId GetUp = new ConversationId("ln_get_up");
       public static readonly ConversationId Sinessa = new ConversationId("sinessa_flashback");
       public static readonly ConversationId Desmon = new ConversationId("desmon_secret");
       public static readonly ConversationId BanyorpAsks = new ConversationId("banyorp_medicine");
@@ -20,7 +20,6 @@ namespace Conversations {
 
     static readonly Speaker Bjorndale = new Speaker("Bjorndale");
     static readonly Speaker Montaclay = new Speaker("Montaclay");
-    static readonly Speaker Junberg = new Speaker("Junberg");
     static readonly Speaker Sinessa = new Speaker("Sinessa");
     static readonly Speaker Desmon = new Speaker("Desmon Diallo");
     static readonly Speaker Banyorp = new Speaker("Banyorp");
@@ -70,11 +69,10 @@ namespace Conversations {
       return Make(Convos.DockReturn, start);
     }
 
-    public static ConversationDef JunbergConversation () {
-      var start = Line.Of(Speaker.Narrator, "The door bangs open in the middle of the night.").Enter(Talked(Who.Junberg));
-      start.Say(Junberg, "Urgent word from Ironfjord. They're asking for emergency help.")
-        .Say(Jedburg, "Get up. You, me, Christian and Berber. We ride now.");
-      return Make(Convos.Junberg, start);
+    public static ConversationDef GetUpConversation () {
+      var start = Line.Of(Speaker.Narrator, "The door bangs open in the middle of the night.").Enter(Talked(SkojoldborgModel.Who.Jedburg));
+      start.Say(Jedburg, "Get up. Ironfjord just sent for help. No time to plan. You, me, Christian and Berber. We ride now.");
+      return Make(Convos.GetUp, start);
     }
 
     public static ConversationDef SinessaFlashbackConversation () {

@@ -27,7 +27,6 @@ namespace GameModel {
     [InteractableIds]
     public static class Who {
       public static readonly InteractableId Bjorndale = new InteractableId("bjorndale");
-      public static readonly InteractableId Junberg = new InteractableId("junberg");
       public static readonly InteractableId Desmon = new InteractableId("desmon_diallo");
       public static readonly InteractableId Wesleyan = new InteractableId("wesleyan");
       public static readonly InteractableId Jebediah = new InteractableId("jebediah");

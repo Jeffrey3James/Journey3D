@@ -14,6 +14,16 @@ namespace Quests {
     public static QuestNodeDef RegainSkojoldborgReach () {
       return Q.Group(Steps.RegainReach, "Regain Skojoldborg Reach").Sequential().Add(
 
+        // Opening: family business
+        Q.Group(Id("sk_opening"), "Family Business").Sequential().Add(
+          Q.Reach(Id("sk_home"), "Return Home", "abraham_home"),
+          Q.Reach(Id("sk_find_jedburg"), "Find Uncle Jedburg", "jedburg_hovel"),
+          Q.Defeat(Id("sk_jedburg_spar"), "Survive Jedburg's Welcome", "jedburg_spar", 1),
+          Q.Leaf(Id("sk_hunt"), "Hunt Together", "Story", "jedburg_hunt"),
+          Q.Reach(Id("sk_hall"), "Take the Secret Passage", "skojoldborg_passage"),
+          Q.Reach(Id("sk_camp"), "Meet Christian at the Camp", "hrafsnby_camp"),
+          Q.Talk(Id("sk_plan"), "Hear Berber's Plan", MainStoryModel.Who.Berber)),
+
         // Part 1.1 (sequential): library puzzles for the key, then clear the atrium
         Q.Group(Steps.Part11, "The Library and the Atrium").Sequential().Add(
           Q.Leaf(Steps.LibraryPuzzles, "Solve the Library Puzzles", StoryEvents.Puzzle, "library", LibraryPuzzleCount),
@@ -23,11 +33,15 @@ namespace Quests {
         Q.Group(Steps.Part12, "Lt. Thornyell").Sequential().Add(
           Q.Defeat(Steps.DefeatThornyell, "Defeat Lt. Thornyell", EnemyKeys.Thornyell, 1)
             .Sets(Flags.ThornyellDefeated),
+          Q.Leaf(Id("sk_gate"), "Open the Gate", "Story", "skojoldborg_gate"),
           Q.Talk(Steps.TalkChristianTowers, "Talk to Christian", Who.Christian)),
 
         // Part 1.3: four towers, any order. Each: puzzle in, group of elites, puzzle out.
-        Q.Group(Steps.Part13, "Clear the Four Towers").Parallel().Add(
-          Tower(0), Tower(1), Tower(2), Tower(3)),
+        // Signal, Prison and Granary in any order; Weather unlocks last.
+        Q.Group(Steps.Part13, "Clear the Four Towers").Sequential().Add(
+          Q.Group(Id("sk_first_towers"), "Signal, Prison and Granary").Parallel().Add(
+            Tower(0), Tower(1), Tower(2)),
+          Tower(3)),
 
         // Part 1.4: on the way back to the atrium, Mary the Fogger (dungeon final boss)
         Q.Group(Steps.Part14, "The Fogger").Sequential().Add(
@@ -35,8 +49,11 @@ namespace Quests {
             .Sets(Flags.SkojoldborgReclaimed)));
     }
 
+    static readonly string[] TowerNames = { "Signal", "Prison", "Granary", "Weather" };
+    static QuestId Id (string id) { return new QuestId(id); }
+
     static QuestNodeDef Tower (int i) {
-      return Q.Group(Steps.TowerGroup[i], "Tower " + (i + 1)).Sequential().Add(
+      return Q.Group(Steps.TowerGroup[i], TowerNames[i] + " Tower").Sequential().Add(
         Q.Leaf(Steps.TowerPuzzleIn[i], "Open the Tower", StoryEvents.Puzzle, "tower_" + (i + 1) + "_in"),
         Q.Defeat(Steps.TowerElites[i], "Defeat the Elites", EnemyKeys.TowerElite, ElitesPerTower),
         Q.Leaf(Steps.TowerPuzzleOut[i], "Find the Way Out", StoryEvents.Puzzle, "tower_" + (i + 1) + "_out"));
@@ -81,8 +98,7 @@ namespace Quests {
     public static QuestNodeDef AbrahamsPastPlaceholder () {
       return Q.Group(Steps.AbrahamsPast, "PLACEHOLDER: Abraham's Past").Sequential()
         .Describe("PLACEHOLDER. Jedburg says to seek out Sinessa, who used to live on the path to Dragonmoor.")
-        .Add(Q.Talk(Steps.TalkSinessa, "PLACEHOLDER: Find Sinessa", Who.Sinessa),
-        BouncingBobbiQuest.Mission());      
+        .Add(Q.Talk(Steps.TalkSinessa, "PLACEHOLDER: Find Sinessa", Who.Sinessa));      
     }
   }
 }

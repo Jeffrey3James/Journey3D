@@ -15,34 +15,54 @@ namespace Quests {
     }
 
     // =====================================================================================================
-    // Mission 1: Embers on the Road. Bobbi spots smoke on the way out of Hrafsnby, six puzzles, Jedburg's offer.
+    // Mission 1: A Town in Flames (tab 4). Rescue, investigation, Maddrick Manor, Valeria.
     // =====================================================================================================
 
     public static QuestNodeDef EmbersOnTheRoad () {
-      return Q.Group(Steps.EmbersOnTheRoad, "Embers on the Road").Sequential()
-        .Describe("A town on the road is burning. Bobbi has seen the smoke, and there is no walking past it.")
+      return Q.Group(Steps.EmbersOnTheRoad, "A Town in Flames").Sequential()
+        .Describe("A town is burning. Save who you can, then find out who did it.")
         .Add(
           Q.Reach(Steps.FollowSmoke, "Follow the Smoke", Location.BurningTown.Value),
 
-          // The six puzzles, any order: two for the people, two for the animals, two for the property.
-          Q.Group(Steps.FightFire, "Fight the Fire").Parallel().Add(
-            Q.Group(Steps.SavePeople, "Save the People").Parallel().Add(
-              FirePuzzle(Steps.SaveTenement, "Clear the Tenement", PuzzleKeys.Tenement),
-              FirePuzzle(Steps.SaveAlmshouse, "Empty the Almshouse", PuzzleKeys.Almshouse)),
-            Q.Group(Steps.SaveAnimals, "Save the Animals").Parallel().Add(
-              FirePuzzle(Steps.SaveStable, "Free the Horses", PuzzleKeys.Stable),
-              FirePuzzle(Steps.SaveFlock, "Herd the Flock", PuzzleKeys.Flock)),
-            Q.Group(Steps.SaveProperty, "Save the Property").Parallel().Add(
-              FirePuzzle(Steps.SaveGranary, "Cut a Firebreak", PuzzleKeys.Firebreak),
-              FirePuzzle(Steps.SaveMill, "Run the Bucket Line", PuzzleKeys.BucketLine))),
+          // Pump house before water lines, water lines before houses. The school door and stables run alongside.
+          Q.Group(Steps.FightFire, "Fire Rescue").Sequential().Add(
+            Q.Group(Id("tf_rescue"), "Save the Town").Parallel().Add(
+              FirePuzzle(Steps.SchoolDoor, "Clear the School Door", PuzzleKeys.SchoolDoor),
+              Q.Group(Id("tf_water"), "Get Water to the Houses").Sequential().Add(
+                FirePuzzle(Steps.PumpHouse, "Restart the Pump House", PuzzleKeys.PumpHouse),
+                Q.Leaf(Steps.WaterLines, "Repair the Water Lines", StoryEvents.Puzzle, PuzzleKeys.WaterLines, 3),
+                Q.Group(Id("tf_houses"), "Four House Fires").Parallel().Add(
+                  FirePuzzle(Steps.HouseSmoke, "The Smoke-Filled House", PuzzleKeys.HouseSmoke),
+                  FirePuzzle(Steps.HouseFloor, "The Weak Floor", PuzzleKeys.HouseFloor),
+                  FirePuzzle(Steps.HouseGrease, "The Grease Fire", PuzzleKeys.HouseGrease),
+                  FirePuzzle(Steps.HouseGrandparent, "The Trapped Grandparent", PuzzleKeys.HouseGrandparent))),
+              FirePuzzle(Steps.Stables, "Open the Stables", PuzzleKeys.Stables)),
+            FirePuzzle(Steps.TownGates, "Raise the Town Gates", PuzzleKeys.TownGates)),
 
-          Q.Talk(Steps.TownThanks, "Talk to Garrick", Who.Garrick),
+          // Part 2: the investigation
+          Q.Talk(Steps.TownThanks, "Question the Survivors", Who.Garrick),
+          Q.Group(Id("tf_investigate"), "The Investigation").Sequential().Add(
+            Q.Group(Id("tf_burns"), "Compare Where It Started").Parallel().Add(
+              Q.Reach(Id("tf_burn_1"), "Examine the Tannery", "burn_site_tannery"),
+              Q.Reach(Id("tf_burn_2"), "Examine the Granary", "burn_site_granary"),
+              Q.Reach(Id("tf_burn_3"), "Examine the Mill", "burn_site_mill")),
+            Q.Defeat(Id("tf_sprites"), "Follow the Scorch Trail", "fire_sprite", 6),   // PLACEHOLDER count
+            Q.Reach(Id("tf_manor"), "Reach Maddrick Manor", "maddrick_manor")),
+
+          // Part 3: Maddrick Manor
+          Q.Group(Id("tf_part3"), "Maddrick Manor").Sequential().Add(
+            Q.Leaf(Id("tf_burning_rooms"), "Cross the Burning Rooms", StoryEvents.Puzzle, "manor_rooms"),
+            Q.Reach(Id("tf_summoning"), "Find the Summoning Room", "maddrick_summoning_room"),
+            Q.Defeat(Id("tf_valeria"), "Defeat Valeria, 2nd General", "valeria", 1)),
+
           Q.Talk(Steps.BobbiOpensUp, "Talk to Bobbi", BouncingBobbiModel.Who.Bobbi),
 
           // Jedburg's offer (an interruption when the Bobbi talk ends). Every answer ends up here.
           Q.Leaf(Steps.LeaveOffer, "Decide Where to Go", StoryEvents.Leave, StoryEvents.LeaveForWinthorpe)
             .Sets(Flags.WinthorpeBound));
     }
+
+    static QuestId Id (string id) { return new QuestId(id); }
 
     /// <summary>Solved by the puzzle's Unity adapter, which raises Puzzle/&lt;key&gt; (see PuzzleKeys).</summary>
     static QuestNodeDef FirePuzzle (QuestId step, string title, string puzzleKey) {
@@ -101,12 +121,14 @@ namespace Quests {
       return Q.Group(Steps.Part21, "Confront the Burgomaster").Sequential().Add(
         Q.Talk(Steps.MeetBobbi, "Meet Bobbi at the Fountain", BouncingBobbiModel.Who.Bobbi),
         Q.Reach(Steps.ReachQuarters, "Go to the Burgomaster's Quarters", Location.BurgomasterQuarters.Value),
+        Q.Leaf(Id("hc_books"), "Find the Second Set of Books", StoryEvents.Puzzle, "lucille_second_books"),
         Q.Talk(Steps.ConfrontLucille, "Confront Lucille", Who.Lucille));
     }
 
     /// <summary>Part 2.2: both steps are story events raised by conversations (the banishment, then the crowd choosing Grace).</summary>
     static QuestNodeDef ANewBurgomaster () {
       return Q.Group(Steps.Part22, "A New Burgomaster").Sequential().Add(
+        Q.Leaf(Id("hc_inventory"), "Contain the Unstable Inventory", StoryEvents.Puzzle, "lucille_inventory"),
         Q.Leaf(Steps.BanishLucille, "Banish Lucille", StoryEvents.Verdict, StoryEvents.LucilleBanished)
           .Sets(Flags.LucilleBanished),
         Q.Leaf(Steps.ProclaimGrace, "Proclaim Grace Burgomaster", StoryEvents.Verdict, StoryEvents.GraceProclaimed)

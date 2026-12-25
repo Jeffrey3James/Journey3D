@@ -33,6 +33,7 @@ namespace Quests {
         Q.Group(Steps.Escape, "Escape").Sequential().Add(
           Q.Defeat(Steps.BeatGuards, "Beat Up the Guards", EnemyKeys.PrisonGuard, PrisonGuardCount),
           Q.Leaf(Steps.HideBody, "Hide the Bodies", StoryEvents.Hide, "body"),
+          Q.Defeat(new QuestId("bb_joshua"), "Defeat Joshua, the Jailer", "joshua_jailer", 1),
           Q.Reach(Steps.WalkOut, "Walk Out the Front Door", Location.PrisonFrontDoor.Value)));
     }
 

@@ -83,8 +83,10 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Sample Cutscenes\Scripts\SimplePlayerController.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\StringExtensions.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutsceneEditorManager.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Runtime\CityTalkAuthoring.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleLoopAnimator.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleButtonAction.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Runtime\SplineWalker.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_SimpleTranslate.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleSceneLoader.cs" />
     <Compile Include="Assets\JadedBelles\Loose\Fantacode\CutsceneOpeningShot.cs" />
@@ -112,6 +114,7 @@
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimPredicates.cs" />
     <Compile Include="Assets\JadedBelles\Loose\Fantacode\FantacodeCutsceneBridge.cs" />
     <Compile Include="Assets\Journey3D\Ranch\RanchLocomotion.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Runtime\CityLifeRoot.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeTransformAction.cs" />
     <Compile Include="Assets\Journey3D\Towns\Runtime\TownAnchor.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Prefab\Trigger\CutsceneTrigger.cs" />
@@ -131,6 +134,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnDestroyed.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Condition\Database\DBSaving.cs" />
     <Compile Include="Assets\JadedBelles\Loose\Fantacode\OrbsCutsceneStage.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Runtime\CityAnimator.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleURL.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnTrigger2DWithKeyDown.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeCameraAction.cs" />
@@ -162,6 +166,7 @@
     <Compile Include="Assets\Journey3D\Towns\Runtime\TownRoot.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\AudioAction.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Utils\PropBoneDefinitionPresets.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Runtime\HoldZone.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleTimeLabel.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\ChoiceNode.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\DestroyObjectAction.cs" />
@@ -1456,6 +1461,10 @@
     <ProjectReference Include="UnityEngine.Advertisements.csproj">
       <Project>{A83A219B-EC44-9112-9BD0-DB730850F72A}</Project>
       <Name>UnityEngine.Advertisements</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.CityLife.csproj">
+      <Project>{022B78D1-25FF-8626-C518-77C5C09562A6}</Project>
+      <Name>JadedBelles.Game.CityLife</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.csproj">
       <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>

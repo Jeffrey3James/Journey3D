@@ -71,6 +71,7 @@
     <Compile Include="Assets\JadedBelles\Game\Conversation\LaterStoryConversations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\ConversationTypes.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\JourneyToTheEndConversations.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Conversation\MainStoryConversations.cs" />
     <Compile Include="Assets\JadedBelles\Game\Conversation\ConversationRunner.cs" />
   </ItemGroup>
   <ItemGroup>

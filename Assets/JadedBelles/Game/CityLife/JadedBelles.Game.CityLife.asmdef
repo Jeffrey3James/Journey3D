@@ -1,0 +1,16 @@
+{
+    "name": "JadedBelles.Game.CityLife",
+    "rootNamespace": "CityLife",
+    "references": [
+        "JadedBelles.Game.Model",
+        "JadedBelles.Game.Quests",
+        "JadedBelles.Game.Conversation",
+        "JadedBelles.Game.Engine",
+        "JadedBelles.Game.Inventory",
+        "JadedBelles.Game.Interaction",
+        "JadedBelles.Game.Ids",
+        "JadedBelles.Game.Core"
+    ],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

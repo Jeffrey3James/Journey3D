@@ -16,7 +16,7 @@ namespace Quests {
 
     /// <summary>The main story after Winthorpe Valley.</summary>
     public static QuestNodeDef Campaign () {
-      return Group("later_campaign", "The Artifact").Sequential().Add(ThiefInTheNight(), LateNightRequest());
+      return Group("later_campaign", "The Artifact").Sequential().Add(ThiefInTheNight(), ExtractTheMole(), LateNightRequest());
     }
 
     public static QuestNodeDef ThiefInTheNight () {
@@ -63,11 +63,50 @@ namespace Quests {
         Go("tn_checkpoint_" + n, "Get Past the Guards", "stealth_checkpoint_" + n));
     }
 
-    /// <summary>The doc only has the opening of this one.</summary>
+    public static QuestNodeDef ExtractTheMole () {
+      return Group("em", "Extract the Mole").Sequential().Add(
+        Story("em_letter", "A Letter With No Code Word", "em_letter"),
+        Group("em_1_1", "The Back Way In").Sequential().Add(
+          Talk("em_ferry", "Ride With Bjorndale", Who.Bjorndale),
+          Go("em_patrols", "Get Past the Patrols", "capital_patrols"),
+          Puzzle("em_cargo", "Get Past the Cargo Check", "cargo_check"),
+          Go("em_inside", "Get Inside the Capital", "capital_inner")),
+        Group("em_1_2", "Make Contact").Sequential().Add(
+          Q.Leaf(Id("em_signs"), "Follow Montaclay's Signs", Events.Story, "mole_sign", 3),
+          Fight("em_cover", "Fight Montaclay Without Blowing Her Cover", "montaclay_cover")),
+        // Story/records_route or Story/leave_route comes from the choice conversation.
+        Group("em_2_1", "One More File").Parallel().AtLeast(1).Add(
+          Group("em_records", "Get the File").Sequential().Add(
+            Story("em_choose_file", "Go After the File", "records_route"),
+            Go("em_records_room", "Sneak to the Records Room", "records_room"),
+            Puzzle("em_file", "Take the File", "records_file")),
+          Group("em_leave", "Leave Now").Sequential().Add(
+            Story("em_choose_leave", "Clear a Way Out", "leave_route"),
+            Go("em_barracks", "Sneak Through the Barracks", "capital_barracks"),
+            Fight("em_barracks_fight", "Clear the Escape Route", "capital_soldier", 4))),   // PLACEHOLDER count
+        Group("em_2_2", "The Break").Sequential().Add(
+          Go("em_docks", "Reach the Cargo Docks", "cargo_docks")),
+        Fight("em_royal_guard", "Defeat the Royal Guard Watcher", "PLACEHOLDER_royal_guard_watcher")
+          .Sets(MainStoryModel.Flags.MontaclayExtracted));
+    }
+
     public static QuestNodeDef LateNightRequest () {
       return Group("ln", "The Late Night Request").Sequential().Add(
-        Talk("ln_junberg", "Hear the Urgent Request", Who.Junberg),
-        Go("ln_ironfjord", "Dash to Ironfjord", "ironfjord"));
+        Talk("ln_get_up", "Get Up", SkojoldborgModel.Who.Jedburg),
+        Go("ln_ironfjord", "Dash to Ironfjord", "ironfjord"),
+        Group("ln_1_1", "The Damage").Sequential().Add(
+          Go("ln_streets", "Cross the Crushed Streets", "ironfjord_streets"),
+          Fight("ln_soldiers", "Fight the Soldiers", "queen_soldier", 6),   // PLACEHOLDER count
+          Go("ln_survivors", "Reach the Survivors", "ironfjord_survivors")),
+        Group("ln_1_2", "Get Them Out").Parallel().Add(
+          Puzzle("ln_miners", "Rescue the Trapped Miners", "rescue_miners"),
+          Puzzle("ln_wounded", "Rescue the Wounded", "rescue_wounded"),
+          Puzzle("ln_families", "Rescue the Families at the Lift", "rescue_lift")),
+        Group("ln_2_1", "Set the Trap").Sequential().Add(
+          Q.Leaf(Id("ln_supports"), "Rig the Mine Supports", Events.Puzzle, "mine_support", 3),
+          Go("ln_lure", "Lure Helga to the Trap", "helga_arena")),
+        Fight("ln_helga", "Defeat Helga, 5th General", "helga")
+          .Sets(MainStoryModel.Flags.IronfjordMineLost));
     }
 
     public static QuestNodeDef SinessasSession () {

@@ -9,12 +9,12 @@ namespace GameCore {
   public static class LaterStoryContent {
     public static void AddContent (GameEngine e) {
       e.Register(C.MoleLetterConversation()); e.Register(C.FerryConversation()); e.Register(C.ArtifactConversation()); e.Register(C.DockReturnConversation());
-      e.Register(C.JunbergConversation()); e.Register(C.SinessaFlashbackConversation()); e.Register(C.DesmonConversation());
+      e.Register(C.GetUpConversation()); e.Register(C.SinessaFlashbackConversation()); e.Register(C.DesmonConversation());
       e.Register(C.BanyorpAsksConversation()); e.Register(C.WesleyanConversation()); e.Register(C.DiagnosisConversation());
 
       Start(e, "tn_mole_letter", Ids.MoleLetter);
       Start(e, "tn_leave_artifact", Ids.Artifact);
-      Start(e, "ln_junberg", Ids.Junberg);
+      Start(e, "ln_get_up", Ids.GetUp);
       Start(e, "ss_stranger", Ids.Desmon);
       // Walk-up talks (sinessa_flashback, bjorndale_1, bjorndale_2, banyorp_medicine, wesleyan_1, wesleyan_2) go on the NPC in the scene.
     }

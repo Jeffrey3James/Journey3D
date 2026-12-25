@@ -17,12 +17,6 @@ namespace Conversations {
       public static readonly ConversationId SmokeSighted = new ConversationId("bobbi_smoke_sighted");
       public static readonly ConversationId GarrickIntro = new ConversationId("garrick_intro");
       public static readonly ConversationId Garrick = new ConversationId("garrick_1");
-      public static readonly ConversationId Dilys = new ConversationId("dilys_1");
-      public static readonly ConversationId Anselm = new ConversationId("anselm_1");
-      public static readonly ConversationId Hollis = new ConversationId("hollis_1");
-      public static readonly ConversationId Perrin = new ConversationId("perrin_1");
-      public static readonly ConversationId Tamsin = new ConversationId("tamsin_1");
-      public static readonly ConversationId Maud = new ConversationId("maud_1");
       public static readonly ConversationId BobbiNotHome = new ConversationId("bobbi_not_home");
       public static readonly ConversationId JedburgLeaveOffer = new ConversationId("jedburg_leave_offer");
 
@@ -54,12 +48,6 @@ namespace Conversations {
 
     public static class Cast {
       public static readonly Speaker Garrick = new Speaker("Garrick");
-      public static readonly Speaker Dilys = new Speaker("Dilys");
-      public static readonly Speaker Anselm = new Speaker("Anselm");
-      public static readonly Speaker Hollis = new Speaker("Hollis");
-      public static readonly Speaker Perrin = new Speaker("Perrin");
-      public static readonly Speaker Tamsin = new Speaker("Tamsin");
-      public static readonly Speaker Maud = new Speaker("Maud");
       public static readonly Speaker Fenn = new Speaker("Fenn");
       public static readonly Speaker Ines = new Speaker("Ines");
       public static readonly Speaker Sylvester = new Speaker("Sylvester");
@@ -104,7 +92,7 @@ namespace Conversations {
       return new ConversationDef(Convos.SmokeSighted, start);
     }
 
-    /// <summary>Interruption when "Fight the Fire" becomes Active: the reeve names the six places in trouble.</summary>
+    /// <summary>Interruption when "Fight the Fire" becomes Active: the reeve names what is in trouble.</summary>
     public static ConversationDef GarrickIntroConversation () {
       var garrick = Cast.Garrick;
 
@@ -112,7 +100,7 @@ namespace Conversations {
 
       var anywhere = Line.Of(garrick, "That's every place I just named, friend. Pick one and run.");
       anywhere.GoTo(split);
-      var order = Line.Of(garrick, "People first. Then the animals. Then anything that only burns. And if you hear somebody screaming, go there, whatever I told you.");
+      var order = Line.Of(garrick, "Pump house, then the water lines, then the houses. The school and the stables can't wait either. And if you hear somebody screaming, go there, whatever I told you.");
       order.GoTo(split);
 
       var ask = Line.Of(garrick, "I've got every bucket in town, and half the town is out of breath. What can you do?")
@@ -120,8 +108,8 @@ namespace Conversations {
         .Option("Whatever you can't cover.", anywhere);
 
       var start = Line.Of(Speaker.Narrator, "The heat hits like a slammed door. Half the town is passing buckets down a line that is already too short, and the other half is shouting.");
-      start.Say(garrick, "Are you hands or are you gawkers? I'm Garrick, the reeve. The fire started in the tannery, and the wind took it from there.")
-        .Say(garrick, "The tenement on Cooper's Row. The almshouse. The stable, the flock in the lower pasture, the granary, the mill. Every one of them is in its way.")
+      start.Say(garrick, "Are you hands or are you gawkers? I'm Garrick, the reeve. It went up fast, and I have not had a breath to ask why.")
+        .Say(garrick, "The school door is blocked. The pump house is dead, so the water lines are dry. Four houses, the stables, the town gates. Water first, or the houses are lost.")
         .GoTo(ask);
 
       return new ConversationDef(Convos.GarrickIntro, start);
@@ -159,167 +147,6 @@ namespace Conversations {
         .If(Condition.QuestDone(Steps.FightFire), thanks)
         .Else(nag);
       return new ConversationDef(Convos.Garrick, route);
-    }
-
-    // ---- the six puzzles: each NPC pleads before the puzzle, and says thanks once its step is done ----
-
-    public static ConversationDef DilysConversation () {
-      var dilys = Cast.Dilys;
-      var bobbi = Bobbi;
-
-      var thanks = Line.Of(dilys, "Pip! Aldis! Oh, thank every star there is. Come here, both of you.");
-      thanks.Say(dilys, "Four families lived in that building. I counted them out the door myself. You went in when the stairs were gone, and I have nothing to give you.")
-        .Say(bobbi, "You just gave us something. Go and hold your kids.");
-
-      var plan = Line.Of(bobbi, "Every floor is a different way out. We find the ones that aren't on fire.");
-      var hurry = Line.Of(dilys, "The one with the green curtain, left of the chimney. Please hurry!");
-      hurry.GoTo(plan);
-      var low = Line.Of(dilys, "Go, go! Stay low. The smoke is worse than the flames.");
-      low.GoTo(plan);
-
-      var ask = Line.Of(dilys, "There are other families up there too. Everyone on the upper floors. Please!")
-        .Option("We'll get them out.", low)
-        .Option("Which window is theirs?", hurry);
-
-      var plea = Line.Of(Speaker.Narrator, "Smoke pours out of the top floors of the tenement on Cooper's Row. Inside, the stairs are already burning.");
-      plea.Say(dilys, "My children are up there! Pip and Aldis, the third floor, back room. The stairs went before I could reach them!")
-        .GoTo(ask);
-
-      var route = new Branch()
-        .If(Condition.QuestDone(Steps.SaveTenement), thanks)
-        .Else(plea);
-      return new ConversationDef(Convos.Dilys, route);
-    }
-
-    public static ConversationDef AnselmConversation () {
-      var anselm = Cast.Anselm;
-      var bobbi = Bobbi;
-
-      var thanks = Line.Of(anselm, "Every bed. I counted twice. I wept a little the second time, so I counted a third.");
-      thanks.Say(anselm, "Thirty souls, and somebody's cat. Nobody told me about the cat.");
-
-      var plan = Line.Of(bobbi, "Everyone in order, nobody left behind. We can do that.");
-      var left = Line.Of(anselm, "Eleven, I think. Twelve. I lost count in the smoke.");
-      left.GoTo(plan);
-      var how = Line.Of(anselm, "Get the walkers out first, so they stop clogging the door. Then help me carry.");
-      how.GoTo(plan);
-
-      var ask = Line.Of(anselm, "The ones who can walk will follow if someone leads them. The ones who can't, I have to carry. I can't do both!")
-        .Option("How many are still inside?", left)
-        .Option("Tell us what to do.", how);
-
-      var plea = Line.Of(Speaker.Narrator, "The almshouse is a long, low building with every window glowing orange. Brother Anselm stands on the step with an old man over his shoulder.");
-      plea.Say(anselm, "Thirty beds, and half of them can't walk. The fire is in the roof!")
-        .GoTo(ask);
-
-      var route = new Branch()
-        .If(Condition.QuestDone(Steps.SaveAlmshouse), thanks)
-        .Else(plea);
-      return new ConversationDef(Convos.Anselm, route);
-    }
-
-    public static ConversationDef HollisConversation () {
-      var hollis = Cast.Hollis;
-      var bobbi = Bobbi;
-
-      var thanks = Line.Of(hollis, "All of them. Even the stallion. He bit me on the way out, and I've never been so glad to be bitten.");
-
-      var plan = Line.Of(bobbi, "Door by door, then. Nobody gets trampled.");
-      var calm = Line.Of(hollis, "Horses smell fear. Talk to them like it's a quiet Sunday and you've brought apples.");
-      calm.GoTo(plan);
-      var know = Line.Of(hollis, "I know every one of them, and I'll shout what each is afraid of. Just get those doors open!");
-      know.GoTo(plan);
-
-      var ask = Line.Of(hollis, "The grey mare is the leader. If she goes, the rest will follow. But the stalls, the latches, the doors, every one opens onto the others!")
-        .Option("Stay calm. Talk me through it.", calm)
-        .Option("Tell me what they're afraid of.", know);
-
-      var plea = Line.Of(Speaker.Narrator, "From inside the stable comes a sound you will hear in your sleep: horses, screaming.");
-      plea.Say(hollis, "I can't get them out! The fire is too close, and they think the stalls are the safest place in the world!")
-        .GoTo(ask);
-
-      var route = new Branch()
-        .If(Condition.QuestDone(Steps.SaveStable), thanks)
-        .Else(plea);
-      return new ConversationDef(Convos.Hollis, route);
-    }
-
-    public static ConversationDef PerrinConversation () {
-      var perrin = Cast.Perrin;
-      var bobbi = Bobbi;
-
-      var thanks = Line.Of(perrin, "Sixty head, and the three goats. The goats will deny they were ever frightened.");
-
-      var plan = Line.Of(bobbi, "Then we steer the lead ewe, and the rest will follow her out.");
-      var count = Line.Of(perrin, "Sixty head, and three goats who think they're sheep.");
-      count.GoTo(plan);
-      var steer = Line.Of(perrin, "Careful, though. She bolts if you crowd her, and the whole flock bolts with her.");
-      steer.GoTo(plan);
-
-      var ask = Line.Of(perrin, "The fire's across the only gate. Sheep follow the lead ewe, and the lead ewe has lost her wits!")
-        .Option("How many are out there?", count)
-        .Option("We'll steer them out.", steer);
-
-      var plea = Line.Of(Speaker.Narrator, "In the lower pasture, a flock of sheep spins in circles against the fence, and a shepherd runs the line waving his hat.");
-      plea.Say(perrin, "They're trapped! The flames cut off the gate, and they won't be driven!")
-        .GoTo(ask);
-
-      var route = new Branch()
-        .If(Condition.QuestDone(Steps.SaveFlock), thanks)
-        .Else(plea);
-      return new ConversationDef(Convos.Perrin, route);
-    }
-
-    public static ConversationDef TamsinConversation () {
-      var tamsin = Cast.Tamsin;
-      var bobbi = Bobbi;
-
-      var thanks = Line.Of(tamsin, "It stopped. It reached the gap and just... stopped, like it had run out of ideas. We'll eat this winter.");
-
-      var plan = Line.Of(bobbi, "Careful what you tear down, and don't get stuck on the wrong side of the gap.");
-      var wide = Line.Of(tamsin, "Wider than you think. Fire jumps.");
-      wide.GoTo(plan);
-      var start = Line.Of(tamsin, "At the dry end, where the wind is pushing it. Go!");
-      start.GoTo(plan);
-
-      var ask = Line.Of(tamsin, "We can't put it out. But we can starve it. Tear out everything that will burn between the fire and the granary: fences, sheds, haystacks. Cut a gap it can't cross.")
-        .Option("How wide a gap?", wide)
-        .Option("Where do I start?", start);
-
-      var plea = Line.Of(Speaker.Narrator, "The granary stands at the edge of the fire's path, stone below and timber above. Behind it lies a long field of dry stubble.");
-      plea.Say(tamsin, "That's the whole town's winter in there. Grain, seed corn, all of it. If the fire reaches it, nobody here eats until spring.")
-        .GoTo(ask);
-
-      var route = new Branch()
-        .If(Condition.QuestDone(Steps.SaveGranary), thanks)
-        .Else(plea);
-      return new ConversationDef(Convos.Tamsin, route);
-    }
-
-    public static ConversationDef MaudConversation () {
-      var maud = Cast.Maud;
-      var bobbi = Bobbi;
-
-      var thanks = Line.Of(maud, "She's turning. Listen to that. I have never loved a sound so much in my life.");
-
-      var plan = Line.Of(bobbi, "A bucket line. Every piece in the right place, and the water goes where it's needed.");
-      var wheel = Line.Of(maud, "Oak, soaked through the heart. If it's wet when the fire gets there, it'll hold.");
-      wheel.GoTo(plan);
-      var rebuild = Line.Of(maud, "Buckets, barrels, the sluice, it's all in pieces. Put it back together and we've got water on the wheel!");
-      rebuild.GoTo(plan);
-
-      var ask = Line.Of(maud, "The river runs right beside the mill, and I can't get one drop of it where it's needed!")
-        .Option("We'll rebuild the line.", rebuild)
-        .Option("Can the wheel be saved?", wheel);
-
-      var plea = Line.Of(Speaker.Narrator, "The mill wheel is on fire, turning slowly, trailing flame into the river. A woman stands at the water's edge with an empty bucket.");
-      plea.Say(maud, "It's the only mill within ten miles! If it goes, every farmer in the district loses their flour.")
-        .GoTo(ask);
-
-      var route = new Branch()
-        .If(Condition.QuestDone(Steps.SaveMill), thanks)
-        .Else(plea);
-      return new ConversationDef(Convos.Maud, route);
     }
 
     /// <summary>The "Talk to Bobbi" step after the fire. She says she hasn't been home since she left to join the resistance.</summary>

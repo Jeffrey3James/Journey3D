@@ -72,6 +72,7 @@
     <Compile Include="Assets\JadedBelles\Game\Model\LootTable.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\WestRegionModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\Flag.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Model\MainStoryModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\JourneyToTheEndModel.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\ItemCatalog.cs" />
     <Compile Include="Assets\JadedBelles\Game\Model\RewardsDataBase.cs" />

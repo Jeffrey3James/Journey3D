@@ -85,16 +85,19 @@
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\PolygonTransparencyShaderGUI.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Views\NodeWorkView.cs" />
     <Compile Include="Assets\Editor\WestRegionBuilder.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Editor\BringTheCityAliveWindow.cs" />
     <Compile Include="Assets\Editor\ChapterSceneBuilder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\AxeShieldAnimatorBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\WelcomeWindow.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelperConfig.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Editor\CityAnimations.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Custom Inpector\CutsceneGraphEditor.cs" />
     <Compile Include="Assets\Editor\SimoneRanchBuilder.cs" />
     <Compile Include="Assets\Editor\DadCutsceneSetup.cs" />
     <Compile Include="Assets\Editor\StormfangBuilder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\SwordAnimatorBuilder.cs" />
     <Compile Include="Assets\Editor\RunEngineTests.cs" />
+    <Compile Include="Assets\BringTheCityAlive\Editor\CityLifeBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\NodeEditorWindow.cs" />
     <Compile Include="Assets\Editor\DadsHouseFurnisher.cs" />
     <Compile Include="Assets\Editor\SimoneWakeCutsceneSetup.cs" />
@@ -1574,6 +1577,10 @@
     <ProjectReference Include="UnityEngine.Advertisements.csproj">
       <Project>{A83A219B-EC44-9112-9BD0-DB730850F72A}</Project>
       <Name>UnityEngine.Advertisements</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.CityLife.csproj">
+      <Project>{022B78D1-25FF-8626-C518-77C5C09562A6}</Project>
+      <Name>JadedBelles.Game.CityLife</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.csproj">
       <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
