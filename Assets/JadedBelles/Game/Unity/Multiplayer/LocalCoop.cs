@@ -19,6 +19,7 @@ namespace GameUnity
         readonly GuestPlayer3D[] guests = new GuestPlayer3D[PlayerRoster.MaxPlayers];
         PlayerController3D leader;
         Vector3 center;   // the middle of the human players
+        int seen;         // PartySeats.Revision the guests were built from
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Create()
@@ -48,6 +49,12 @@ namespace GameUnity
                 leader.limitMove = v => InFrame(leader.transform.position, v);
             }
 
+            if (seen != PartySeats.Revision)   // the party changed at camp: rebuild the guests
+            {
+                seen = PartySeats.Revision;
+                for (int i = 1; i < PlayerRoster.MaxPlayers; i++) Remove(i);
+            }
+
             Vector3 home = leader.transform.position, sum = home;
             int humans = 1;
 
@@ -56,6 +63,8 @@ namespace GameUnity
                 var p = joiner.Pad(i);
                 if (p != null && p.selectButton.isPressed && p.startButton.wasPressedThisFrame) joiner.Roster.Leave(i);
 
+                // An empty seat has no hero, unless someone with a controller is sitting in it.
+                if (joiner.Pad(i) == null && PartySeats.HasHero != null && !PartySeats.HasHero(i)) { Remove(i); continue; }
                 if (guests[i] == null) guests[i] = Spawn(i);
                 var guest = guests[i];
                 guest.post = Beside(i);
@@ -77,6 +86,30 @@ namespace GameUnity
                 rig.groupOffset = center - home;
                 rig.groupDistance = spread * ZoomPerMeter;
             }
+        }
+
+        // The seat's saved hero, animated by player one's controller.
+        static void Dress(int slot, GuestPlayer3D guest, CharacterController from, Animator source)
+        {
+            var hero = PartySeats.BuildModel(slot, guest.transform);
+            if (hero == null) return;
+            hero.transform.localPosition = new Vector3(0f, from.center.y - from.height * 0.5f, 0f);
+            foreach (var col in hero.GetComponentsInChildren<Collider>()) col.enabled = false;
+            if (source != null)
+            {
+                hero.runtimeAnimatorController = source.runtimeAnimatorController;
+                if (hero.avatar == null) hero.avatar = source.avatar;
+            }
+            hero.applyRootMotion = false;
+            hero.fireEvents = false;
+            guest.animator = hero;
+        }
+
+        void Remove(int slot)
+        {
+            if (guests[slot] == null) return;
+            Destroy(guests[slot].gameObject);
+            guests[slot] = null;
         }
 
         Vector3 InFrame(Vector3 position, Vector3 velocity)
@@ -109,7 +142,9 @@ namespace GameUnity
 
             var guest = go.AddComponent<GuestPlayer3D>();
             var source = leader.animator;
-            if (source != null && source.gameObject != leader.gameObject)
+            bool saved = PartySeats.HasHero != null && PartySeats.BuildModel != null && PartySeats.HasHero(slot);
+            if (saved) { }   // built below, once the object is active
+            else if (source != null && source.gameObject != leader.gameObject)
             {
                 var model = Instantiate(source.gameObject, go.transform);
                 model.transform.localPosition = leader.transform.InverseTransformPoint(source.transform.position);
@@ -132,6 +167,7 @@ namespace GameUnity
             guest.pad = () => joiner.Pad(slot);
             guest.limitMove = v => InFrame(go.transform.position, v);
             go.SetActive(true);
+            if (saved) Dress(slot, guest, from, source);
             return guest;
         }
     }

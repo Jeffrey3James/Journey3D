@@ -15,7 +15,7 @@ namespace GameMenus
         GameObject model;
         float turn = 180f;
 
-        public void Show(MenuUi ui, CharacterCatalog from, Transform at, Action<CharacterProfile> done, Action back)
+        public void Show(MenuUi ui, CharacterCatalog from, Transform at, Action<CharacterProfile> done, Action back, string confirm = "Start adventure")
         {
             catalog = from;
             stand = at;
@@ -59,7 +59,7 @@ namespace GameMenus
             draw();
 
             ui.Button(p, "Hear voice", PlayVoice);
-            ui.Button(p, "Start adventure", () => { var c = builder.Build(); Close(); done(c); });
+            ui.Button(p, confirm, () => { var c = builder.Build(); Close(); done(c); });
             ui.Button(p, "Back", () => { Close(); back(); });
             ui.FocusFirst();
         }
@@ -78,34 +78,12 @@ namespace GameMenus
         void Preview()
         {
             if (model != null) { model.SetActive(false); Destroy(model); }
-            var outfit = catalog.FindOutfit(builder.Profile.outfitId);
-            if (outfit == null || outfit.prefab == null) return;
-            model = Instantiate(outfit.prefab, stand);
-            model.transform.localPosition = Vector3.zero;
-            model.transform.localScale = Vector3.one * builder.Profile.height;
-
-            var material = CharacterCatalog.ColorFor(outfit, builder.Profile.color);
-            if (material != null)
-                foreach (var r in model.GetComponentsInChildren<SkinnedMeshRenderer>())
-                {
-                    var all = r.sharedMaterials;
-                    for (int i = 0; i < all.Length; i++) all[i] = material;
-                    r.sharedMaterials = all;
-                }
-
+            model = catalog.SpawnModel(builder.Profile, stand);
+            if (model == null) return;
             var animator = model.GetComponentInChildren<Animator>();
-            if (animator != null) animator.runtimeAnimatorController = builder.Profile.sex == Sex.Male ? catalog.maleIdle : catalog.femaleIdle;
-
-            var hair = catalog.FindHair(builder.Profile.hairId);
-            if (hair == null || hair.prefab == null) return;
-            foreach (var bone in model.GetComponentsInChildren<Transform>())
-            {
-                if (bone.name != "Head") continue;
-                var h = Instantiate(hair.prefab, bone);
-                h.transform.localPosition = hair.position;
-                h.transform.localRotation = Quaternion.Euler(hair.rotation);
-                break;
-            }
+            if (animator == null) return;
+            animator.runtimeAnimatorController = builder.Profile.sex == Sex.Male ? catalog.maleIdle : catalog.femaleIdle;
+            animator.updateMode = AnimatorUpdateMode.UnscaledTime;   // the camp screen pauses time
         }
 
         void Close()
@@ -119,7 +97,7 @@ namespace GameMenus
             if (model == null) return;
             var selected = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject;
             if (selected == null || selected.GetComponent<UnityEngine.UI.InputField>() == null)
-            turn += (Input.GetKey(KeyCode.Q) ? 1f : Input.GetKey(KeyCode.E) ? -1f : 0f) * TurnSpeed * Time.deltaTime;
+            turn += (Input.GetKey(KeyCode.Q) ? 1f : Input.GetKey(KeyCode.E) ? -1f : 0f) * TurnSpeed * Time.unscaledDeltaTime;
             model.transform.localRotation = Quaternion.Euler(0f, turn, 0f);
         }
     }

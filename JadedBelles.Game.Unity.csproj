@@ -91,6 +91,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\StepPad.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Den\DenPieceAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\GameObjectSpawnHost.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Multiplayer\PartySeats.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ScriptedLoss.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ActivateWhileStep.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\InventoryPresenter.cs" />

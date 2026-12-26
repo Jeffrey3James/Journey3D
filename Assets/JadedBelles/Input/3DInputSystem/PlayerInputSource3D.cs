@@ -89,6 +89,22 @@ namespace GameUnity
             Cursor.visible = !locked;
         }
 
+#if ENABLE_LEGACY_INPUT_MANAGER
+        static Vector2 KeyboardMove()
+        {
+            return new Vector2(KeyAxis(KeyCode.A, KeyCode.LeftArrow, KeyCode.D, KeyCode.RightArrow),
+                               KeyAxis(KeyCode.S, KeyCode.DownArrow, KeyCode.W, KeyCode.UpArrow));
+        }
+
+        static float KeyAxis(KeyCode back, KeyCode altBack, KeyCode forward, KeyCode altForward)
+        {
+            float value = 0f;
+            if (Input.GetKey(forward) || Input.GetKey(altForward)) value += 1f;
+            if (Input.GetKey(back) || Input.GetKey(altBack)) value -= 1f;
+            return value;
+        }
+#endif
+
         /// <summary>Movement and buttons for this frame. Call once per frame (PlayerController3D does).</summary>
         public PlayerInput Read()
         {
@@ -103,7 +119,7 @@ namespace GameUnity
             uiJump = false;
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-            var k = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            var k = KeyboardMove();   // keys only: the "Horizontal"/"Vertical" axes also read every joystick
             if (k.sqrMagnitude > 0.01f) move = k;
 
             bool mouseActive = !lockCursor || Cursor.lockState == CursorLockMode.Locked;

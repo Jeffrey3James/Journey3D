@@ -66,10 +66,13 @@
     <Compile Include="Assets\JadedBelles\Menu\SlotsScreen.cs" />
     <Compile Include="Assets\JadedBelles\Menu\GameSession.cs" />
     <Compile Include="Assets\JadedBelles\Menu\PlayerVoice.cs" />
+    <Compile Include="Assets\JadedBelles\Menu\Campsite.cs" />
     <Compile Include="Assets\JadedBelles\Menu\SettingsScreen.cs" />
     <Compile Include="Assets\JadedBelles\Menu\CreatorScreen.cs" />
     <Compile Include="Assets\JadedBelles\Menu\MenuUi.cs" />
     <Compile Include="Assets\JadedBelles\Menu\MainMenu.cs" />
+    <Compile Include="Assets\JadedBelles\Menu\PartySession.cs" />
+    <Compile Include="Assets\JadedBelles\Menu\CampScreen.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Menu\JadedBelles.Menu.asmdef" />

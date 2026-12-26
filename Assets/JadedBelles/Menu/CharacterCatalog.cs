@@ -53,6 +53,37 @@ namespace GameMenus
         public Hair FindHair(string id) { return hairs.Find(x => x.id == id); }
         public Voice FindVoice(string id) { return voices.Find(x => x.id == id); }
 
+        /// <summary>The finished model for a character, or null if its outfit is missing.</summary>
+        public GameObject SpawnModel(CharacterProfile profile, Transform parent)
+        {
+            var outfit = FindOutfit(profile.outfitId);
+            if (outfit == null || outfit.prefab == null) return null;
+            var model = Instantiate(outfit.prefab, parent);
+            model.transform.localPosition = Vector3.zero;
+            model.transform.localScale = Vector3.one * profile.height;
+
+            var material = ColorFor(outfit, profile.color);
+            if (material != null)
+                foreach (var r in model.GetComponentsInChildren<SkinnedMeshRenderer>())
+                {
+                    var all = r.sharedMaterials;
+                    for (int i = 0; i < all.Length; i++) all[i] = material;
+                    r.sharedMaterials = all;
+                }
+
+            var hair = FindHair(profile.hairId);
+            if (hair == null || hair.prefab == null) return model;
+            foreach (var bone in model.GetComponentsInChildren<Transform>())
+            {
+                if (bone.name != "Head") continue;
+                var h = Instantiate(hair.prefab, bone);
+                h.transform.localPosition = hair.position;
+                h.transform.localRotation = Quaternion.Euler(hair.rotation);
+                break;
+            }
+            return model;
+        }
+
         public static Material ColorFor(Outfit outfit, int color)
         {
             return outfit != null && color > 0 && color <= outfit.colors.Count ? outfit.colors[color - 1] : null;
