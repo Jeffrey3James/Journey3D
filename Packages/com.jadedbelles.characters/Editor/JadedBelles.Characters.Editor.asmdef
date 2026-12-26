@@ -1,0 +1,1 @@
+{ "name": "JadedBelles.Characters.Editor", "rootNamespace": "JadedBelles.Characters", "references": ["JadedBelles.Characters.Core", "JadedBelles.Characters.Unity"], "includePlatforms": ["Editor"], "autoReferenced": true, "noEngineReferences": false }

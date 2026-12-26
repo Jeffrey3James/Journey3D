@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8400572258428984745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 01 The road tops a ridge, and Winthorpe Val
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: 'The road tops a ridge, and Winthorpe Valley opens below you: green hills,
+    a silver river, a hundred chimneys. Most of them are cold.'
+  next: {fileID: 4426026470757116838}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-5849111250001753086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 04 Look around. Get a feel for the place. I
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5d37baf06ad037c4c8c33af568ae34a9, type: 2}
+  text: Look around. Get a feel for the place. I need to knock on a door on Alder
+    Row, and then I'll find you at the Founder's Fountain, in the square.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: Want me to come with you?
+    next: {fileID: -1358734303470539136}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+  - text: Take your time.
+    next: {fileID: -4601763546745483115}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+--- !u!114 &-5270508202956113413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: '06 She pulls her hood up and goes down the '
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: She pulls her hood up and goes down the hill without looking back.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-4601763546745483115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 07 I'm not sure I want to. But thank you.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5d37baf06ad037c4c8c33af568ae34a9, type: 2}
+  text: I'm not sure I want to. But thank you.
+  next: {fileID: -5270508202956113413}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-1358734303470539136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 05 No. This one I do alone.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5d37baf06ad037c4c8c33af568ae34a9, type: 2}
+  text: No. This one I do alone.
+  next: {fileID: -5270508202956113413}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: bobbi_arrives_home
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: bobbi_arrives_home
+  start: {fileID: -8400572258428984745}
+  onEnd: []
+--- !u!114 &4426026470757116838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 02 It's quieter than I remember.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5d37baf06ad037c4c8c33af568ae34a9, type: 2}
+  text: It's quieter than I remember.
+  next: {fileID: 7006951204429837585}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &7006951204429837585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 03 It used to smell like a burning rainbow.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5d37baf06ad037c4c8c33af568ae34a9, type: 2}
+  text: It used to smell like a burning rainbow. Copper-green from the dye works,
+    violet off Ashgate Row. You could tell what kind of day it was by the color of
+    the sky. Today it's just... sky.
+  next: {fileID: -5849111250001753086}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []

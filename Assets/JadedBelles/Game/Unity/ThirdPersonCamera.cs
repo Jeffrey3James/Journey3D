@@ -32,6 +32,16 @@ namespace GameUnity
         /// <summary>Set by PlayerTargeting3D. While set, the camera swings behind the player to look at it.</summary>
         [System.NonSerialized] public Transform lockTarget;
 
+        /// <summary>Set by LocalCoop to frame everyone. Zero in single player.</summary>
+        [System.NonSerialized] public Vector3 groupOffset;
+        [System.NonSerialized] public float groupDistance;
+
+        [Header("Party view (set by LocalCoop)")]
+        public float partyDistance = 11f;
+        public float partyPitch = 48f;
+        /// <summary>High fixed-angle view: it can be turned, not tilted, and lock-on does not swing it.</summary>
+        [System.NonSerialized] public bool partyView;
+
         public float Yaw { get { return yaw; } }
 
         float yaw, pitch;
@@ -84,7 +94,12 @@ namespace GameUnity
         {
             if (target == null) return;
 
-            if (lockTarget != null)
+            if (partyView)
+            {
+                if (input != null) yaw += input.ReadLook().x;
+                pitch = partyPitch;
+            }
+            else if (lockTarget != null)
             {
                 Vector3 to = lockTarget.position - target.position;
                 float k = 1f - Mathf.Exp(-lockSmoothing * Time.deltaTime);
@@ -98,15 +113,15 @@ namespace GameUnity
                 pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
             }
 
-            Vector3 want = target.position + targetOffset;
+            Vector3 want = target.position + targetOffset + groupOffset;
             focus = followSmoothing <= 0f ? want : Vector3.Lerp(focus, want, 1f - Mathf.Exp(-followSmoothing * Time.deltaTime));
 
             Quaternion rot = Quaternion.Euler(pitch, yaw, 0f);
             Vector3 back = rot * Vector3.back;
-            float dist = distance;
+            float dist = (partyView ? partyDistance : distance) + groupDistance;
             RaycastHit hit;
-            if (Physics.SphereCast(focus, collisionRadius, back, out hit, distance, obstructions, QueryTriggerInteraction.Ignore))
-                dist = Mathf.Max(0.3f, hit.distance);
+            if (Physics.SphereCast(focus, collisionRadius, back, out hit, dist, obstructions, QueryTriggerInteraction.Ignore))
+                dist = Mathf.Max(partyView ? 6f : 0.3f, hit.distance);   // party view never crowds the heroes
 
             Vector3 pos = focus + back * dist;
 

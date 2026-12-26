@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5161348046811902439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 01 Rows of cots fill what used to be the Al
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: Rows of cots fill what used to be the Alchemists' Guild hall. You can tell
+    by the soot-black rafters and the faded charts of elements still pinned to the
+    walls.
+  next: {fileID: 3993428948155489273}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: notice_shelter
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: notice_shelter
+  start: {fileID: -5161348046811902439}
+  onEnd: []
+--- !u!114 &3993428948155489273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 02 Forty-odd people look up when you walk i
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: Forty-odd people look up when you walk in. Nobody seems surprised to see
+    a stranger. Nobody seems hopeful, either.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []

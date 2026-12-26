@@ -1,0 +1,287 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9140973719535948812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 03 A young woman with singed sleeves and in
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: A young woman with singed sleeves and ink to the elbows is arranging empty
+    glass vials in a row on a windowsill. Every one of them has been washed.
+  next: {fileID: -82620963048155983}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-7346954516438239190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 06 You try making a profit on lead when the
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 29d84d103499e264bb740cd777f85aa9, type: 2}
+  text: You try making a profit on lead when the Burgomaster wants a third of the
+    gold.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: Where is everyone going?
+    next: {fileID: 1810559554260186537}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+  - text: Isn't this the one place alchemy is welcome?
+    next: {fileID: 2908055417503128204}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+--- !u!114 &-6739532619386359806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 02 I'll be at the fountain when you need me
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 29d84d103499e264bb740cd777f85aa9, type: 2}
+  text: I'll be at the fountain when you need me. If it ever runs again, I'm the
+    one who'll fix it.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-4458259490190131834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8136af0711e74b6dae893a89619134a0, type: 3}
+  m_Name: 01 Branch
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.BranchAsset
+  cases:
+  - when:
+      combine: 0
+      terms:
+      - kind: 0
+        key: shelter_wren_helped
+        amount: 1
+        negate: 0
+    next: {fileID: -6739532619386359806}
+  hasElse: 1
+  elseNext: {fileID: -9140973719535948812}
+--- !u!114 &-2864356316242185178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 05 I'm Wren. Alchemist, mostly. Apprentice,
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 29d84d103499e264bb740cd777f85aa9, type: 2}
+  text: 'I''m Wren. Alchemist, mostly. Apprentice, officially. My master closed the
+    workshop in spring. Guild fees tripled, and then came the Emergency Levy: a cut
+    of every transmutation, a cut of every reagent.'
+  next: {fileID: -7346954516438239190}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-1278825879666341917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 10 A fund with one investment, and it smell
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 29d84d103499e264bb740cd777f85aa9, type: 2}
+  text: A fund with one investment, and it smells like wet pennies. Keep the decree.
+    Somebody should read it to her face.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter:
+  - kind: 2
+    key: levy_decree
+    eventType: Talk
+    amount: 1
+  - kind: 0
+    key: shelter_wren_helped
+    eventType: Talk
+    amount: 1
+  - kind: 5
+    key: wren
+    eventType: Talk
+    amount: 1
+  choices: []
+--- !u!114 &-208916609859818867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: '08 They nailed it to every pump in town. I '
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 29d84d103499e264bb740cd777f85aa9, type: 2}
+  text: They nailed it to every pump in town. I peeled one off, since someone ought
+    to read it properly. Read the last line.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: What does the last line say?
+    next: {fileID: 8565525738259111423}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+--- !u!114 &-82620963048155983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 04 Careful, don't breathe near those. They'
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 29d84d103499e264bb740cd777f85aa9, type: 2}
+  text: Careful, don't breathe near those. They're empty, but I haven't forgiven
+    them yet.
+  next: {fileID: -2864356316242185178}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: wren_1
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: wren_1
+  start: {fileID: -4458259490190131834}
+  onEnd: []
+--- !u!114 &1810559554260186537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 07 The capital, mostly. Half my friends are
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 29d84d103499e264bb740cd777f85aa9, type: 2}
+  text: The capital, mostly. Half my friends are gone. The ones who stayed are alchemists
+    with nothing to be alchemists with.
+  next: {fileID: -208916609859818867}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &2908055417503128204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 11 That's the joke, isn't it_ Winthorpe Val
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 29d84d103499e264bb740cd777f85aa9, type: 2}
+  text: That's the joke, isn't it? Winthorpe Valley was supposed to be the one town
+    where alchemy was safe, loud, and encouraged. Now it's the one place nobody can
+    afford to practice.
+  next: {fileID: -208916609859818867}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &8565525738259111423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 09 Proceeds to the Burgomaster's Enterprise
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 29d84d103499e264bb740cd777f85aa9, type: 2}
+  text: Proceeds to the Burgomaster's Enterprise Fund.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: What's the Enterprise Fund?
+    next: {fileID: -1278825879666341917}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []

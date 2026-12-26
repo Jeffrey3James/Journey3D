@@ -1330,6 +1330,7 @@ namespace GameCore
             log.AppendLine("journey chapter 2 (ambush, Simone, the Aura, the orbs, the twins)");
             var e = new GameEngine(Q.Group("ch2_root", "Root").Sequential().Add(JourneyToTheEndQuest.Chapter2()));
             JourneyToTheEnd.AddContent(e);
+            e.PlayerLevels.SkillPointsLocked = true;   // as JourneyToTheEnd.Create does
             string playing = null;
             e.CutsceneRequested += id => playing = id;
             e.StartGame();
@@ -1359,6 +1360,8 @@ namespace GameCore
             e.CutsceneFinished(JourneyToTheEndModel.CutsceneIds.KidsBeatYou, false);
             Check(StateOf(e, StepIds.TryTheOrbs) == NodeState.Active, "then the five orbs behind the house");
             Check(!e.Facts.HasFlag(FlagIds.SkillTreeUnlocked) && !e.Facts.HasFlag(FlagIds.HudMana), "no skill tree or mana bar before the orbs");
+            e.PlayerLevels.AddXp(e.PlayerLevels.XpToNext);
+            Check(e.PlayerLevels.Level == 2 && e.PlayerLevels.SkillPoints == 0, "a level before the unlock gives no skill point");
 
             // Touch four orbs: the reveal waits for the fifth.
             ConversationId[] orbs = { ConvoIds.OrbDawnward, ConvoIds.OrbDawnshift, ConvoIds.OrbDawnreach, ConvoIds.OrbDawnforge, ConvoIds.OrbDawnbind };
@@ -1379,6 +1382,9 @@ namespace GameCore
             e.CutsceneFinished(JourneyToTheEndModel.CutsceneIds.OrbReveal, false);
             Check(e.Facts.HasFlag(FlagIds.DawnbreakRevealed) && e.Facts.HasFlag(FlagIds.SkillTreeUnlocked) && e.Facts.HasFlag(FlagIds.HudMana),
                   "it reveals Dawnbreak and opens the skill tree and the mana bar");
+            Check(e.PlayerLevels.SkillPoints == 2, "the skill tree opens with 2 points");
+            e.PlayerLevels.AddXp(e.PlayerLevels.XpToNext);
+            Check(e.PlayerLevels.SkillPoints == 3, "each level after that is 1 more point");
             e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.Carter);
             Check(StateOf(e, StepIds.BeatKids) == NodeState.Active, "Carter down, Carson still standing");
             e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.Carson);

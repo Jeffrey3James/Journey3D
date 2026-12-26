@@ -137,7 +137,7 @@ namespace GameUnity
         {
             readonly PlayerCombat owner;
 
-            public PlayerCombatant(PlayerCombat owner) : base(1, CombatWorld.TeamPlayer) { this.owner = owner; }
+            public PlayerCombatant(PlayerCombat owner) : base(1, CombatWorld.TeamPlayer, EngineBootstrap.Engine != null ? EngineBootstrap.Engine.PlayerLevels : null) { this.owner = owner; }
 
             public override Vec2 Position { get { return new Vec2(owner.transform.position.x, owner.transform.position.y); } }
             public override Vec2 Facing { get { return new Vec2(owner.player.Core.FacingX, owner.player.Core.FacingY); } }

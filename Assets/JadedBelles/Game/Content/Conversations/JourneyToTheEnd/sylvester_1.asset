@@ -1,0 +1,354 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7881459642573958107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 14 You're kind to come and talk to an old m
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: You're kind to come and talk to an old man. If you find a satchel, a brown
+    one, with a tag, you'll know whose it is.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-6712441726498747332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 07 Fourteen coins and a heel of bread. They
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: Fourteen coins and a heel of bread. They're welcome to those, whoever they
+    are. The papers, though.
+  next: {fileID: 4211798148034868723}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-5403000063258656111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 09 Money leaving, month after month. The Po
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: 'Money leaving, month after month. The Poor Relief Fund, the Watch payroll,
+    the Schoolhouse account. All of it landing in the same place: a ledger line called
+    Luminous Tonics.'
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: That's embezzlement.
+    next: {fileID: -1619745958587515092}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+  - text: Why didn't you take this to anyone?
+    next: {fileID: 9153336342095589989}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+--- !u!114 &-1619745958587515092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 10 That's the word I was too polite to use.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: That's the word I was too polite to use. I tried to carry them to Grace myself,
+    but my legs, and then the eviction...
+  next: {fileID: 6717177057556376057}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-702241310233887662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 13 Because somebody should. A clerk who bur
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: Because somebody should. A clerk who burns the books is no clerk at all.
+  next: {fileID: -5403000063258656111}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: sylvester_1
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: sylvester_1
+  start: {fileID: 363755697403726399}
+  onEnd: []
+--- !u!114 &363755697403726399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8136af0711e74b6dae893a89619134a0, type: 3}
+  m_Name: 01 Branch
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.BranchAsset
+  cases:
+  - when:
+      combine: 0
+      terms:
+      - kind: 0
+        key: shelter_sylvester_helped
+        amount: 1
+        negate: 0
+    next: {fileID: 7516463504813004631}
+  hasElse: 1
+  elseNext: {fileID: 6506130043749279841}
+--- !u!114 &1684045535884596854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 04 That's mine. That's... where did you fin
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: That's mine. That's... where did you find it?
+  next: {fileID: 6344243811067523556}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &3063283676107681229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 06 You hand over the satchel. He opens it w
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: You hand over the satchel. He opens it with shaking fingers, counts the coins,
+    and nods as if he already knew the answer.
+  next: {fileID: -6712441726498747332}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter:
+  - kind: 3
+    key: sylvesters_bag
+    eventType: Talk
+    amount: 1
+  choices: []
+--- !u!114 &4211798148034868723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 08 Forty years I kept the treasury books fo
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: Forty years I kept the treasury books for this town. When Lucille took the
+    chair, she told me to streamline the records. I streamlined nothing. I kept copies.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: What do the copies show?
+    next: {fileID: -5403000063258656111}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+  - text: Why keep them?
+    next: {fileID: -702241310233887662}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+--- !u!114 &6344243811067523556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8136af0711e74b6dae893a89619134a0, type: 3}
+  m_Name: 05 Branch
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.BranchAsset
+  cases:
+  - when:
+      combine: 0
+      terms:
+      - kind: 1
+        key: sylvesters_bag
+        amount: 1
+        negate: 0
+    next: {fileID: 3063283676107681229}
+  hasElse: 1
+  elseNext: {fileID: -7881459642573958107}
+--- !u!114 &6506130043749279841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 03 An old man sits at the end of a row of c
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: An old man sits at the end of a row of cots, both hands on a cane. His face
+    changes when he sees what you're carrying.
+  next: {fileID: 1684045535884596854}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &6717177057556376057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 11 Take them. You have young legs. Show Gra
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: Take them. You have young legs. Show Grace, she's at the back, teaching.
+    Or show anyone who will read.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter:
+  - kind: 2
+    key: treasury_pages
+    eventType: Talk
+    amount: 1
+  - kind: 0
+    key: shelter_sylvester_helped
+    eventType: Talk
+    amount: 1
+  - kind: 5
+    key: sylvester
+    eventType: Talk
+    amount: 1
+  choices: []
+--- !u!114 &7516463504813004631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 02 Look after those pages. I trust you with
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: Look after those pages. I trust you with them more than the people who run
+    this town.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &9153336342095589989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 12 Who_ The one person I trusted lost an el
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 216dac874dfc8a7498b90e73e8c4f1b7, type: 2}
+  text: Who? The one person I trusted lost an election by a landslide, and the people
+    who count the votes are the people who sign the checks.
+  next: {fileID: 6717177057556376057}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []

@@ -40,6 +40,20 @@ namespace GameUnity
         public AbilityCaster Caster { get; private set; }
         public AbilityBook Book { get { return Caster != null ? Caster.Book : _book; } }
         public ManaPool Mana { get { return Caster != null ? Caster.Mana : null; } }
+        public WeaponImbue Imbue { get { return _imbue; } }
+        public AuraField Field { get { return _field; } }
+
+        /// <summary>The charged ability whose button is being held, or null.</summary>
+        public AbilityDef Holding
+        {
+            get
+            {
+                AbilityDef def;
+                return _chargeSlot >= 0 && AbilityLibrary.Shared.TryGet(Book.SlotAt(_chargeSlot), out def) ? def : null;
+            }
+        }
+
+        public float HeldSeconds { get { return _chargeSlot >= 0 ? Time.time - _chargeStart : 0f; } }
 
         readonly AbilityBook _book = new AbilityBook();
         SkillTreeState _tree;
@@ -138,6 +152,8 @@ namespace GameUnity
             var player = PlayerCombat3D.Instance;
             if (player == null) return;
             bool solid = zone.Kind == ZoneKind.Platform;
+            // A ground zone with its own effect needs no placeholder disc.
+            if (!solid && VfxDirector.Instance != null && VfxDirector.Instance.HasArt("zone." + zone.Kind.ToString().ToLowerInvariant())) return;
             var go = GameObject.CreatePrimitive(solid ? PrimitiveType.Cube : PrimitiveType.Cylinder);
             go.name = "Aura " + zone.Kind;
             float y = player.transform.position.y + (solid ? 0.8f : 0.05f);

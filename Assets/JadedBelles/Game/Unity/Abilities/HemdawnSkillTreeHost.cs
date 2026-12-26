@@ -36,10 +36,22 @@ namespace GameUnity
 
         void Update()
         {
-            if (State != null) return;
             var player = PlayerCombatLink.Combatant;
             if (player == null) return;   // the player is not in the scene yet
-            Build(player);
+            if (State == null) Build(player);
+            else if (player != bound) Rebind(player);
+        }
+
+        // A new gameplay scene brings a new player object: move the bought skills over so their stat bonuses follow.
+        void Rebind(CombatantBase player)
+        {
+            var ranks = State.ToSave();
+            bound = player;
+            State = new SkillTreeState(Tree, player.Levels, player.Stats);
+            State.Load(ranks);   // does not touch skill points
+
+            var abilities = GetComponent<PlayerAbilities>() ?? PlayerAbilities.Instance;
+            if (abilities != null) abilities.Bind(State);
         }
 
         void Build(CombatantBase player)

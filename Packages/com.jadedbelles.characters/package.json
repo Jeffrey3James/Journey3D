@@ -1,0 +1,8 @@
+{
+  "name": "com.jadedbelles.characters",
+  "displayName": "JadedBelles Characters",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "Build characters from modular art and save them as prefabs. Pure C# recipe (Core), builder (Unity), creator window (Editor).",
+  "author": { "name": "Stro" }
+}

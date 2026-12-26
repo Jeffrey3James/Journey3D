@@ -44,6 +44,11 @@ namespace Game.Weapons
         private Vec2 _bufferedAim;
         private Vec2 _aim;
 
+        /// <summary>A swing lasts at least this long (before attack speed), so its animation is not cut off. 0 = the weapon's own timing.</summary>
+        public float MinSwingSeconds = 0f;
+        /// <summary>Extra breather after the last step of a combo, so holding a rhythm on the button can't loop it forever without a gap.</summary>
+        public float FinisherRest = 0f;
+
         public float QueryPadding = 1f;   // should be >= your largest target radius
 
         public IWielder Owner { get { return _owner; } }
@@ -130,7 +135,10 @@ namespace Game.Weapons
                         // Events may have swapped/unequipped the weapon or cancelled the attack.
                         if (State != AttackState.WindUp || Weapon == null) return;
                         State = AttackState.Recovery;
-                        _timer = _step.Recovery / AttackSpeed;
+                        float recovery = Math.Max(_step.Recovery, MinSwingSeconds - _step.WindUp);
+                        int steps = Weapon.Data.Combo.Count;
+                        if (steps > 1 && _comboIndex == steps - 1) recovery += FinisherRest;
+                        _timer = recovery / AttackSpeed;
                     }
                     break;
 

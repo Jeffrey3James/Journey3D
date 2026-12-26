@@ -46,6 +46,8 @@ namespace GameUnity
         public bool useSimpleSword = false;
 
         public readonly PlayerCore3D Core = new PlayerCore3D();
+        /// <summary>Optional last word on velocity. LocalCoop uses it as the screen edge.</summary>
+        public System.Func<Vector3, Vector3> limitMove;
 
         CharacterController cc;
         Vector3 lastPos;
@@ -125,6 +127,7 @@ namespace GameUnity
 
             groundContact = false;
             groundNormal = Vector3.up;
+            if (limitMove != null) motion = limitMove(motion);
             cc.Move(motion * Time.deltaTime);
             lastPos = transform.position;
 

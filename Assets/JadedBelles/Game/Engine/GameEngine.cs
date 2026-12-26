@@ -702,6 +702,7 @@ namespace GameCore
             Quests.Load(s.Quests);
             Facts.Clear();
             for (int i = 0; i < s.Flags.Count; i++) Facts.SetFlag(s.Flags[i]);
+      UnlockSkillPointsIfOpen();
             for (int i = 0; i < s.ItemIds.Count && i < s.ItemCounts.Count; i++)
             {
                 // Old saves may still carry a story pickup in the bag: keep the fact, drop the item.
@@ -974,6 +975,20 @@ namespace GameCore
             Toast(string.IsNullOrEmpty(who) ? line : who + ": " + line);
         }
 
+        /// <summary>Skill Points handed over when the skill tree opens; after that it is LevelSystem.SkillPointsPerLevel.</summary>
+        public const int StartingSkillPoints = 2;
+
+        /// <summary>
+        /// The player's level, XP and points. The engine owns it because the player object is rebuilt in every gameplay scene.
+        /// </summary>
+        public readonly Game.Progression.LevelSystem PlayerLevels = new Game.Progression.LevelSystem();
+
+        void UnlockSkillPointsIfOpen()
+        {
+            if (Facts.HasFlag(GameModel.JourneyToTheEndModel.Flags.SkillTreeUnlocked) && PlayerLevels.UnlockSkillPoints(StartingSkillPoints))
+                ShowToast("Skill tree unlocked. " + StartingSkillPoints + " skill points (K).");
+        }
+
         void OnReward(QuestNode node, Reward reward)
         {
             // Items go straight into the bag; everything else is the game's to interpret via RewardGranted.
@@ -990,6 +1005,7 @@ namespace GameCore
             if (flagReward != null)
             {
                 if (flagReward.Value) Facts.SetFlag(flagReward.Flag); else Facts.ClearFlag(flagReward.Flag);
+                UnlockSkillPointsIfOpen();
             }
             // A quest releases a door, gate or window with .UnlocksOpening(id): the quest hands over the id, the engine makes the call.
             var openingUnlock = reward.Type as OpeningUnlock;

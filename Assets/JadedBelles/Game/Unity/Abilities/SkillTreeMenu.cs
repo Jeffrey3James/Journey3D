@@ -53,6 +53,12 @@ namespace GameUnity
 
             var player = PlayerCombatLink.Combatant;
             GUILayout.Label("SKILL TREE   (K or Esc closes)" + (state != null && player != null ? "   Skill points: " + player.Levels.SkillPoints : ""));
+            if (player != null && player.Levels.SkillPointsLocked)
+            {
+                GUILayout.Label("Locked. The skill tree opens after the orbs.");
+                GUILayout.EndArea();
+                return;
+            }
             _branch = GUILayout.Toolbar(_branch, System.Enum.GetNames(typeof(AuraBranch)));
             _tier = GUILayout.Toolbar(_tier, new[] { "Tier I", "Tier II", "Tier III", "Tier IV", "Tier V" });
 

@@ -2,6 +2,7 @@
     "name": "JadedBelles.Game.Editor",
     "rootNamespace": "GameEditor",
     "references": [
+        "JadedBelles.Game.Vfx",
         "JadedBelles.Game.Model",
         "JadedBelles.Game.Quests",
         "JadedBelles.Input.Gestures",

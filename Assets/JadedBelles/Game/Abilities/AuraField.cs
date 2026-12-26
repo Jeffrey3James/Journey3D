@@ -30,6 +30,8 @@ namespace Game.Abilities
 
         public event Action<AbilityZone> Added;
         public event Action<AbilityZone> Removed;
+        /// <summary>A turret fired: the zone and where its target stands. For visuals.</summary>
+        public event Action<AbilityZone, Vec2> Shot;
 
         public AuraField(AbilityServices services) { _services = services; }
 
@@ -96,6 +98,7 @@ namespace Game.Abilities
                 if (z.Kind == ZoneKind.Turret)
                 {
                     if (z.Pulse > 0f) break;
+                    if (Shot != null) Shot(z, t.Position);
                     t.ApplyDamage(new DamageResult { Attacker = z.Owner, Target = t, Amount = 5f, Type = DamageType.Magic });
                     break;   // one target per shot
                 }

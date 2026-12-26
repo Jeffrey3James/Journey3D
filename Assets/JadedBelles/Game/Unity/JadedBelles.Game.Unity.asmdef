@@ -2,7 +2,11 @@
     "name": "JadedBelles.Game.Unity",
     "rootNamespace": "GameUnity",
     "references": [
+        "JadedBelles.Game.Vfx",
         "JadedBelles.Input.Gamepad",
+        "JadedBelles.LocalPlayers.Core",
+        "JadedBelles.LocalPlayers.Unity",
+        "Unity.InputSystem",
         "JadedBelles.Game.Model",
         "JadedBelles.Game.Quests",
         "JadedBelles.Input.Gestures",

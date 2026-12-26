@@ -1,0 +1,7 @@
+{
+  "name": "JadedBelles.LocalPlayers.Core",
+  "rootNamespace": "JadedBelles.LocalPlayers",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: faaa9c8d5f024e40820e1b62a0e55caf
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 206665
+  packageName: All In 1 Vfx Toolkit
+  packageVersion: 2.43
+  assetPath: Assets/Plugins/AllIn1Assets/AllIn1Shared/Editor/Utilities/DemoMissingScriptsStripper.cs
+  uploadId: 1085836

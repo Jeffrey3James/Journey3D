@@ -31,7 +31,10 @@ namespace GameUnity
         public static bool Roll { get { return Back && backClaimed != Time.frameCount; } }
 
 #if ENABLE_INPUT_SYSTEM
-        static Gamepad Pad { get { return Gamepad.current; } }
+        /// <summary>Set by co-op so the hero and menus read only player one's pad. Null = whichever pad was used last.</summary>
+        public static System.Func<Gamepad> PrimaryPad;
+
+        static Gamepad Pad { get { return PrimaryPad != null ? PrimaryPad() : Gamepad.current; } }
 
         static bool Hit(ButtonControl b) { return b.wasPressedThisFrame; }
 

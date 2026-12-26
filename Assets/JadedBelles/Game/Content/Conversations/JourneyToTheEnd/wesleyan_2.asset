@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5560727032000613864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 02 He made her sick to sell her the cure. I
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 52074c3b616f31e44ad5de0c368a6365, type: 2}
+  text: He made her sick to sell her the cure. I want him to pay.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: I'll help you.
+    next: {fileID: 1590531220368068688}
+    showIf:
+      combine: 0
+      terms: []
+    effects:
+    - kind: 0
+      key: banyorp_raid_lab
+      eventType: Talk
+      amount: 1
+    - kind: 5
+      key: banyorp_decided
+      eventType: Story
+      amount: 1
+  - text: Join the resistance instead.
+    next: {fileID: 7830311093841922835}
+    showIf:
+      combine: 0
+      terms: []
+    effects:
+    - kind: 0
+      key: banyorp_joined_resistance
+      eventType: Talk
+      amount: 1
+    - kind: 5
+      key: banyorp_decided
+      eventType: Story
+      amount: 1
+    - kind: 5
+      key: banyorp_joins
+      eventType: Story
+      amount: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: wesleyan_2
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: wesleyan_2
+  start: {fileID: 6408992104340035999}
+  onEnd: []
+--- !u!114 &1590531220368068688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 03 Then we burn his lab and let the whole t
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 52074c3b616f31e44ad5de0c368a6365, type: 2}
+  text: Then we burn his lab and let the whole town hear why.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &6408992104340035999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 01 There was nothing wrong with her. The me
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 3d3b247d7cf91da4aadb596e2b2941de, type: 2}
+  text: There was nothing wrong with her. The medicine has been causing it.
+  next: {fileID: -5560727032000613864}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter:
+  - kind: 5
+    key: wesleyan
+    eventType: Talk
+    amount: 1
+  choices: []
+--- !u!114 &7830311093841922835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 04 ...Fine. Not today. But I'll be there wh
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 52074c3b616f31e44ad5de0c368a6365, type: 2}
+  text: ...Fine. Not today. But I'll be there when the Queen falls.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []

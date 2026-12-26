@@ -667,7 +667,7 @@ MonoBehaviour:
   player: {fileID: 588312156}
   useSaturdayTutorial: 0
   controllerMode: 1
-  conversationAssets: {fileID: 0}
+  conversationAssets: {fileID: 11400000, guid: f36f032a76252224fb8d0ae306204da3, type: 2}
 --- !u!4 &665791387
 Transform:
   m_ObjectHideFlags: 0

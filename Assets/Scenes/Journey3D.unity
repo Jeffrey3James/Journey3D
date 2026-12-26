@@ -10122,6 +10122,68 @@ MonoBehaviour:
   lootTable: PotatoPlant
   pickupPrefab: {fileID: 0}
   regrowSeconds: 10
+--- !u!1001 &400231603
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 739486537}
+    m_Modifications:
+    - target: {fileID: 901701665952568416, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_Name
+      value: StovePotVfx
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+--- !u!4 &400231604 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8925827365345505782, guid: 660256a717ec93943ba6e4be017b373c, type: 3}
+  m_PrefabInstance: {fileID: 400231603}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &401684941 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 949618687576464792, guid: 6b2aa65405a920d40be460caf79da60e, type: 3}
@@ -18599,6 +18661,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1558458204}
+  - {fileID: 400231604}
   m_Father: {fileID: 1909932898}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &741014032 stripped
