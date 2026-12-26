@@ -63,6 +63,7 @@ namespace GameUnity.Ui
 
         void Update()
         {
+            if (Time.timeScale == 0f) return;   // paused
             var e = EngineBootstrap.Engine;
             if (e != bound) Rebind(e);
             EnsureHud(e);

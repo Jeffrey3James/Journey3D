@@ -13,6 +13,10 @@ namespace SceneSystem.Unity
         [SerializeField] SceneId startScene = SceneId.Home;
         [SerializeField] SpawnId startSpawn = SpawnId.Default;
 
+        /// <summary>Set by a loaded save before this scene starts: boot there instead of at startScene.</summary>
+        public static SceneFlowSnapshot PendingBoot;
+        public static SceneStateStore.Snapshot PendingState;
+
         public SceneFlow Flow { get; private set; }
         public SceneStateStore State { get; } = new SceneStateStore();
 
@@ -24,8 +28,12 @@ namespace SceneSystem.Unity
 
         void Start()
         {
-            // For a loaded save, call Flow.Boot(snapshot) instead and State.Import(...) first.
-            Flow.Boot(new SceneLocation(startScene, startSpawn));
+            var saved = PendingBoot;
+            if (PendingState != null) State.Import(PendingState);
+            PendingBoot = null;
+            PendingState = null;
+            if (saved != null) Flow.Boot(saved);
+            else Flow.Boot(new SceneLocation(startScene, startSpawn));
         }
     }
 }

@@ -89,7 +89,7 @@ namespace GameUnity.Ui
                 var el = layout.Q<VisualElement>("slot-" + i);
                 if (el == null) { Debug.LogError("[UI] Layout " + m.Layout + " is missing slot-" + i); continue; }
                 slotEls[i] = el;
-                el.RegisterCallback<ClickEvent>(evt => m.ClickSlot(index));
+                el.PadClick(() => m.ClickSlot(index));
                 Hover(el, () => { var s = m.Slot(index); return s.ItemId != null ? s.Name + " x" + s.Quantity : (s.Hint ?? ""); });
             }
 
@@ -99,7 +99,7 @@ namespace GameUnity.Ui
             if (outputEl == null) Debug.LogError("[UI] Layout " + m.Layout + " has no 'output' element");
             else
             {
-                outputEl.RegisterCallback<ClickEvent>(evt => m.ClickOutput());
+                outputEl.PadClick(() => m.ClickOutput());
                 Hover(outputEl, () => { var o = m.Output(); return o.HasItem ? o.Name + (string.IsNullOrEmpty(o.Reason) ? "" : "  -  " + o.Reason) : ""; });
             }
 
@@ -112,7 +112,7 @@ namespace GameUnity.Ui
                 var button = el as Button;
                 if (button != null) button.clicked += () => m.Press(id);
                 // The cooking bar is the obvious thing to click when it fills up, so it takes the dish too (the output slot still works).
-                if (id == "progress") el.RegisterCallback<ClickEvent>(evt => m.ClickOutput());
+                if (id == "progress") el.PadClick(() => m.ClickOutput());
             });
         }
 
@@ -169,7 +169,7 @@ namespace GameUnity.Ui
                     row.Add(made);
                 }
                 row.Add(need);
-                row.RegisterCallback<ClickEvent>(evt => m.ClickRecipe(id));
+                row.PadClick(() => m.ClickRecipe(id));
                 Hover(row, () => detail);
                 book.Add(row);
             }
@@ -186,7 +186,7 @@ namespace GameUnity.Ui
                 cell.AddToClassList("mc-slot");
                 FillCell(cell, row.ItemId, row.Name, row.Available, null, true);
                 cell.EnableInClassList("dim", row.Available <= 0);
-                cell.RegisterCallback<ClickEvent>(evt => m.ClickInventory(row.ItemId));
+                cell.PadClick(() => m.ClickInventory(row.ItemId));
                 Hover(cell, () => row.Name + " x" + row.Available);
                 invGrid.Add(cell);
             }
@@ -283,6 +283,7 @@ namespace GameUnity.Ui
         void Hover(VisualElement el, Func<string> text)
         {
             el.RegisterCallback<PointerEnterEvent>(evt => info.text = text());
+            el.PadHint(() => info.text = text());
             el.RegisterCallback<PointerLeaveEvent>(evt => info.text = " ");
         }
     }

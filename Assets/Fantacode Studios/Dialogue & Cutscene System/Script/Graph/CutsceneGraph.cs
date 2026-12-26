@@ -81,7 +81,7 @@ namespace FC_CutsceneSystem
         {
             get
             {
-                return cutsceneEditorManager == null ? FindObjectOfType<CutsceneEditorManager>() : cutsceneEditorManager;
+                return cutsceneEditorManager == null ? FindAnyObjectByType<CutsceneEditorManager>() : cutsceneEditorManager;
             }
             set { cutsceneEditorManager = value; }
         }

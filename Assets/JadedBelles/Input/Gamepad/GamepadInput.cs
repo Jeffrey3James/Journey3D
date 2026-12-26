@@ -53,6 +53,8 @@ namespace GameUnity
         public static bool Map { get { return Pad != null && Hit(Pad.selectButton); } }
         public static bool DpadUp { get { return Pad != null && Hit(Pad.dpad.up); } }
         public static bool DpadDown { get { return Pad != null && Hit(Pad.dpad.down); } }
+        public static bool DpadLeft { get { return Pad != null && Hit(Pad.dpad.left); } }
+        public static bool DpadRight { get { return Pad != null && Hit(Pad.dpad.right); } }
 
         static ButtonControl Slot(int slot)
         {
@@ -87,6 +89,8 @@ namespace GameUnity
         public static bool Map { get { return false; } }
         public static bool DpadUp { get { return false; } }
         public static bool DpadDown { get { return false; } }
+        public static bool DpadLeft { get { return false; } }
+        public static bool DpadRight { get { return false; } }
         public static bool AbilityPressed(int slot) { return false; }
         public static bool AbilityReleased(int slot) { return false; }
 #endif

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: f83920d032f001e4c83a63e44aef2664
+  - enabled: 1
     path: Assets/Scenes/Bootstrap.unity
     guid: c360d0894d3e8c145bfe5a55ad445610
   - enabled: 1
@@ -104,6 +107,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Dens/Den_A24.unity
     guid: 6605fba807f27444199c00d783b7a159
+  - enabled: 1
+    path: Assets/Scenes/Chapters/RegainSkojoldborgReach.unity
+    guid: 94af2f8be21a3cc48bcb152f440e403a
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

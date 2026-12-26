@@ -61,6 +61,7 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\JadedBelles\Loose\SaveSystem\Core\SaveSlots.cs" />
     <Compile Include="Assets\JadedBelles\Loose\SaveSystem\Core\IDataService.cs" />
     <Compile Include="Assets\JadedBelles\Loose\SaveSystem\Core\ISerializer.cs" />
     <Compile Include="Assets\JadedBelles\Loose\SaveSystem\Core\GameData.cs" />
@@ -580,6 +581,14 @@
     <ProjectReference Include="JadedBelles.Game.Engine.Player.csproj">
       <Project>{9CE0AE3A-FD29-C454-3DA6-7891A526B1F9}</Project>
       <Name>JadedBelles.Game.Engine.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Character.Core.Player.csproj">
+      <Project>{FA0BD500-8DCC-479A-7E43-8C28EC3943D5}</Project>
+      <Name>JadedBelles.Character.Core.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Scenes.Flow.Player.csproj">
+      <Project>{62F55047-2389-4E0B-C7E9-59BDED8DDEF5}</Project>
+      <Name>JadedBelles.Scenes.Flow.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Maps.Core.Player.csproj">
       <Project>{21E2AB99-2477-9940-04DD-F62525E129ED}</Project>

@@ -13,6 +13,11 @@ namespace GameUnity
     {
         public static bool MenuOpen;   // set by the HUD while a menu is up
         
+        // Player settings (set by GameSettings).
+        public static float LookScale = 1f;
+        public static bool InvertY, ToggleSprint;
+        bool sprintOn, sprintWasHeld;
+
         public KeyCode jumpKey = KeyCode.Space;
         public KeyCode sprintKey = KeyCode.LeftShift;
         public KeyCode rollKey = KeyCode.LeftControl;
@@ -119,6 +124,13 @@ namespace GameUnity
                 jumpHeld |= GamepadInput.JumpHeld;
                 sprint |= GamepadInput.SprintHeld;
             }
+            if (ToggleSprint)
+            {
+                if (sprint && !sprintWasHeld) sprintOn = !sprintOn;
+                sprintWasHeld = sprint;
+                if (move.sqrMagnitude < 0.01f) sprintOn = false;   // stopping ends the sprint
+                sprint = sprintOn;
+            }
             return new PlayerInput
             {
                 MoveX = move.x,
@@ -141,6 +153,8 @@ namespace GameUnity
                 look += new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * mouseSensitivity;
 #endif
             if (!MenuOpen) look += Vector2.Scale(GamepadInput.Look, stickLookSpeed) * Time.deltaTime;
+            look *= LookScale;
+            if (InvertY) look.y = -look.y;
             return look;
         }
 

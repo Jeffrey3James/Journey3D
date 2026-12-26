@@ -342,7 +342,7 @@ namespace FC_CutsceneSystem
             {
                 sb.Append(',').Append(langauge).Append(',').Append(langauge + " Audio FileName");
             }
-            var cutsceneGraphs = FindObjectsOfType<CutsceneGraph>().ToList();
+            var cutsceneGraphs = FindObjectsByType<CutsceneGraph>(FindObjectsSortMode.InstanceID).ToList();
             foreach (var graph in cutsceneGraphs)
             {
                 var nodes = graph.nodes.Where(n => n.nodeType == NodeType.Dialog || n.nodeType == NodeType.Choice);
@@ -404,7 +404,7 @@ namespace FC_CutsceneSystem
 
         void UpdateLanguageTexts(string path)
         {
-            var cutsceneGraphs = FindObjectsOfType<CutsceneGraph>().ToList();
+            var cutsceneGraphs = FindObjectsByType<CutsceneGraph>(FindObjectsSortMode.InstanceID).ToList();
             var data = GetContentsAsArray(path);
             foreach (var graph in cutsceneGraphs)
             {
@@ -677,7 +677,7 @@ namespace FC_CutsceneSystem
         void ReloadTable()
         {
             totalNodes = new List<NodeBase>();
-            cutsceneGraphs = FindObjectsOfType<CutsceneGraph>().ToList();
+            cutsceneGraphs = FindObjectsByType<CutsceneGraph>(FindObjectsSortMode.InstanceID).ToList();
             foreach (var graph in cutsceneGraphs)
             {
                 var nodes = graph.nodes.Where(n => n.nodeType == NodeType.Dialog || n.nodeType == NodeType.Choice).ToList();

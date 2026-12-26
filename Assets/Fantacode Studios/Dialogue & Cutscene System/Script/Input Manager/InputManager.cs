@@ -39,6 +39,18 @@ namespace FC_CutsceneSystem
 #endif
 
 
+#if inputsystem
+        // Actions that were enabled must be disabled and disposed when the scene unloads, or Unity reports a leak.
+        private void OnDestroy()
+        {
+            if (inputActionManager == null) return;
+            if (CutsceneManager.instance != null) CutsceneManager.instance.OnCutsceneStart -= inputActionManager.Enable;
+            inputActionManager.Disable();
+            inputActionManager.Dispose();
+            inputActionManager = null;
+        }
+#endif
+
         #region Input Manager
 
         public bool CheckInputDown(List<KeyCode> keyCodes)

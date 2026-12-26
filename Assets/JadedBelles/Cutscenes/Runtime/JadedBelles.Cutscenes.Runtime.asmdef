@@ -1,7 +1,7 @@
 {
     "name": "JadedBelles.Cutscenes.Runtime",
     "rootNamespace": "Cutscenes.Runtime",
-    "references": [
+    "references": ["JadedBelles.Settings", 
         "JadedBelles.Input.Gamepad",
         "JadedBelles.Cutscenes.Core",
         "Unity.TextMeshPro",

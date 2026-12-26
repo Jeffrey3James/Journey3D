@@ -127,11 +127,13 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\WeaponVisualCatalog.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpeningAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ActivateWhenFlag.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Ui\PadNavigator.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombatLink.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableMarker.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerController.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractionPromptView.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Player.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ObjectiveGuide.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationNodeAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\UiBootstrap.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\HideWhenUsed.cs" />
@@ -1084,6 +1086,18 @@
     <ProjectReference Include="JadedBelles.Maps.Unity.Player.csproj">
       <Project>{D091E719-468F-8188-9A8F-28AF6FCCB973}</Project>
       <Name>JadedBelles.Maps.Unity.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Core.Player.csproj">
+      <Project>{21E2AB99-2477-9940-04DD-F62525E129ED}</Project>
+      <Name>JadedBelles.Maps.Core.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Scenes.Flow.Player.csproj">
+      <Project>{62F55047-2389-4E0B-C7E9-59BDED8DDEF5}</Project>
+      <Name>JadedBelles.Scenes.Flow.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Scenes.Flow.Unity.Player.csproj">
+      <Project>{3E3D01E1-E396-45E1-8CE6-57812462623E}</Project>
+      <Name>JadedBelles.Scenes.Flow.Unity.Player</Name>
     </ProjectReference>
     <ProjectReference Include="StroTheGoat.Senses.Core.Player.csproj">
       <Project>{3F167095-CF95-2BD9-98AA-76B5439E221E}</Project>

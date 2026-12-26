@@ -127,11 +127,13 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\WeaponVisualCatalog.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\OpeningAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ActivateWhenFlag.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Ui\PadNavigator.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombatLink.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableMarker.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerController.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractionPromptView.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Player.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\ObjectiveGuide.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationNodeAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\UiBootstrap.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\HideWhenUsed.cs" />
@@ -1440,6 +1442,18 @@
     <ProjectReference Include="JadedBelles.Maps.Unity.csproj">
       <Project>{A8672662-C36C-F6F3-D5C2-283F4DAB2A96}</Project>
       <Name>JadedBelles.Maps.Unity</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Maps.Core.csproj">
+      <Project>{59C51F05-E8AF-E75F-554A-C5005D8E4BA5}</Project>
+      <Name>JadedBelles.Maps.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Scenes.Flow.csproj">
+      <Project>{03BCE8B1-CC3F-6A5D-DBFA-AD01B7D09977}</Project>
+      <Name>JadedBelles.Scenes.Flow</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Scenes.Flow.Unity.csproj">
+      <Project>{FF54CD6D-363E-EF1C-0EAE-611B238ABD1F}</Project>
+      <Name>JadedBelles.Scenes.Flow.Unity</Name>
     </ProjectReference>
     <ProjectReference Include="StroTheGoat.Senses.Core.csproj">
       <Project>{3F54D05B-F830-D382-CB09-7D045D79158C}</Project>

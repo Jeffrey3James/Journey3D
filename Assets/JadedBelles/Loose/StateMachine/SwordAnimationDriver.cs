@@ -36,6 +36,7 @@ public class SwordAnimationDriver : MonoBehaviour
     private WeaponController weapon;
     private AnimState idleState;
     private readonly LocomotionBlend blend = new LocomotionBlend();
+    private readonly SyntyMoveState moves = new SyntyMoveState();
     private StrafeDirection rollDir;
     private bool carrying = true;   // false while a full-body sword clip (swing, roll, hit, death) plays
 
@@ -55,8 +56,8 @@ public class SwordAnimationDriver : MonoBehaviour
         animator.applyRootMotion = false;   // the CharacterController moves the player
 
         BuildStates();
-        if (!animator.HasState(0, Animator.StringToHash("Locomotion")))
-            Debug.LogWarning("SwordAnimationDriver: no Locomotion state. Run Tools > Journey3D > Build Sword Animator.", this);
+        if (!animator.HasState(0, Animator.StringToHash("Locomotion.LocomotionBlendTree")))
+            Debug.LogWarning("SwordAnimationDriver: this controller was not built from Synty's. Run Tools > Journey3D > Build Sword Animator.", this);
         Core.RollStarted += OnRollStarted;
 
         var combat = GetComponent<PlayerCombat3D>();
@@ -97,6 +98,23 @@ public class SwordAnimationDriver : MonoBehaviour
         animator.SetFloat("ForwardStrafe", blend.ForwardStrafe);
         animator.SetFloat("IsStrafing", blend.Strafing);
         animator.SetFloat("MoveRate", blend.PlayRate);
+        animator.SetFloat("ShuffleDirectionX", blend.DirectionX);
+        animator.SetFloat("ShuffleDirectionZ", blend.DirectionZ);
+
+        moves.Update(Core.VelocityX, Core.VelocityY, Core.VelocityZ, Core.YawDegrees, player.Core.Grounded,
+                     Core.MoveSpeed * Core.SpeedScale, Time.deltaTime);
+        animator.SetBool("MovementInputTapped", moves.Tapped);
+        animator.SetBool("MovementInputPressed", moves.Pressed);
+        animator.SetBool("MovementInputHeld", moves.Held);
+        animator.SetBool("IsStopped", moves.Stopped);
+        animator.SetBool("IsStarting", moves.Tapped || moves.Pressed);
+        animator.SetBool("IsWalking", moves.Gait == 1);
+        animator.SetInteger("CurrentGait", moves.Gait);
+        animator.SetFloat("LocomotionStartDirection", moves.StartDirection);
+        animator.SetFloat("LeanValue", moves.Lean);
+        animator.SetFloat("FallingDuration", moves.FallingSeconds);
+        animator.SetBool("IsGrounded", Core.Grounded);
+        animator.SetBool("IsJumping", !Core.Grounded && Core.VelocityY > 0.5f);
     }
 
     // Synty's two sword layers: the right arm and hand hold the sword over the locomotion clips.
@@ -122,11 +140,11 @@ public class SwordAnimationDriver : MonoBehaviour
 
     private void BuildStates()
     {
-        var idle = State("Idle", 0.15f);
+        // Synty's controller moves between its own idle, start, run, jump and landing states.
+        // We only jump into it here, after one of our actions.
+        var idle = State("Idle.Idle_Standing", 0.15f);
         idleState = idle;
-        var move = State("Locomotion", 0.15f);   // Synty's blend tree: walk, run, sprint and strafing
-        var jump = State("Jump");
-        var fall = State("Fall", 0.2f);
+        var move = State("Locomotion.LocomotionBlendTree", 0.15f);
         // Indexed by StrafeDirection: forward, back, left, right.
         var suffixes = new[] { "F", "B", "L", "R" };
         var rolls = new AnimState[4];
@@ -146,40 +164,15 @@ public class SwordAnimationDriver : MonoBehaviour
             machine.AddAnyTransition(rolls[i], When(() => Core.State == PlayerState.Roll && rollDir == dir));
         }
 
-        var idling = When(() => Core.State == PlayerState.Idle);
         var moving = When(() => Core.State == PlayerState.Move);
-        // The speed thresholds stop steps and slopes from flickering into the air clips.
-        var jumping = When(() => Core.State == PlayerState.Airborne && Core.VelocityY > 0.5f);
-        var falling = When(() => Core.State == PlayerState.Airborne && Core.VelocityY < -4f);
+        // Anything that isn't standing still goes back through locomotion; Synty takes it on to jump or fall.
+        var airborne = When(() => Core.State == PlayerState.Airborne);
 
-        // Every way of moving on the ground, from a given state. "ready" holds them back, e.g. until a swing is over.
+        // Ways out of an action back to moving. "ready" holds them back, e.g. until a swing is over.
         void AddMoving(AnimState from, System.Func<bool> ready)
         {
-            void To(AnimState to, System.Func<bool> condition)
-            {
-                if (from != to) machine.AddTransition(from, to, When(() => ready() && condition()));
-            }
-
-            To(move, () => moving.Evaluate());
+            machine.AddTransition(from, move, When(() => ready() && (moving.Evaluate() || airborne.Evaluate())));
         }
-
-        var ground = new[] { idle, move };
-
-        // Ground movement and the air.
-        foreach (var from in ground)
-        {
-            if (from != idle) machine.AddTransition(from, idle, idling);
-            AddMoving(from, () => true);
-            machine.AddTransition(from, jump, jumping);
-            machine.AddTransition(from, fall, falling);
-        }
-
-        foreach (var from in new[] { jump, fall })
-        {
-            machine.AddTransition(from, idle, idling);
-            AddMoving(from, () => true);
-        }
-        machine.AddTransition(jump, fall, AnimPredicates.Finished(animator, jump));
 
         // Light combo: swing, then its return-to-idle clip. Walking off or jumping cancels once the weapon is done.
         for (int i = 0; i < ComboLength; i++)
@@ -192,8 +185,6 @@ public class SwordAnimationDriver : MonoBehaviour
             foreach (var from in new[] { attack, recover })
             {
                 AddMoving(from, WeaponFree);
-                machine.AddTransition(from, jump, jumping);
-                machine.AddTransition(from, fall, falling);
             }
             machine.AddTransition(attack, recover, AnimPredicates.Finished(animator, attack));
             machine.AddTransition(recover, idle, AnimPredicates.Finished(animator, recover));
@@ -212,7 +203,7 @@ public class SwordAnimationDriver : MonoBehaviour
 
         machine.AddTransition(death, idle, When(() => Core.State != PlayerState.Dead));
 
-        machine.StateChanged += (from, to) => carrying = to == idle || to == move || to == jump || to == fall;
+        machine.StateChanged += (from, to) => carrying = to == idle || to == move;
         if (logStates) machine.StateChanged += (from, to) => Debug.Log($"Sword anim: {from?.StateName} -> {to.StateName}");
         machine.SetState(idle);
     }

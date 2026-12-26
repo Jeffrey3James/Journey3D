@@ -105,9 +105,9 @@
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Editors\CinemachineSplineDollyLookAtTargetsEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Utility\CinemachineEditorAnalytics.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineFramingTransposerEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\Vector2AsRangePropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\ChildCameraPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\CinemachineVirtualCameraEditor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\PropertyDrawers\Vector2AsRangePropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\BaseEditor.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Obsolete\VcamTargetPropertyDrawer.cs" />
     <Compile Include="Library\PackageCache\com.unity.cinemachine@f2cd014d716e\Editor\Upgrader\UpgradeObjectToCm3.cs" />

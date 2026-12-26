@@ -1802,7 +1802,7 @@ MonoBehaviour:
     kind: 1
   - id: 9
     sceneName: RegainSkojoldborgReach
-    kind: 1
+    kind: 0
   - id: 10
     sceneName: ReignOfGlory
     kind: 1
@@ -1877,6 +1877,9 @@ MonoBehaviour:
     kind: 1
   - id: 34
     sceneName: Den_A24
+    kind: 1
+  - id: 34
+    sceneName: Main Menu
     kind: 1
 --- !u!4 &1974316246
 Transform:

@@ -29,6 +29,9 @@
         "JadedBelles.Game.Crafting",
         "JadedBelles.Game.Ids",
         "JadedBelles.Maps.Unity",
+        "JadedBelles.Maps.Core",
+        "JadedBelles.Scenes.Flow",
+        "JadedBelles.Scenes.Flow.Unity",
         "StroTheGoat.Senses.Core",
         "StroTheGoat.Senses.Unity"
     ],

@@ -1522,6 +1522,10 @@
       <Project>{C83E3269-F4DE-86E1-0AD1-AC6B26725B2C}</Project>
       <Name>Unity.RenderPipelines.Core.Runtime.Shared</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Menu.csproj">
+      <Project>{30BBB7DE-0BAD-F163-AC87-2D9CB06C6B7A}</Project>
+      <Name>JadedBelles.Menu</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Crafting.csproj">
       <Project>{AFDC5FB0-336C-03B1-04AF-7398926A137E}</Project>
       <Name>JadedBelles.Game.Crafting</Name>
@@ -1558,6 +1562,10 @@
       <Project>{6C43044C-6D5D-5F8E-2E78-FAF14C67861E}</Project>
       <Name>Unity.Services.Core.Components</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Settings.csproj">
+      <Project>{E14FD795-538B-DA56-75E2-0DF917809964}</Project>
+      <Name>JadedBelles.Settings</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Maps.Core.csproj">
       <Project>{59C51F05-E8AF-E75F-554A-C5005D8E4BA5}</Project>
       <Name>JadedBelles.Maps.Core</Name>
@@ -1574,13 +1582,13 @@
       <Project>{F840DB53-F800-44A8-0BCA-4368084F124F}</Project>
       <Name>UnityEditor.SpatialTracking</Name>
     </ProjectReference>
-    <ProjectReference Include="UnityEngine.Advertisements.csproj">
-      <Project>{A83A219B-EC44-9112-9BD0-DB730850F72A}</Project>
-      <Name>UnityEngine.Advertisements</Name>
-    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.CityLife.csproj">
       <Project>{022B78D1-25FF-8626-C518-77C5C09562A6}</Project>
       <Name>JadedBelles.Game.CityLife</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEngine.Advertisements.csproj">
+      <Project>{A83A219B-EC44-9112-9BD0-DB730850F72A}</Project>
+      <Name>UnityEngine.Advertisements</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.csproj">
       <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
@@ -1725,6 +1733,10 @@
     <ProjectReference Include="UnityEngine.Advertisements.Editor.csproj">
       <Project>{5AD602EE-E0E4-FF05-5036-E9A247109F90}</Project>
       <Name>UnityEngine.Advertisements.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Menu.Editor.csproj">
+      <Project>{B3AE35BC-407C-5488-80F0-79B92CA3C968}</Project>
+      <Name>JadedBelles.Menu.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Config.Runtime.csproj">
       <Project>{13137AA6-CEC7-0A19-D73F-4CD96A068A2C}</Project>
@@ -1889,6 +1901,10 @@
     <ProjectReference Include="Unity.Burst.Editor.csproj">
       <Project>{CFCBA0CE-9BB7-60F8-D735-C00F1E1D923F}</Project>
       <Name>Unity.Burst.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Character.Core.csproj">
+      <Project>{35C24D70-46DF-4E4E-6561-EFF88488FF29}</Project>
+      <Name>JadedBelles.Character.Core</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Core.csproj">
       <Project>{F3381796-FA2C-8041-06A6-D540F69EC3EA}</Project>

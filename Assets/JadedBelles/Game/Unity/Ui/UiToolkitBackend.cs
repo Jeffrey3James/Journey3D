@@ -42,6 +42,7 @@ namespace GameUnity.Ui
         UIDocument document;
         VisualElement layer;
         VisualElement hudLayer;
+        readonly PadNavigator navigator = new PadNavigator();
 
         public string Name { get { return "UI Toolkit"; } }
 
@@ -49,6 +50,13 @@ namespace GameUnity.Ui
         public void Register(string panelId, string uxmlResource, string[] ussResources, Func<UiToolkitPresenter> create)
         {
             registrations[panelId] = new Registration { Uxml = uxmlResource, Uss = ussResources ?? new string[0], Create = create };
+        }
+
+        // Controller navigation for whichever screen is on top (the last one added to the menu layer).
+        void Update()
+        {
+            var top = layer != null && layer.childCount > 0 ? layer[layer.childCount - 1] : null;
+            navigator.Tick(top);
         }
 
         public bool Supports(string panelId) { return registrations.ContainsKey(panelId); }

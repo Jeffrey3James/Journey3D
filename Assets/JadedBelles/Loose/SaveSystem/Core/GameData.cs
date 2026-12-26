@@ -24,6 +24,12 @@ namespace SaveSystem
         public bool hasSave;            // JsonUtility turns a null object into an empty one, so this says whether engine and player are real
         public PlayerSave player;
         public GameCore.EngineSave engine;
+        public CharacterCreation.CharacterProfile character = new CharacterCreation.CharacterProfile();
+        public int sceneId, spawnId;                              // where the player is (SceneSystem ids)
+        public List<int> returnScenes = new List<int>(), returnSpawns = new List<int>();   // dungeon exits, bottom first
+        public SceneSystem.SceneStateStore.Snapshot sceneState;
+        public double playSeconds;
+        public string savedAt;
         public Maps.ExplorationSnapshot mapFog = new Maps.ExplorationSnapshot();   // the map's fog of war (an empty one means nothing explored yet)
     }
 }

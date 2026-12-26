@@ -87,6 +87,7 @@ namespace GameUnity
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void AutoCreate()
         {
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainMenu") return;   // the game scene brings its own
             if (FindAnyObjectByType<PlayerAbilities>() != null) return;
             var go = new GameObject("PlayerAbilities (test)");
             DontDestroyOnLoad(go);

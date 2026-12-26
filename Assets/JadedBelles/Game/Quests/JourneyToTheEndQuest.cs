@@ -53,6 +53,7 @@ namespace Quests {
 
             Q.Group(Steps.GetDadsAxe,"Get Dad's Axe").Sequential().Add(
               Q.Collect(Steps.GetStarterAxe,"Collect Dad's Old Axe", OneTimeItems.starterAxe, 1)
+                .With("map_area", "DireWolfCave")
                 .Sets(Flags.AxeCollected)     // switches on the cave's Wolf Spawn
                 .Sets(Flags.HudHealth)        // the fight starts here, so the health bar appears
                 .UnlocksOpening(Openings.RabbitGate),
@@ -69,6 +70,7 @@ namespace Quests {
     public static QuestNodeDef MakeRations () {
       return Q.Group(Steps.MakeRations, "Make Some Food").Sequential().Add(
         Q.Talk(Steps.TalkAbrahamRations, "Talk To Dad", Who.Abraham)
+        .With("map_area", "Home")
         .Grants(OneTimeItems.CanisterOne, 1)
         .Grants(CanisterSlotOne),
 
@@ -79,7 +81,7 @@ namespace Quests {
         Q.Leaf(Steps.MakeStew, "Make The Rabbit Stew", JourneyEvents.Craft, "rabbit_stew")),
 
         // Outside the parallel group: Dad only asks "you ready?" once the food is gathered and cooked.
-        Q.Talk(Steps.TalkAbrahamReady, "Talk To Dad", Who.Abraham));
+        Q.Talk(Steps.TalkAbrahamReady, "Talk To Dad", Who.Abraham).With("map_area", "Home"));
     }
 
     /// <summary>
@@ -91,7 +93,8 @@ namespace Quests {
     public static QuestNodeDef Chapter2 () {
       return Q.Group(Steps.Chapter2, "Chapter 2").Sequential()
         .Add(
-          Q.Reach(Steps.TravelToCapital, "Travel To The Capital", Location.BanditPass.Value),
+          Q.Reach(Steps.TravelToCapital, "Travel To The Capital", Location.BanditPass.Value)
+            .With("map_area", "OpenWorld"),
 
           Q.Cutscene(Steps.BanditAmbush, "Ambushed", CutsceneIds.BanditAmbush)
             .Sets(Flags.AmbushSurvived),

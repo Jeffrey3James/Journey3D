@@ -45,7 +45,7 @@ namespace FC_CutsceneSystem
         {
             if (!String.IsNullOrEmpty(graphName))
             {
-                var graphs = FindObjectsOfType<CutscenePlayer>().ToList();
+                var graphs = FindObjectsByType<CutscenePlayer>(FindObjectsSortMode.None).ToList();
                 var hasGraph = graphs.Any(g => g.GetComponent<CutsceneGraph>().graphName == graphName);
                 if(hasGraph)
                     graphs.FirstOrDefault(g => g.GetComponent<CutsceneGraph>().graphName == graphName).StartCutscene();

@@ -380,3 +380,10 @@
 .panel-root .hud-medium > .synty-frame {
     -unity-slice-scale: 0.3px;
 }
+
+/* Controller highlight (PadNavigator). Kept last so it wins over the skin. */
+.panel-root .pad-selected {
+    border-width: 3px;
+    border-color: rgb(255, 214, 92);
+    background-color: rgba(255, 214, 92, 0.25);
+}

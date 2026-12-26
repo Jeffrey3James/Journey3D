@@ -1,0 +1,6 @@
+{ "name": "JadedBelles.Menu", "rootNamespace": "GameMenus", "autoReferenced": true,
+  "references": ["JadedBelles.Character.Core", "JadedBelles.Settings", "JadedBelles.Save.Core", "JadedBelles.Save.Unity",
+    "JadedBelles.Game.Engine", "JadedBelles.Game.Unity", "JadedBelles.Game.Combat", "JadedBelles.Game.Core", "JadedBelles.Game.Vitals",
+    "JadedBelles.Game.Progression", "JadedBelles.Game.Weapons", "JadedBelles.Game.Abilities", "JadedBelles.Game.Quests", "JadedBelles.Game.Conversation",
+    "JadedBelles.Maps.Core", "JadedBelles.Maps.Unity", "JadedBelles.Scenes.Flow", "JadedBelles.Scenes.Flow.Unity",
+    "JadedBelles.Controllers", "JadedBelles.Input.3D", "JadedBelles.Input.Gamepad", "UnityEngine.UI", "Unity.InputSystem"] }

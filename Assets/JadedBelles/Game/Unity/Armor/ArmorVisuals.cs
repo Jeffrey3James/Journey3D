@@ -27,6 +27,27 @@ namespace GameUnity
         Equipment equipment;
         bool ready;
 
+        // The character the player built: worn whenever no armor replaces the body.
+        GameObject lookBody, lookHair;
+        Material lookMaterial;
+        readonly ArmorVisualCatalog.Part hairPart = new ArmorVisualCatalog.Part();
+        readonly List<MeshRenderer> headMeshes = new List<MeshRenderer>();
+        string[] shown = new string[0];
+        Vector3 baseScale;
+
+        public void SetLook(GameObject body, Material material, GameObject hair, Vector3 hairPosition, Vector3 hairRotation, float height)
+        {
+            if (!Init()) return;
+            lookBody = body;
+            lookMaterial = material;
+            lookHair = hair;
+            hairPart.position = hairPosition;
+            hairPart.rotation = hairRotation;
+            model.localScale = baseScale * height;
+            foreach (var r in headMeshes) if (r != null) r.enabled = false;   // the old model's hair and hat
+            Show(shown);
+        }
+
         void Start()
         {
             if (!Init()) return;
@@ -64,16 +85,18 @@ namespace GameUnity
         {
             if (!Init()) return;
             Clear();
-            if (catalog == null) return;
+            shown = itemIds;
 
             bool hasBody = false;
             foreach (var id in itemIds)
             {
-                var entry = catalog.Find(id);
+                var entry = catalog == null ? null : catalog.Find(id);
                 if (entry == null) continue;   // an item with no look is fine
                 if (!hasBody && entry.body != null) hasBody = WearBody(entry.body);
                 foreach (var part in entry.parts) Attach(part);
             }
+            if (!hasBody && lookBody != null) hasBody = WearBody(lookBody, lookMaterial);
+            if (lookHair != null) { hairPart.prefab = lookHair; Attach(hairPart); }
             foreach (var r in baseBody) r.enabled = !hasBody;
         }
 
@@ -93,6 +116,10 @@ namespace GameUnity
                 Debug.LogError("[Armor] No 'Hips' bone found. Assign the character model on ArmorVisuals.", this);
                 return false;
             }
+
+            baseScale = model.localScale;
+            var head = FindDeep(hips, "Head");
+            if (head != null) headMeshes.AddRange(head.GetComponentsInChildren<MeshRenderer>());
 
             foreach (var r in model.GetComponentsInChildren<SkinnedMeshRenderer>())
                 if (r.enabled) baseBody.Add(r);
@@ -118,13 +145,13 @@ namespace GameUnity
             foreach (var r in baseBody) r.enabled = true;
         }
 
-        bool WearBody(GameObject source)
+        bool WearBody(GameObject source, Material material = null)
         {
             // Synty character prefabs hold every character and switch one on, so take the switched-on one.
             foreach (var renderer in source.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 if (!IsOn(renderer.transform, source.transform)) continue;
-                Copy(renderer);
+                Copy(renderer, material);
                 return true;
             }
             Debug.LogWarning("[Armor] '" + source.name + "' has no active SkinnedMeshRenderer.", source);
@@ -159,7 +186,7 @@ namespace GameUnity
         }
 
         /// <summary>Makes a renderer on this model that draws the source mesh with the player's own bones.</summary>
-        void Copy(SkinnedMeshRenderer source)
+        void Copy(SkinnedMeshRenderer source, Material material = null)
         {
             var go = new GameObject("Armor_" + source.name);
             go.layer = gameObject.layer;
@@ -167,7 +194,9 @@ namespace GameUnity
 
             var copy = go.AddComponent<SkinnedMeshRenderer>();
             copy.sharedMesh = source.sharedMesh;
-            copy.sharedMaterials = source.sharedMaterials;
+            var materials = source.sharedMaterials;
+            if (material != null) for (int i = 0; i < materials.Length; i++) materials[i] = material;
+            copy.sharedMaterials = materials;
 
             var sourceBones = source.bones;
             var bones = new Transform[sourceBones.Length];

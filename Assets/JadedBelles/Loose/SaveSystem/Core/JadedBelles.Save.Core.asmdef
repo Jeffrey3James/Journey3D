@@ -3,6 +3,8 @@
     "rootNamespace": "SaveSystem",
     "references": [
         "JadedBelles.Game.Engine",
+        "JadedBelles.Character.Core",
+        "JadedBelles.Scenes.Flow",
         "JadedBelles.Maps.Core"
     ],
     "includePlatforms": [],
