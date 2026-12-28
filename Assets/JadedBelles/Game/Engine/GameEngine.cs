@@ -141,7 +141,10 @@ namespace GameCore
 
         // ------------------------------------------------------------------ lifecycle
 
-        public void StartGame() { Quests.Start(); }
+        /// <summary>Test scenes only: content is registered but no quest starts, so nothing interrupts or locks the player.</summary>
+        public bool Sandbox;
+
+        public void StartGame() { if (!Sandbox) Quests.Start(); }
 
         public void ShowToast(string message) { if (Toast != null) Toast(message); }
 

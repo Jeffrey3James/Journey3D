@@ -35,7 +35,8 @@ namespace GameUnity
 
         [Tooltip("Builds the disguised tutorial, 'A Normal Saturday'. Turn off and override CreateEngine for your own game.")]
         public bool useSaturdayTutorial = true;
-
+        public bool sandbox;
+        
         [Tooltip("Which pure C# controller engine the player uses. Change it at runtime with EngineBootstrap.Engine.ControllerMode.")]
         public ControllerMode controllerMode = ControllerMode.TopDown2D;
 
@@ -62,6 +63,7 @@ namespace GameUnity
                 gameObject.AddComponent<ConversationVoicePlayer>().Init(engine.Conversation, voices);   // before StartGame, so an opening line is heard
             }
             engine.ControllerMode = controllerMode;
+            engine.Sandbox = sandbox;
             engine.RewardGranted += delegate (Quests.QuestNode node, Quests.Reward reward)
             {
                 if (RewardReceived != null) RewardReceived(reward.Type, reward.Amount);
