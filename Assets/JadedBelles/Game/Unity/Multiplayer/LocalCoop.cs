@@ -15,6 +15,12 @@ namespace GameUnity
         const float CatchUpDistance = 16f;  // a hero further than this from player one is moved back to them
         const float ZoomPerMeter = 0.7f;
 
+        // See-through silhouette colours for players 2, 3 and 4 (player one is blue).
+        static readonly Color[] GuestColors =
+        {
+            new Color(1f, 0.6f, 0.2f, 0.55f), new Color(0.4f, 1f, 0.4f, 0.55f), new Color(1f, 0.4f, 0.85f, 0.55f)
+        };
+
         readonly GamepadJoiner joiner = new GamepadJoiner();
         readonly GuestPlayer3D[] guests = new GuestPlayer3D[PlayerRoster.MaxPlayers];
         PlayerController3D leader;
@@ -174,6 +180,7 @@ namespace GameUnity
 
             var guest = go.AddComponent<GuestPlayer3D>();
             guest.Setup(leader);
+            go.AddComponent<SeeThroughWalls>().color = GuestColors[(slot - 1) % GuestColors.Length];
             guest.pad = () => joiner.Pad(slot);
             guest.limitMove = v => InFrame(go.transform.position, v);
             Dress(slot, guest, from, leader.animator);

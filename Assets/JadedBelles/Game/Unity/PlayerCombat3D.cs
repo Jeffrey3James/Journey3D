@@ -30,6 +30,8 @@ namespace GameUnity
 
         [Header("Vitals")]
         public float maxHealth = 100f;
+        [Tooltip("Stamina gained for each level above 1.")]
+        public float staminaPerLevel = 2f;
         [Tooltip("Damage a held block stops before it breaks. 0 = the player cannot block.")]
         public float guardStrength = 40f;
         public float respawnDelay = 2.5f;
@@ -61,6 +63,8 @@ namespace GameUnity
             Combatant = new PlayerCombatant3D(this);
             Combatant.Health.BaseMax = maxHealth;
             Combatant.Health.SetFull();
+            Combatant.Growth.Set(Game.Core.StatId.Stamina, staminaPerLevel);
+            Combatant.RefreshForLevel();
             Combatant.Health.Died += OnDied;
 
             Weapon = new WeaponController(Combatant, CombatWorld.Services);

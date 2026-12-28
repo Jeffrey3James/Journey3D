@@ -115,6 +115,7 @@
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelper.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Custom Inpector\FactDBEditor.cs" />
     <Compile Include="Assets\Editor\MinimapSetup.cs" />
+    <Compile Include="Assets\Editor\ChapterSceneBuilder.CastleExit.cs" />
     <Compile Include="Assets\Editor\ThornwatchRegionBuilder.cs" />
     <Compile Include="Assets\Journey3D\Towns\Editor\FinishWorld.cs" />
     <Compile Include="Assets\TutorialInfo\Editor\ReadmeEditor.cs" />

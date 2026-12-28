@@ -79,6 +79,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\PhysicsLineOfSight.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CutsceneAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\WerewolfForm.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\StaminaBar.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\SpeakerAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatHud.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerCombat.cs" />
@@ -142,6 +143,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableMarker.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlayerController.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractionPromptView.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\SeeThroughWalls.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Player.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ObjectiveGuide.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationNodeAsset.cs" />
@@ -164,6 +166,8 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Armor\ArmorVisualCatalog.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Assets\JadedBelles\Game\Unity\Resources\SeeThrough\SeeThroughSilhouette.shader" />
+    <None Include="Assets\JadedBelles\Game\Unity\Resources\SeeThrough\SeeThroughMask.shader" />
     <None Include="Assets\JadedBelles\Game\Unity\JadedBelles.Game.Unity.asmdef" />
   </ItemGroup>
   <ItemGroup>

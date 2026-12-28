@@ -6469,6 +6469,7 @@ GameObject:
   m_Component:
   - component: {fileID: 30725270}
   - component: {fileID: 30725271}
+  - component: {fileID: 30725272}
   m_Layer: 0
   m_Name: Secret 4
   m_TagString: Untagged
@@ -6516,6 +6517,22 @@ MonoBehaviour:
   conversation: west_secret_4
   cutsceneId: 
   cutsceneWhileActive: 
+--- !u!114 &30725272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30725269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 3
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1 &30725755
 GameObject:
   m_ObjectHideFlags: 0
@@ -62566,6 +62583,7 @@ GameObject:
   - component: {fileID: 232761593}
   - component: {fileID: 232761592}
   - component: {fileID: 232761591}
+  - component: {fileID: 232761595}
   m_Layer: 0
   m_Name: Enter Den_A01
   m_TagString: Untagged
@@ -62683,6 +62701,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 232761589}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &232761595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 232761589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &232771834
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72059,6 +72093,7 @@ GameObject:
   - component: {fileID: 278978820}
   - component: {fileID: 278978819}
   - component: {fileID: 278978818}
+  - component: {fileID: 278978822}
   m_Layer: 0
   m_Name: Enter Den_A02
   m_TagString: Untagged
@@ -72176,6 +72211,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 278978816}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &278978822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278978816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &279341351
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74307,6 +74358,7 @@ GameObject:
   - component: {fileID: 292040922}
   - component: {fileID: 292040921}
   - component: {fileID: 292040920}
+  - component: {fileID: 292040924}
   m_Layer: 0
   m_Name: Enter Den_A06
   m_TagString: Untagged
@@ -74424,6 +74476,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 292040918}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &292040924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292040918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &292069316
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -83259,6 +83327,7 @@ GameObject:
   - component: {fileID: 339977674}
   - component: {fileID: 339977673}
   - component: {fileID: 339977672}
+  - component: {fileID: 339977676}
   m_Layer: 0
   m_Name: Enter Den_A08
   m_TagString: Untagged
@@ -83376,6 +83445,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 339977670}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &339977676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 339977670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1 &340143434
 GameObject:
   m_ObjectHideFlags: 0
@@ -87826,6 +87911,7 @@ GameObject:
   - component: {fileID: 361816209}
   - component: {fileID: 361816208}
   - component: {fileID: 361816207}
+  - component: {fileID: 361816211}
   m_Layer: 0
   m_Name: Enter Den_A18
   m_TagString: Untagged
@@ -87943,6 +88029,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 361816205}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &361816211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361816205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1 &362149609
 GameObject:
   m_ObjectHideFlags: 0
@@ -89378,6 +89480,7 @@ GameObject:
   m_Component:
   - component: {fileID: 368866687}
   - component: {fileID: 368866688}
+  - component: {fileID: 368866689}
   m_Layer: 0
   m_Name: Secret 3
   m_TagString: Untagged
@@ -89425,6 +89528,22 @@ MonoBehaviour:
   conversation: west_secret_3
   cutsceneId: 
   cutsceneWhileActive: 
+--- !u!114 &368866689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368866686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 3
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &369000034
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -99277,6 +99396,7 @@ GameObject:
   - component: {fileID: 413129137}
   - component: {fileID: 413129136}
   - component: {fileID: 413129135}
+  - component: {fileID: 413129139}
   m_Layer: 0
   m_Name: Enter Den_A04
   m_TagString: Untagged
@@ -99394,6 +99514,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413129133}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &413129139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413129133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1 &413130131
 GameObject:
   m_ObjectHideFlags: 0
@@ -115796,6 +115932,7 @@ GameObject:
   m_Component:
   - component: {fileID: 493063536}
   - component: {fileID: 493063537}
+  - component: {fileID: 493063538}
   m_Layer: 0
   m_Name: Secret 2
   m_TagString: Untagged
@@ -115843,6 +115980,22 @@ MonoBehaviour:
   conversation: west_secret_2
   cutsceneId: 
   cutsceneWhileActive: 
+--- !u!114 &493063538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493063535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 3
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &493830314
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -118600,6 +118753,7 @@ GameObject:
   - component: {fileID: 505735735}
   - component: {fileID: 505735734}
   - component: {fileID: 505735733}
+  - component: {fileID: 505735737}
   m_Layer: 0
   m_Name: Enter Den_A17
   m_TagString: Untagged
@@ -118717,6 +118871,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 505735731}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &505735737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 505735731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1 &505821134
 GameObject:
   m_ObjectHideFlags: 0
@@ -126027,6 +126197,7 @@ GameObject:
   - component: {fileID: 538912629}
   - component: {fileID: 538912628}
   - component: {fileID: 538912627}
+  - component: {fileID: 538912631}
   m_Layer: 0
   m_Name: Enter Den_A19
   m_TagString: Untagged
@@ -126144,6 +126315,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 538912625}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &538912631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538912625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &539440244
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -131426,6 +131613,7 @@ GameObject:
   - component: {fileID: 566490732}
   - component: {fileID: 566490731}
   - component: {fileID: 566490730}
+  - component: {fileID: 566490734}
   m_Layer: 0
   m_Name: Enter Den_A05
   m_TagString: Untagged
@@ -131543,6 +131731,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 566490728}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &566490734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 566490728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &566653247
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -149695,6 +149899,7 @@ GameObject:
   m_Component:
   - component: {fileID: 659309883}
   - component: {fileID: 659309884}
+  - component: {fileID: 659309885}
   m_Layer: 0
   m_Name: Secret 5
   m_TagString: Untagged
@@ -149742,6 +149947,22 @@ MonoBehaviour:
   conversation: west_secret_5
   cutsceneId: 
   cutsceneWhileActive: 
+--- !u!114 &659309885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 659309882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 3
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &659742842
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -155492,6 +155713,7 @@ GameObject:
   - component: {fileID: 684059494}
   - component: {fileID: 684059493}
   - component: {fileID: 684059492}
+  - component: {fileID: 684059496}
   m_Layer: 0
   m_Name: Enter Den_A11
   m_TagString: Untagged
@@ -155609,6 +155831,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 684059490}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &684059496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 684059490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1 &684443294
 GameObject:
   m_ObjectHideFlags: 0
@@ -179798,6 +180036,7 @@ GameObject:
   - component: {fileID: 810420302}
   - component: {fileID: 810420301}
   - component: {fileID: 810420300}
+  - component: {fileID: 810420304}
   m_Layer: 0
   m_Name: Enter Den_A13
   m_TagString: Untagged
@@ -179915,6 +180154,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 810420298}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &810420304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810420298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &810873422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -217084,6 +217339,7 @@ GameObject:
   - component: {fileID: 1014846713}
   - component: {fileID: 1014846712}
   - component: {fileID: 1014846711}
+  - component: {fileID: 1014846715}
   m_Layer: 0
   m_Name: Enter Den_A20
   m_TagString: Untagged
@@ -217201,6 +217457,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1014846709}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1014846715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1014846709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1015964583
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -236389,6 +236661,7 @@ GameObject:
   - component: {fileID: 1120500710}
   - component: {fileID: 1120500709}
   - component: {fileID: 1120500708}
+  - component: {fileID: 1120500712}
   m_Layer: 0
   m_Name: Enter Den_A12
   m_TagString: Untagged
@@ -236506,6 +236779,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1120500706}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1120500712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1120500706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1120501738
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -275836,6 +276125,7 @@ GameObject:
   - component: {fileID: 1318560931}
   - component: {fileID: 1318560930}
   - component: {fileID: 1318560929}
+  - component: {fileID: 1318560933}
   m_Layer: 0
   m_Name: Enter Den_A23
   m_TagString: Untagged
@@ -275953,6 +276243,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1318560927}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1318560933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318560927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1 &1318672074
 GameObject:
   m_ObjectHideFlags: 0
@@ -281591,6 +281897,7 @@ GameObject:
   - component: {fileID: 1343854302}
   - component: {fileID: 1343854301}
   - component: {fileID: 1343854300}
+  - component: {fileID: 1343854304}
   m_Layer: 0
   m_Name: Enter Den_A07
   m_TagString: Untagged
@@ -281708,6 +282015,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1343854298}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1343854304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343854298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1343908483
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -289384,6 +289707,7 @@ GameObject:
   - component: {fileID: 1380988996}
   - component: {fileID: 1380988995}
   - component: {fileID: 1380988994}
+  - component: {fileID: 1380988998}
   m_Layer: 0
   m_Name: Enter Den_A24
   m_TagString: Untagged
@@ -289501,6 +289825,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1380988992}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1380988998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380988992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1381067218
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -298544,6 +298884,7 @@ GameObject:
   - component: {fileID: 1431073441}
   - component: {fileID: 1431073440}
   - component: {fileID: 1431073439}
+  - component: {fileID: 1431073443}
   m_Layer: 0
   m_Name: Enter Den_A16
   m_TagString: Untagged
@@ -298661,6 +299002,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1431073437}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1431073443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431073437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1431327144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -307575,6 +307932,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1480814189}
   - component: {fileID: 1480814190}
+  - component: {fileID: 1480814191}
   m_Layer: 0
   m_Name: Secret 1
   m_TagString: Untagged
@@ -307622,6 +307980,22 @@ MonoBehaviour:
   conversation: west_secret_1
   cutsceneId: 
   cutsceneWhileActive: 
+--- !u!114 &1480814191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1480814188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 3
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1481447434
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -325432,6 +325806,7 @@ GameObject:
   - component: {fileID: 1570418864}
   - component: {fileID: 1570418863}
   - component: {fileID: 1570418862}
+  - component: {fileID: 1570418866}
   m_Layer: 0
   m_Name: Enter Den_A10
   m_TagString: Untagged
@@ -325549,6 +325924,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1570418860}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1570418866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1570418860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1570605744
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -326531,6 +326922,7 @@ GameObject:
   - component: {fileID: 1576489456}
   - component: {fileID: 1576489455}
   - component: {fileID: 1576489454}
+  - component: {fileID: 1576489458}
   m_Layer: 0
   m_Name: Enter Den_A22
   m_TagString: Untagged
@@ -326648,6 +327040,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1576489452}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1576489458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1576489452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1576643899
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -349581,6 +349989,7 @@ GameObject:
   - component: {fileID: 1689607850}
   - component: {fileID: 1689607849}
   - component: {fileID: 1689607848}
+  - component: {fileID: 1689607852}
   m_Layer: 0
   m_Name: Enter Den_A21
   m_TagString: Untagged
@@ -349698,6 +350107,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1689607846}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1689607852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689607846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1689760963
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -350932,6 +351357,7 @@ GameObject:
   - component: {fileID: 1696369637}
   - component: {fileID: 1696369636}
   - component: {fileID: 1696369635}
+  - component: {fileID: 1696369639}
   m_Layer: 0
   m_Name: Enter Den_A15
   m_TagString: Untagged
@@ -351049,6 +351475,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1696369633}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1696369639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696369633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1696421556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -360175,6 +360617,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1740502340}
   - component: {fileID: 1740502341}
+  - component: {fileID: 1740502342}
   m_Layer: 0
   m_Name: Secret 6
   m_TagString: Untagged
@@ -360222,6 +360665,22 @@ MonoBehaviour:
   conversation: west_secret_6
   cutsceneId: 
   cutsceneWhileActive: 
+--- !u!114 &1740502342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1740502339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 3
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1 &1740913276
 GameObject:
   m_ObjectHideFlags: 0
@@ -371408,6 +371867,7 @@ GameObject:
   - component: {fileID: 1799255930}
   - component: {fileID: 1799255929}
   - component: {fileID: 1799255928}
+  - component: {fileID: 1799255932}
   m_Layer: 0
   m_Name: Enter Den_A09
   m_TagString: Untagged
@@ -371525,6 +371985,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1799255926}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1799255932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799255926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &1800025476
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -383170,6 +383646,7 @@ GameObject:
   - component: {fileID: 1856476258}
   - component: {fileID: 1856476257}
   - component: {fileID: 1856476256}
+  - component: {fileID: 1856476260}
   m_Layer: 0
   m_Name: Enter Den_A03
   m_TagString: Untagged
@@ -383287,6 +383764,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1856476254}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1856476260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1856476254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1 &1856984326
 GameObject:
   m_ObjectHideFlags: 0
@@ -423480,6 +423973,7 @@ GameObject:
   - component: {fileID: 2070199153}
   - component: {fileID: 2070199152}
   - component: {fileID: 2070199151}
+  - component: {fileID: 2070199155}
   m_Layer: 0
   m_Name: Enter Den_A14
   m_TagString: Untagged
@@ -423597,6 +424091,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2070199149}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2070199155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070199149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47506eb5add948a6b5f1a0e993b29bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapTracker
+  kind: 5
+  plane: 0
+  useHeading: 0
+  areaOverride: 0
 --- !u!1001 &2070422944
 PrefabInstance:
   m_ObjectHideFlags: 0

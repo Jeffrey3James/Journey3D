@@ -378,6 +378,7 @@ GameObject:
   - component: {fileID: 588312164}
   - component: {fileID: 588312163}
   - component: {fileID: 588312165}
+  - component: {fileID: 588312166}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -587,6 +588,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ArmorVisuals
   catalog: {fileID: 11400000, guid: e1b9b8e01cee6ae4498da23f24f82d8d, type: 2}
   model: {fileID: 405260806}
+--- !u!114 &588312166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588312155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77fd6eba5cc945ff9a82e00f646ce6eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: JadedBelles.Maps.Unity::MapsUnity.MapViewerTarget
+  plane: 0
+  headingSource: {fileID: 1027099026}
+  useHeading: 1
 --- !u!1 &644808807
 GameObject:
   m_ObjectHideFlags: 0

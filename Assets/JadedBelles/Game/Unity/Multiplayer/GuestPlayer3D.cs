@@ -26,15 +26,17 @@ namespace GameUnity
         public bool hold;
 
         CharacterController cc;
+        PlayerController3D party;
         readonly LocomotionBlend blend = new LocomotionBlend();
         readonly SyntyMoveState moves = new SyntyMoveState();
 
         public void Setup(PlayerController3D leader)
         {
             cc = GetComponent<CharacterController>();
+            party = leader;
             var t = leader.tuning;
             Core.MoveSpeed = t.moveSpeed;
-            Core.SprintMultiplier = t.sprintMultiplier;
+            leader.ApplySprintTuning(Core);
             Core.JumpHeight = t.jumpHeight;
             Core.Gravity = t.gravity;
             Core.TurnSpeed = t.turnSpeed;
@@ -42,6 +44,7 @@ namespace GameUnity
             attackCone = leader.attackCone;
             attackDamage = leader.attackDamage;
             cameraRig = leader.cameraRig;
+            gameObject.AddComponent<StaminaBar>().core = Core;
             Core.AttackHit += OnAttackHit;
             Core.Jumped += () => Trigger("Jump");
             Core.StateChanged += (from, to) =>
@@ -58,6 +61,7 @@ namespace GameUnity
             Core.Locked = PlayerInputSource3D.MenuOpen ||
                           engine != null && (engine.Conversation.Active || engine.UiBlocking || engine.InteractionBusy);
             Core.Grounded = cc.isGrounded;
+            if (party != null) Core.Stamina.SetMax(party.Core.Stamina.Max);   // guests level with player one
 
             var input = new PlayerInput();
             var p = pad != null ? pad() : null;

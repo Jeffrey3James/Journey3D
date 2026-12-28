@@ -17,7 +17,15 @@ namespace GameUnity
         public class Tuning
         {
             public float moveSpeed = 4.25f;
+            [Tooltip("The least sprint can be, as a multiple of Move Speed. Also the sprint used while locked on.")]
             public float sprintMultiplier = 1.6f;
+            [Tooltip("Sprint speed in metres per second.")]
+            public float sprintSpeed = 6.5f;
+            [Header("Stamina")]
+            public float maxStamina = 100f;         // at level 1; the Stamina stat adds to it
+            public float staminaDrain = 20f;        // per second of sprinting: 5 seconds from full
+            public float staminaRegen = 25f;        // per second
+            public float staminaRegenDelay = 0.8f;
             public float jumpHeight = 1.3f;
             public float gravity = 28f;
             public int maxAirJumps = 0;
@@ -67,7 +75,7 @@ namespace GameUnity
                 foreach (var p in animator.parameters) animParams.Add(p.name);
 
             Core.MoveSpeed = tuning.moveSpeed;
-            Core.SprintMultiplier = tuning.sprintMultiplier;
+            ApplySprintTuning(Core);
             Core.JumpHeight = tuning.jumpHeight;
             Core.Gravity = tuning.gravity;
             Core.MaxAirJumps = tuning.maxAirJumps;
@@ -81,11 +89,29 @@ namespace GameUnity
             if (GetComponent<PlayerCombat3D>() == null) gameObject.AddComponent<PlayerCombat3D>();
             if (GetComponent<PlayerTargeting3D>() == null) gameObject.AddComponent<PlayerTargeting3D>();
 
+            gameObject.AddComponent<StaminaBar>().core = Core;
+            gameObject.AddComponent<SeeThroughWalls>().model = modelRoot;
+
             lastPos = transform.position;
+        }
+
+        /// <summary>Sprint and stamina numbers, shared by player one and the co-op guests.</summary>
+        public void ApplySprintTuning(PlayerCore3D core)
+        {
+            core.SprintMultiplier = Mathf.Max(tuning.sprintMultiplier, tuning.sprintSpeed / Mathf.Max(0.1f, tuning.moveSpeed));
+            core.FocusSprintMultiplier = tuning.sprintMultiplier;
+            core.Stamina.Max = tuning.maxStamina;
+            core.Stamina.DrainPerSecond = tuning.staminaDrain;
+            core.Stamina.RegenPerSecond = tuning.staminaRegen;
+            core.Stamina.RegenDelay = tuning.staminaRegenDelay;
+            core.Stamina.Refill();
         }
 
         void Update()
         {
+            var who = PlayerCombatLink.Combatant;
+            if (who != null) Core.Stamina.SetMax(tuning.maxStamina + who.GetStat(Game.Core.StatId.Stamina));
+
             var engine = EngineBootstrap.Engine;
             Core.Locked = SkillTreeMenu.IsOpen || StatsMenu.IsOpen || engine != null && (engine.Conversation.Active || engine.UiBlocking || engine.InteractionBusy);
 

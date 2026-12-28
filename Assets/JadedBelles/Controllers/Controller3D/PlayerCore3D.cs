@@ -19,6 +19,8 @@ namespace Characters
         // ---- tuning (units per second / seconds / degrees)
         public float MoveSpeed = 4.25f;
         public float SprintMultiplier = 1.6f;
+        public float FocusSprintMultiplier = 1.6f;  // sprint while locked on: Synty has no strafing sprint, so it stays modest
+        public readonly Stamina Stamina = new Stamina();
         public float GroundAcceleration = 45f;
         public float AirAcceleration = 14f;
         public float TurnSpeed = 720f;              // degrees per second; 0 or less snaps instantly
@@ -98,6 +100,8 @@ namespace Characters
         int airJumpsLeft;
         bool hitFired, wasGrounded, jumpCut, attackHeld;
         float attackBuffer;
+        bool sprintCarry;       // left the ground mid-sprint: keep that speed through the jump
+        bool usingStamina;
 
         public PlayerCore3D()
         {
@@ -132,7 +136,10 @@ namespace Characters
 
             jumpBuffer = input.Jump ? JumpBufferTime : Math.Max(0f, jumpBuffer - dt);
 
+            IsSprinting = false;
+            usingStamina = false;
             Step(dt, input);
+            Stamina.Tick(dt, usingStamina);
             wasGrounded = Grounded;
         }
 
@@ -213,7 +220,6 @@ namespace Characters
             }
 
             float speed = MoveSpeed * SpeedScale;
-            IsSprinting = false;
 
             switch (State)
             {
@@ -241,8 +247,13 @@ namespace Characters
                     // Guarding faces where the camera looks, so the shield can be aimed; otherwise face the way you walk.
                     if (IsBlocking) { if (!HasFocus) TurnToward(sin, cos, dt); }
                     else if (moving && !HasFocus) TurnToward(dirX, dirZ, dt);
-                    IsSprinting = input.Sprint && moving && Grounded && !IsBlocking;
-                    float top = speed * (IsSprinting ? SprintMultiplier : IsBlocking ? BlockMoveFactor : 1f);
+                    bool wantsSprint = input.Sprint && moving && !IsBlocking;
+                    IsSprinting = wantsSprint && Grounded && Stamina.CanSprint;
+                    if (Grounded) sprintCarry = IsSprinting;
+                    // Jumping mid-sprint keeps the speed, and keeps costing stamina so hopping is not free.
+                    usingStamina = IsSprinting || (!Grounded && sprintCarry && wantsSprint && Stamina.CanSprint);
+                    float sprint = HasFocus ? FocusSprintMultiplier : SprintMultiplier;
+                    float top = speed * (usingStamina ? sprint : IsBlocking ? BlockMoveFactor : 1f);
                     Accelerate(wx * top, wz * top, (Grounded ? GroundAcceleration : AirAcceleration) * dt);
                     SetState(Grounded ? (moving ? PlayerState.Move : PlayerState.Idle) : PlayerState.Airborne);
                     break;
@@ -280,13 +291,14 @@ namespace Characters
         }
 
         public void Kill() { StopHorizontal(); SetState(PlayerState.Dead); }
-        public void Revive() { SetState(Grounded ? PlayerState.Idle : PlayerState.Airborne); }
+        public void Revive() { Stamina.Refill(); SetState(Grounded ? PlayerState.Idle : PlayerState.Airborne); }
 
         /// <summary>Teleports and respawns: clears momentum so you do not arrive carrying the old velocity.</summary>
         public void ResetMotion()
         {
             VelocityX = 0f; VelocityY = 0f; VelocityZ = 0f;
             fallPeak = 0f; jumpBuffer = 0f; coyote = 0f;
+            sprintCarry = false;
         }
 
         // ------------------------------------------------------------------ internals
