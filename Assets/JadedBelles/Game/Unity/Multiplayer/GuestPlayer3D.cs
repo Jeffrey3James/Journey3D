@@ -26,6 +26,8 @@ namespace GameUnity
         public bool hold;
 
         CharacterController cc;
+        readonly LocomotionBlend blend = new LocomotionBlend();
+        readonly SyntyMoveState moves = new SyntyMoveState();
 
         public void Setup(PlayerController3D leader)
         {
@@ -78,11 +80,39 @@ namespace GameUnity
             cc.Move(velocity * Time.deltaTime);
             transform.rotation = Quaternion.Euler(0f, Core.YawDegrees, 0f);
 
-            if (animator != null)
-            {
-                Set("Speed", Core.HorizontalSpeed);
-                Set("Grounded", Core.Grounded);
-            }
+            Animate(Time.deltaTime);
+        }
+
+        // The player's controller is Synty's: it needs the same values SwordAnimationDriver gives player one.
+        // Without IsGrounded it stays in the falling pose, which looks like floating.
+        void Animate(float dt)
+        {
+            if (animator == null || dt <= 0f) return;
+            float run = Core.MoveSpeed * Core.SpeedScale;
+
+            blend.Update(Core.VelocityX, Core.VelocityZ, Core.YawDegrees, run, Core.SprintMultiplier, false, dt);
+            Set("MoveSpeed", blend.MoveSpeed);
+            Set("StrafeDirectionX", blend.DirectionX);
+            Set("StrafeDirectionZ", blend.DirectionZ);
+            Set("ForwardStrafe", blend.ForwardStrafe);
+            Set("IsStrafing", blend.Strafing);
+            Set("MoveRate", blend.PlayRate);
+            Set("ShuffleDirectionX", blend.DirectionX);
+            Set("ShuffleDirectionZ", blend.DirectionZ);
+
+            moves.Update(Core.VelocityX, Core.VelocityY, Core.VelocityZ, Core.YawDegrees, Core.Grounded, run, dt);
+            Set("MovementInputTapped", moves.Tapped);
+            Set("MovementInputPressed", moves.Pressed);
+            Set("MovementInputHeld", moves.Held);
+            Set("IsStopped", moves.Stopped);
+            Set("IsStarting", moves.Tapped || moves.Pressed);
+            Set("IsWalking", moves.Gait == 1);
+            if (Has("CurrentGait")) animator.SetInteger("CurrentGait", moves.Gait);
+            Set("LocomotionStartDirection", moves.StartDirection);
+            Set("LeanValue", moves.Lean);
+            Set("FallingDuration", moves.FallingSeconds);
+            Set("IsGrounded", Core.Grounded);
+            Set("IsJumping", !Core.Grounded && Core.VelocityY > 0.5f);
         }
 
         public void Warp(Vector3 position)
@@ -108,12 +138,20 @@ namespace GameUnity
             }
         }
 
+        // animator.parameters makes a new array on every read, so the names are read once per controller.
+        readonly System.Collections.Generic.HashSet<string> names = new System.Collections.Generic.HashSet<string>();
+        RuntimeAnimatorController namesFrom;
+
         bool Has(string name)
         {
             if (animator == null || animator.runtimeAnimatorController == null) return false;
-            foreach (var p in animator.parameters)
-                if (p.name == name) return true;
-            return false;
+            if (namesFrom != animator.runtimeAnimatorController && animator.isInitialized)
+            {
+                namesFrom = animator.runtimeAnimatorController;
+                names.Clear();
+                foreach (var p in animator.parameters) names.Add(p.name);
+            }
+            return names.Contains(name);
         }
 
         void Trigger(string name) { if (Has(name)) animator.SetTrigger(name); }
