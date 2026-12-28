@@ -1518,6 +1518,10 @@
       <Project>{788B06D9-35CD-03EA-5DFA-8824FDA4B01C}</Project>
       <Name>JadedBelles.Game.Spawning</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Characters.Core.csproj">
+      <Project>{940A54D4-63C5-7A12-25AD-E9E4C64CE75E}</Project>
+      <Name>JadedBelles.Characters.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Shared.csproj">
       <Project>{C83E3269-F4DE-86E1-0AD1-AC6B26725B2C}</Project>
       <Name>Unity.RenderPipelines.Core.Runtime.Shared</Name>
@@ -1566,6 +1570,10 @@
       <Project>{E14FD795-538B-DA56-75E2-0DF917809964}</Project>
       <Name>JadedBelles.Settings</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Recorder.Base.csproj">
+      <Project>{87B8D83A-4A65-2CA8-3E73-29536A7CE5A9}</Project>
+      <Name>Unity.Recorder.Base</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Maps.Core.csproj">
       <Project>{59C51F05-E8AF-E75F-554A-C5005D8E4BA5}</Project>
       <Name>JadedBelles.Maps.Core</Name>
@@ -1582,17 +1590,13 @@
       <Project>{F840DB53-F800-44A8-0BCA-4368084F124F}</Project>
       <Name>UnityEditor.SpatialTracking</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Recorder.Base.csproj">
-      <Project>{87B8D83A-4A65-2CA8-3E73-29536A7CE5A9}</Project>
-      <Name>Unity.Recorder.Base</Name>
+    <ProjectReference Include="JadedBelles.Game.CityLife.csproj">
+      <Project>{022B78D1-25FF-8626-C518-77C5C09562A6}</Project>
+      <Name>JadedBelles.Game.CityLife</Name>
     </ProjectReference>
     <ProjectReference Include="UnityEngine.Advertisements.csproj">
       <Project>{A83A219B-EC44-9112-9BD0-DB730850F72A}</Project>
       <Name>UnityEngine.Advertisements</Name>
-    </ProjectReference>
-    <ProjectReference Include="JadedBelles.Game.CityLife.csproj">
-      <Project>{022B78D1-25FF-8626-C518-77C5C09562A6}</Project>
-      <Name>JadedBelles.Game.CityLife</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.csproj">
       <Project>{2D5EC33C-6A4F-3D06-E291-0DC761FB6239}</Project>
@@ -1750,6 +1754,10 @@
       <Project>{9501111A-B170-D761-F1BC-D86AEA3544C0}</Project>
       <Name>AllIn1SharedAssembly.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Characters.Unity.csproj">
+      <Project>{FD6A46D1-018F-45D7-FEAF-A721135B5411}</Project>
+      <Name>JadedBelles.Characters.Unity</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Runtime.csproj">
       <Project>{7D2ED9CA-A783-ED5F-906C-AF4C7CBA54CC}</Project>
       <Name>Unity.RenderPipelines.Universal.Runtime</Name>
@@ -1782,13 +1790,13 @@
       <Project>{13AFB12B-714D-7D1F-830C-7F52A94F009F}</Project>
       <Name>UnityUtils.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.LocalPlayers.Unity.csproj">
+      <Project>{37F29666-6511-A351-C369-F9712926B5ED}</Project>
+      <Name>JadedBelles.LocalPlayers.Unity</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Editor.Shared.csproj">
       <Project>{75DF9A65-6B09-CEEB-BB84-A7D9DD20F321}</Project>
       <Name>Unity.RenderPipelines.Core.Editor.Shared</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.csproj">
-      <Project>{A5639CC1-7098-4690-7E35-DEE76D680A5C}</Project>
-      <Name>Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Combat.csproj">
       <Project>{C9009FC7-9CE1-F2F2-5DF9-9F4C3FF1F4EC}</Project>
@@ -1806,13 +1814,17 @@
       <Project>{5C3C4BE2-5E1C-1B66-C8AD-D7F6D2C9E364}</Project>
       <Name>Unity.Splines</Name>
     </ProjectReference>
-    <ProjectReference Include="JadedBelles.LocalPlayers.Unity.csproj">
-      <Project>{37F29666-6511-A351-C369-F9712926B5ED}</Project>
-      <Name>JadedBelles.LocalPlayers.Unity</Name>
+    <ProjectReference Include="JadedBelles.Characters.Editor.csproj">
+      <Project>{D459AE2A-B7F3-AD8C-6D73-8A9969CF0026}</Project>
+      <Name>JadedBelles.Characters.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Trail.Core.csproj">
       <Project>{F35AA7A5-2F0A-EF90-1F1F-8F71290AB676}</Project>
       <Name>JadedBelles.Trail.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.csproj">
+      <Project>{A5639CC1-7098-4690-7E35-DEE76D680A5C}</Project>
+      <Name>Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.AppUI.Redux.csproj">
       <Project>{839A63AA-8D87-2B88-66A2-6D342B0D938F}</Project>

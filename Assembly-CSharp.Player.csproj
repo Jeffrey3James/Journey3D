@@ -1127,6 +1127,10 @@
       <Project>{74ACC73A-FA99-9B80-7BAC-51BF2790FFDB}</Project>
       <Name>JadedBelles.Settings.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Recorder.Base.Player.csproj">
+      <Project>{17D24A72-86D0-9F73-0EE2-64DA6C36D42E}</Project>
+      <Name>Unity.Recorder.Base.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Maps.Core.Player.csproj">
       <Project>{21E2AB99-2477-9940-04DD-F62525E129ED}</Project>
       <Name>JadedBelles.Maps.Core.Player</Name>
@@ -1139,17 +1143,13 @@
       <Project>{DCFC1CE1-4513-4B21-C7BF-FCB1B2270CE9}</Project>
       <Name>JadedBelles.Game.Interaction.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Recorder.Base.Player.csproj">
-      <Project>{17D24A72-86D0-9F73-0EE2-64DA6C36D42E}</Project>
-      <Name>Unity.Recorder.Base.Player</Name>
+    <ProjectReference Include="JadedBelles.Game.CityLife.Player.csproj">
+      <Project>{FC156727-8B98-2B89-4A0A-4109B18F1595}</Project>
+      <Name>JadedBelles.Game.CityLife.Player</Name>
     </ProjectReference>
     <ProjectReference Include="UnityEngine.Advertisements.Player.csproj">
       <Project>{94EAA2EC-2B16-369D-B56E-C4B29CB87B97}</Project>
       <Name>UnityEngine.Advertisements.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="JadedBelles.Game.CityLife.Player.csproj">
-      <Project>{FC156727-8B98-2B89-4A0A-4109B18F1595}</Project>
-      <Name>JadedBelles.Game.CityLife.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.Player.csproj">
       <Project>{7AC73CB0-C24D-5DAE-21C4-E72B6F9B8ECF}</Project>
@@ -1263,6 +1263,10 @@
       <Project>{3E3D01E1-E396-45E1-8CE6-57812462623E}</Project>
       <Name>JadedBelles.Scenes.Flow.Unity.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.LocalPlayers.Unity.Player.csproj">
+      <Project>{3E73F0E3-94B8-2618-69DF-C2DD54ED9134}</Project>
+      <Name>JadedBelles.LocalPlayers.Unity.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Combat.Player.csproj">
       <Project>{B9B761D0-89E2-F6B1-EF7A-D6C94BEE8C44}</Project>
       <Name>JadedBelles.Game.Combat.Player</Name>
@@ -1278,10 +1282,6 @@
     <ProjectReference Include="Unity.Splines.Player.csproj">
       <Project>{63099BBF-A394-EA07-F2BF-F1C96AA54CC3}</Project>
       <Name>Unity.Splines.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="JadedBelles.LocalPlayers.Unity.Player.csproj">
-      <Project>{3E73F0E3-94B8-2618-69DF-C2DD54ED9134}</Project>
-      <Name>JadedBelles.LocalPlayers.Unity.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Trail.Core.Player.csproj">
       <Project>{67C93001-7D87-1B75-9C4B-6493CCBD5350}</Project>
