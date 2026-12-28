@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using CharacterCreation;
 using GameUnity;
@@ -7,30 +6,40 @@ using UnityEngine;
 
 namespace GameMenus
 {
-    /// <summary>The roster file on this machine and the party of the current game.</summary>
+    /// <summary>The roster file on this machine and who each joined player is playing.</summary>
     public static class PartySession
     {
         static HeroRoster roster;
-        static PartyLineup lineup;
+        static readonly Hero[] seated = new Hero[3];   // players 2-4
 
         // A subfolder, so the roster is never mistaken for a save slot.
         static string FilePath { get { return Path.Combine(Application.persistentDataPath, "heroes", "roster.json"); } }
 
         public static HeroRoster Roster { get { return roster ?? (roster = Read()); } }
-        public static PartyLineup Lineup { get { return lineup ?? (lineup = PartyLineup.From(null, Roster)); } }
+        /// <summary>Swap this for the Jadedbelles account source when it exists.</summary>
+        public static IHeroSource Source = new LocalHeroSource();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Hook()
         {
             roster = null;
-            lineup = null;
-            PartySeats.HasHero = seat => Roster.Find(Lineup.At(seat - 1)) != null;
+            Array.Clear(seated, 0, seated.Length);
+            Source = new LocalHeroSource();
+            PartySeats.HasHero = seat => seated[seat - 1] != null;
             PartySeats.BuildModel = Build;
+            PartySeats.ChooseHero = JoinScreen.Open;
+            PartySeats.ClearSeat = seat => seated[seat - 1] = null;
         }
 
-        public static void Load(List<string> saved)
+        public static void Seat(int seat, Hero hero) { seated[seat - 1] = hero; }
+
+        public static bool IsSeated(string id) { return Array.Exists(seated, h => h != null && h.id == id); }
+
+        /// <summary>Takes a deleted hero out of play. That player is asked to choose again.</summary>
+        public static void Unseat(string id)
         {
-            lineup = PartyLineup.From(saved, Roster);
+            for (int i = 0; i < seated.Length; i++)
+                if (seated[i] != null && seated[i].id == id) seated[i] = null;
             PartySeats.Revision++;
         }
 
@@ -68,7 +77,7 @@ namespace GameMenus
 
         static Animator Build(int seat, Transform parent)
         {
-            var hero = Roster.Find(Lineup.At(seat - 1));
+            var hero = seated[seat - 1];
             var catalog = CharacterCatalog.Load();
             if (hero == null || catalog == null) return null;
             var model = catalog.SpawnModel(hero.profile, parent);

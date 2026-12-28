@@ -91,6 +91,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\WelcomeWindow.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelperConfig.cs" />
     <Compile Include="Assets\BringTheCityAlive\Editor\CityAnimations.cs" />
+    <Compile Include="Assets\Editor\ScriptedCutsceneSetup.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Custom Inpector\CutsceneGraphEditor.cs" />
     <Compile Include="Assets\Editor\SimoneRanchBuilder.cs" />
     <Compile Include="Assets\Editor\DadCutsceneSetup.cs" />

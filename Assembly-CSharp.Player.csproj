@@ -85,6 +85,7 @@
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleButtonAction.cs" />
     <Compile Include="Assets\BringTheCityAlive\Runtime\SplineWalker.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_SimpleTranslate.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\ScriptedCutsceneStage.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleSceneLoader.cs" />
     <Compile Include="Assets\JadedBelles\Loose\Fantacode\CutsceneOpeningShot.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnEnabled.cs" />
@@ -138,6 +139,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeAnmParameterAction.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Interfaces.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutsceneManager.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\CutsceneScript.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\MoveAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\SetFactNode.cs" />
     <Compile Include="Assets\Journey3D\Ranch\RanchCast.cs" />
@@ -213,6 +215,7 @@
     <None Include="Assets\JadedBelles\UI\Resources\UI\Synty.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\FoodScreen.uxml" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\ItemRow.uxml" />
+    <None Include="Assets\JadedBelles\Game\Content\Cutscenes\stormfang_to_bobbi.script.txt" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Cooking.uxml" />
     <None Include="Assets\Art\MaterialList_PolygonGeneric.txt" />

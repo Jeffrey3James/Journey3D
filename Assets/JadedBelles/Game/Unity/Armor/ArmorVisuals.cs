@@ -147,15 +147,22 @@ namespace GameUnity
 
         bool WearBody(GameObject source, Material material = null)
         {
-            // Synty character prefabs hold every character and switch one on, so take the switched-on one.
+            // Synty character prefabs hold every character and switch one on. Some also switch on hair or a veil, which
+            // can come first in the hierarchy, so take the mesh named after the prefab, or else the biggest one.
+            SkinnedMeshRenderer body = null;
             foreach (var renderer in source.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
-                if (!IsOn(renderer.transform, source.transform)) continue;
-                Copy(renderer, material);
-                return true;
+                if (renderer.sharedMesh == null || !IsOn(renderer.transform, source.transform)) continue;
+                if (renderer.name == source.name) { body = renderer; break; }
+                if (body == null || renderer.sharedMesh.vertexCount > body.sharedMesh.vertexCount) body = renderer;
             }
-            Debug.LogWarning("[Armor] '" + source.name + "' has no active SkinnedMeshRenderer.", source);
-            return false;
+            if (body == null)
+            {
+                Debug.LogWarning("[Armor] '" + source.name + "' has no active SkinnedMeshRenderer.", source);
+                return false;
+            }
+            Copy(body, material);
+            return true;
         }
 
         void Attach(ArmorVisualCatalog.Part part)

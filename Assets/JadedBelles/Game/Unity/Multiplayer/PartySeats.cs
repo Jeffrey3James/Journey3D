@@ -8,6 +8,8 @@ namespace GameUnity
     {
         public static Func<int, bool> HasHero;                     // seat 1-3
         public static Func<int, Transform, Animator> BuildModel;   // seat 1-3, parent
-        public static int Revision;                                // bump after changing the lineup
+        public static Action<int, Action> ChooseHero;              // seat 1-3, called if the player backs out
+        public static Action<int> ClearSeat;                       // seat 1-3
+        public static int Revision;                                // bump to rebuild the guests
     }
 }

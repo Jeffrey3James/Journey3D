@@ -65,6 +65,14 @@ public sealed class FantacodeCutsceneBridge : MonoBehaviour, ICutsceneLibrary {
 
   public bool Has ( string id ) { return Find(id) != null; }
 
+  /// <summary>Ends this cutscene early, if this bridge is the one playing it.</summary>
+  public bool Skip ( string id ) {
+    if(playing == null || playing != id) return false;
+    Halt();
+    Finish(true);
+    return true;
+  }
+
   void OnEnable () { all.Add(this); }
   void OnDisable () { all.Remove(this); }
 

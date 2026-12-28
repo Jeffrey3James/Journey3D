@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\JadedBelles\Menu\CharacterCatalog.cs" />
+    <Compile Include="Assets\JadedBelles\Menu\HeroSource.cs" />
     <Compile Include="Assets\JadedBelles\Menu\GameMenu.cs" />
     <Compile Include="Assets\JadedBelles\Menu\SlotsScreen.cs" />
     <Compile Include="Assets\JadedBelles\Menu\GameSession.cs" />
@@ -73,6 +74,7 @@
     <Compile Include="Assets\JadedBelles\Menu\MainMenu.cs" />
     <Compile Include="Assets\JadedBelles\Menu\PartySession.cs" />
     <Compile Include="Assets\JadedBelles\Menu\CampScreen.cs" />
+    <Compile Include="Assets\JadedBelles\Menu\JoinScreen.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\JadedBelles\Menu\JadedBelles.Menu.asmdef" />

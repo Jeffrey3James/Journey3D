@@ -71,7 +71,6 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\UiToolkitBackend.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\SpumVisual.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ReservoirAuthoring.cs" />
-    <Compile Include="Assets\JadedBelles\Game\Unity\Multiplayer\CompanionPilot.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\WolfAttackAnimator.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatPuppet.cs" />

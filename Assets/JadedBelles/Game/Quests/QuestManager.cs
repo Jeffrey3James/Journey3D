@@ -268,7 +268,32 @@ namespace Quests
                 n.Progress = save.Nodes[i].Progress;
                 n.Ordering = save.Nodes[i].Ordering;
             }
+            SkipNewStepsAlreadyPassed(saved);
             AdoptNewGroups(saved);
+        }
+
+        /// <summary>
+        /// A step added to an existing sequence, ahead of steps an older save already reached, counts as done.
+        /// Otherwise it would open later and hold up everything behind it.
+        /// </summary>
+        void SkipNewStepsAlreadyPassed(HashSet<string> saved)
+        {
+            if (saved.Count == 0) return;
+            foreach (var p in all)
+            {
+                if (p.IsLeaf || p.Ordering != Ordering.Sequential || !saved.Contains(p.Id)) continue;
+                for (int i = 0; i < p.Children.Count; i++)
+                {
+                    var c = p.Children[i];
+                    if (!c.IsLeaf || saved.Contains(c.Id) || c.State != NodeState.Locked) continue;
+                    bool passed = p.State == NodeState.Completed;
+                    for (int j = i + 1; j < p.Children.Count && !passed; j++)
+                        passed = p.Children[j].State == NodeState.Active || p.Children[j].State == NodeState.Completed;
+                    if (!passed) continue;
+                    c.State = NodeState.Completed;
+                    c.Progress = c.Target;
+                }
+            }
         }
 
         /// <summary>

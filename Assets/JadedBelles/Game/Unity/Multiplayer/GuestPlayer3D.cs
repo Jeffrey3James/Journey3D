@@ -7,7 +7,7 @@ using PlayerInput = Characters.PlayerInput;   // not the Input System component
 namespace GameUnity
 {
     /// <summary>
-    /// Heroes 2-4: the same PlayerCore3D rules as player one, driven by their own pad or by CompanionPilot.
+    /// Players 2-4: the same PlayerCore3D rules as player one, driven by their own pad.
     /// Guests can move, sprint, jump, roll and swing. They have no inventory, abilities or health.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
@@ -21,12 +21,10 @@ namespace GameUnity
         public float attackCone = 100f;
         public float attackDamage = 6f;
 
-        /// <summary>Set by LocalCoop: where this hero waits when the computer plays it, and the screen edge.</summary>
-        public PlayerController3D leader;
-        public Vector3 post;
+        /// <summary>Set by LocalCoop: the screen edge, and a freeze while there is no ground to stand on.</summary>
         public System.Func<Vector3, Vector3> limitMove;
+        public bool hold;
 
-        readonly CompanionPilot pilot = new CompanionPilot();
         CharacterController cc;
 
         public void Setup(PlayerController3D leader)
@@ -42,8 +40,6 @@ namespace GameUnity
             attackCone = leader.attackCone;
             attackDamage = leader.attackDamage;
             cameraRig = leader.cameraRig;
-            this.leader = leader;
-            post = transform.position;
             Core.AttackHit += OnAttackHit;
             Core.Jumped += () => Trigger("Jump");
             Core.StateChanged += (from, to) =>
@@ -55,6 +51,7 @@ namespace GameUnity
 
         void Update()
         {
+            if (hold) return;
             var engine = EngineBootstrap.Engine;
             Core.Locked = PlayerInputSource3D.MenuOpen ||
                           engine != null && (engine.Conversation.Active || engine.UiBlocking || engine.InteractionBusy);
@@ -73,17 +70,6 @@ namespace GameUnity
                 input.Attack = p.buttonWest.isPressed;
                 input.Sprint = p.leftTrigger.isPressed;
                 input.CameraYaw = cameraRig != null ? cameraRig.Yaw : 0f;
-            }
-            else if (leader != null)
-            {
-                input = pilot.Think(transform.position, post, leader);
-                var foe = pilot.Foe;
-                if (input.Attack && foe != null)
-                {
-                    Vector3 to = foe.position - transform.position;
-                    Core.SetFocus(to.x, to.z);   // face the enemy for the swing
-                }
-                else if (foe == null) Core.ClearFocus();
             }
             Core.Update(Time.deltaTime, input);
 

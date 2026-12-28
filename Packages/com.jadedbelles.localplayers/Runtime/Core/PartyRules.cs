@@ -21,18 +21,5 @@ namespace JadedBelles.LocalPlayers
             vx -= dx * outward;
             vz -= dz * outward;
         }
-
-        /// <summary>
-        /// Stick direction for a computer-controlled hero: go to the goal and stop within stopAt of it.
-        /// </summary>
-        public static void Steer(float x, float z, float goalX, float goalZ, float stopAt, out float moveX, out float moveZ)
-        {
-            float dx = goalX - x, dz = goalZ - z;
-            float distance = (float)Math.Sqrt(dx * dx + dz * dz);
-            moveX = moveZ = 0f;
-            if (distance <= stopAt || distance < 0.0001f) return;
-            moveX = dx / distance;
-            moveZ = dz / distance;
-        }
     }
 }

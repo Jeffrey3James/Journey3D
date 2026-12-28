@@ -6,6 +6,8 @@ namespace Quests {
 
     public static QuestNodeDef Mission () {
       return Q.Group(Steps.BouncingBobbi, "Bouncing Bobbi").Sequential().Add(
+        // The long scene that joins the Stormfang raid to this mission (MainStoryContent starts it).
+        Q.Cutscene(Steps.RoadFromStormfang, "The Road from Stormfang", CutsceneIds.RoadFromStormfang),
         Q.Talk(Steps.TalkJedburgBoard, "Talk to Jedburg", SkojoldborgModel.Who.Jedburg),
         Q.Leaf(Steps.ReadMoleLetter, "Read the Mole's Letter", StoryEvents.Letter, StoryEvents.MoleLetter),
         Q.Reach(Steps.TravelToHrafsnby, "Travel to Hrafsnby Village", Location.HrafsnbyVillage.Value),

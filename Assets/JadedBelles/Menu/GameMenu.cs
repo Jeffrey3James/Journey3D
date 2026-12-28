@@ -80,7 +80,6 @@ namespace GameMenus
         void Restore()
         {
             var data = GameSession.Loading;
-            PartySession.Load(data != null ? data.party : null);
             var map = MapsUnity.MapHost.Instance;
             if (map != null) map.LoadFog(data != null ? data.mapFog : new Maps.ExplorationSnapshot());
             if (data == null) return;
@@ -124,7 +123,6 @@ namespace GameMenus
                     engine = EngineBootstrap.Engine.Save(),
                     player = new PlayerSave(),
                     character = GameSession.Character ?? new CharacterCreation.CharacterProfile(),
-                    party = PartySession.Lineup.ToList(),
                     playSeconds = GameSession.PlayedBefore + (Time.unscaledTime - startedAt),
                     savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
                 };

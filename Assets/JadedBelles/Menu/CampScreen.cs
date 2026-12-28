@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace GameMenus
 {
-    /// <summary>The camp menu: choose seats 2-4, make new heroes, remove old ones. Time is paused while it is open.</summary>
+    /// <summary>The camp menu: make new heroes and remove old ones. Time is paused while it is open.</summary>
     public sealed class CampScreen : MonoBehaviour
     {
         public static bool IsOpen { get; private set; }
@@ -44,35 +44,12 @@ namespace GameMenus
             atRoot = true;
             ui.Clear();
             var p = ui.Panel(new Vector2(0.5f, 0.5f), 720, "Camp");
-            ui.Label(p, "Seat 1: your character", 24, TextAnchor.MiddleCenter);
-            for (int i = 0; i < PartyLineup.Seats; i++) SeatButton(p, i);
-            RefreshSeats(p);
+            ui.Label(p, "Friends join by pressing Start on their controller", 24, TextAnchor.MiddleCenter);
             bool room = PartySession.Roster.heroes.Count < HeroRoster.Max;
             ui.Button(p, room ? "New hero" : "New hero (roster full)", NewHero, room);
             ui.Button(p, "Remove a hero", RemoveList);
             ui.Button(p, "Break camp", Close);
             ui.FocusFirst();
-        }
-
-        void SeatButton(Transform panel, int seat)
-        {
-            ui.Button(panel, "", () =>
-            {
-                PartySession.Lineup.Cycle(seat, PartySession.Roster);
-                PartySeats.Revision++;
-                RefreshSeats(panel);
-            }).name = "Seat" + seat;
-        }
-
-        // Updated in place so a controller keeps its selection, and a swap shows on both seats.
-        static void RefreshSeats(Transform panel)
-        {
-            for (int i = 0; i < PartyLineup.Seats; i++)
-            {
-                var button = panel.Find("Seat" + i);
-                var hero = PartySession.Roster.Find(PartySession.Lineup.At(i));
-                button.GetComponentInChildren<Text>().text = "Seat " + (i + 2) + ": " + (hero == null ? "empty" : hero.profile.name);
-            }
         }
 
         void NewHero()
@@ -104,9 +81,8 @@ namespace GameMenus
                 ui.Button(p, h.profile.name, () => ui.Confirm("Remove " + h.profile.name + "? This cannot be undone.", () =>
                 {
                     PartySession.Roster.Remove(h.id);
-                    PartySession.Lineup.Repair(PartySession.Roster);
+                    PartySession.Unseat(h.id);
                     PartySession.Save();
-                    PartySeats.Revision++;
                     Root();
                 }, Root));
             }
