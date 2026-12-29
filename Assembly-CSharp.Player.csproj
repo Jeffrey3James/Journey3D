@@ -204,6 +204,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Global.shader" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Armor.uss" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\BossHud.uxml" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CutsceneStyle.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Grid3x3.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
@@ -229,6 +230,7 @@
     <None Include="Assets\JadedBelles\UI\Resources\UI\InventoryScreenStyle.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CanisterSlot.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
+    <None Include="Assets\JadedBelles\UI\Resources\UI\BossHudStyle.uss" />
     <None Include="Assets\Synty\PolygonPrototype\Shaders\Prototype_Glass_Object.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />

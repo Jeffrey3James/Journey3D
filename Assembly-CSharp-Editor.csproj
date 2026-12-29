@@ -102,6 +102,7 @@
     <Compile Include="Assets\BringTheCityAlive\Editor\CityLifeBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\NodeEditorWindow.cs" />
     <Compile Include="Assets\Editor\DadsHouseFurnisher.cs" />
+    <Compile Include="Assets\Editor\CastleDungeonLayout.cs" />
     <Compile Include="Assets\Editor\SimoneWakeCutsceneSetup.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Views\ViewBase.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\polygonShader_UI.cs" />
@@ -111,6 +112,7 @@
     <Compile Include="Assets\Editor\OrbsCutsceneSetup.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Menu\Menu.cs" />
     <Compile Include="Assets\Editor\AmbushCutsceneSetup.cs" />
+    <Compile Include="Assets\Editor\CastleDungeonBuilder.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Editor\PropBoneConfigEditor.cs" />
     <Compile Include="Assets\Editor\AmbushActionSetup.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelper.cs" />
