@@ -48,6 +48,7 @@ namespace GameUnity.Ui
             Instance = this;
             backend = GetComponent<UiToolkitBackend>();
             if (GetComponent<EnemyHud>() == null) gameObject.AddComponent<EnemyHud>();   // enemy health bars and damage numbers
+            if (GetComponent<BossHud>() == null) gameObject.AddComponent<BossHud>();
             if (persistAcrossScenes) DontDestroyOnLoad(gameObject);
 
           // UXML + USS (Resources paths) and the presenter that binds them. Add one line per migrated screen.

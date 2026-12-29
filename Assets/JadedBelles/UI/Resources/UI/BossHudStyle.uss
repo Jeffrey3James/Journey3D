@@ -1,0 +1,5 @@
+.boss-panel { position: absolute; top: 18px; left: 18%; right: 18%; display: none; }
+.boss-name { font-size: 30px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(245, 225, 190); text-shadow: 2px 2px 2px black; }
+.boss-track { flex-direction: row; height: 30px; }
+.boss-section { flex-grow: 1; flex-basis: 0; margin: 0 3px; border-width: 3px; border-color: rgb(190, 150, 80); background-color: rgba(0, 0, 0, 0.75); }
+.boss-fill { height: 100%; background-color: rgb(175, 30, 20); }

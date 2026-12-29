@@ -151,6 +151,15 @@ namespace GameUnity
             }
         }
 
+        void Start()
+        {
+            var boss = BossBook.For(key, tier);
+            if (boss == null) return;
+            var fight = GetComponent<BossEncounter>();
+            if (fight == null) fight = gameObject.AddComponent<BossEncounter>();
+            fight.Init(this, boss);
+        }
+
         /// <summary>Pool hook: runs each time the spawn pool puts this enemy into the world. Wipes what the last life left behind.</summary>
         public void OnSpawned(SpawnRequest request)
         {
@@ -228,7 +237,7 @@ namespace GameUnity
 
         void EquipWeapon() { EquipWeapon(OpeningWeaponId); }
 
-        void EquipWeapon(int id)
+        public void EquipWeapon(int id)
         {
             var engine = EngineBootstrap.Engine;
             if (engine == null) return;   // not up yet: the next spawn equips it
@@ -303,7 +312,13 @@ namespace GameUnity
 
             var player = PlayerCombatLink.Combatant;
             int award = Mathf.RoundToInt(xp * Profile.XpMultiplier);
-            if (player != null && award > 0) player.Levels.AddXp(award);
+            award = Mathf.Max(award, XpRewards.Floor(key));
+            if (player != null && award > 0 && !player.Levels.IsMaxLevel)
+            {
+                int gained = player.Levels.AddXp(award);
+                if (engine != null)
+                    engine.ShowToast("+" + award + " XP" + (gained > 0 ? "  Level " + player.Levels.Level + "!" : "  (" + player.Levels.CurrentXp + " / " + player.Levels.XpToNext + ")"));
+            }
 
             // It stays in the scene while the death plays, but can't be hit, bumped or walked into any more.
             Weapon.CancelAttack();

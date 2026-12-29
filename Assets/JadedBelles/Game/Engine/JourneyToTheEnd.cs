@@ -58,7 +58,7 @@ namespace GameCore
 
       // Chapter 3: each boss speaks as their fight begins, and the choice comes up when Banyorp falls.
       e.InterruptWhen(Steps.DefeatPenelope, NodeState.Active, JourneyToTheEndConversations.Convos.Penelope, Who.Penelope);
-      e.InterruptWhen(Steps.DefeatBanyorp, NodeState.Active, JourneyToTheEndConversations.Convos.BanyorpTaunt, Who.Banyorp);
+      // Banyorp has no opening dialogue: he gets a full cutscene. TODO: play it on BossEncounter.Engaged.
       e.InterruptWhen(Steps.DefeatBanyorp, NodeState.Completed, JourneyToTheEndConversations.Convos.BanyorpAftermath, Who.Banyorp);
 
       // Reign of Glory: the letter arrives by itself, and Ansly speaks as her fight starts and when she falls.

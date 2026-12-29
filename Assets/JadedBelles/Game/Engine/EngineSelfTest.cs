@@ -1424,7 +1424,7 @@ namespace GameCore
             e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.Penelope);
             e.RaiseQuestEvent(ConditionTypes.Reach, JourneyToTheEndModel.Location.BanyorpThrone.Value);
             e.Tick(0.016f, 0f, 0f);
-            Check(StateOf(e, StepIds.DefeatBanyorp) == NodeState.Active && e.Conversation.Active && e.Conversation.Current.Speaker.Name == "Banyorp", "then Banyorp speaks and the boss fight begins");
+            Check(StateOf(e, StepIds.DefeatBanyorp) == NodeState.Active && !e.Conversation.Active, "Banyorp's fight starts with no dialogue (his cutscene is still to come)");
             while (e.Conversation.Active) e.Conversation.Advance();
 
             e.RaiseQuestEvent(ConditionTypes.Defeat, EnemyIds.Banyorp);

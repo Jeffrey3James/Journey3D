@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="boss-panel" class="boss-panel" picking-mode="Ignore">
+        <ui:Label name="boss-name" class="boss-name" picking-mode="Ignore" />
+        <ui:VisualElement name="boss-track" class="boss-track" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

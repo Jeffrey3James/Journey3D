@@ -53,6 +53,8 @@ namespace GameUnity
 
         void Awake()
         {
+            // A zone loaded on top of Bootstrap must not replace the running engine (and the story with it).
+            if (Instance != null && Instance != this) { Destroy(this); return; }
             Instance = this;
             engine = CreateEngine();
             if (conversationAssets != null)
