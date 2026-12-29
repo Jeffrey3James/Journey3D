@@ -1,0 +1,196 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8219377649169822797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: '05 PLACEHOLDER_ Could you do something for '
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 80241882c5c18d949ae25b2adbdf4c6e, type: 2}
+  text: 'PLACEHOLDER: Could you do something for me?'
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: I'll help.
+    next: {fileID: 92262206777474173}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+  - text: Not now.
+    next: {fileID: 9205671083341367036}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+--- !u!114 &-2325606708191920268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8136af0711e74b6dae893a89619134a0, type: 3}
+  m_Name: 01 Branch
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.BranchAsset
+  cases:
+  - when:
+      combine: 0
+      terms:
+      - kind: 0
+        key: side_west_wolfmoor_hunter_done
+        amount: 1
+        negate: 0
+    next: {fileID: 6919246667542379857}
+  - when:
+      combine: 0
+      terms:
+      - kind: 2
+        key: side_west_wolfmoor_hunter_return
+        amount: 1
+        negate: 0
+    next: {fileID: 4254299031482174388}
+  - when:
+      combine: 0
+      terms:
+      - kind: 2
+        key: side_west_wolfmoor_hunter_task
+        amount: 1
+        negate: 0
+    next: {fileID: 7168824897557263112}
+  hasElse: 1
+  elseNext: {fileID: -8219377649169822797}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: west_wolfmoor_hunter
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: west_wolfmoor_hunter
+  start: {fileID: -2325606708191920268}
+  onEnd: []
+--- !u!114 &92262206777474173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 06 PLACEHOLDER_ Good. I marked the place fo
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 80241882c5c18d949ae25b2adbdf4c6e, type: 2}
+  text: 'PLACEHOLDER: Good. I marked the place for you.'
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter:
+  - kind: 5
+    key: side_west_wolfmoor_hunter
+    eventType: Accept
+    amount: 1
+  choices: []
+--- !u!114 &4254299031482174388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 03 PLACEHOLDER_ You did it. Thank you.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 80241882c5c18d949ae25b2adbdf4c6e, type: 2}
+  text: 'PLACEHOLDER: You did it. Thank you.'
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter:
+  - kind: 5
+    key: west_wolfmoor_hunter
+    eventType: Talk
+    amount: 1
+  choices: []
+--- !u!114 &6919246667542379857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 02 PLACEHOLDER_ Thanks again for your help.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 80241882c5c18d949ae25b2adbdf4c6e, type: 2}
+  text: 'PLACEHOLDER: Thanks again for your help.'
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &7168824897557263112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 04 PLACEHOLDER_ Have you been there yet_ Ch
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 80241882c5c18d949ae25b2adbdf4c6e, type: 2}
+  text: 'PLACEHOLDER: Have you been there yet? Check your map.'
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &9205671083341367036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 07 PLACEHOLDER_ Another time, then.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 80241882c5c18d949ae25b2adbdf4c6e, type: 2}
+  text: 'PLACEHOLDER: Another time, then.'
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []

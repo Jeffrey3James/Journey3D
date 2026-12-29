@@ -15,7 +15,8 @@ namespace Game.Progression
         LevelTooLow,
         PrereqMissing,
         BranchPointsTooLow,  // not enough points in the rest of this branch yet
-        NotEnoughPoints      // no skill points left to spend
+        NotEnoughPoints,     // no skill points left to spend
+        ComingSoon           // nothing is built behind this node yet
     }
 
     [Serializable] public sealed class SkillRankSave
@@ -119,6 +120,7 @@ namespace Game.Progression
             SkillNodeDef node;
             if (!_tree.TryGet(id, out node)) return SkillBlock.UnknownSkill;
             if (RankOf(id) >= node.MaxRank) return SkillBlock.MaxRank;
+            if (node.ComingSoon) return SkillBlock.ComingSoon;
             if (!CanUseBranch(node.Branch)) return SkillBlock.BranchLocked;
             if (_levels.Level < node.RequiredLevel) return SkillBlock.LevelTooLow;
             if (!PrereqsMet(node)) return SkillBlock.PrereqMissing;

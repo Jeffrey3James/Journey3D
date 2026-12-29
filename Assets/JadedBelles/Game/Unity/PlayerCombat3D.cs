@@ -30,6 +30,8 @@ namespace GameUnity
 
         [Header("Vitals")]
         public float maxHealth = 100f;
+        [Tooltip("Stamina gained for each level above 1.")]
+        public float staminaPerLevel = 2f;
         [Tooltip("Damage a held block stops before it breaks. 0 = the player cannot block.")]
         public float guardStrength = 40f;
         public float respawnDelay = 2.5f;
@@ -61,9 +63,13 @@ namespace GameUnity
             Combatant = new PlayerCombatant3D(this);
             Combatant.Health.BaseMax = maxHealth;
             Combatant.Health.SetFull();
+            Combatant.Growth.Set(Game.Core.StatId.Stamina, staminaPerLevel);
+            Combatant.RefreshForLevel();
             Combatant.Health.Died += OnDied;
 
             Weapon = new WeaponController(Combatant, CombatWorld.Services);
+            Weapon.MinSwingSeconds = 0.75f;   // the length of each swing clip (SwordAnimatorBuilder.SwingSeconds)
+            Weapon.FinisherRest = 0.35f;
 
             // The look of the fight. PlayerController3D already fires Attack / Hurt / Dead on the Animator, so the puppet only adds
             // the weapon's ComboIndex / AttackStyle / AttackSpeed there, and does the procedural motion when there is no Animator.
@@ -186,7 +192,7 @@ namespace GameUnity
         {
             readonly PlayerCombat3D owner;
 
-            public PlayerCombatant3D(PlayerCombat3D owner) : base(1, CombatWorld.TeamPlayer) { this.owner = owner; }
+            public PlayerCombatant3D(PlayerCombat3D owner) : base(1, CombatWorld.TeamPlayer, EngineBootstrap.Engine != null ? EngineBootstrap.Engine.PlayerLevels : null) { this.owner = owner; }
 
             public override Vec2 Position { get { return new Vec2(owner.transform.position.x, owner.transform.position.z); } }
             public override Vec2 Facing { get { return new Vec2(owner.player.Core.FacingX, owner.player.Core.FacingY); } }

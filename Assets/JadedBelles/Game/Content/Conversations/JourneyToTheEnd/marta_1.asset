@@ -1,0 +1,260 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8742492070907210494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 08 Wash the floors with it. It works wonder
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 0cc62f1e0cfe3cc47a168998dc1a9972, type: 2}
+  text: Wash the floors with it. It works wonderfully on floors.
+  next: {fileID: 319374306226681912}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-7237497259419052817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 10 We eat as long as people donate. After t
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 0cc62f1e0cfe3cc47a168998dc1a9972, type: 2}
+  text: We eat as long as people donate. After that, I don't know. I try not to look
+    that far.
+  next: {fileID: 319374306226681912}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-7163772093019151856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 06 That fund fed and housed anyone in the V
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 0cc62f1e0cfe3cc47a168998dc1a9972, type: 2}
+  text: That fund fed and housed anyone in the Valley who fell on hard times. Eighteen
+    months ago, the Burgomaster emptied it for 'investment.'
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: Investment in what?
+    next: {fileID: -4178410319827805825}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+--- !u!114 &-6036071617575735223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 05 I'm Marta. This was the Alchemists' Guil
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 0cc62f1e0cfe3cc47a168998dc1a9972, type: 2}
+  text: I'm Marta. This was the Alchemists' Guild hall. The Poor Relief Fund turned
+    it into the shelter. In a town of alchemists, you'd be amazed how many people
+    need a roof each time an experiment goes wrong.
+  next: {fileID: -7163772093019151856}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-5518477194924368470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 03 The woman ladling soup at the end of the
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: The woman ladling soup at the end of the hall has the strong forearms and
+    tired eyes of someone who hasn't sat down since breakfast.
+  next: {fileID: 7129900957066949713}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-4178410319827805825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 07 Luminous Tonics. Her own company. Pale p
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 0cc62f1e0cfe3cc47a168998dc1a9972, type: 2}
+  text: Luminous Tonics. Her own company. Pale pink, smells like wet pennies, promises
+    to take ten years off your face. Nobody would buy it. So the town bought four
+    thousand bottles 'for civic use,' to prop up her numbers. They're in my cellar.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: What do you do with four thousand bottles of tonic?
+    next: {fileID: -8742492070907210494}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+  - text: Will the shelter be all right?
+    next: {fileID: -7237497259419052817}
+    showIf:
+      combine: 0
+      terms: []
+    effects: []
+--- !u!114 &-3959965000236377770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 02 Mind that invoice. It's the only copy I'
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 0cc62f1e0cfe3cc47a168998dc1a9972, type: 2}
+  text: Mind that invoice. It's the only copy I've got, and the cellar has four thousand
+    reasons to remember it.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-3760355855859465984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8136af0711e74b6dae893a89619134a0, type: 3}
+  m_Name: 01 Branch
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.BranchAsset
+  cases:
+  - when:
+      combine: 0
+      terms:
+      - kind: 0
+        key: shelter_marta_helped
+        amount: 1
+        negate: 0
+    next: {fileID: -3959965000236377770}
+  hasElse: 1
+  elseNext: {fileID: -5518477194924368470}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: marta_1
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: marta_1
+  start: {fileID: -3760355855859465984}
+  onEnd: []
+--- !u!114 &319374306226681912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 09 I kept the invoice. Somebody should have
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 0cc62f1e0cfe3cc47a168998dc1a9972, type: 2}
+  text: I kept the invoice. Somebody should have a copy that doesn't have her name
+    on the letterhead. Here.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter:
+  - kind: 2
+    key: tonic_invoice
+    eventType: Talk
+    amount: 1
+  - kind: 0
+    key: shelter_marta_helped
+    eventType: Talk
+    amount: 1
+  - kind: 5
+    key: marta
+    eventType: Talk
+    amount: 1
+  choices: []
+--- !u!114 &7129900957066949713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 04 If you want a cot, there isn't one. If y
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 0cc62f1e0cfe3cc47a168998dc1a9972, type: 2}
+  text: If you want a cot, there isn't one. If you want soup, there's some. If you
+    want to know why I'm cross with the world, sit down. I have all night.
+  next: {fileID: -6036071617575735223}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []

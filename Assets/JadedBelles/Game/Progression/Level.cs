@@ -30,6 +30,9 @@ namespace Game.Progression
         public int SkillPointsPerLevel = 1;
         public int ParagonPointsPerLevel = 1;
 
+        /// <summary>While true, levelling gives no Skill Points (the story has not opened the skill tree yet).</summary>
+        public bool SkillPointsLocked;
+
         public int Level { get; private set; }
         public int CurrentXp { get; private set; }
         public int SkillPoints { get; private set; }
@@ -62,7 +65,7 @@ namespace Game.Progression
             {
                 CurrentXp -= Curve.XpToNext(Level);
                 Level++;
-                SkillPoints += SkillPointsPerLevel;
+                if (!SkillPointsLocked) SkillPoints += SkillPointsPerLevel;
                 ParagonPoints += ParagonPointsPerLevel;
             }
             if (IsMaxLevel) CurrentXp = 0;
@@ -70,6 +73,15 @@ namespace Game.Progression
             int gained = Level - oldLevel;
             if (gained > 0 && LevelUp != null) LevelUp(oldLevel, Level);
             return gained;
+        }
+
+        /// <summary>Opens Skill Points with a starting amount. Does nothing if they are already open, so it is safe to call again.</summary>
+        public bool UnlockSkillPoints(int startingPoints)
+        {
+            if (!SkillPointsLocked) return false;
+            SkillPointsLocked = false;
+            SkillPoints = Math.Max(0, startingPoints);
+            return true;
         }
 
         public bool SpendSkillPoints(int n = 1)

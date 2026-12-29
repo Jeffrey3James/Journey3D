@@ -20,7 +20,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <NoWarn>0169;USG0001</NoWarn>
-    <DefineConstants>UNITY_6000_3_24;UNITY_6000_3;UNITY_6000;UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_4_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2019_2_OR_NEWER;UNITY_2019_3_OR_NEWER;UNITY_2019_4_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2020_2_OR_NEWER;UNITY_2020_3_OR_NEWER;UNITY_2021_1_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_2022_1_OR_NEWER;UNITY_2022_2_OR_NEWER;UNITY_2022_3_OR_NEWER;UNITY_2023_1_OR_NEWER;UNITY_2023_2_OR_NEWER;UNITY_2023_3_OR_NEWER;UNITY_6000_0_OR_NEWER;UNITY_6000_1_OR_NEWER;UNITY_6000_2_OR_NEWER;UNITY_6000_3_OR_NEWER;PLATFORM_ARCH_64;UNITY_64;UNITY_INCLUDE_TESTS;ENABLE_AR;ENABLE_AUDIO;ENABLE_AUDIO_SCRIPTABLE_PIPELINE;ENABLE_CACHING;ENABLE_CLOTH;ENABLE_EVENT_QUEUE;ENABLE_MICROPHONE;ENABLE_MULTIPLE_DISPLAYS;ENABLE_PHYSICS;ENABLE_TEXTURE_STREAMING;ENABLE_VIRTUALTEXTURING;ENABLE_LZMA;ENABLE_UNITYEVENTS;ENABLE_VR;ENABLE_WEBCAM;ENABLE_UNITYWEBREQUEST;ENABLE_WWW;ENABLE_CLOUD_SERVICES;ENABLE_CLOUD_SERVICES_ADS;ENABLE_CLOUD_SERVICES_USE_WEBREQUEST;ENABLE_UNITY_CONSENT;ENABLE_UNITY_CLOUD_IDENTIFIERS;ENABLE_CLOUD_SERVICES_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_PURCHASING;ENABLE_CLOUD_SERVICES_ANALYTICS;ENABLE_CLOUD_SERVICES_BUILD;ENABLE_EDITOR_GAME_SERVICES;ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT;ENABLE_CLOUD_LICENSE;ENABLE_EDITOR_HUB_LICENSE;ENABLE_WEBSOCKET_CLIENT;ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API;ENABLE_DIRECTOR_AUDIO;ENABLE_DIRECTOR_TEXTURE;ENABLE_MANAGED_JOBS;ENABLE_MANAGED_TRANSFORM_JOBS;ENABLE_MANAGED_ANIMATION_JOBS;ENABLE_MANAGED_AUDIO_JOBS;ENABLE_MANAGED_UNITYTLS;INCLUDE_DYNAMIC_GI;ENABLE_SCRIPTING_GC_WBARRIERS;PLATFORM_SUPPORTS_MONO;RENDER_SOFTWARE_CURSOR;ENABLE_MARSHALLING_TESTS;ENABLE_VIDEO;ENABLE_NAVIGATION_OFFMESHLINK_TO_NAVMESHLINK;ENABLE_ACCELERATOR_CLIENT_DEBUGGING;ENABLE_ACCESSIBILITY_SCREEN_READER;TEXTCORE_1_0_OR_NEWER;EDITOR_ONLY_NAVMESH_BUILDER_DEPRECATED;PLATFORM_STANDALONE_WIN;PLATFORM_STANDALONE;UNITY_STANDALONE_WIN;UNITY_STANDALONE;ENABLE_RUNTIME_GI;ENABLE_MOVIES;ENABLE_NETWORK;ENABLE_NVIDIA;ENABLE_AMD;ENABLE_CRUNCH_TEXTURE_COMPRESSION;ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS;ENABLE_OUT_OF_PROCESS_CRASH_HANDLER;ENABLE_CLUSTER_SYNC;ENABLE_CLUSTERINPUT;PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP;GFXDEVICE_WAITFOREVENT_MESSAGEPUMP;PLATFORM_USES_EXPLICIT_MEMORY_MANAGER_INITIALIZER;PLATFORM_SUPPORTS_WAIT_FOR_PRESENTATION;PLATFORM_SUPPORTS_SPLIT_GRAPHICS_JOBS;PLATFORM_USES_VULKAN_OLD_SWAPCHAIN;ENABLE_MONO;NET_STANDARD_2_0;NET_STANDARD;NET_STANDARD_2_1;NETSTANDARD;NETSTANDARD2_1;ENABLE_CUSTOM_RENDER_TEXTURE;ENABLE_DIRECTOR;ENABLE_LOCALIZATION;ENABLE_SPRITES;ENABLE_TERRAIN;ENABLE_TILEMAP;ENABLE_TIMELINE;ENABLE_INPUT_SYSTEM;ENABLE_LEGACY_INPUT_MANAGER;TEXTCORE_FONT_ENGINE_1_5_OR_NEWER;TEXTCORE_TEXT_ENGINE_1_5_OR_NEWER;TEXTCORE_FONT_ENGINE_1_6_OR_NEWER;SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY;cinemachine;inputsystem;CSHARP_7_OR_LATER;CSHARP_7_3_OR_NEWER</DefineConstants>
+    <DefineConstants>UNITY_6000_3_24;UNITY_6000_3;UNITY_6000;UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_4_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2019_2_OR_NEWER;UNITY_2019_3_OR_NEWER;UNITY_2019_4_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2020_2_OR_NEWER;UNITY_2020_3_OR_NEWER;UNITY_2021_1_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_2022_1_OR_NEWER;UNITY_2022_2_OR_NEWER;UNITY_2022_3_OR_NEWER;UNITY_2023_1_OR_NEWER;UNITY_2023_2_OR_NEWER;UNITY_2023_3_OR_NEWER;UNITY_6000_0_OR_NEWER;UNITY_6000_1_OR_NEWER;UNITY_6000_2_OR_NEWER;UNITY_6000_3_OR_NEWER;PLATFORM_ARCH_64;UNITY_64;UNITY_INCLUDE_TESTS;ENABLE_AR;ENABLE_AUDIO;ENABLE_AUDIO_SCRIPTABLE_PIPELINE;ENABLE_CACHING;ENABLE_CLOTH;ENABLE_EVENT_QUEUE;ENABLE_MICROPHONE;ENABLE_MULTIPLE_DISPLAYS;ENABLE_PHYSICS;ENABLE_TEXTURE_STREAMING;ENABLE_VIRTUALTEXTURING;ENABLE_LZMA;ENABLE_UNITYEVENTS;ENABLE_VR;ENABLE_WEBCAM;ENABLE_UNITYWEBREQUEST;ENABLE_WWW;ENABLE_CLOUD_SERVICES;ENABLE_CLOUD_SERVICES_ADS;ENABLE_CLOUD_SERVICES_USE_WEBREQUEST;ENABLE_UNITY_CONSENT;ENABLE_UNITY_CLOUD_IDENTIFIERS;ENABLE_CLOUD_SERVICES_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_PURCHASING;ENABLE_CLOUD_SERVICES_ANALYTICS;ENABLE_CLOUD_SERVICES_BUILD;ENABLE_EDITOR_GAME_SERVICES;ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT;ENABLE_CLOUD_LICENSE;ENABLE_EDITOR_HUB_LICENSE;ENABLE_WEBSOCKET_CLIENT;ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API;ENABLE_DIRECTOR_AUDIO;ENABLE_DIRECTOR_TEXTURE;ENABLE_MANAGED_JOBS;ENABLE_MANAGED_TRANSFORM_JOBS;ENABLE_MANAGED_ANIMATION_JOBS;ENABLE_MANAGED_AUDIO_JOBS;ENABLE_MANAGED_UNITYTLS;INCLUDE_DYNAMIC_GI;ENABLE_SCRIPTING_GC_WBARRIERS;PLATFORM_SUPPORTS_MONO;RENDER_SOFTWARE_CURSOR;ENABLE_MARSHALLING_TESTS;ENABLE_VIDEO;ENABLE_NAVIGATION_OFFMESHLINK_TO_NAVMESHLINK;ENABLE_ACCELERATOR_CLIENT_DEBUGGING;ENABLE_ACCESSIBILITY_SCREEN_READER;TEXTCORE_1_0_OR_NEWER;EDITOR_ONLY_NAVMESH_BUILDER_DEPRECATED;PLATFORM_STANDALONE_WIN;PLATFORM_STANDALONE;UNITY_STANDALONE_WIN;UNITY_STANDALONE;ENABLE_RUNTIME_GI;ENABLE_MOVIES;ENABLE_NETWORK;ENABLE_NVIDIA;ENABLE_AMD;ENABLE_CRUNCH_TEXTURE_COMPRESSION;ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS;ENABLE_OUT_OF_PROCESS_CRASH_HANDLER;ENABLE_CLUSTER_SYNC;ENABLE_CLUSTERINPUT;PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP;GFXDEVICE_WAITFOREVENT_MESSAGEPUMP;PLATFORM_USES_EXPLICIT_MEMORY_MANAGER_INITIALIZER;PLATFORM_SUPPORTS_WAIT_FOR_PRESENTATION;PLATFORM_SUPPORTS_SPLIT_GRAPHICS_JOBS;PLATFORM_USES_VULKAN_OLD_SWAPCHAIN;ENABLE_MONO;NET_STANDARD_2_0;NET_STANDARD;NET_STANDARD_2_1;NETSTANDARD;NETSTANDARD2_1;ENABLE_CUSTOM_RENDER_TEXTURE;ENABLE_DIRECTOR;ENABLE_LOCALIZATION;ENABLE_SPRITES;ENABLE_TERRAIN;ENABLE_TILEMAP;ENABLE_TIMELINE;ENABLE_INPUT_SYSTEM;ENABLE_LEGACY_INPUT_MANAGER;TEXTCORE_FONT_ENGINE_1_5_OR_NEWER;TEXTCORE_TEXT_ENGINE_1_5_OR_NEWER;TEXTCORE_FONT_ENGINE_1_6_OR_NEWER;SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY;cinemachine;inputsystem;ALLIN1_URP;CSHARP_7_OR_LATER;CSHARP_7_3_OR_NEWER</DefineConstants>
     <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -75,16 +75,20 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Localization\LanguageManager.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_WaterBob.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Resources\InputAction\Input Action Manager.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\Cinematics\SimoneCinematics.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeSpriteAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\Base\TriggerBase.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Sample Cutscenes\Scripts\SimplePlayerController.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\StringExtensions.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutsceneEditorManager.cs" />
     <Compile Include="Assets\BringTheCityAlive\Runtime\CityTalkAuthoring.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\Cinematics\CineClips.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleLoopAnimator.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\Cinematics\CineCamera.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleButtonAction.cs" />
     <Compile Include="Assets\BringTheCityAlive\Runtime\SplineWalker.cs" />
     <Compile Include="Assets\Synty\PolygonGeneric\Scripts\Generic_SimpleTranslate.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\ScriptedCutsceneStage.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleSceneLoader.cs" />
     <Compile Include="Assets\JadedBelles\Loose\Fantacode\CutsceneOpeningShot.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\OnEnabled.cs" />
@@ -100,12 +104,14 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutSceneNode.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Utils\EditorZoom.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\StartNode.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\Cinematics\CineReach.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\RotateAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\NodeBase.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\TriggerEventNode.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Graph\CutsceneGraph.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Sample Cutscenes\Scripts\CameraController.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\FuncPredicate.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\Cinematics\CineGraph.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\SetCameraAngle.cs" />
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Runtime\PropBoneBinder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\AnimPredicates.cs" />
@@ -138,6 +144,7 @@
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\ChangeAnmParameterAction.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Interfaces.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Cutscene\CutsceneManager.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\CutsceneScript.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\MoveAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\SetFactNode.cs" />
     <Compile Include="Assets\Journey3D\Ranch\RanchCast.cs" />
@@ -165,6 +172,7 @@
     <Compile Include="Assets\Synty\Tools\SyntyPropBoneTool\Utils\PropBoneDefinitionPresets.cs" />
     <Compile Include="Assets\BringTheCityAlive\Runtime\HoldZone.cs" />
     <Compile Include="Assets\Synty\InterfaceFantasyWarriorHUD\Samples\Scripts\SampleTimeLabel.cs" />
+    <Compile Include="Assets\JadedBelles\Loose\Fantacode\Cinematics\CineActor.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\ChoiceNode.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Node\CutScene Actions\DestroyObjectAction.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Script\Trigger\TriggerEditor\CutsceneTriggerEditor.cs" />
@@ -213,6 +221,7 @@
     <None Include="Assets\JadedBelles\UI\Resources\UI\Synty.uss" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\FoodScreen.uxml" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\ItemRow.uxml" />
+    <None Include="Assets\JadedBelles\Game\Content\Cutscenes\stormfang_to_bobbi.script.txt" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\JadedBelles\UI\Resources\UI\CraftLayout_Cooking.uxml" />
     <None Include="Assets\Art\MaterialList_PolygonGeneric.txt" />
@@ -1087,9 +1096,17 @@
       <Project>{9D1D3348-603D-D229-E150-44B2A1EE8691}</Project>
       <Name>JadedBelles.Game.Spawning.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Characters.Core.Player.csproj">
+      <Project>{D2EDDEDE-B7F6-17E6-5B73-BD33CD8B8D76}</Project>
+      <Name>JadedBelles.Characters.Core.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Shared.Player.csproj">
       <Project>{F59702F5-130C-51D1-E9FC-6F3C719CF0BC}</Project>
       <Name>Unity.RenderPipelines.Core.Runtime.Shared.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Menu.Player.csproj">
+      <Project>{D4F0739C-C1DE-6414-D2FE-DEAA367A304E}</Project>
+      <Name>JadedBelles.Menu.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Crafting.Player.csproj">
       <Project>{98AC827B-DCF6-EDA4-F087-10B967730291}</Project>
@@ -1107,13 +1124,21 @@
       <Project>{D091E719-468F-8188-9A8F-28AF6FCCB973}</Project>
       <Name>JadedBelles.Maps.Unity.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Recorder.Base.Player.csproj">
-      <Project>{17D24A72-86D0-9F73-0EE2-64DA6C36D42E}</Project>
-      <Name>Unity.Recorder.Base.Player</Name>
+    <ProjectReference Include="AllIn1SharedAssembly.Player.csproj">
+      <Project>{6EC08D52-081D-8843-3174-74E0F15531A8}</Project>
+      <Name>AllIn1SharedAssembly.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Services.Core.Components.Player.csproj">
       <Project>{7A2AAB9C-7282-F496-5998-7E87922E46AC}</Project>
       <Name>Unity.Services.Core.Components.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Settings.Player.csproj">
+      <Project>{74ACC73A-FA99-9B80-7BAC-51BF2790FFDB}</Project>
+      <Name>JadedBelles.Settings.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Recorder.Base.Player.csproj">
+      <Project>{17D24A72-86D0-9F73-0EE2-64DA6C36D42E}</Project>
+      <Name>Unity.Recorder.Base.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Maps.Core.Player.csproj">
       <Project>{21E2AB99-2477-9940-04DD-F62525E129ED}</Project>
@@ -1127,13 +1152,13 @@
       <Project>{DCFC1CE1-4513-4B21-C7BF-FCB1B2270CE9}</Project>
       <Name>JadedBelles.Game.Interaction.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="UnityEngine.Advertisements.Player.csproj">
-      <Project>{94EAA2EC-2B16-369D-B56E-C4B29CB87B97}</Project>
-      <Name>UnityEngine.Advertisements.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.CityLife.Player.csproj">
       <Project>{FC156727-8B98-2B89-4A0A-4109B18F1595}</Project>
       <Name>JadedBelles.Game.CityLife.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEngine.Advertisements.Player.csproj">
+      <Project>{94EAA2EC-2B16-369D-B56E-C4B29CB87B97}</Project>
+      <Name>UnityEngine.Advertisements.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Ids.Player.csproj">
       <Project>{7AC73CB0-C24D-5DAE-21C4-E72B6F9B8ECF}</Project>
@@ -1155,17 +1180,25 @@
       <Project>{9CE0AE3A-FD29-C454-3DA6-7891A526B1F9}</Project>
       <Name>JadedBelles.Game.Engine.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="AllIn1VfxDemoScriptAssemblies.Player.csproj">
+      <Project>{4C3F451F-9644-34B1-5C7C-31E0A4C4A2CB}</Project>
+      <Name>AllIn1VfxDemoScriptAssemblies.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Unity.Player.csproj">
       <Project>{1003E911-6C22-E748-A6B5-02D247ECA60F}</Project>
       <Name>JadedBelles.Game.Unity.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player.csproj">
-      <Project>{A4F38F9E-CF90-5AC7-3848-F5C215277E2A}</Project>
-      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player</Name>
+    <ProjectReference Include="AllIn1VfxTexDemoAssembly.Player.csproj">
+      <Project>{CEBFEE1A-BC6C-08A1-9A84-F6432D7ED57C}</Project>
+      <Name>AllIn1VfxTexDemoAssembly.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Flow.Player.csproj">
       <Project>{3D736DA0-23AF-7830-FDEB-A8908CAAB42F}</Project>
       <Name>Unity.VisualScripting.Flow.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player.csproj">
+      <Project>{A4F38F9E-CF90-5AC7-3848-F5C215277E2A}</Project>
+      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player</Name>
     </ProjectReference>
     <ProjectReference Include="UnityEngine.XR.LegacyInputHelpers.Player.csproj">
       <Project>{00F6A73C-A919-9112-4A97-54A870369C73}</Project>
@@ -1199,6 +1232,10 @@
       <Project>{9ABD20D7-81EE-4E75-8538-9309E92B9326}</Project>
       <Name>Unity.Services.Core.Environments.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="AllIn1VfxToolkitAssembly.Player.csproj">
+      <Project>{D0606200-D3FD-8163-966D-68EDA08018EE}</Project>
+      <Name>AllIn1VfxToolkitAssembly.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Model.Player.csproj">
       <Project>{ABFEF776-125E-177D-D557-8B7B87F72321}</Project>
       <Name>JadedBelles.Game.Model.Player</Name>
@@ -1215,6 +1252,10 @@
       <Project>{FE0D2A01-71B8-98AD-02B7-9EB6FA566B40}</Project>
       <Name>JadedBelles.Input.2D.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Characters.Unity.Player.csproj">
+      <Project>{36266E0C-46A5-D005-4BE3-2B10EF70F900}</Project>
+      <Name>JadedBelles.Characters.Unity.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Runtime.Player.csproj">
       <Project>{891908AA-8768-2CFF-AB90-8B6DC4B1E0AB}</Project>
       <Name>Unity.RenderPipelines.Universal.Runtime.Player</Name>
@@ -1230,6 +1271,10 @@
     <ProjectReference Include="JadedBelles.Scenes.Flow.Unity.Player.csproj">
       <Project>{3E3D01E1-E396-45E1-8CE6-57812462623E}</Project>
       <Name>JadedBelles.Scenes.Flow.Unity.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.LocalPlayers.Unity.Player.csproj">
+      <Project>{3E73F0E3-94B8-2618-69DF-C2DD54ED9134}</Project>
+      <Name>JadedBelles.LocalPlayers.Unity.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Game.Combat.Player.csproj">
       <Project>{B9B761D0-89E2-F6B1-EF7A-D6C94BEE8C44}</Project>
@@ -1250,6 +1295,10 @@
     <ProjectReference Include="JadedBelles.Trail.Core.Player.csproj">
       <Project>{67C93001-7D87-1B75-9C4B-6493CCBD5350}</Project>
       <Name>JadedBelles.Trail.Core.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="AllIn1SharedExtensionsAssembly.Player.csproj">
+      <Project>{3D81877F-5030-EC2E-4330-84053ED7C342}</Project>
+      <Name>AllIn1SharedExtensionsAssembly.Player</Name>
     </ProjectReference>
     <ProjectReference Include="StroTheGoat.Senses.Unity.Player.csproj">
       <Project>{CBEF476A-3554-BA47-8695-6A445049BADD}</Project>
@@ -1299,6 +1348,10 @@
       <Project>{0BD297A0-3F3E-A2AF-411D-647BF8421755}</Project>
       <Name>KBCore.Refs.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="JadedBelles.Character.Core.Player.csproj">
+      <Project>{FA0BD500-8DCC-479A-7E43-8C28EC3943D5}</Project>
+      <Name>JadedBelles.Character.Core.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Core.Player.csproj">
       <Project>{9F33BF4E-4DE9-1F25-D4AA-D2CB6F5829D1}</Project>
       <Name>Unity.VisualScripting.Core.Player</Name>
@@ -1318,6 +1371,10 @@
     <ProjectReference Include="JadedBelles.Trail.Unity.Player.csproj">
       <Project>{90A6C021-7619-D383-71F8-52D4939006EA}</Project>
       <Name>JadedBelles.Trail.Unity.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.LocalPlayers.Core.Player.csproj">
+      <Project>{ECD36C62-CAD7-B81F-CD12-18B9FFB3EAC3}</Project>
+      <Name>JadedBelles.LocalPlayers.Core.Player</Name>
     </ProjectReference>
     <ProjectReference Include="JadedBelles.Cutscenes.Runtime.Player.csproj">
       <Project>{4BA5A0F7-D08C-710B-00A7-7076375DAC1D}</Project>
@@ -1378,6 +1435,10 @@
     <ProjectReference Include="Unity.VisualScripting.State.Player.csproj">
       <Project>{78730594-420C-B257-E154-47A69E80B574}</Project>
       <Name>Unity.VisualScripting.State.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="JadedBelles.Game.Vfx.Player.csproj">
+      <Project>{F6669D43-7184-7B34-D1C3-27427A8F6BAE}</Project>
+      <Name>JadedBelles.Game.Vfx.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.Player.csproj">
       <Project>{269BA1A5-13C7-64E6-70A7-CCCCE06EEC26}</Project>

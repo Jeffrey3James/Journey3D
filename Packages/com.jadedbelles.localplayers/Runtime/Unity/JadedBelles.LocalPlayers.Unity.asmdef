@@ -1,0 +1,7 @@
+{
+  "name": "JadedBelles.LocalPlayers.Unity",
+  "rootNamespace": "JadedBelles.LocalPlayers",
+  "references": ["JadedBelles.LocalPlayers.Core", "Unity.InputSystem"],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

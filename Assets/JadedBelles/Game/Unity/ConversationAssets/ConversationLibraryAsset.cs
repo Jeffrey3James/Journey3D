@@ -16,7 +16,7 @@ namespace GameUnity
         /// Registers every conversation. One that fails to build is reported and skipped; the rest still register.
         /// An id that the code already registered is replaced by the asset, so a conversation can move to assets one at a time.
         /// </summary>
-        public void RegisterAll(GameEngine engine)
+        public void RegisterAll(GameEngine engine, IDictionary<Line, AudioClip> voices = null)
         {
             for (int i = 0; i < conversations.Count; i++)
             {
@@ -24,7 +24,7 @@ namespace GameUnity
                 if (asset == null) { Debug.LogError("[Conversations] '" + name + "' has an empty entry at index " + i + ".", this); continue; }
                 try
                 {
-                    var def = asset.Build();
+                    var def = asset.Build(voices);
                     if (engine.ConversationLibrary.ContainsKey(def.Id))
                         Debug.Log("[Conversations] '" + def.Id + "' from asset '" + asset.name + "' replaces the one built in code.", asset);
                     engine.ConversationLibrary[def.Id] = def;

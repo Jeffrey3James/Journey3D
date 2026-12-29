@@ -125,6 +125,7 @@ namespace GameUnity.Ui
                 box.clicked += () => { if (equipRows[slot].ItemId != null) m.TakeOff(slot); };
                 box.RegisterCallback<PointerEnterEvent>(evt => Describe(slot));
                 box.RegisterCallback<FocusEvent>(evt => Describe(slot));
+                box.PadHint(() => Describe(slot));
                 box.RegisterCallback<PointerLeaveEvent>(evt => ShowTotals());
                 equipSlots[slot] = box;
                 parent.Add(box);
@@ -194,11 +195,9 @@ namespace GameUnity.Ui
 
                 int index = slot.Index;
                 bool filledSlot = slot.ItemId != null;
-                box.RegisterCallback<ClickEvent>(evt =>
-                {
-                    if (evt.target is Button || !filledSlot || (m.AtStash && selectedStash >= 0)) return;
-                    m.SelectCanister(index);   // click a canister to make it the active one
-                });
+                Action select = () => { if (filledSlot && !(m.AtStash && selectedStash >= 0)) m.SelectCanister(index); };   // click a canister to make it the active one
+                box.RegisterCallback<ClickEvent>(evt => { if (!(evt.target is Button)) select(); });
+                if (filledSlot && !(m.AtStash && selectedStash >= 0)) box.PadTarget(select);
                 if (!slot.Unlocked)
                 {
                     name.text = "Locked";

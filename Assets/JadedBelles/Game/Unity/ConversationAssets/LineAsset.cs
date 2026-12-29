@@ -24,6 +24,9 @@ namespace GameUnity
 
         [TextArea(2, 6)] public string text;
 
+        [Tooltip("Optional. Voice clip played while this line is on screen.")]
+        public AudioClip voice;
+
         [Tooltip("Where the conversation goes after this line. Leave empty if the line has Choices, or to end the conversation.")]
         public ConversationNodeAsset next;
 

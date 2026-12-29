@@ -15,8 +15,8 @@ namespace Cutscenes.Runtime
 
         public void SetContent(CutsceneContent content) => _content = content;
 
-        public void PlayMusic(string key) => Play(ref musicSource, key, true);
-        public void PlayVoice(string key) => Play(ref voiceSource, key, false);
+        public void PlayMusic(string key) { Play(ref musicSource, key, true); Settings.AudioChannel.Tag(musicSource, Settings.Channel.Music); }
+        public void PlayVoice(string key) { Play(ref voiceSource, key, false); Settings.AudioChannel.Tag(voiceSource, Settings.Channel.Voice); }
         public void StopMusic() => Stop(musicSource);
         public void StopVoice() => Stop(voiceSource);
 

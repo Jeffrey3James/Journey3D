@@ -15,6 +15,9 @@ namespace SceneSystem.Unity
         [SerializeField] SpawnId returnSpawn = SpawnId.Default; // Enter only
         [SerializeField] TransitionStyle style = TransitionStyle.Fade;
 
+        /// <summary>The scene this leads to (None for an exit).</summary>
+        public SceneId Target => target;
+
         void Reset() => GetComponent<Collider>().isTrigger = true;
 
         void OnTriggerEnter(Collider other)

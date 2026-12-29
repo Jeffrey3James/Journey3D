@@ -1,0 +1,403 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4f7249b5a348a4196da4f8b5c7638f, type: 3}
+  m_Name: VfxLibrary
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.VfxLibrary
+  entries:
+  - id: fire
+    prefab: {fileID: 7583434666778122777, guid: 0115fa89ad0d44a08054ef02d75ca945, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: smoke
+    prefab: {fileID: 6706313033136495122, guid: c5d84bb5cd4148b78a9c805f51d3f6ea, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: charge.ability.aura_shot
+    prefab: {fileID: 6058905013201879022, guid: 577c3fe3d6634a04fbad2c3a2d21f5d7, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.aura_shot
+    prefab: {fileID: 4368922977619179586, guid: a41fb6fd9c0b164469be3c0f59af6a75, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.aura_shot
+    prefab: {fileID: 2951016995127384399, guid: 64e22a567e856074daec5449a61d8f91, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.aura_shot
+    prefab: {fileID: 546206600952090536, guid: e3c2cc79fe215f94992ca533f460cc76, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: charge.ability.aura_pulse
+    prefab: {fileID: 9066628414849552645, guid: 5ad36956806428d4ca0b00a449088c6a, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.aura_pulse
+    prefab: {fileID: 1675612646164961306, guid: 409a3bea558f79e4a9d27b14e019a611, type: 3}
+    offset: {x: 0, y: 0.1, z: 0}
+    scale: 1
+  - id: strike.ability.aura_pulse
+    prefab: {fileID: 6185373397066831086, guid: fdcd7298ff2451841a2563634229783f, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.thread
+    prefab: {fileID: 5914648529162078779, guid: 58a1e928c3e7c6040a698282d33ce666, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.thread
+    prefab: {fileID: 7206240550823500958, guid: 8dadaf897e6dc974f96f01448ba8cf8e, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.thread
+    prefab: {fileID: 410739617889110797, guid: f748040452a4f69478552f4503d6fc27, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: status.slowed
+    prefab: {fileID: 6788766866230242114, guid: 571ed343627520d458f78042a93d5cbc, type: 3}
+    offset: {x: 0, y: 0.1, z: 0}
+    scale: 1
+  - id: cast.ability.iron_stance
+    prefab: {fileID: 3691248950620699829, guid: a72a02e7db68bee48a2b2c8ac83b7c9a, type: 3}
+    offset: {x: 0, y: 0.1, z: 0}
+    scale: 1
+  - id: status.braced
+    prefab: {fileID: 990896218498131251, guid: 16e22d8b29438c74e99663ea987483da, type: 3}
+    offset: {x: 0, y: 0.1, z: 0}
+    scale: 1
+  - id: cast.ability.aura_blade
+    prefab: {fileID: 5360795549671302272, guid: d89a3b6563ef54c4aac9ba4c4d724cfc, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: strike.ability.aura_blade
+    prefab: {fileID: 4137124954395803053, guid: b12876c189a2a2b4f9949fd849c4dd2d, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.spark_touch
+    prefab: {fileID: 587894338828375246, guid: 2150633276a0e9d478000ef6f9a533e4, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.ember_edge
+    prefab: {fileID: 2474547002351990290, guid: ed04921de028ad84f91707a7733f60d6, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.chill_touch
+    prefab: {fileID: 8195484582586736516, guid: 6ac465ae4343777489146fb95462eaa2, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: imbue.lightning
+    prefab: {fileID: 8542337543473410297, guid: 88114e2626b0f744b989f59e2a753c30, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: imbue.fire
+    prefab: {fileID: 4123418814788541385, guid: 6ae026550c8a9f14e9110174ad872c6a, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: imbue.ice
+    prefab: {fileID: 949994206113332088, guid: d3999fca9a6fe7e46a715944833d4017, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.slick_patch
+    prefab: {fileID: 5188668694060172026, guid: 87c00810287bf62469eb456ec7c1141d, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: zone.slick
+    prefab: {fileID: 5044706652816964049, guid: c09e9a7e0fd27f54da3a78a0723deb4c, type: 3}
+    offset: {x: 0, y: 0.05, z: 0}
+    scale: 1
+  - id: cast.ability.mud_step
+    prefab: {fileID: 1186595451261201926, guid: 37485468503790f43b0332df0c689a28, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: zone.mud
+    prefab: {fileID: 4359393253296736523, guid: 19980305d8ab2014c803ff4390285299, type: 3}
+    offset: {x: 0, y: 0.05, z: 0}
+    scale: 1
+  - id: charge.ability.sticky_palm
+    prefab: {fileID: 5219298844150183034, guid: c12750951381abc4ea3c8710a27d9a9b, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.sticky_palm
+    prefab: {fileID: 3569665852129964657, guid: de47298fe92fdb44996675c3441a7e2d, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: strike.ability.sticky_palm
+    prefab: {fileID: 6048958230185714139, guid: 5a9421b9fb9c36149a8ada8ab53a083a, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: status.rooted
+    prefab: {fileID: 3648949064161234768, guid: 6747fe8a14b7f604591b3492e952c70c, type: 3}
+    offset: {x: 0, y: 0.15, z: 0}
+    scale: 1
+  - id: cast.ability.dull_the_edge
+    prefab: {fileID: 2436553033045151027, guid: da38513c02ba3904fbde2cd92ce9014d, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: strike.ability.dull_the_edge
+    prefab: {fileID: 2865320745316118082, guid: 827db9b1c425d104089a88cac1563105, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: status.dulled
+    prefab: {fileID: 7849650086852531194, guid: 3ce36adc851bcd542909d81cb10fd90b, type: 3}
+    offset: {x: 0, y: 1.7, z: 0}
+    scale: 1
+  - id: cast.ability.flame_wave
+    prefab: {fileID: 1720912149288676214, guid: 2d68af9b68d817941921aab3750f3b1f, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: strike.ability.flame_wave
+    prefab: {fileID: 2397845298838599984, guid: b99a7a7f8e5911d4a80aa93c9dad2d87, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.shock_chain
+    prefab: {fileID: 2738551905689309248, guid: 6f76767841ba5d14b82b26f67fbf1302, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: link.ability.shock_chain
+    prefab: {fileID: 5254692489215120622, guid: 1f4de12b121ea3c4da0402764992f0c2, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.shock_chain
+    prefab: {fileID: 6939993687208108597, guid: 2bf786ebd868dfc439137ceb279efbda, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.brittle_frost
+    prefab: {fileID: 8049221072518900212, guid: 2635e848305a0e048ab3082752cca01c, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: strike.ability.brittle_frost
+    prefab: {fileID: 5536786944017576323, guid: 56a4ebb557e75ff46abae2a21572f1c4, type: 3}
+    offset: {x: 0, y: -0.6, z: 0}
+    scale: 1
+  - id: cast.ability.corrosion_touch
+    prefab: {fileID: 2592536816217160848, guid: bd67180261e6b6a47a0d7a0cb5b32e1c, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: strike.ability.corrosion_touch
+    prefab: {fileID: 4018692292546898443, guid: 5fe91c19f1dd8ca4f96b5e4b2fa0b301, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: status.sundered
+    prefab: {fileID: 8711198809551029184, guid: 340cf28a2b05b0e4d8fd4199d051c97b, type: 3}
+    offset: {x: 0, y: 1.4, z: 0}
+    scale: 1
+  - id: cast.ability.twin_shot
+    prefab: {fileID: 2964162300908305536, guid: 0b3ab38a7ae8f3846b4158ee2c95797e, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.twin_shot
+    prefab: {fileID: 8222446092859736567, guid: 002e3bcb3e269a54395cc02dc08ba625, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.twin_shot
+    prefab: {fileID: 2121933762764194397, guid: 8ca8061b2411ec541b3da94205404f59, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.snap_fire
+    prefab: {fileID: 283889579678574191, guid: 2645c119bc755a44a8ed19a1babbfa12, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.snap_fire
+    prefab: {fileID: 6655935655096142066, guid: 4d82c5f9dc96b8c498e5139c57dab16b, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.snap_fire
+    prefab: {fileID: 1706207417129263250, guid: 00d4c5345f9c15b469cb1b0d6b247091, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.charged_shot
+    prefab: {fileID: 5919908074027013517, guid: 1e54fb8bf5a9aee4196317c0de0aa6db, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.charged_shot
+    prefab: {fileID: 5542893208450399861, guid: 89f7561fe92d05340b6fbbc6f33fda26, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.charged_shot
+    prefab: {fileID: 2418801976643161265, guid: 69d2a69248905184383644811d8e05b6, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.piercing_bolt
+    prefab: {fileID: 320896903792578101, guid: 7652003e8d6a7f043b43c186fa744b2c, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.piercing_bolt
+    prefab: {fileID: 9082111027971696510, guid: 0b25e503dc659ec499e76e1a5a7cbf65, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.piercing_bolt
+    prefab: {fileID: 2486151886085783904, guid: 0c35e377e7b5fd04cb1c5c754bfb52f3, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.arc_shot
+    prefab: {fileID: 3519388243132431211, guid: 96700cb22dbe20c45b9077de9500b466, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.arc_shot
+    prefab: {fileID: 8066549778503896606, guid: 79d26350c4cb71545bdc653b447cb66a, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.arc_shot
+    prefab: {fileID: 5632693562826246635, guid: c52939312e5cf59488b7feb6b4404a5e, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.bounce_shot
+    prefab: {fileID: 8619098778983977341, guid: f750d020ffc196749a2e2cd8e391d85d, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.bounce_shot
+    prefab: {fileID: 2109360417146129911, guid: f55aa3649d55cb643acb7e233edca11d, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.bounce_shot
+    prefab: {fileID: 8342666877555859339, guid: b5ff9bbaefcbcdc4cb555b9c34287a5e, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.rapid_fire
+    prefab: {fileID: 9130670474286490314, guid: 537e5c606693873448ad823c80393820, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.rapid_fire
+    prefab: {fileID: 14655607796856619, guid: 94797546f81c47342b89fd9ee99ca352, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.rapid_fire
+    prefab: {fileID: 1243227976993215933, guid: ffc70b007330c7f4fb495060f92a014a, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: charge.ability.twin_shot
+    prefab: {fileID: 2767274721255707379, guid: 4153f79f759ad56428a5572f73925ab9, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: charge.ability.charged_shot
+    prefab: {fileID: 6006337774023046216, guid: 399285a08fb72a941934e7ed4bb48e12, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.scatter_burst
+    prefab: {fileID: 1742696668813169285, guid: 447cfb5f1a558ad419e900b79a1fd7ca, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: strike.ability.scatter_burst
+    prefab: {fileID: 5986249441357213669, guid: 44b26b3ee97f68246b7996002802c917, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: charge.ability.hammer_strike
+    prefab: {fileID: 893700633141810126, guid: de85c82bc6cd5d84f979e27ed6266a74, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.hammer_strike
+    prefab: {fileID: 7886773051092529428, guid: 2d516c9fa50f59549826f12ce0e86efd, type: 3}
+    offset: {x: 0, y: 0.1, z: 0}
+    scale: 1
+  - id: strike.ability.hammer_strike
+    prefab: {fileID: 3199211664770603908, guid: d2bceb18a90b96a45b5ba84c64f38ac4, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: charge.ability.aura_rope
+    prefab: {fileID: 1720492517670130547, guid: 8ebfddb080f6714428606fd9ea22cd81, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: link.ability.aura_rope
+    prefab: {fileID: 5857712668090817756, guid: ecf6ac6e40820b247b86839f34a97cf2, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.aura_rope
+    prefab: {fileID: 2168952468433066888, guid: 61f185419dc29e84fb34a4c8fd65416a, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: link.ability.chain_whip
+    prefab: {fileID: 3144320709019138722, guid: 044acd41af4a8b04eae1c335ad40c154, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.chain_whip
+    prefab: {fileID: 4564306447133190196, guid: 5b82ca24ec5e78a4c921f9096fcf437f, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: charge.ability.aura_shield
+    prefab: {fileID: 4949826593840773429, guid: 78a358f19d0a4604799d49db74727639, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.aura_shield
+    prefab: {fileID: 6334515013448888877, guid: a4d7e5d4d15280f4b8d233067b6fdb6e, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: shield.ability.aura_shield
+    prefab: {fileID: 8280431251042357613, guid: 99cd8d3aa4272e04cb12031f980baf36, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: cast.ability.armor_plate
+    prefab: {fileID: 5789526864464970292, guid: 16eb11d7705a9c74b84e229f2ca69a8c, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: shield.ability.armor_plate
+    prefab: {fileID: 6842546358152327186, guid: ab1724b5770899d4eba047347636dc21, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: charge.ability.spike_wall
+    prefab: {fileID: 8439281115417742866, guid: 574ff7a7cd35b394387100ea61a69022, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: zone.spikes
+    prefab: {fileID: 1750469433694112274, guid: 3c53628c91358cc418827ce91d68ab7b, type: 3}
+    offset: {x: 0, y: 0.05, z: 0}
+    scale: 1
+  - id: cast.ability.spear_wall
+    prefab: {fileID: 3587081929365263696, guid: 03aea8b1bedf86f429bd33f0aa173770, type: 3}
+    offset: {x: 0, y: 0.05, z: 0}
+    scale: 1
+  - id: strike.ability.spear_wall
+    prefab: {fileID: 6513631938764937349, guid: 33adb8179586b954c8d3bf6df4704cb6, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: charge.ability.stepping_stone
+    prefab: {fileID: 3967375780853603023, guid: e08f52a612377ba46b1dd262777eb4f3, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: zone.platform
+    prefab: {fileID: 1968770113421462070, guid: 0fa8b9ba67eff9b4ba1135dfda85a29e, type: 3}
+    offset: {x: 0, y: 0.8, z: 0}
+    scale: 1
+  - id: cast.ability.turret
+    prefab: {fileID: 5166350494552953750, guid: 973670b1a768e2d4d92e38b38f3b076d, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: zone.turret
+    prefab: {fileID: 5890933366149009330, guid: 06c305c8d269d6141bd85456fd46928b, type: 3}
+    offset: {x: 0, y: 0.05, z: 0}
+    scale: 1
+  - id: bolt.zone.turret
+    prefab: {fileID: 5894007584882070292, guid: 7ab0f9f32f71e7647a26494fb764306a, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.zone.turret
+    prefab: {fileID: 7069931748144292873, guid: c85fe0901c9e9924d9f6d90f6989377e, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.greatsword
+    prefab: {fileID: 5547435095513020974, guid: 4c1c22f92c4843545bb2ffd5bd161e70, type: 3}
+    offset: {x: 0, y: 0.9, z: 0}
+    scale: 1
+  - id: strike.ability.greatsword
+    prefab: {fileID: 8823699416685895849, guid: 6cb33576aaec18348856fda2777421db, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: cast.ability.siege_cannon
+    prefab: {fileID: 8594789860330766199, guid: c6abee98dac5f0848bdccfd03b7da622, type: 3}
+    offset: {x: 0, y: 1, z: 0}
+    scale: 1
+  - id: bolt.ability.siege_cannon
+    prefab: {fileID: 8878170667424985811, guid: 9a8bc6866a3b2b542a8eac777401b33b, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1
+  - id: strike.ability.siege_cannon
+    prefab: {fileID: 2913411715770247209, guid: fa37e9d4814f7514f88bfed74bd32613, type: 3}
+    offset: {x: 0, y: 0, z: 0}
+    scale: 1

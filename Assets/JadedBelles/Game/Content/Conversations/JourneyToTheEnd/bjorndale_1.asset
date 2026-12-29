@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8621284769683329718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 02 I ferry milk to the back guard on contra
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5a667152e5b8d0448a01a4cafed7d50a, type: 2}
+  text: I ferry milk to the back guard on contract. He is ruining my bread.
+  next: {fileID: 940028860500060301}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-5922740600551366022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 04 That is a crazy amount of money. He'll l
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5a667152e5b8d0448a01a4cafed7d50a, type: 2}
+  text: That is a crazy amount of money. He'll leave me be. For that, I'd leave me
+    be.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-5375859145881082518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 06 You crack your knuckles and go looking f
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 0}
+  text: You crack your knuckles and go looking for DBT.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []
+--- !u!114 &-4351555493716672145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 01 You gotta help me before I let you over.
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5a667152e5b8d0448a01a4cafed7d50a, type: 2}
+  text: You gotta help me before I let you over. This idiot gang keeps scaring my
+    cattle, and my milk's down.
+  next: {fileID: -8621284769683329718}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter:
+  - kind: 5
+    key: bjorndale
+    eventType: Talk
+    amount: 1
+  choices: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ec9dad7bf5e458bb8b1266cfb401d71, type: 3}
+  m_Name: bjorndale_1
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ConversationAsset
+  conversationId: bjorndale_1
+  start: {fileID: -4351555493716672145}
+  onEnd: []
+--- !u!114 &940028860500060301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 03 So what are you gonna do about him_
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5a667152e5b8d0448a01a4cafed7d50a, type: 2}
+  text: So what are you gonna do about him?
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices:
+  - text: Pay DBT to leave him alone.
+    next: {fileID: -5922740600551366022}
+    showIf:
+      combine: 0
+      terms: []
+    effects:
+    - kind: 0
+      key: dbt_bribed
+      eventType: Talk
+      amount: 1
+    - kind: 5
+      key: dbt_decided
+      eventType: Story
+      amount: 1
+    - kind: 5
+      key: dbt_settled
+      eventType: Story
+      amount: 1
+  - text: Get them to sit down and talk.
+    next: {fileID: 5795932874045647560}
+    showIf:
+      combine: 0
+      terms: []
+    effects:
+    - kind: 0
+      key: dbt_bartered
+      eventType: Talk
+      amount: 1
+    - kind: 5
+      key: dbt_decided
+      eventType: Story
+      amount: 1
+    - kind: 5
+      key: dbt_settled
+      eventType: Story
+      amount: 1
+  - text: Beat him up.
+    next: {fileID: -5375859145881082518}
+    showIf:
+      combine: 0
+      terms: []
+    effects:
+    - kind: 5
+      key: dbt_decided
+      eventType: Story
+      amount: 1
+--- !u!114 &5795932874045647560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10c38fab8da43feb21cb44ce9172fa6, type: 3}
+  m_Name: 05 Sit down with him_ ...Wait. He's got our
+  m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
+  speaker: {fileID: 11400000, guid: 5a667152e5b8d0448a01a4cafed7d50a, type: 2}
+  text: Sit down with him? ...Wait. He's got our mother's chin. That's my brother!
+    Well. We're in business.
+  next: {fileID: 0}
+  showIf:
+    combine: 0
+    terms: []
+  onEnter: []
+  choices: []

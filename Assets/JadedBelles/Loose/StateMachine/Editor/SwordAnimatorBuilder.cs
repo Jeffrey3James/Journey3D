@@ -4,7 +4,7 @@ using UnityEditor.Animations;
 using UnityEngine;
 
 /// <summary>
-/// Builds the Animator Controller that SwordAnimationDriver plays: one state per clip and no transitions.
+/// Builds the Animator Controller that SwordAnimationDriver plays: a copy of Synty's controller with our fight states added.
 /// Uses the Polygon masculine clips. Safe to run again; it rebuilds the same asset.
 /// </summary>
 public static class SwordAnimatorBuilder
@@ -23,16 +23,15 @@ public static class SwordAnimatorBuilder
     [MenuItem("Tools/Journey3D/Build Sword Animator")]
     public static void Build()
     {
-        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(Output)
-                         ?? AnimatorController.CreateAnimatorControllerAtPath(Output);
-        for (int i = controller.layers.Length - 1; i > 0; i--) controller.RemoveLayer(i);
-        foreach (var old in AssetDatabase.LoadAllAssetsAtPath(Output).OfType<AvatarMask>().ToArray())
-            Object.DestroyImmediate(old, true);
+        // Start from a fresh copy of Synty's controller. Only the contents are copied, so the .meta (and every
+        // scene reference to our controller) stays the same.
+        if (!System.IO.File.Exists(Output)) AnimatorController.CreateAnimatorControllerAtPath(Output);
+        System.IO.File.Copy(Synty, Output, true);
+        AssetDatabase.ImportAsset(Output, ImportAssetOptions.ForceUpdate);
+        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(Output);
+        controller.name = "SwordPlayer";
         var machine = controller.layers[0].stateMachine;
-        foreach (var child in machine.states) machine.RemoveState(child.state);
-        while (controller.parameters.Length > 0) controller.RemoveParameter(0);
-        foreach (var old in AssetDatabase.LoadAllAssetsAtPath(Output).OfType<BlendTree>().ToArray())
-            Object.DestroyImmediate(old, true);
+        PrepareSyntyClips(controller);
 
         // PlayerController3D and CombatPuppet set these. With them present, CombatPuppet leaves the pose to the clips.
         controller.AddParameter("Attack", AnimatorControllerParameterType.Trigger);
@@ -43,21 +42,13 @@ public static class SwordAnimatorBuilder
             name = "AttackSpeed", type = AnimatorControllerParameterType.Float, defaultFloat = 1f
         });
 
-        Add(machine, "Idle", Sword + "Idle/Base/A_Idle_Base_Sword.fbx", true);
-        foreach (var name in new[] { "MoveSpeed", "StrafeDirectionX", "StrafeDirectionZ", "ForwardStrafe", "IsStrafing", "InclineAngle", "MoveRate" })
-            controller.AddParameter(new AnimatorControllerParameter
-            {
-                name = name, type = AnimatorControllerParameterType.Float,
-                defaultFloat = name is "StrafeDirectionZ" or "ForwardStrafe" or "MoveRate" ? 1f : 0f
-            });
-
-        var locomotion = machine.AddState("Locomotion");
-        locomotion.motion = CopySyntyLocomotion(controller);
+        controller.AddParameter(new AnimatorControllerParameter
+        {
+            name = "MoveRate", type = AnimatorControllerParameterType.Float, defaultFloat = 1f
+        });
+        var locomotion = FindState(machine, "LocomotionBlendTree");
         locomotion.speedParameter = "MoveRate";
         locomotion.speedParameterActive = true;
-
-        Add(machine, "Jump", Move + "InAir/A_Jump_Idle_Masc.fbx", false);
-        Add(machine, "Fall", Move + "InAir/A_InAir_FallShort_Masc.fbx", true);
 
         foreach (var step in new[] { "A", "B", "C" })
         {
@@ -81,9 +72,12 @@ public static class SwordAnimatorBuilder
         Add(machine, "Hurt", Sword + "Hit/HitReact/A_Hit_F_React_Sword.fbx", false);
         Add(machine, "Death", Sword + "Death/A_Death_F_01_Sword.fbx", false);
 
-        machine.defaultState = machine.states.First(s => s.state.name == "Idle").state;
         // Synty Sword Combat user guide, "Adding a sword to existing Synty Base Locomotion Animations".
-        var carry = (AnimationClip)machine.defaultState.motion;   // A_Idle_Base_Sword
+        const string idle = Sword + "Idle/Base/A_Idle_Base_Sword.fbx";
+        MakeHumanoid(idle);
+        MakeLoop(idle);
+        var carry = AssetDatabase.LoadAllAssetsAtPath(idle).OfType<AnimationClip>()
+                                 .First(c => !c.name.StartsWith("__preview__"));
         AddSwordLayer(controller, "SwordArm", carry,
                       AvatarMaskBodyPart.RightArm, AvatarMaskBodyPart.RightFingers, AvatarMaskBodyPart.RightHandIK);
         AddSwordLayer(controller, "SwordHand", carry,
@@ -102,17 +96,29 @@ public static class SwordAnimatorBuilder
         Debug.Log("Built " + Output, controller);
     }
 
-  private static BlendTree FindBlendTree ( AnimatorStateMachine machine, string stateName ) {
-    foreach(var child in machine.states)
-      if(child.state.name == stateName && child.state.motion is BlendTree tree)
-        return tree;
-
-    foreach(var sub in machine.stateMachines) {
-      var found = FindBlendTree(sub.stateMachine, stateName);
-      if(found != null) return found;
+    private static AnimatorState FindState(AnimatorStateMachine machine, string name)
+    {
+        foreach (var child in machine.states)
+            if (child.state.name == name) return child.state;
+        foreach (var sub in machine.stateMachines)
+        {
+            var found = FindState(sub.stateMachine, name);
+            if (found != null) return found;
+        }
+        return null;
     }
-    return null;
-  }
+
+    // Synty's clips must be Humanoid to retarget onto our character, with their height baked so feet stay down.
+    private static void PrepareSyntyClips(AnimatorController controller)
+    {
+        foreach (var path in controller.animationClips.Select(AssetDatabase.GetAssetPath).Distinct().ToArray())
+        {
+            MakeHumanoid(path);
+            BakeHeight(path);
+            if (path.Contains("Idle") || path.Contains("/Walk/") || path.Contains("/Run/") || path.Contains("/Sprint/"))
+                if (!path.Contains("Start") && !path.Contains("Stop") && !path.Contains("Land")) MakeLoop(path);
+        }
+    }
 
   private static void BakeHeight ( string path ) {
     var importer = AssetImporter.GetAtPath(path) as ModelImporter;
@@ -146,42 +152,6 @@ public static class SwordAnimatorBuilder
             name = name, stateMachine = machine, avatarMask = mask,
             blendingMode = AnimatorLayerBlendingMode.Override, defaultWeight = 0f
         });
-    }
-
-    private static BlendTree CopySyntyLocomotion(AnimatorController into)
-    {
-        var source = AssetDatabase.LoadAssetAtPath<AnimatorController>(Synty);
-    var tree = FindBlendTree(source.layers[0].stateMachine, "LocomotionBlendTree");
-    if (tree == null) throw new System.InvalidOperationException("No LocomotionBlendTree in " + Synty);
-
-        // Reimport every clip first, so the copy below picks up the Humanoid versions.
-        foreach (var path in ClipPaths(tree).Distinct().ToArray())
-        {
-            MakeHumanoid(path);
-            MakeLoop(path);
-        }
-        return Copy(tree, into);
-    }
-
-    private static System.Collections.Generic.IEnumerable<string> ClipPaths(BlendTree tree) =>
-        tree.children.SelectMany(c => c.motion is BlendTree inner
-            ? ClipPaths(inner).ToArray()
-            : new[] { AssetDatabase.GetAssetPath(c.motion) });
-
-    private static BlendTree Copy(BlendTree source, AnimatorController into)
-    {
-        var copy = new BlendTree
-        {
-            name = source.name, hideFlags = HideFlags.HideInHierarchy, blendType = source.blendType,
-            blendParameter = source.blendParameter, blendParameterY = source.blendParameterY,
-            useAutomaticThresholds = false
-        };
-        AssetDatabase.AddObjectToAsset(copy, into);
-        var children = source.children;
-        for (int i = 0; i < children.Length; i++)
-            if (children[i].motion is BlendTree inner) children[i].motion = Copy(inner, into);
-        copy.children = children;
-        return copy;
     }
 
     private static AnimatorState Add(AnimatorStateMachine machine, string name, string path, bool loop)

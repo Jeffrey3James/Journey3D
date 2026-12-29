@@ -105,11 +105,11 @@ public static class OrbsCutsceneSetup
     {
         // 1. Setup
         Say("Simone", "Come with me. This is what I brought you out here for.", Cut("OrbsCam_Wide"), Do(Begin, Simone("NodSmall"))),
-        Say("Carter", "Still can't believe he lost to us."),
+        Say("Carter", "Still can't believe they lost to us."),
         Say("Simone", "Five orbs, one for each branch. Each one answers a person's aura. Touch the one that calls to you.", Do(Simone("PointForward"))),
 
         // 2. Dawnward
-        Narrate("He touches the first orb. Its glow dulls, and it hardens like stone.", Do(Touch(0))),
+        Narrate("You touch the first orb. Its glow dulls, and it hardens like stone.", Do(Touch(0))),
         Say("Carter", "Ha. It's picky."),
 
         // 3. Dawnshift
@@ -117,27 +117,27 @@ public static class OrbsCutsceneSetup
         Narrate("Carter and Carson stop smirking. They trade a look, and Simone steps closer.", Do(Glance, SimoneCloser)),
 
         // 4. Dawnreach (the loud one)
-        Narrate("The third orb bursts and throws him back onto the grass.", Cut("OrbsCam_Reverse"), Do(Touch(2))),
+        Narrate("The third orb bursts and throws you back onto the grass.", Cut("OrbsCam_Reverse"), Do(Touch(2))),
         Narrate("Carter and Carson flinch at the same instant. Simone doesn't move."),
 
         // 5. Dawnforge
-        Narrate("He gets back up. Cracks spread across the fourth orb.", Do(Touch(3))),
+        Narrate("You get back up. Cracks spread across the fourth orb.", Do(Touch(3))),
         Narrate("The joke is gone. Carson takes half a step back.", Do(CarsonBack)),
         Say("Carson", "That isn't supposed to happen."),
 
         // 6. Dawnbind
-        Narrate("The last orb pulls away from his hand, as if it wants nothing to do with him.", Do(Touch(4))),
+        Narrate("The last orb pulls away from your hand, as if it wants nothing to do with you.", Do(Touch(4))),
         Narrate("Nobody speaks."),
-        Say("Carter", "Mom, what's wrong with him?"),
+        Say("Carter", "Mom, what's wrong with them?"),
 
         // 7. Simone's reveal
         Narrate("Simone is quiet for a long moment.", Do(Simone("ChinScratch"))),
         Say("Simone", "Dawnbreak."),
-        Say("Simone", "Most people can only reach their primary branch and the two next to it. He has no branch of his own, so he can reach all five.", Do(Simone("PointForward"))),
-        Say("Carson", "That explains why we could beat him."),
+        Say("Simone", "Most people can only reach their primary branch and the two next to it. You have no branch of your own, so you can reach all five.", Do(Simone("PointForward"))),
+        Say("Carson", "That explains why we could beat them."),
 
         // 8. Close (the rematch itself is gameplay: hook it to OrbsCutsceneStage.onFinished)
-        Narrate("He turns back to Carter and Carson. This time, they look more careful than confident.", Do(Finish)),
+        Narrate("You turn back to Carter and Carson. This time, they look more careful than confident.", Do(Finish)),
     };
 
     // ------------------------------------------------------------------ entry points

@@ -28,11 +28,11 @@ namespace FC_CutsceneSystem
             if (setCameraAngle != null)
                 EditorUtility.CopySerializedManagedFieldsOnly(setCameraAngle, this);
 #endif
-            cameraAnglePrefab = GameObject.FindObjectOfType<CutsceneEditorManager>().cameraAngles;
+            cameraAnglePrefab = GameObject.FindAnyObjectByType<CutsceneEditorManager>().cameraAngles;
         }
         public override IEnumerator ExecuteAction() 
         {
-            GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera.gameObject.SetActive(false);
+            GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera.gameObject.SetActive(false);
             if (objectSource == ObjectSource.UsePlayer)
                 ObjectToFocus = GameObject.FindGameObjectWithTag("Player");
             if (!ActionValidationWhilePlaying(ObjectToFocus))
@@ -40,7 +40,7 @@ namespace FC_CutsceneSystem
             var newCam = CutsceneManager.instance.defaultCamera;
 
             if (cameraAnglePrefab == null)
-                cameraAnglePrefab = GameObject.FindObjectOfType<CutsceneEditorManager>().cameraAngles;
+                cameraAnglePrefab = GameObject.FindAnyObjectByType<CutsceneEditorManager>().cameraAngles;
 
             var angles = GameObject.Instantiate(cameraAnglePrefab,ObjectToFocus.transform,false);
             angles.name = "Camera Angles";
@@ -62,8 +62,8 @@ namespace FC_CutsceneSystem
             {
                 targetPos = cameraAngles[startingAngleIndex].position;
                 targetRot = cameraAngles[startingAngleIndex].rotation;
-                startPos = GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera.transform.position;
-                startRot = GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera.transform.rotation;
+                startPos = GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera.transform.position;
+                startRot = GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera.transform.rotation;
             }
 
             if (blendTime > 0)
@@ -76,8 +76,8 @@ namespace FC_CutsceneSystem
                 }
                 else
                 {
-                    newCam.transform.position = GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera.transform.position;
-                    newCam.transform.eulerAngles = GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera.transform.eulerAngles;
+                    newCam.transform.position = GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera.transform.position;
+                    newCam.transform.eulerAngles = GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera.transform.eulerAngles;
                     newCam.transform.rotation = startRot;
                 }
 
@@ -95,7 +95,7 @@ namespace FC_CutsceneSystem
             newCam.transform.rotation = targetRot;
             newCam.transform.position = targetPos;
             
-            GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera = CutsceneManager.instance.defaultCamera.gameObject;
+            GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera = CutsceneManager.instance.defaultCamera.gameObject;
             yield break;
         }
 

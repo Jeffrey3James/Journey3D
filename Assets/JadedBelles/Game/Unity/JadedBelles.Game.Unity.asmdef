@@ -2,7 +2,11 @@
     "name": "JadedBelles.Game.Unity",
     "rootNamespace": "GameUnity",
     "references": [
+        "JadedBelles.Game.Vfx",
         "JadedBelles.Input.Gamepad",
+        "JadedBelles.LocalPlayers.Core",
+        "JadedBelles.LocalPlayers.Unity",
+        "Unity.InputSystem",
         "JadedBelles.Game.Model",
         "JadedBelles.Game.Quests",
         "JadedBelles.Input.Gestures",
@@ -29,6 +33,9 @@
         "JadedBelles.Game.Crafting",
         "JadedBelles.Game.Ids",
         "JadedBelles.Maps.Unity",
+        "JadedBelles.Maps.Core",
+        "JadedBelles.Scenes.Flow",
+        "JadedBelles.Scenes.Flow.Unity",
         "StroTheGoat.Senses.Core",
         "StroTheGoat.Senses.Unity"
     ],

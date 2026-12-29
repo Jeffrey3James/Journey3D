@@ -702,6 +702,7 @@ namespace GameCore
             Quests.Load(s.Quests);
             Facts.Clear();
             for (int i = 0; i < s.Flags.Count; i++) Facts.SetFlag(s.Flags[i]);
+      UnlockSkillPointsIfOpen();
             for (int i = 0; i < s.ItemIds.Count && i < s.ItemCounts.Count; i++)
             {
                 // Old saves may still carry a story pickup in the bag: keep the fact, drop the item.
@@ -852,7 +853,13 @@ namespace GameCore
             var canister = ActiveCanister;
             if (canister == null) { Refuse(it, "You have no canister selected."); return; }
             var check = canister.CanFill(supply.Liquid, supply.Quality);
-            if (check == CL.FillCheck.Full) { Refuse(it, "Your canister is full."); return; }
+            if (check == CL.FillCheck.Full)
+            {
+                // Already carrying it (filled before the step opened): that still counts as collected.
+                Quests.Raise(JourneyEvents.Liquid, canister.Liquid.Id, canister.Units);
+                Refuse(it, "Your canister is full.");
+                return;
+            }
             if (check == CL.FillCheck.Mismatch) { Refuse(it, "It won't mix with what is in your canister."); return; }
 
             CL.LiquidDraw taken;
@@ -864,6 +871,7 @@ namespace GameCore
             if (accepted < taken.Units) supply.Return(taken.Units - accepted);   // the canister only had room for part of it
 
             if (LiquidDrawn != null) LiquidDrawn(it, new CL.LiquidDraw(taken.Liquid, taken.Quality, accepted));
+            if (accepted > 0) Quests.Raise(JourneyEvents.Liquid, taken.Liquid.Id, accepted);
             Quests.Raise(ConditionTypes.Use, it.Id);   // same event Use() raises, so a quest step "use the well" works for a reservoir too
         }
 
@@ -974,6 +982,20 @@ namespace GameCore
             Toast(string.IsNullOrEmpty(who) ? line : who + ": " + line);
         }
 
+        /// <summary>Skill Points handed over when the skill tree opens; after that it is LevelSystem.SkillPointsPerLevel.</summary>
+        public const int StartingSkillPoints = 2;
+
+        /// <summary>
+        /// The player's level, XP and points. The engine owns it because the player object is rebuilt in every gameplay scene.
+        /// </summary>
+        public readonly Game.Progression.LevelSystem PlayerLevels = new Game.Progression.LevelSystem();
+
+        void UnlockSkillPointsIfOpen()
+        {
+            if (Facts.HasFlag(GameModel.JourneyToTheEndModel.Flags.SkillTreeUnlocked) && PlayerLevels.UnlockSkillPoints(StartingSkillPoints))
+                ShowToast("Skill tree unlocked. " + StartingSkillPoints + " skill points (K).");
+        }
+
         void OnReward(QuestNode node, Reward reward)
         {
             // Items go straight into the bag; everything else is the game's to interpret via RewardGranted.
@@ -990,6 +1012,7 @@ namespace GameCore
             if (flagReward != null)
             {
                 if (flagReward.Value) Facts.SetFlag(flagReward.Flag); else Facts.ClearFlag(flagReward.Flag);
+                UnlockSkillPointsIfOpen();
             }
             // A quest releases a door, gate or window with .UnlocksOpening(id): the quest hands over the id, the engine makes the call.
             var openingUnlock = reward.Type as OpeningUnlock;

@@ -26,6 +26,7 @@ namespace GameModel {
 
     public static class Steps {
       public static readonly QuestId BouncingBobbi = new QuestId("bouncing_bobbi");
+      public static readonly QuestId RoadFromStormfang = new QuestId("bobbi_road_from_stormfang");
       public static readonly QuestId TalkJedburgBoard = new QuestId("bobbi_talk_jedburg_board");
       public static readonly QuestId ReadMoleLetter = new QuestId("bobbi_read_mole_letter");
       public static readonly QuestId TravelToHrafsnby = new QuestId("bobbi_travel_to_hrafsnby");
@@ -76,6 +77,7 @@ namespace GameModel {
     }
 
     public static class CutsceneIds {
+      public const string RoadFromStormfang = "stormfang_to_bobbi";
       public const string TavernBrawl = "bobbi_tavern_brawl";   // plays when all the arrest minigames have been failed
     }
 

@@ -13,7 +13,8 @@
         "JadedBelles.Game.Weapons",
         "JadedBelles.Game.WeaponLink",
         "JadedBelles.Game.Crafting",
-        "JadedBelles.Game.Ids"
+        "JadedBelles.Game.Ids",
+        "JadedBelles.Game.Progression"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

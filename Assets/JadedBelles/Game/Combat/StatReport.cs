@@ -37,6 +37,7 @@ namespace Game.Combat
             new Line("Body", StatId.MaxHealthPercent, "Max health bonus", "%"),
             new Line("Body", StatId.RegenPercent, "Regen every 5s", "%"),
             new Line("Body", StatId.Mana, "Bonus mana", ""),
+            new Line("Body", StatId.Stamina, "Bonus stamina", ""),
             new Line("Abilities", StatId.ReachRange, "Dawnreach range", "%"),
             new Line("Abilities", StatId.ReachHaste, "Dawnreach cooldown cut", "%"),
             new Line("Abilities", StatId.EmissionDiscount, "Dawnreach mana discount", "%"),

@@ -9,6 +9,7 @@ namespace GameModel {
   /// </summary>
   public static class JourneyToTheEndModel {
     // [InteractableIds] on Items too, so an item can double as an interactable id (InteractableId.Of(Items.potato))
+    public const int MAX_STACKS = 20;
     [InteractableIds]
     public static class Items {
       // As = what it is, Stacks = how many fit in one bag slot, Worth = base gold value. The engine does the rest.
@@ -18,6 +19,10 @@ namespace GameModel {
         .As(ItemKind.Material).Worth(4);
       public static readonly Item basicHerb = new Item("basic_herb", "Basic Herb")
         .As(ItemKind.Material).Worth(8);
+      public static readonly Item wheat = new Item("wheat")
+        .As(ItemKind.Material)
+        .As(ItemKind.Consumable)
+        .Worth(1);
 
       public static readonly Item chickenMeat = new Item("chicken_meat","Chicken Meat")
         .As(ItemKind.Material).Worth(12);
@@ -57,15 +62,19 @@ namespace GameModel {
         .NeverInBag();
     }
 
-    public static class CraftableConsumables {
+    public static class CraftableConsumables { 
+      
       public static Item rabbitStew = new Item("rabbit_stew","Rabbit Stew")
         .As(ItemKind.Consumable)
-        .Stacks(20)
+        .Stacks(MAX_STACKS)
         .Worth(2);
+
+      public static Item bread = new Item("bread", "Bread")
+        .As(ItemKind.Consumable).Stacks(MAX_STACKS);
 
       public static Item chickenNoodleSoup = new Item("chicken_noodle_soup", "Chicken Noodle Soup")
         .As(ItemKind.Consumable)
-        .Stacks(20)
+        .Stacks(MAX_STACKS)
         .Worth(5);
     }
 
@@ -116,6 +125,7 @@ namespace GameModel {
       public static readonly QuestId MakeRations = new QuestId("make_rations");
       public static readonly QuestId TalkAbrahamRations = new QuestId("talk_abraham_rations");
       public static readonly QuestId GatherFood = new QuestId("gather_food");
+      public static readonly QuestId GetWater = new QuestId("get_water");
       public static readonly QuestId GetPotato = new QuestId("get_potato");
       public static readonly QuestId GetRabbitMeat = new QuestId("get_rabbit_meat");
       public static readonly QuestId MakeStew = new QuestId("make_stew");
@@ -232,6 +242,7 @@ namespace GameModel {
     [InteractableIds]
     public static class Crafting {
       public static readonly InteractableId HomeStove = new InteractableId("home_stove");
+      public static readonly InteractableId SimoneCampfire = new InteractableId("simone_campfire");
     }
 
     [InteractableIds]

@@ -38,7 +38,7 @@ namespace Quests {
     /// Chapter 1, in story order:
     ///   1. Dad's errand. Gather the map and list at home, and go to the end of the back rock for Dad's axe.
     ///   2. Picking up the axe sets AxeCollected, which switches on the Wolf Spawn in the DireWolfCave scene. The player has to fight.
-    ///   3. Back home: Dad sends him to make rations. Potato + rabbit meat, then cook the rabbit stew at the stove.
+    ///   3. Back home: Dad sends him to make rations. Water, potato + rabbit meat, then cook the rabbit stew at the stove.
     ///   4. Dad: "Alright, you ready?" Then chapter 2.
     /// </summary>
     public static QuestNodeDef Chapter1 () {
@@ -53,6 +53,7 @@ namespace Quests {
 
             Q.Group(Steps.GetDadsAxe,"Get Dad's Axe").Sequential().Add(
               Q.Collect(Steps.GetStarterAxe,"Collect Dad's Old Axe", OneTimeItems.starterAxe, 1)
+                .With("map_area", "DireWolfCave")
                 .Sets(Flags.AxeCollected)     // switches on the cave's Wolf Spawn
                 .Sets(Flags.HudHealth)        // the fight starts here, so the health bar appears
                 .UnlocksOpening(Openings.RabbitGate),
@@ -69,17 +70,19 @@ namespace Quests {
     public static QuestNodeDef MakeRations () {
       return Q.Group(Steps.MakeRations, "Make Some Food").Sequential().Add(
         Q.Talk(Steps.TalkAbrahamRations, "Talk To Dad", Who.Abraham)
+        .With("map_area", "Home")
         .Grants(OneTimeItems.CanisterOne, 1)
         .Grants(CanisterSlotOne),
 
         Q.Group(Steps.GatherFood, "Gather Ingredients").Parallel().Add(
+          Q.Leaf(Steps.GetWater, "Collect Water From The Well", JourneyEvents.Liquid, "water"),
           Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
           Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1),
 
         Q.Leaf(Steps.MakeStew, "Make The Rabbit Stew", JourneyEvents.Craft, "rabbit_stew")),
 
         // Outside the parallel group: Dad only asks "you ready?" once the food is gathered and cooked.
-        Q.Talk(Steps.TalkAbrahamReady, "Talk To Dad", Who.Abraham));
+        Q.Talk(Steps.TalkAbrahamReady, "Talk To Dad", Who.Abraham).With("map_area", "Home"));
     }
 
     /// <summary>
@@ -91,7 +94,8 @@ namespace Quests {
     public static QuestNodeDef Chapter2 () {
       return Q.Group(Steps.Chapter2, "Chapter 2").Sequential()
         .Add(
-          Q.Reach(Steps.TravelToCapital, "Travel To The Capital", Location.BanditPass.Value),
+          Q.Reach(Steps.TravelToCapital, "Travel To The Capital", Location.BanditPass.Value)
+            .With("map_area", "OpenWorld"),
 
           Q.Cutscene(Steps.BanditAmbush, "Ambushed", CutsceneIds.BanditAmbush)
             .Sets(Flags.AmbushSurvived),
@@ -165,5 +169,6 @@ namespace Quests {
     public const string Draw = "Draw";     // finished a pattern stroke; Key = swipe | v | l | z
     public const string Cast = "Cast";     // cast an ability; Key = ability id
     public const string Craft = "Craft";   // finished crafting; Key = recipe id
+    public const string Liquid = "Liquid"; // drew liquid into a canister; Key = liquid id
   }
 }

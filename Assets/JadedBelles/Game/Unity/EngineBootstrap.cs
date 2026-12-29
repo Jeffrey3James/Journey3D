@@ -55,7 +55,12 @@ namespace GameUnity
         {
             Instance = this;
             engine = CreateEngine();
-            if (conversationAssets != null) conversationAssets.RegisterAll(engine);
+            if (conversationAssets != null)
+            {
+                var voices = new System.Collections.Generic.Dictionary<Conversations.Line, AudioClip>();
+                conversationAssets.RegisterAll(engine, voices);
+                gameObject.AddComponent<ConversationVoicePlayer>().Init(engine.Conversation, voices);   // before StartGame, so an opening line is heard
+            }
             engine.ControllerMode = controllerMode;
             engine.RewardGranted += delegate (Quests.QuestNode node, Quests.Reward reward)
             {

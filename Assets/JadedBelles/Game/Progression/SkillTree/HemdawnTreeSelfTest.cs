@@ -65,9 +65,24 @@ namespace Game.Progression
             PinnacleTest();
             RefundTest();
             BadDataTest();
+            ComingSoonTest();
 
             _log.AppendLine(_failures == 0 ? "ALL PASSED" : _failures + " FAILED");
             return _log.ToString();
+        }
+
+        private static void ComingSoonTest()
+        {
+            var tree = HemdawnTreeImporter.Import(SyntheticData()).Tree;
+            var d = AuraBranch.Dawnbind;
+            var actives = new HashSet<string>();
+            for (int i = 2; i <= 10; i += 2) actives.Add(NodeId(d, i));   // 5 of tier I, leaving 5 to buy
+            Check(ComingSoonLock.Apply(tree, actives) == 5, "unbuilt actives are locked");
+
+            var s = State(tree, 50);
+            Check(s.CanInvest(Id(d, 2)) == SkillBlock.ComingSoon, "a locked node can't be bought");
+            for (int i = 1; i <= 9; i += 2) s.Invest(Id(d, i));
+            Check(s.CanInvest(Id(d, 11)) == SkillBlock.None, "the gate drops to what is left, so tier II still opens");
         }
 
         private static void ImportTest()

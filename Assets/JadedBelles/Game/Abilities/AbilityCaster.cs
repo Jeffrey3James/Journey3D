@@ -264,6 +264,8 @@ namespace Game.Abilities
 
         public event Action<AbilityDef> CastStarted;   // a cast with a wind-up began
         public event Action<AbilityDef> Cast;          // the effects just landed
+        /// <summary>Just before the effects land: the aim, and where each target stands. For visuals.</summary>
+        public event Action<AbilityDef, Vec2, IList<Vec2>> Targeted;
         public event Action<AbilityDef> CastCancelled; // the wind-up was interrupted (the cast is refunded)
         public event Action<string, CastFail> CastFailed;
 
@@ -432,6 +434,12 @@ namespace Game.Abilities
                 return;
             }
 
+            if (Targeted != null)
+            {
+                var points = new List<Vec2>(_ctx.Targets.Count);
+                for (int i = 0; i < _ctx.Targets.Count; i++) points.Add(_ctx.Targets[i].Position);   // before a push moves them
+                Targeted(def, _ctx.Aim, points);
+            }
             for (int i = 0; i < def.Effects.Count; i++) def.Effects[i].Apply(_ctx);
             if (Cast != null) Cast(def);
         }

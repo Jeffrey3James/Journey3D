@@ -831,7 +831,7 @@ PlayerSettings:
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
     Android: cinemachine;inputsystem
-    Standalone: SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY;cinemachine;inputsystem
+    Standalone: SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY;cinemachine;inputsystem;ALLIN1_URP
     WebGL: cinemachine;inputsystem
     iPhone: cinemachine;inputsystem
   additionalCompilerArguments: {}

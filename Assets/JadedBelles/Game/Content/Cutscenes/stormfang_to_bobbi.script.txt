@@ -1,0 +1,323 @@
+# "The Road from Stormfang": the Stormfang raid to Bouncing Bobbi.
+# Edit this file, then run  Tools > Journey To The End > Build Cutscene From Script.
+# The format is explained in CUTSCENE-SCRIPT-TEMPLATE.md.
+# Hale, Tamsin and Oda are NEW resistance members written for this scene. Rename or cut them freely.
+
+id: stormfang_to_bobbi
+scene: Assets/Scenes/OpenWorld.unity
+
+# actor: name | placeholder model in Synty/PolygonGeneric/Prefabs/Characters
+actor: Christian | SM_Gen_Chr_Street_Male_02
+actor: Berber    | SM_Gen_Chr_Street_Female_02
+actor: Jedburg   | SM_Gen_Chr_Peasent_Male_01
+actor: Jebediah  | SM_Gen_Chr_Street_Male_03
+actor: Hale      | SM_Gen_Chr_Jumpsuit_Male_01
+actor: Tamsin    | SM_Gen_Chr_Street_Female_03
+actor: Oda       | SM_Gen_Chr_Peasent_Female_01
+
+# box: name | x y z (centre) | width height depth | colour
+box: GateGround  | 0 -0.5 0    | 30 1 30     | #5A5348
+box: GateLeft    | -5 3 7      | 5 6 2       | #6B6660
+box: GateRight   | 5 3 7       | 5 6 2       | #6B6660
+box: GateLintel  | 0 6.5 7     | 15 1 2      | #4C4844
+box: Wagon       | 7 0.7 1     | 2 1.4 3     | #5C4030
+box: CampGround  | 60 -0.5 0   | 30 1 30     | #3F5536
+box: TentA       | 53 1.2 6    | 4 2.4 4     | #8C7B5A
+box: TentB       | 67 1.2 6    | 4 2.4 4     | #8C7B5A
+box: Fire        | 60 0.2 1.5  | 1 0.4 1     | #E0702A
+box: Log         | 57.5 0.3 1  | 2 0.6 0.6   | #5C4030
+box: HallFloor   | 120 -0.5 0  | 24 1 20     | #4A3A2C
+box: HallWall    | 120 2.5 6   | 24 5 1      | #54473B
+box: Table       | 120 0.5 1.5 | 4 1 1.6     | #6A4A30
+box: Board       | 124 2 5.4   | 3.2 2 0.2   | #2E2218
+
+# mark: name | x y z | facing (180 faces the camera)
+mark: GateC     | 0 0 2     | 180
+mark: GateL     | -2 0 2    | 160
+mark: GateR     | 2 0 2     | 200
+mark: GateFarL  | -4 0 3    | 140
+mark: GateFarR  | 4 0 3     | 220
+mark: GateAide  | 3 0 0.5   | 200
+mark: GateFront | 0 0 0     | 180
+mark: GateRider | 5.6 0 1   | 230
+mark: GateBack  | 0 0 9     | 180
+mark: GateOut   | 9 0 -2    | 90
+mark: FireL     | 58 0 2    | 120
+mark: FireR     | 62 0 2    | 240
+mark: FireBack  | 60 0 3.5  | 180
+mark: FireEnd   | 63.2 0 0.8 | 260
+mark: FireGuest | 59.2 0 0.2 | 70
+mark: FireAide  | 57.8 0 -0.6 | 60
+mark: CampL     | 56 0 2    | 150
+mark: CampR     | 64 0 2    | 210
+mark: OdaSpot   | 55.5 0 0.3 | 120
+mark: HaleSpot  | 56 0 3.6  | 140
+mark: TentDoor  | 53.5 0 3.4 | 180
+mark: TentSide  | 55 0 3.4  | 250
+mark: CampRoad  | 71 0 -1   | 270
+mark: LookOut   | 65.5 0 -0.8 | 90
+mark: CampNear  | 62.5 0 0  | 270
+mark: HallC     | 120 0 3   | 180
+mark: HallL     | 118 0 2   | 140
+mark: HallR     | 122 0 2   | 220
+mark: HallFront | 117.5 0 0.2 | 90
+mark: HallDoor  | 111 0 0   | 90
+mark: BoardSide | 123 0 4   | 200
+
+# camera: name | position | point it looks at
+camera: GateWide  | 0 3 -9    | 0 1.5 4
+camera: GateClose | -1 1.9 -3 | 0 1.5 2
+camera: GateSide  | 8 2.2 -3  | 0 1.2 3
+camera: CampWide  | 60 3.5 -9 | 60 1 2
+camera: CampFire  | 60 1.8 -3 | 60 1.2 2.5
+camera: CampRoad  | 63 2 -5   | 68 1 0
+camera: HallWide  | 118 2.8 -7 | 120.5 1.2 3
+camera: HallClose | 120 1.8 -2 | 120 1.4 3
+camera: HallBoard | 120 2 0    | 124 1.8 5
+
+---
+# ======================================================= PART 1: THE GATE
+@black on
+@cam GateWide
+@show Berber GateC
+@show Hale GateFarL
+@show Tamsin GateFarR
+> Stormfang. The transport gate is still moving when the first of the resistance comes through it.
+@black off
+> Behind you, the food bank is smoke, the armory is empty, and General Ansly does not get up.
+Hale: Ten... eleven... twelve. Twelve through the gate.
+Hale: We left Thornwatch with twelve. Somebody write that down, because it won't happen twice.
+Tamsin: Did you see it? The whole gate, just... up! I thought the chains would snap. I thought it would come down on us!
+Hale: Breathe, Tamsin.
+Tamsin: I'm breathing. I'm breathing fast. It's still breathing.
+@cam GateClose
+@walk Berber GateL
+Berber: You got it open.
+Berber: Christian wanted to go at this gate head-on. I want you to remember that the next time he calls me careful.
+@show Christian GateBack
+@walk Christian GateR
+Christian: I heard that.
+Berber: You were meant to.
+@gesture Christian NodSmall
+Christian: Fine. Quiet worked. I'll say it once, and Hale can write that down too.
+Hale: Already have.
+@walk Christian GateC
+Christian: Look at you. Sabotage, the armory, the caches, and a general. In five days.
+Christian: Dad's going to be unbearable.
+@show Jebediah GateBack
+@walk Jebediah GateRider
+Jebediah: Your father is unbearable now. This will only make him loud.
+@cam GateSide
+@show Oda GateOut
+@walk Oda GateAide
+Oda: Who's bleeding? Don't tell me you're fine. Every one of you says you're fine.
+Tamsin: I'm fine.
+Oda: Your sleeve is on fire.
+Tamsin: It's mostly smoke!
+Oda: Sit. You too, hero. Hold still while I look at that arm.
+> Oda wraps your arm without asking and ties it off hard enough to make a point.
+@cam GateClose
+@gesture Berber ChinScratch
+Berber: Ansly said her pack always slowed her down. Did anyone else hear that?
+Christian: Does it matter?
+Berber: A general who takes the pack off to fight has been told to carry it. I'd like to know who told her.
+Christian: You'd like to know who told everybody everything.
+Berber: Yes. That's how I'm still alive.
+@gesture Tamsin ShakeSmall
+Tamsin: Bobby would've had that gate open in half the time.
+Hale: Bobby would've had that gate in the river.
+Tamsin: Open, though.
+@cam GateWide
+> A rider comes hard up the road and doesn't bother to dismount. A folded strip of paper passes down to Berber.
+@gesture Berber ShakeSmall
+Berber: Ironfjord. The Queen's people are moving early. If we wait for the week we planned, there's nothing left to take.
+Christian: Then we don't wait.
+Berber: Your people haven't slept.
+Christian: Neither have theirs.
+@walk Christian GateFront
+Christian: I'm taking Jebediah and whoever can still sit a horse.
+Jebediah: That's a short list. I'm on it.
+Hale: Put me down.
+Christian: No. You count these ones home. That's your job today.
+@gesture Hale NodSmall
+Hale: ...All right. Twelve. I'll be counting yours too.
+@cam GateClose
+@walk Jebediah GateR
+Jebediah: We spar first when we get there. You've been slow all week.
+Christian: I have not been slow.
+Jebediah: You dropped your left three times yesterday. I was kind and only hit it twice.
+Christian: Keep my friend out of trouble while I'm gone.
+Christian: I meant Berber. You, I'm not worried about.
+Berber: Christian.
+@face Christian Berber
+Berber: If it smells wrong when you get there, you turn around. That's the rule for my moles, and today it's the rule for you.
+Christian: If it smells wrong, I'll hold my nose.
+Berber: That isn't funny.
+Christian: It's a little funny.
+@walk Christian GateOut
+@walk Jebediah GateOut
+> They ride out under the gate you opened. Jebediah raises one hand without looking back.
+
+# ======================================================= PART 2: THORNWATCH, NINE DAYS LATER
+@black on
+@cam CampWide
+@hide Christian
+@hide Jebediah
+@show Berber FireBack
+@show Hale FireL
+@show Tamsin FireR
+@show Oda OdaSpot
+> Nine days later. The camp at Thornwatch.
+@black off
+> No word from Ironfjord on the first day. That is normal. No word on the fourth. That is not.
+@cam CampFire
+Tamsin: They'll have a celebration going. That's why. Nobody writes letters during a celebration.
+Oda: Eat your food.
+Tamsin: I am eating it.
+Oda: You're moving it around. I've been watching you move it around for an hour.
+@gesture Hale ChinScratch
+Hale: Nine days. Ironfjord is three out and three back.
+Tamsin: So they're three days into the celebration.
+@walk Berber CampR
+> Berber reads the same scrap of paper again, turns it over, and finds nothing new on the back.
+Berber: The last message was in the right hand with the right word. That was a week ago.
+Berber: I don't like a silence that long from someone who knows how I get.
+@cam CampWide
+@show Jedburg CampRoad
+@walk Jedburg CampNear
+> Riders on the west road. Jedburg is first, grey with dust, his coat torn at one shoulder.
+@face Jedburg Berber
+Hale: Sir.
+Jedburg: Hale. Count?
+Hale: All here from Stormfang, sir.
+Jedburg: Good. That's one of us who can say it.
+@cam CampFire
+@walk Jedburg FireEnd
+Jedburg: Wolfmoor held. Barely. We paid for every street of it.
+Jedburg: Then I heard a story on the road about a gate.
+@gesture Jedburg NodSmall
+Jedburg: I asked who, and they said it was someone who turned up in this war about five minutes ago.
+Tamsin: It was amazing. The whole thing just went up, and Ansly was...
+Jedburg: I'm sure it was. Let them tell me. Or let them not. They've earned that too.
+> He looks at you for a long moment. It is the look he gave you on the walls, the night of the feast.
+Jedburg: Your father could open things nobody else could. I used to think that was the best thing about him.
+Jedburg: I'm less sure now what the best thing was. Ask me another night.
+@gesture Jedburg ChinScratch
+Jedburg: Where is my son?
+@cam CampWide
+> Nobody answers quickly enough.
+Berber: Ironfjord. He left from the gate with Jebediah. The timetable moved, and there wasn't time to send to you.
+Jedburg: Who moved it?
+Berber: They did. I brought him the news. He made the call, and I didn't stop him.
+Jedburg: No. You couldn't have. I'm the one who gave him Ironfjord in the first place.
+@gesture Oda ShakeSmall
+Oda: Sit down before you fall down, both of you.
+Jedburg: I'll sit when there's a rider.
+> He doesn't sit. The fire burns down twice. Nobody goes to bed.
+
+# ======================================================= PART 3: CHRISTIAN COMES BACK
+@black on
+@cam CampRoad
+@show Jedburg FireEnd
+@show Berber CampL
+@hide Tamsin
+> A little before dawn.
+@black off
+Tamsin: Rider! One rider on the north road!
+@show Christian CampRoad
+@show Tamsin LookOut
+@walk Christian CampNear
+> One horse, walking. The man on it is folded over its neck, and there is no second horse behind him.
+@walk Oda CampR
+Oda: Get him down. Gently! Watch the side.
+Christian: I'm fine.
+Oda: Say that again and I'll press on it.
+@cam CampFire
+@walk Christian FireGuest
+@walk Jedburg FireBack
+@face Jedburg Christian
+Jedburg: Christian.
+Christian: Dad.
+> Jedburg takes his son's face in both hands, as if to make certain of it, and then lets go.
+@walk Berber FireR
+@gesture Berber NodSmall
+Berber: I need it while it's fresh. I'm sorry. What happened?
+Christian: We got through the town. Orcs the whole way. We split up to take the gate from both sides.
+Christian: Two ambushes on my side. They weren't surprised to see me. They were waiting.
+Berber: Waiting where you'd be?
+Christian: Exactly where I'd be.
+> Berber goes very still.
+Christian: We met at the gate. There was something big there. We had it. I thought we had it.
+Christian: Then the bank gave way, and we went into the river.
+@gesture Christian ShakeSmall
+Christian: I came up. I kept coming up. I went back in three times.
+Christian: After that there was... I don't know what it was. Something happened to me. I tracked that thing down and I finished it.
+Christian: It didn't bring him back.
+@show Hale HaleSpot
+Hale: Jebediah?
+Christian: We never found him.
+@gesture Hale NodSmall
+> Hale takes out the little book he counts in. He holds the pencil over the page for a long time.
+Hale: I'm not crossing him off.
+Jedburg: No. Don't.
+Christian: He told me I was dropping my left. That was the last proper thing he said to me.
+@gesture Jedburg ShakeSmall
+Jedburg: Then keep it up.
+@walk Oda FireAide
+Oda: That's enough. He's going to lie down, and anyone with another question can ask it to me.
+@walk Christian TentDoor
+@walk Oda TentSide
+@cam CampWide
+> Oda walks him to the tent. Tamsin, for once, has nothing to say.
+
+# ======================================================= PART 4: THE HALL
+@black on
+@cam HallWide
+@hide Christian
+@hide Oda
+@show Jedburg HallC
+@show Berber HallR
+@show Hale HallL
+@show Tamsin HallDoor
+> That evening. Jedburg's hall.
+@black off
+> The map table is covered in markers. Too many of them have been laid on their sides.
+Hale: Stormfang's taken. Wolfmoor's held. Ironfjord we don't know.
+Berber: We know they were ready for him.
+@cam HallClose
+@gesture Jedburg ChinScratch
+Jedburg: Say what you're thinking.
+Berber: Somebody knew his road. Maybe they guessed it. I don't believe in guesses that good.
+Jedburg: One of ours?
+Berber: I don't know yet. When I do, you'll have a name and not a feeling.
+Jedburg: And your own people? The ones on the inside?
+Berber: Told to get out at the first sign of danger. Some of them listen.
+@walk Tamsin HallFront
+Tamsin: Can I ask something? Riders have been coming in all week. None of them bring good news.
+Tamsin: Has anyone heard from Bobby?
+@cam HallWide
+> The hall goes quiet in a different way.
+@gesture Hale ShakeSmall
+Hale: Not since before Stormfang.
+Tamsin: That's... Bobby goes quiet sometimes. Bobby's gone quiet for longer than that.
+Berber: Not on me.
+@cam HallClose
+@face Jedburg Hale
+Jedburg: Hale, take Tamsin and find her something to eat that she'll actually eat. Berber, I want that name.
+@gesture Berber NodSmall
+Berber: You'll get it.
+@walk Berber HallDoor
+@walk Hale HallDoor
+@walk Tamsin HallDoor
+@cam HallWide
+> The others file out. Jedburg waits for the door to shut.
+@hide Berber
+@hide Hale
+@hide Tamsin
+@cam HallBoard
+@walk Jedburg BoardSide
+Jedburg: You opened a gate that had no business opening. I have another one.
+Jedburg: I didn't want to ask you on a night like this. I don't think there's another night to ask you on.
+Jedburg: Come here. There's something on my wall you need to see.
+@black on
+> Jedburg turns toward the board.

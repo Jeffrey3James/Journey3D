@@ -22,7 +22,8 @@ namespace Game.WeaponBridge
         {
             { "Def", StatId.Defense }, { "Atk", StatId.Attack }, { "Speed", StatId.Speed },
             { "Crit", StatId.CritChance }, { "CritDmg", StatId.CritDamage },
-            { "Block", StatId.Block }, { "Mana", StatId.Mana }
+            { "Block", StatId.Block }, { "Mana", StatId.Mana },
+            { "Stamina", StatId.Stamina }
         };
 
         readonly Equipment equipment;

@@ -1,0 +1,99 @@
+using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+namespace AllIn1Assets
+{
+	public static class AllIn1InputSystem
+	{
+#if ENABLE_INPUT_SYSTEM
+		//Keyboard.current and Mouse.current are null without that device (touch only builds, no keyboard attached), as InputHandler and the rotator already allow for
+		public static bool GetKeyDown(KeyCode keyCode)
+		{
+			if (Keyboard.current == null) return false;
+			Key key = InputKeyConverter.GetKeyFromKeycode(keyCode);
+
+			bool res = Keyboard.current[key].wasPressedThisFrame;
+			return res;
+		}
+
+		public static bool GetKey(KeyCode keyCode)
+		{
+			if (Keyboard.current == null) return false;
+			Key key = InputKeyConverter.GetKeyFromKeycode(keyCode);
+			bool res = Keyboard.current[key].isPressed;
+			return res;
+		}
+
+		public static float GetMouseXAxis()
+		{
+			if (Mouse.current == null) return 0f;
+			Vector2 delta = Mouse.current.delta.ReadValue();
+			float res = delta.x * 0.1f;
+			return res;
+		}
+
+		public static float GetMouseYAxis()
+		{
+			if (Mouse.current == null) return 0f;
+			Vector2 delta = Mouse.current.delta.ReadValue();
+			float res = delta.y * 0.1f;
+			return res;
+		}
+
+		public static float GetMouseScroll()
+		{
+			if (Mouse.current == null) return 0f;
+			Vector2 scrollValue = Mouse.current.scroll.ReadValue();
+
+			float res = scrollValue.y * 0.1f;
+			return res;
+		}
+
+		public static Vector2 GetMousePosition()
+		{
+			if (Mouse.current == null) return Vector2.zero;
+			Vector2 res = Mouse.current.position.ReadValue();
+			return res;
+		}
+
+#elif ENABLE_LEGACY_INPUT_MANAGER
+		public static bool GetKeyDown(KeyCode keyCode)
+		{
+			bool res = Input.GetKeyDown(keyCode);
+			return res;
+		}
+
+		public static bool GetKey(KeyCode keyCode)
+		{
+			bool res = Input.GetKey(keyCode);
+			return res;
+		}
+
+		public static float GetMouseXAxis()
+		{
+			float res = Input.GetAxis("Mouse X");
+			return res;
+		}
+
+		public static float GetMouseYAxis()
+		{
+			float res = Input.GetAxis("Mouse Y");
+			return res;
+		}
+
+		public static float GetMouseScroll()
+		{
+			float res = Input.GetAxis("Mouse ScrollWheel");
+			return res;
+		}
+
+		public static Vector2 GetMousePosition()
+		{
+			Vector2 res = Input.mousePosition;
+			return res;
+		}
+#endif
+	}
+}

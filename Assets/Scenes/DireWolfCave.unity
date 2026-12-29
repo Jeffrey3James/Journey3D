@@ -10131,7 +10131,7 @@ MonoBehaviour:
   plane: 0
   size: {x: 116, y: 148}
   centreOffset: {x: 0, y: 0}
-  art: {fileID: 0}
+  art: {fileID: 2800000, guid: 07698f965a6701142a2f977de86c95d9, type: 3}
   fogCellSize: 0
 --- !u!4 &349478693
 Transform:

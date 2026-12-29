@@ -7,6 +7,20 @@
       "dependencies": {},
       "hash": "a6416dda307ebfcd0243c58876a101af9a6e5d14"
     },
+    "com.jadedbelles.characters": {
+      "version": "file:com.jadedbelles.characters",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
+    "com.jadedbelles.localplayers": {
+      "version": "file:com.jadedbelles.localplayers",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.inputsystem": "1.20.0"
+      }
+    },
     "com.jadedbelles.trail": {
       "version": "file:com.jadedbelles.trail",
       "depth": 0,

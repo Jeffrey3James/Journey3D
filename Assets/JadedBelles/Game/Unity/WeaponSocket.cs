@@ -60,6 +60,8 @@ namespace GameUnity
 
         WeaponController controller;
         GameObject shown;
+        /// <summary>The weapon model in the hand right now, or null.</summary>
+        public Transform Held { get { return shown != null ? shown.transform : null; } }
         bool fallbackSocket;   // true when there was no hand bone and the attachment point is the greybox one under the model
 
         // The socket this component made on the hand bone, and the grip it worked out, so Grip Offset / Grip Euler can be re-applied.

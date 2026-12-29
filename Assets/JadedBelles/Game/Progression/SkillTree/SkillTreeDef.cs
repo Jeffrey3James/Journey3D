@@ -84,9 +84,40 @@ namespace Game.Progression
         /// <summary>Optional: an ability this node unlocks at rank 1 or more. The Unity/ability layer reads SkillTreeState.HasAbility.</summary>
         public string AbilityId;
 
+        /// <summary>true = nothing is built for this node yet, so it can't be bought. See ComingSoonLock.</summary>
+        public bool ComingSoon;
+
         /// <summary>Layout hint for the UI only (column = tier, row = slot). The engine never reads it.</summary>
         public int UiTier;
         public int UiSlot;
+    }
+
+    /// <summary>
+    /// Locks Active and Pinnacle nodes that have no ability yet, so a player can't spend a point on nothing.
+    /// A tier gate that asks for more nodes than can still be bought is lowered to that number, so the lock never
+    /// blocks progress. Both undo themselves: once a node gets an ability it is open and counts toward the gate again.
+    /// </summary>
+    public static class ComingSoonLock
+    {
+        /// <summary>Call once, after import. Returns how many nodes were locked.</summary>
+        public static int Apply(SkillTreeDef tree, ICollection<string> activeNodeIds)
+        {
+            int locked = 0;
+            foreach (var node in tree.Nodes)
+            {
+                node.ComingSoon = string.IsNullOrEmpty(node.AbilityId) && activeNodeIds.Contains(node.Id.Value);
+                if (node.ComingSoon) locked++;
+            }
+            foreach (var node in tree.Nodes)
+            {
+                if (string.IsNullOrEmpty(node.GateGroup)) continue;
+                int open = 0;
+                foreach (var other in tree.Nodes)
+                    if (other.Group == node.GateGroup && !other.ComingSoon) open += other.MaxRank;
+                if (open < node.GateRanks) node.GateRanks = open;
+            }
+            return locked;
+        }
     }
 
     /// <summary>The whole tree: every node, all branches. Build once at startup, then keep it read-only.</summary>

@@ -13,6 +13,11 @@ namespace GameUnity
     {
         public static bool MenuOpen;   // set by the HUD while a menu is up
         
+        // Player settings (set by GameSettings).
+        public static float LookScale = 1f;
+        public static bool InvertY, ToggleSprint;
+        bool sprintOn, sprintWasHeld;
+
         public KeyCode jumpKey = KeyCode.Space;
         public KeyCode sprintKey = KeyCode.LeftShift;
         public KeyCode rollKey = KeyCode.LeftControl;
@@ -84,6 +89,22 @@ namespace GameUnity
             Cursor.visible = !locked;
         }
 
+#if ENABLE_LEGACY_INPUT_MANAGER
+        static Vector2 KeyboardMove()
+        {
+            return new Vector2(KeyAxis(KeyCode.A, KeyCode.LeftArrow, KeyCode.D, KeyCode.RightArrow),
+                               KeyAxis(KeyCode.S, KeyCode.DownArrow, KeyCode.W, KeyCode.UpArrow));
+        }
+
+        static float KeyAxis(KeyCode back, KeyCode altBack, KeyCode forward, KeyCode altForward)
+        {
+            float value = 0f;
+            if (Input.GetKey(forward) || Input.GetKey(altForward)) value += 1f;
+            if (Input.GetKey(back) || Input.GetKey(altBack)) value -= 1f;
+            return value;
+        }
+#endif
+
         /// <summary>Movement and buttons for this frame. Call once per frame (PlayerController3D does).</summary>
         public PlayerInput Read()
         {
@@ -98,7 +119,7 @@ namespace GameUnity
             uiJump = false;
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-            var k = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            var k = KeyboardMove();   // keys only: the "Horizontal"/"Vertical" axes also read every joystick
             if (k.sqrMagnitude > 0.01f) move = k;
 
             bool mouseActive = !lockCursor || Cursor.lockState == CursorLockMode.Locked;
@@ -118,6 +139,13 @@ namespace GameUnity
                 jump |= GamepadInput.Jump;
                 jumpHeld |= GamepadInput.JumpHeld;
                 sprint |= GamepadInput.SprintHeld;
+            }
+            if (ToggleSprint)
+            {
+                if (sprint && !sprintWasHeld) sprintOn = !sprintOn;
+                sprintWasHeld = sprint;
+                if (move.sqrMagnitude < 0.01f) sprintOn = false;   // stopping ends the sprint
+                sprint = sprintOn;
             }
             return new PlayerInput
             {
@@ -141,6 +169,8 @@ namespace GameUnity
                 look += new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * mouseSensitivity;
 #endif
             if (!MenuOpen) look += Vector2.Scale(GamepadInput.Look, stickLookSpeed) * Time.deltaTime;
+            look *= LookScale;
+            if (InvertY) look.y = -look.y;
             return look;
         }
 

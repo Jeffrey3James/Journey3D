@@ -122,7 +122,7 @@ namespace FC_CutsceneSystem
                 return;
             }
             if (curGraph.CutsceneEditorManager == null)
-                curGraph.CutsceneEditorManager = FindObjectOfType<CutsceneEditorManager>();
+                curGraph.CutsceneEditorManager = FindAnyObjectByType<CutsceneEditorManager>();
             curGraph.CutsceneEditorManager.currentCamera = startingCamera.gameObject;
 
         }

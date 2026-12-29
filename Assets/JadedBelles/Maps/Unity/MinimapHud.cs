@@ -30,6 +30,11 @@ namespace MapsUnity
 
         /// <summary>True while the full map is open. Hook it to free the mouse, as the other menus do (see the README).</summary>
         public static bool FullMapOpen { get; private set; }
+
+        public static void CloseFullMap()
+        {
+            if (current != null && FullMapOpen && MapHost.Map != null) current.SetFullMap(MapHost.Map, false);
+        }
         public static event Action<bool> FullMapToggled;
 
         /// <summary>While true there is no minimap and the full map key does nothing (the player has no map yet).</summary>
@@ -102,6 +107,7 @@ namespace MapsUnity
 
         void HandleInput(MapSystem map)
         {
+            if (Time.timeScale == 0f) return;   // the pause menu has the controller
             if (Input.GetKeyDown(fullMapKey) || GamepadInput.Map) SetFullMap(map, !FullMapOpen);
             else if (FullMapOpen && Input.GetKeyDown(KeyCode.Escape)) SetFullMap(map, false);
             else if (FullMapOpen && GamepadInput.Back) { GamepadInput.ClaimBack(); SetFullMap(map, false); }

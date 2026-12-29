@@ -23,7 +23,8 @@ namespace GameUnity
 
         public ConversationId Id { get { return new ConversationId(conversationId); } }
 
-        public ConversationDef Build() { return ConversationAssetBuilder.Build(this); }
+        /// <param name="voices">Optional. Filled with the voice clip of every line that has one.</param>
+        public ConversationDef Build(IDictionary<Line, AudioClip> voices = null) { return ConversationAssetBuilder.Build(this, voices); }
 
         [ContextMenu("Check conversation")]
         void Check()

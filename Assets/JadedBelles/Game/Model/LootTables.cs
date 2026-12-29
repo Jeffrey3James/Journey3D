@@ -31,6 +31,9 @@ namespace GameModel {
       .Always(Items.chickenMeat, 1, 3)
       .Maybe(Items.chickenFeather, 1, 1);
 
+    public static readonly LootTable WheatDrops = new LootTable()
+      .Always(Items.wheat,1,3);
+
     /// <summary>Finds a table by its field name ("Rabbit", "HerbPlant"), so an Inspector field can name one. Null if there is none.</summary>
     public static LootTable Find ( string name ) {
       if(string.IsNullOrEmpty(name)) return null;

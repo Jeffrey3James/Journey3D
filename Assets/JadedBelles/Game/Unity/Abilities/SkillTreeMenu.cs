@@ -20,6 +20,7 @@ namespace GameUnity
 
         void Update()
         {
+            if (Time.timeScale == 0f) return;   // paused
             if (Input.GetKeyDown(toggleKey) && !StatsMenu.IsOpen) SetOpen(!IsOpen);
             else if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) SetOpen(false);
         }
@@ -52,6 +53,12 @@ namespace GameUnity
 
             var player = PlayerCombatLink.Combatant;
             GUILayout.Label("SKILL TREE   (K or Esc closes)" + (state != null && player != null ? "   Skill points: " + player.Levels.SkillPoints : ""));
+            if (player != null && player.Levels.SkillPointsLocked)
+            {
+                GUILayout.Label("Locked. The skill tree opens after the orbs.");
+                GUILayout.EndArea();
+                return;
+            }
             _branch = GUILayout.Toolbar(_branch, System.Enum.GetNames(typeof(AuraBranch)));
             _tier = GUILayout.Toolbar(_tier, new[] { "Tier I", "Tier II", "Tier III", "Tier IV", "Tier V" });
 
@@ -81,7 +88,7 @@ namespace GameUnity
                     {
                         var block = state.CanInvest(node.Id);
                         GUI.enabled = block == SkillBlock.None;
-                        if (GUILayout.Button(block == SkillBlock.None ? "Buy" : block.ToString(), GUILayout.Width(180f)))
+                        if (GUILayout.Button(block == SkillBlock.None ? "Buy" : block == SkillBlock.ComingSoon ? "Coming soon" : block.ToString(), GUILayout.Width(180f)))
                             state.Invest(node.Id);
                         GUI.enabled = true;
                     }

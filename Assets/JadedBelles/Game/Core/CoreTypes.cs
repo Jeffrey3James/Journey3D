@@ -4,7 +4,8 @@ namespace Game.Core
 {
     // The 7 primary stats. Shared by every system.
     public enum StatId { Attack, Defense, Speed, CritChance, CritDamage, Block, Mana, EmissionDiscount, BindDiscount, BindDuration, ImbueDuration,
-        RegenPercent, MaxHealthPercent, ReachRange, ReachHaste, BindRange, ConstructDuration, ConstructHaste, ConstructDurability, ConstructDiscount }
+        RegenPercent, MaxHealthPercent, ReachRange, ReachHaste, BindRange, ConstructDuration, ConstructHaste, ConstructDurability, ConstructDiscount,
+        Stamina }
 
     /// <summary>Engine-free 2D vector so the assembly stays pure C#.</summary>
     [Serializable]

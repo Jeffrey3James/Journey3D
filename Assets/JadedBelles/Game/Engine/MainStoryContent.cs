@@ -17,6 +17,9 @@ namespace GameCore {
       On(e, "sk_plan", NodeState.Active, Ids.Plan);
       On(e, "sk_gate", NodeState.Completed, Ids.Gate);
       // Tab 3
+      var road = BouncingBobbiModel.Steps.RoadFromStormfang;
+      // Not "once": if the scene was already watched some other way, the step must still be able to finish.
+      if (e.Quests.Get(road) != null) e.PlayCutsceneWhen(road, NodeState.Active, BouncingBobbiModel.CutsceneIds.RoadFromStormfang, false);
       On(e, "bobbi_talk_jedburg_board", NodeState.Active, Bobbi.Convos.JedburgBoard);
       On(e, "bobbi_read_mole_letter", NodeState.Active, Bobbi.Convos.MoleLetter);
       On(e, "bobbi_travel_to_hrafsnby", NodeState.Active, Bobbi.Convos.DropOff);

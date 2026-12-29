@@ -61,12 +61,12 @@ namespace FC_CutsceneSystem
             var graph = (GameObject)Resources.Load("Graph/Graph");
             GameObject obj = Instantiate(graph);
             
-            obj.gameObject.transform.parent = FindObjectOfType<CutsceneEditorManager>().gameObject.transform;
+            obj.gameObject.transform.parent = FindAnyObjectByType<CutsceneEditorManager>().gameObject.transform;
             obj.gameObject.name = wantedName;
             Undo.RegisterCreatedObjectUndo(obj, "Create New Graph");
             CutsceneGraph curGraph = obj.GetComponent<CutsceneGraph>();
             CreateNode(curGraph, NodeType.Start, new Vector2(50, 50));
-            curGraph.CutsceneEditorManager = FindObjectOfType<CutsceneEditorManager>();
+            curGraph.CutsceneEditorManager = FindAnyObjectByType<CutsceneEditorManager>();
             curGraph.graphID = Guid.NewGuid().ToString();
             return curGraph;
         }

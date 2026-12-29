@@ -14,6 +14,7 @@ namespace GameCore
     const float S = 0.025f;
     public static GameEngine Create () {
         var e = new GameEngine(JourneyToTheEndQuest.JourneyToTheCapital());
+        e.PlayerLevels.SkillPointsLocked = true;   // no Skill Points until the orb scene opens the tree
         AddContent(e);
         return e;
     }

@@ -28,7 +28,7 @@ namespace FC_CutsceneSystem
 
         public override IEnumerator ExecuteAction()
         {
-            GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera.gameObject.SetActive(false);
+            GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera.gameObject.SetActive(false);
             if (!ActionValidationWhilePlaying(newCam))
                 yield break;
             newCam.gameObject.SetActive(true);
@@ -36,8 +36,8 @@ namespace FC_CutsceneSystem
             {
                 var targetPos = newCam.transform.position;
                 var targetRot = newCam.transform.rotation;
-                var startPos = GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera.transform.position;
-                var startRot = GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera.transform.rotation;
+                var startPos = GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera.transform.position;
+                var startRot = GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera.transform.rotation;
 
                 newCam.transform.position = startPos;
                 newCam.transform.rotation = startRot;
@@ -57,7 +57,7 @@ namespace FC_CutsceneSystem
                 newCam.transform.position = targetPos;
             }
 
-            GameObject.FindObjectOfType<CutsceneEditorManager>().currentCamera = newCam.gameObject;
+            GameObject.FindAnyObjectByType<CutsceneEditorManager>().currentCamera = newCam.gameObject;
         }
 
 

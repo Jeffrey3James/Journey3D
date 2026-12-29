@@ -23,6 +23,7 @@ namespace SceneSystem
         DenA07 = 17, DenA08 = 18, DenA09 = 19, DenA10 = 20, DenA11 = 21, DenA12 = 22,
         DenA13 = 23, DenA14 = 24, DenA15 = 25, DenA16 = 26, DenA17 = 27, DenA18 = 28,
         DenA19 = 29, DenA20 = 30, DenA21 = 31, DenA22 = 32, DenA23 = 33, DenA24 = 34,
+        MainMenu = 35,
     }
 
     /// <summary>

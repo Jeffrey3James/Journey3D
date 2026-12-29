@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
 using Conversations;
+using UnityEngine;
 
 namespace GameUnity
 {
     /// <summary>Turns a ConversationAsset graph into a pure C# ConversationDef. Errors name the asset and node that caused them.</summary>
     public static class ConversationAssetBuilder
     {
-        public static ConversationDef Build(ConversationAsset asset)
+        public static ConversationDef Build(ConversationAsset asset, IDictionary<Line, AudioClip> voices = null)
         {
             if (asset == null) throw new ArgumentNullException("asset");
             string who = "Conversation asset '" + asset.name + "'";
@@ -34,6 +35,11 @@ namespace GameUnity
             {
                 var node = order[i];
                 Run<object>(who, node, delegate { node.Wire(built[node], resolve); return null; });
+
+                // Audio stays on the Unity side: the pure C# Line is only the key.
+                var lineAsset = node as LineAsset;
+                if (voices != null && lineAsset != null && lineAsset.voice != null)
+                    voices[(Line)built[node]] = lineAsset.voice;
             }
 
             ConversationDef def;

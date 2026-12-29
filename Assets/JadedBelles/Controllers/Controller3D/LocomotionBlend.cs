@@ -11,7 +11,6 @@ namespace Characters
         // The speeds Synty placed their clips at in the blend tree (metres per second).
         public const float WalkClip = 1.4f, RunClip = 2.5f, SprintClip = 7f;
 
-        const float WalkShare = 0.4f;                     // our walk, as a share of MoveSpeed
         const float ForwardMin = -55f, ForwardMax = 125f; // move angles that use the forward strafe set
         const float SpeedDamp = 10f, DirectionDamp = 20f, ForwardDamp = 5f;
         const float SwordDamp = 20f;
@@ -34,14 +33,8 @@ namespace Characters
         public void Update(float vx, float vz, float yawDegrees, float runSpeed, float sprintMultiplier, bool lockedOn, float dt)
         {
             float speed = (float)Math.Sqrt(vx * vx + vz * vz);
-            float share = speed / Math.Max(0.01f, runSpeed);
-
-            float target;
-            if (share <= WalkShare) target = WalkClip * share / WalkShare;
-            else if (share <= 1f) target = Lerp(WalkClip, RunClip, (share - WalkShare) / (1f - WalkShare));
-            else target = Lerp(RunClip, SprintClip, (share - 1f) / Math.Max(0.01f, sprintMultiplier - 1f));
-            if (lockedOn) target = Math.Min(target, RunClip);   // Synty has no strafing sprint
-
+            // Feed the tree our real speed, so it mixes walk, run and sprint itself instead of fast-forwarding one clip.
+            float target = Math.Min(speed, lockedOn ? RunClip : SprintClip);   // Synty has no strafing sprint
             MoveSpeed = Damp(MoveSpeed, target, SpeedDamp, dt);
             Strafing = Damp(Strafing, lockedOn ? 1f : 0f, DirectionDamp, dt);
 
@@ -60,7 +53,7 @@ namespace Characters
             ForwardStrafe = Damp(ForwardStrafe, forward, ForwardDamp, dt);
 
             // Speed the clips up or down so the feet keep pace with the ground.
-            PlayRate = Math.Max(0.6f, Math.Min(1.7f, speed / Math.Max(WalkClip * 0.5f, target)));
+            PlayRate = Math.Max(1f, Math.Min(1.5f, speed / Math.Max(WalkClip, target)));
         }
 
         /// <param name="holding">Armed, and the body is playing idle, locomotion or air clips rather than a sword action.</param>
