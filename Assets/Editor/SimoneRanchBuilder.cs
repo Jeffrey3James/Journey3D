@@ -77,6 +77,7 @@ public static class SimoneRanchBuilder {
     SwapPlaceholders(all);
     SetUpCast(all);
     ResizeMap(all);
+    SimoneFarmSetup.Apply(scene);
 
     EditorSceneManager.MarkSceneDirty(scene);
     EditorSceneManager.SaveScene(scene);

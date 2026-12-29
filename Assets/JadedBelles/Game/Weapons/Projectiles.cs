@@ -26,7 +26,9 @@ namespace Game.Weapons
         public float Knockback;
         public bool Alive = true;
         internal readonly HashSet<int> HitIds = new HashSet<int>();
-    }
+    /// <summary>Lets this shot hit targets it has already hit, e.g. after a ward turns it round.</summary>
+    public void ClearHits () { HitIds.Clear(); }
+  }
 
     /// <summary>One shared instance per world. Call Tick every frame; render from Active.</summary>
     public sealed class ProjectileManager
@@ -42,6 +44,9 @@ namespace Game.Weapons
         public event Action<Projectile> Removed;
 
         public IList<Projectile> Active { get { return _active; } }
+
+        /// <summary>Optional. Runs before each hit check; may turn a shot round or kill it.</summary>
+        public Action<Projectile> Intercept;
 
         public ProjectileManager(ITargetQuery query) { _query = query; }
 
@@ -83,7 +88,8 @@ namespace Game.Weapons
                     p.Position = p.Position + p.Direction * step;
                     p.RemainingRange -= step;
                     dist -= step;
-                    CheckHits(p);
+                    if (Intercept != null) Intercept(p);
+                    if (p.Alive) CheckHits(p);
                 }
 
                 if (p.RemainingRange <= 0f) p.Alive = false;

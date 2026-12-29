@@ -89,7 +89,7 @@ namespace Game.Abilities
             Gather(ctx, Range, results);
             var aim = ctx.Aim.Normalized;
             if (aim.SqrLength < 0.0001f) return;
-            float minDot = (float)Math.Cos(ArcDegrees * 0.5f * Math.PI / 180.0);
+            float minDot = (float)Math.Cos(ArcDegrees * ctx.ArcScale * 0.5f * Math.PI / 180.0);
             for (int i = results.Count - 1; i >= 0; i--)
             {
                 var to = (results[i].Position - ctx.Caster.Position).Normalized;
@@ -111,6 +111,17 @@ namespace Game.Abilities
         {
             Gather(ctx, Range, results);
             if (results.Count <= 1) return;
+
+            // Double Bind: a tether catches the next closest one too.
+            int extra = ctx.Def != null && ctx.Def.Branch == Game.Progression.AuraBranch.Dawnbind && Team == TargetTeam.Enemies
+                ? (int)ctx.Caster.GetStat(StatId.ExtraBind) : 0;
+            if (extra > 0)
+            {
+                var from = ctx.Caster.Position;
+                results.Sort((a, b) => Vec2.Distance(from, a.Position).CompareTo(Vec2.Distance(from, b.Position)));
+                if (results.Count > 1 + extra) results.RemoveRange(1 + extra, results.Count - 1 - extra);
+                return;
+            }
             IDamageable best = null;
             float bestDist = float.MaxValue;
             for (int i = 0; i < results.Count; i++)

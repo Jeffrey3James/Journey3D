@@ -13,7 +13,7 @@ namespace GameUnity
     ///   A            jump / confirm       B            roll / close menu
     ///   X            attack               Y            interact
     ///   LT (hold)    sprint               RT           next target
-    ///   R3           lock on              L3           fold the mission tab
+    ///   R3           lock on              L3           fold the mission tab (hold: grimoire)
     ///   LB           next ability page    RB           next canister
     ///   D-pad        abilities 1-4 (up, right, down, left); in dialogue, up/down picks a choice
     ///   Menu         bag (hold: pause and save menu)                  View         full map (D-pad up/down zooms)
@@ -50,6 +50,8 @@ namespace GameUnity
         public static bool NextTarget { get { return Pad != null && Hit(Pad.rightTrigger); } }
         public static bool LockOn { get { return Pad != null && Hit(Pad.rightStickButton); } }
         public static bool MissionTab { get { return Pad != null && Hit(Pad.leftStickButton); } }
+        public static bool MissionTabHeld { get { return Pad != null && Pad.leftStickButton.isPressed; } }   // hold: grimoire
+        public static bool Unmake { get { return Pad != null && Hit(Pad.buttonWest); } }   // grimoire: refund
         public static bool NextAbilityPage { get { return Pad != null && Hit(Pad.leftShoulder); } }
         public static bool NextCanister { get { return Pad != null && Hit(Pad.rightShoulder); } }
         public static bool Bag { get { return Pad != null && Hit(Pad.startButton); } }
@@ -87,6 +89,8 @@ namespace GameUnity
         public static bool NextTarget { get { return false; } }
         public static bool LockOn { get { return false; } }
         public static bool MissionTab { get { return false; } }
+        public static bool MissionTabHeld { get { return false; } }
+        public static bool Unmake { get { return false; } }
         public static bool NextAbilityPage { get { return false; } }
         public static bool NextCanister { get { return false; } }
         public static bool Bag { get { return false; } }

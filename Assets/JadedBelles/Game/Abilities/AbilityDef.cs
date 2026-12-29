@@ -74,6 +74,66 @@ namespace Game.Abilities
         public const string ChainPull = "ability.chain_pull";
         public const string HeavyChains = "ability.heavy_chains";
         public const string GravityKnot = "ability.gravity_knot";
+        public const string AnchorSelf = "ability.anchor_self"; // Dawnbind tier I
+        public const string Taunt = "ability.taunt";
+        public const string SecondWind = "ability.second_wind";
+        public const string Lighten = "ability.lighten";
+        public const string AuraBeam = "ability.aura_beam";
+        public const string Barricade = "ability.barricade";
+        public const string Staircase = "ability.staircase";
+        public const string PuppetHand = "ability.puppet_hand";
+        public const string LinkDamage = "ability.link_damage";
+        public const string RopeSwing = "ability.rope_swing";
+        public const string DisarmThread = "ability.disarm_thread";
+        public const string SappingCord = "ability.sapping_cord";
+        public const string Immovable = "ability.immovable";
+        public const string DualImbue = "ability.dual_imbue";
+        public const string MirrorSurface = "ability.mirror_surface";
+        public const string Glassing = "ability.glassing";
+        public const string GolemShell = "ability.golem_shell";
+        public const string AuraBridge = "ability.aura_bridge";
+        public const string MirrorShield = "ability.mirror_shield";
+        public const string PillarCage = "ability.pillar_cage";
+        public const string Puppetmaster = "ability.puppetmaster";
+        public const string HoldFast = "ability.hold_fast";
+        public const string FearThread = "ability.fear_thread";
+        public const string MountainPosture = "ability.mountain_posture";
+        public const string Rebound = "ability.rebound";
+        public const string Fortress = "ability.fortress";
+        public const string Colossus = "ability.colossus";
+        public const string StandingDead = "ability.standing_dead";
+        public const string FlashFreeze = "ability.flash_freeze";
+        public const string LivingLightning = "ability.living_lightning";
+        public const string MakeWeightless = "ability.make_weightless";
+        public const string Overweight = "ability.overweight";
+        public const string UnmakeArmor = "ability.unmake_armor";
+        public const string Soften = "ability.soften";
+        public const string Skyfall = "ability.skyfall";
+        public const string SeekerSwarm = "ability.seeker_swarm";
+        public const string SnipersHour = "ability.snipers_hour";
+        public const string Overwatch = "ability.overwatch";
+        public const string DawnLance = "ability.dawn_lance";
+        public const string PhantomVolley = "ability.phantom_volley";
+        public const string CrossTheHorizon = "ability.cross_the_horizon";
+        public const string FortressWall = "ability.fortress_wall";
+        public const string TitanGolem = "ability.titan_golem";
+        public const string Dome = "ability.dome";
+        public const string TrapField = "ability.trap_field";
+        public const string Foundry = "ability.foundry";
+        public const string BoundaryLine = "ability.boundary_line";
+        public const string SealedRoom = "ability.sealed_room";
+        public const string DraggingSeconds = "ability.dragging_seconds";
+        public const string Delay = "ability.delay";
+        public const string StasisThread = "ability.stasis_thread";
+        public const string HeldBreath = "ability.held_breath";
+        public const string BindingField = "ability.binding_field";
+        public const string FrozenInstant = "ability.frozen_instant";
+        public const string Pause = "ability.pause";
+        public const string UnmovingRoom = "ability.unmoving_room";
+        public const string QuietWorld = "ability.quiet_world";
+        public const string OneHeldBreath = "ability.one_held_breath";
+        public const string Horizonfall = "ability.horizonfall";
+        public const string DaybreakDomain = "ability.daybreak_domain";
         public const string AuraPulse = "ability.aura_pulse";   // Dawnreach tier I
     }
 
@@ -109,6 +169,8 @@ namespace Game.Abilities
         public ICasterMover Mover;
         public PerfectGuard Guard;
         public AuraField Field;
+        public ICasterBody Body;
+        public ProjectileManager Projectiles;   // needed to stop or return shots
 
         /// <summary>Damage from abilities goes through the same Attack / Crit / Defense / Block rules as weapon hits.</summary>
         public DamagePipeline Damage = DamagePipeline.CreateDefault();
@@ -131,6 +193,8 @@ namespace Game.Abilities
         public Vec2 Aim;
         public float Charge;   // 0 = tapped, 1 = fully charged
         public float RangeScale = 1f;
+        public float ArcScale = 1f;   // widens aimed shots
+        public float ManaFraction;    // before this cast was paid for
         public readonly List<IDamageable> Targets = new List<IDamageable>();
         internal readonly List<IDamageable> Scratch = new List<IDamageable>();
     }

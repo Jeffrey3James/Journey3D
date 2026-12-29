@@ -16,7 +16,7 @@ namespace GameUnity
     /// For testing, list ability ids under "Grant on start" (for example ability.stilldawn).
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class PlayerAbilities : MonoBehaviour, ICasterMover, IStatSource
+    public sealed class PlayerAbilities : MonoBehaviour, ICasterMover, ICasterBody, IStatSource
     {
         string IStatSource.StatSourceName { get { return "Test buffs"; } }
 
@@ -63,6 +63,8 @@ namespace GameUnity
         float _toastTime;
 
         [Tooltip("Testing: this key swaps the four slots to the next page of Tier I abilities.")]
+        /*[Tooltip("Testing only: ] or LB grants every ability and replaces the hotbar.")]*/
+        public bool testPages;
         public KeyCode pageKey = KeyCode.RightBracket;
         int _page = -1;
         [Tooltip("Testing: give the player every Tier I buff without buying it.")]
@@ -94,7 +96,23 @@ namespace GameUnity
             new[] { AbilityIds.FlameWave, AbilityIds.ShockChain, AbilityIds.BrittleFrost, AbilityIds.CorrosionTouch },
             new[] { AbilityIds.MudStep, AbilityIds.PiercingBolt, AbilityIds.ArcShot, AbilityIds.BounceShot },
             new[] { AbilityIds.RapidFire, AbilityIds.ScatterBurst, AbilityIds.ArmorPlate, AbilityIds.SpearWall },
-            new[] { AbilityIds.ChainWhip, AbilityIds.RootingCord, AbilityIds.Web }
+            new[] { AbilityIds.ChainWhip, AbilityIds.RootingCord, AbilityIds.Web },
+            new[] { AbilityIds.SecondWind, AbilityIds.Lighten, AbilityIds.AuraBeam, AbilityIds.Barricade },
+            new[] { AbilityIds.Staircase, AbilityIds.PuppetHand, AbilityIds.LinkDamage, AbilityIds.RopeSwing },
+            new[] { AbilityIds.DisarmThread, AbilityIds.SappingCord, AbilityIds.Immovable, AbilityIds.DualImbue },
+            new[] { AbilityIds.MirrorSurface, AbilityIds.Glassing, AbilityIds.GolemShell, AbilityIds.AuraBridge },
+            new[] { AbilityIds.MirrorShield, AbilityIds.PillarCage, AbilityIds.Puppetmaster, AbilityIds.HoldFast },
+            new[] { AbilityIds.FearThread },
+            new[] { AbilityIds.MountainPosture, AbilityIds.Rebound, AbilityIds.Fortress, AbilityIds.Colossus },
+            new[] { AbilityIds.StandingDead, AbilityIds.FlashFreeze, AbilityIds.LivingLightning, AbilityIds.MakeWeightless },
+            new[] { AbilityIds.Overweight, AbilityIds.UnmakeArmor, AbilityIds.Soften, AbilityIds.Skyfall },
+            new[] { AbilityIds.SeekerSwarm, AbilityIds.SnipersHour, AbilityIds.Overwatch, AbilityIds.DawnLance },
+            new[] { AbilityIds.PhantomVolley, AbilityIds.CrossTheHorizon, AbilityIds.FortressWall, AbilityIds.TitanGolem },
+            new[] { AbilityIds.Dome, AbilityIds.TrapField, AbilityIds.Foundry, AbilityIds.BoundaryLine },
+            new[] { AbilityIds.SealedRoom, AbilityIds.DraggingSeconds, AbilityIds.Delay, AbilityIds.StasisThread },
+            new[] { AbilityIds.HeldBreath, AbilityIds.BindingField, AbilityIds.FrozenInstant, AbilityIds.Pause },
+            new[] { AbilityIds.UnmovingRoom, AbilityIds.QuietWorld, AbilityIds.OneHeldBreath, AbilityIds.Horizonfall },
+            new[] { AbilityIds.DaybreakDomain }
         };
 
         // Testing: puts the abilities and the skill tree menu in any scene with no setup. ] still unlocks everything.
@@ -151,15 +169,28 @@ namespace GameUnity
         {
             var player = PlayerCombat3D.Instance;
             if (player == null) return;
-            bool solid = zone.Kind == ZoneKind.Platform;
+            bool wall = zone.Kind == ZoneKind.Wall;
+            bool solid = zone.Kind == ZoneKind.Platform || wall;
             // A ground zone with its own effect needs no placeholder disc.
             if (!solid && VfxDirector.Instance != null && VfxDirector.Instance.HasArt("zone." + zone.Kind.ToString().ToLowerInvariant())) return;
-            var go = GameObject.CreatePrimitive(solid ? PrimitiveType.Cube : PrimitiveType.Cylinder);
+            bool golem = zone.Kind == ZoneKind.Golem;
+            var go = GameObject.CreatePrimitive(golem ? PrimitiveType.Capsule : solid ? PrimitiveType.Cube : PrimitiveType.Cylinder);
             go.name = "Aura " + zone.Kind;
-            float y = player.transform.position.y + (solid ? 0.8f : 0.05f);
+            float y = player.transform.position.y + (wall ? 1.1f : solid ? (zone.Height != 0f ? zone.Height : 0.8f) : 0.05f);
             go.transform.position = new Vector3(zone.Center.X, y, zone.Center.Y);
             go.transform.localScale = solid ? new Vector3(zone.Radius * 2f, 0.3f, zone.Radius * 2f)
                                             : new Vector3(zone.Radius * 2f, 0.03f, zone.Radius * 2f);
+            if (wall)
+            {
+                go.transform.localScale = new Vector3(zone.Radius * 2f, 2.2f, 0.5f);
+                go.transform.rotation = Quaternion.LookRotation(new Vector3(zone.Facing.X, 0f, zone.Facing.Y));
+            }
+            if (golem)
+            {
+                float size = zone.Radius * 1.7f;
+                go.transform.localScale = new Vector3(size, size, size);
+                go.transform.position += Vector3.up * size;
+            }
             if (!solid) Destroy(go.GetComponent<Collider>());
             _visuals[zone] = go;
         }
@@ -177,6 +208,30 @@ namespace GameUnity
         {
             var combat = PlayerCombat3D.Instance;
             if (combat != null) combat.GetComponent<PlayerController3D>().Dash(new Vector3(direction.X, 0f, direction.Y), speed, duration);
+        }
+
+        static PlayerController3D Body
+        {
+            get { var combat = PlayerCombat3D.Instance; return combat != null ? combat.GetComponent<PlayerController3D>() : null; }
+        }
+
+        public void RestoreStamina(float fraction) { var body = Body; if (body != null) body.RestoreStamina(fraction); }
+        public void Lighten(float seconds) { var body = Body; if (body != null) body.Lighten(seconds); }
+
+        // Placeholder beam: a thin bar that flashes on each pulse.
+        void ShowBeam(Vec2 from, Vec2 to)
+        {
+            var player = PlayerCombat3D.Instance;
+            if (player == null) return;
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            Destroy(go.GetComponent<Collider>());
+            float y = player.transform.position.y + 1f;
+            var a = new Vector3(from.X, y, from.Y);
+            var b = new Vector3(to.X, y, to.Y);
+            go.transform.position = (a + b) * 0.5f;
+            go.transform.rotation = Quaternion.LookRotation(b - a);
+            go.transform.localScale = new Vector3(0.15f, 0.15f, (b - a).magnitude);
+            Destroy(go, 0.15f);
         }
 
         // Charged abilities start on press and fire on release; everything else fires on press.
@@ -231,11 +286,14 @@ namespace GameUnity
             _imbue.Tick(Time.deltaTime);
             _guard.Tick(Time.deltaTime);
             _field.Tick(Time.deltaTime);
+            foreach (var pair in _visuals)
+                if (pair.Key.Kind == ZoneKind.Golem && pair.Value != null)
+                    pair.Value.transform.position = new Vector3(pair.Key.Center.X, pair.Value.transform.position.y, pair.Key.Center.Y);
 #if ENABLE_LEGACY_INPUT_MANAGER
             for (int i = 0; i < Book.SlotCount && i < 9; i++)
                 if (Input.GetKeyDown(KeyCode.Alpha1 + i)) KeyDown(i);
             if (_chargeSlot >= 0 && Input.GetKeyUp(KeyCode.Alpha1 + _chargeSlot)) ReleaseCharge();
-            if (Input.GetKeyDown(pageKey)) { _chargeSlot = -1; NextPage(); }
+            if (testPages && Input.GetKeyDown(pageKey)) { _chargeSlot = -1; NextPage(); }
 #endif
             if (!PlayerInputSource3D.MenuOpen)
             {
@@ -244,7 +302,7 @@ namespace GameUnity
                     if (GamepadInput.AbilityPressed(i)) KeyDown(i);
                     if (_chargeSlot == i && GamepadInput.AbilityReleased(i)) ReleaseCharge();
                 }
-                if (GamepadInput.NextAbilityPage) { _chargeSlot = -1; NextPage(); }
+                if (testPages && GamepadInput.NextAbilityPage) { _chargeSlot = -1; NextPage(); }
             }
             if (_los != null) _los.Height = eyeHeight;
         }
@@ -266,11 +324,14 @@ namespace GameUnity
             _imbue = new WeaponImbue(services);
             services.Imbue = _imbue;
             services.Mover = this;
+            services.Body = this;
+            services.Projectiles = world != null ? world.Projectiles : null;
             services.Guard = _guard;
             _field = new AuraField(services);
             services.Field = _field;
             _field.Added += ShowZone;
             _field.Removed += HideZone;
+            _field.Beam += ShowBeam;
             combatant.Guard = hit => _guard.TryBlock(hit) || _field.TryAbsorb(hit);
 
             if (applyTestBuffs && HemdawnSkillTreeHost.Instance == null)

@@ -2,6 +2,7 @@ using Game.Combat;
 using Game.Core;
 using Game.WeaponBridge;
 using Game.Weapons;
+using SceneSystem.Unity;
 using UnityEngine;
 
 namespace GameUnity
@@ -45,7 +46,8 @@ namespace GameUnity
         public override IDamageable Damageable { get { return Combatant; } }
 
         PlayerController3D player;
-        Vector3 spawnPoint;
+        RespawnTracker respawn;
+        float? respawnYaw;       // set by a checkpoint: the way to face when coming back
         float respawnAt;
         bool started;
         ArmorStatLink armorLink;   // worn armor -> Combatant.Stats; lives while this player is the active one (see OnEnable)
@@ -54,7 +56,8 @@ namespace GameUnity
         {
             Instance = this;
             player = GetComponent<PlayerController3D>();
-            spawnPoint = transform.position;
+            var at = transform.position;
+            respawn = new RespawnTracker(at.x, at.y, at.z);
             CombatWorld.EnsureExists();
 
             // The weapon system now decides what a swing hits; turn off the built-in cone check.
@@ -154,6 +157,28 @@ namespace GameUnity
             }
 
             if (IsDead && Time.time >= respawnAt) Respawn();
+            else if (!IsDead) TrackArrival(dt);
+        }
+
+        // A zone change or teleport moves the player, so the respawn spot has to move with them.
+        void TrackArrival(float dt)
+        {
+            var host = SceneFlowHost.Instance;
+            if (host != null && host.Flow != null && (!host.Flow.HasScene || host.Flow.IsTransitioning))
+            {
+                respawn.Arrive();
+                respawnYaw = null;
+                return;
+            }
+            var at = transform.position;
+            respawn.Tick(dt, player.Core.Grounded, at.x, at.y, at.z);
+        }
+
+        /// <summary>Called by a Checkpoint: dying from now on brings the player back to this spot.</summary>
+        public void ReachCheckpoint(Vector3 position, float yaw)
+        {
+            respawn.Reach(position.x, position.y, position.z);
+            respawnYaw = yaw;
         }
 
         void OnSwingStarted(float facingX, float facingZ)
@@ -180,7 +205,12 @@ namespace GameUnity
 
         void Respawn()
         {
-            player.Warp(spawnPoint);
+            player.Warp(new Vector3(respawn.X, respawn.Y, respawn.Z));
+            if (respawnYaw.HasValue)
+            {
+                float yaw = respawnYaw.Value * Mathf.Deg2Rad;
+                player.Core.FaceToward(Mathf.Sin(yaw), Mathf.Cos(yaw));
+            }
             Combatant.Health.Revive(1f);
             player.Core.Revive();
             if (Combatant.Shield != null) Combatant.Shield.Reset();
@@ -188,7 +218,7 @@ namespace GameUnity
         }
 
         /// <summary>The 3D player as a combatant: health, stats and level from CombatantBase, position on the ground plane (x, z).</summary>
-        public sealed class PlayerCombatant3D : CombatantBase
+        public sealed class PlayerCombatant3D : CombatantBase, IKnockbackable
         {
             readonly PlayerCombat3D owner;
 
@@ -197,8 +227,18 @@ namespace GameUnity
             public override Vec2 Position { get { return new Vec2(owner.transform.position.x, owner.transform.position.z); } }
             public override Vec2 Facing { get { return new Vec2(owner.player.Core.FacingX, owner.player.Core.FacingY); } }
 
+            bool hitLanded;   // a dodged, blocked or missed hit must not shove either
+
+            public void ApplyKnockback(Vec2 impulse)
+            {
+                if (!hitLanded || !CanBeShoved(impulse.Length)) return;
+                owner.player.Shove(new Vector3(impulse.X, 0f, impulse.Y));
+            }
+
             public override void ApplyDamage(DamageResult result)
             {
+                hitLanded = false;
+                if (Evades(result)) return;
                 // TakeHit returns false when the roll's dodge frames (or death) swallow the hit, and raises the quest Dodge event.
                 var enemy = result.Attacker as EnemyController3D.EnemyCombatant3D;
                 // Before TakeHit, which flinches: a blocked hit must leave the guard up.
@@ -210,6 +250,7 @@ namespace GameUnity
                 if (source != null) result.Amount *= source.DamageMultiplier;
                 if (TryGuard(result)) return;   // blocked: no damage, no flinch
                 base.ApplyDamage(result);
+                hitLanded = true;
                 owner.Puppet.PlayHurt();
             }
         }

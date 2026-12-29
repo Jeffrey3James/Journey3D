@@ -51,6 +51,213 @@ namespace Game.Abilities
                 Cooldown = 12f
             }.Add(new InflictStatus(StatusIds.Braced, 3f, true)));
 
+            // ---- Dawnbind tier I: Anchor Self, Taunt --------------------------------------------------------------
+            r.Register(new AbilityDef(AbilityIds.AnchorSelf, "Anchor Self")
+            {
+                Description = "Tether yourself to the ground: nothing can knock you back for 5 seconds.",
+                ManaCost = 8f,
+                Cooldown = 14f
+            }.Add(new InflictStatus(StatusIds.Anchored, 5f, true)));
+
+            r.Register(new AbilityDef(AbilityIds.Taunt, "Taunt")
+            {
+                Description = "Bind an enemy's attention: it comes for you.",
+                ManaCost = 6f,
+                Cooldown = 8f,
+                CastTime = 0.1f,
+                RequireTargets = true,
+                Selector = new NearestSelector { Range = 14f, RequireLineOfSight = true }
+            }.Add(new InflictStatus(StatusIds.Taunted, 6f)));
+
+            // ---- Tier II -------------------------------------------------------------------------------------------
+            r.Register(new AbilityDef(AbilityIds.SecondWind, "Second Wind")
+            { Description = "Recover 25% stamina.", ManaCost = 8f, Cooldown = 20f }.Add(new StaminaEffect(0.25f)));
+
+            r.Register(new AbilityDef(AbilityIds.Lighten, "Lighten")
+            { Description = "Weightless for 6 seconds.", ManaCost = 14f, Cooldown = 18f }.Add(new LightenEffect(6f)));
+
+            r.Register(new AbilityDef(AbilityIds.AuraBeam, "Aura Beam")
+            { Description = "A sustained beam where you face.", ManaCost = 22f, Cooldown = 12f, CastTime = 0.3f }.Add(new BeamEffect(5f, 2f)));
+
+            r.Register(new AbilityDef(AbilityIds.Barricade, "Barricade")
+            { Description = "A large wall for cover.", ManaCost = 18f, Cooldown = 14f, CastTime = 0.3f }.Add(new WallEffect(2.5f, 2f, 8f)));
+
+            r.Register(new AbilityDef(AbilityIds.Staircase, "Staircase")
+            { Description = "Forge three steps upward.", ManaCost = 16f, Cooldown = 14f, CastTime = 0.2f }.Add(new StairsEffect(8f)));
+
+            r.Register(new AbilityDef(AbilityIds.PuppetHand, "Puppet Hand")
+            {
+                Description = "Walk a weak enemy where you face for 4 seconds.", ManaCost = 20f, Cooldown = 20f, CastTime = 0.3f,
+                RequireTargets = true, Selector = new NearestWeakSelector { RequireLineOfSight = true }
+            }.Add(new InflictStatus(StatusIds.Puppeted, 4f)));
+
+            r.Register(new AbilityDef(AbilityIds.LinkDamage, "Link Damage")
+            {
+                Description = "Tethered enemies share half of the damage they take.", ManaCost = 18f, Cooldown = 18f,
+                RequireTargets = true, Selector = new TetheredSelector { RequireLineOfSight = true }
+            }.Add(new LinkEffect(6f)));
+
+            r.Register(new AbilityDef(AbilityIds.RopeSwing, "Rope Swing")
+            { Description = "Haul yourself forward on a tether.", ManaCost = 10f, Cooldown = 6f }.Add(new DashEffect(18f, 0.45f)));
+
+            r.Register(new AbilityDef(AbilityIds.DisarmThread, "Disarm Thread")
+            {
+                Description = "Snag an enemy's weapon: it cannot attack for 4 seconds.", ManaCost = 16f, Cooldown = 16f, CastTime = 0.15f,
+                RequireTargets = true, Selector = Near(8f)
+            }.Add(new InflictStatus(StatusIds.Disarmed, 4f)));
+
+            r.Register(new AbilityDef(AbilityIds.SappingCord, "Sapping Cord")
+            {
+                Description = "Halve an enemy's speed and recover 30% stamina.", ManaCost = 12f, Cooldown = 14f, CastTime = 0.1f,
+                RequireTargets = true, Selector = Near(9f)
+            }.Add(new InflictStatus(StatusIds.Shackled, 4f)).Add(new StaminaEffect(0.3f)));
+
+            // ---- Tier III ------------------------------------------------------------------------------------------
+            r.Register(new AbilityDef(AbilityIds.Immovable, "Immovable")
+            { Description = "Nothing can knock you back for 5 seconds.", ManaCost = 10f, Cooldown = 18f }.Add(new InflictStatus(StatusIds.Anchored, 5f, true)));
+
+            r.Register(new AbilityDef(AbilityIds.DualImbue, "Dual Imbue")
+            { Description = "For 12 seconds a second element joins the first instead of replacing it.", ManaCost = 14f, Cooldown = 20f }.Add(new DualImbueEffect(12f)));
+
+            r.Register(new AbilityDef(AbilityIds.MirrorSurface, "Mirror Surface")
+            { Description = "Return projectiles for 4 seconds.", ManaCost = 18f, Cooldown = 16f }.Add(new WardEffect(2f, 4f, true)));
+
+            r.Register(new AbilityDef(AbilityIds.Glassing, "Glassing")
+            { Description = "Shatter your shield or walls into shards.", ManaCost = 12f, Cooldown = 10f }.Add(new GlassingEffect(30f, 4f)));
+
+            r.Register(new AbilityDef(AbilityIds.GolemShell, "Golem Shell")
+            { Description = "Forge a golem that fights for 20 seconds.", ManaCost = 30f, Cooldown = 40f, CastTime = 0.6f }.Add(new GolemEffect(20f)));
+
+            r.Register(new AbilityDef(AbilityIds.AuraBridge, "Aura Bridge")
+            { Description = "Forge a long bridge ahead.", ManaCost = 18f, Cooldown = 14f, CastTime = 0.3f }.Add(new BridgeEffect(10f)));
+
+            r.Register(new AbilityDef(AbilityIds.MirrorShield, "Mirror Shield")
+            { Description = "A shield that also returns projectiles.", ManaCost = 24f, Cooldown = 24f, CastTime = 0.2f }.Add(new ShieldEffect(30f, 6f)).Add(new WardEffect(2f, 6f, true)));
+
+            r.Register(new AbilityDef(AbilityIds.PillarCage, "Pillar Cage")
+            { Description = "Wall in the nearest enemy.", ManaCost = 22f, Cooldown = 20f, CastTime = 0.3f, RequireTargets = true, Selector = Near(10f) }.Add(new CageEffect(5f)));
+
+            r.Register(new AbilityDef(AbilityIds.Puppetmaster, "Puppetmaster")
+            { Description = "A normal enemy attacks its allies for 6 seconds.", ManaCost = 28f, Cooldown = 30f, CastTime = 0.4f, RequireTargets = true, Selector = new NearestWeakSelector { RequireLineOfSight = true } }.Add(new InflictStatus(StatusIds.Turned, 6f)).Add(new TurnEffect(6f)));
+
+            r.Register(new AbilityDef(AbilityIds.HoldFast, "Hold Fast")
+            { Description = "Stop projectiles in midair around you.", ManaCost = 18f, Cooldown = 16f }.Add(new WardEffect(4f, 5f, false)));
+
+            r.Register(new AbilityDef(AbilityIds.FearThread, "Fear Thread")
+            { Description = "Send an enemy fleeing for 4 seconds.", ManaCost = 18f, Cooldown = 16f, CastTime = 0.15f, RequireTargets = true, Selector = Near(9f) }.Add(new InflictStatus(StatusIds.Feared, 4f)));
+
+            // ---- Tiers IV and V ---------------------------------------------------------------------------------
+            r.Register(new AbilityDef(AbilityIds.MountainPosture, "Mountain Posture")
+            { Description = "Nearby enemies come for you and you take 40% less damage for 10 seconds.", ManaCost = 24f, Cooldown = 35f, CastTime = 0.2f, Selector = new RadiusSelector(10f, TargetTeam.Enemies, false) }.Add(new InflictStatus(StatusIds.Posture, 10f, true)).Add(new InflictStatus(StatusIds.Taunted, 10f)));
+
+            r.Register(new AbilityDef(AbilityIds.Rebound, "Rebound")
+            { Description = "Release half the damage taken in the last 6 seconds.", ManaCost = 18f, Cooldown = 14f }.Add(new ReboundEffect(5f)));
+
+            r.Register(new AbilityDef(AbilityIds.Fortress, "Fortress")
+            { Description = "12 seconds: immobile, 70% less damage, everything nearby comes for you.", ManaCost = 35f, Cooldown = 60f, CastTime = 0.3f, Selector = new RadiusSelector(12f, TargetTeam.Enemies, false) }.Add(new InflictStatus(StatusIds.Fortress, 12f, true)).Add(new InflictStatus(StatusIds.Taunted, 12f)));
+
+            r.Register(new AbilityDef(AbilityIds.Colossus, "Colossus")
+            { Description = "+40% health and damage for 15 seconds.", ManaCost = 40f, Cooldown = 60f, CastTime = 0.4f }.Add(new InflictStatus(StatusIds.Colossus, 15f, true)));
+
+            r.Register(new AbilityDef(AbilityIds.StandingDead, "Standing Dead")
+            { Description = "For 5 seconds your health cannot drop below 1.", ManaCost = 35f, Cooldown = 60f }.Add(new InflictStatus(StatusIds.Undying, 5f, true)));
+
+            r.Register(new AbilityDef(AbilityIds.FlashFreeze, "Flash Freeze")
+            { Description = "Freeze enemies around you.", ManaCost = 24f, Cooldown = 18f, CastTime = 0.2f, Selector = new RadiusSelector(6f, TargetTeam.Enemies, true) }.Add(new InflictStatus(StatusIds.Rooted, 3f)).Add(new InflictStatus(StatusIds.Chilled, 5f)));
+
+            r.Register(new AbilityDef(AbilityIds.LivingLightning, "Living Lightning")
+            { Description = "Dash through enemies as lightning.", ManaCost = 22f, Cooldown = 10f, Selector = new ConeSelector { Range = 8f, ArcDegrees = 30f } }.Add(new DashEffect(24f, 0.3f)).Add(new DamageEffect(30f, DamageType.Lightning)));
+
+            r.Register(new AbilityDef(AbilityIds.MakeWeightless, "Make Weightless")
+            { Description = "An enemy floats helpless for 3 seconds.", ManaCost = 20f, Cooldown = 16f, CastTime = 0.2f, Selector = Near(10f) }.Add(new InflictStatus(StatusIds.Rooted, 3f)).Add(new InflictStatus(StatusIds.Disarmed, 3f)));
+
+            r.Register(new AbilityDef(AbilityIds.Overweight, "Overweight")
+            { Description = "Crush a target: damaged and slowed.", ManaCost = 22f, Cooldown = 14f, CastTime = 0.25f, Selector = Near(10f) }.Add(new DamageEffect(30f)).Add(new InflictStatus(StatusIds.Shackled, 4f)));
+
+            r.Register(new AbilityDef(AbilityIds.UnmakeArmor, "Unmake Armor")
+            { Description = "An enemy takes 25% more damage for 8 seconds.", ManaCost = 18f, Cooldown = 18f, CastTime = 0.2f, Selector = Near(10f) }.Add(new InflictStatus(StatusIds.Unmade, 8f)));
+
+            r.Register(new AbilityDef(AbilityIds.Soften, "Soften")
+            { Description = "An enemy takes 40% more damage for 8 seconds.", ManaCost = 28f, Cooldown = 24f, CastTime = 0.3f, Selector = Near(10f) }.Add(new InflictStatus(StatusIds.Softened, 8f)));
+
+            r.Register(new AbilityDef(AbilityIds.Skyfall, "Skyfall")
+            { Description = "Rain bolts on the ground ahead.", ManaCost = 35f, Cooldown = 22f, CastTime = 0.6f }.Add(new PlaceEffect(ZoneKind.Rain, 8f, 4f, 3f)));
+
+            r.Register(new AbilityDef(AbilityIds.SeekerSwarm, "Seeker Swarm")
+            { Description = "Small shots seek every enemy in range.", ManaCost = 28f, Cooldown = 16f, CastTime = 0.3f, Selector = new RadiusSelector(12f, TargetTeam.Enemies, true) }.Add(new DamageEffect(14f)));
+
+            r.Register(new AbilityDef(AbilityIds.SnipersHour, "Sniper's Hour")
+            { Description = "One huge shot after an 8 second charge.", ManaCost = 45f, Cooldown = 30f, CastTime = 8f, Selector = Near(40f) }.Add(new DamageEffect(200f)));
+
+            r.Register(new AbilityDef(AbilityIds.Overwatch, "Overwatch")
+            { Description = "Fire on enemies near a point for 10 seconds.", ManaCost = 30f, Cooldown = 30f, CastTime = 0.3f }.Add(new PlaceEffect(ZoneKind.Turret, 3f, 9f, 10f)));
+
+            r.Register(new AbilityDef(AbilityIds.DawnLance, "Dawn Lance")
+            { Description = "A piercing lance across the battlefield.", ManaCost = 40f, Cooldown = 25f, CastTime = 0.8f, Selector = new ConeSelector { Range = 40f, ArcDegrees = 6f } }.Add(new DamageEffect(60f)));
+
+            r.Register(new AbilityDef(AbilityIds.PhantomVolley, "Phantom Volley")
+            { Description = "Shots arrive from every direction.", ManaCost = 45f, Cooldown = 30f, CastTime = 0.5f, Selector = new RadiusSelector(14f, TargetTeam.Enemies, false) }.Add(new DamageEffect(40f)));
+
+            r.Register(new AbilityDef(AbilityIds.CrossTheHorizon, "Cross the Horizon")
+            { Description = "A shot to a distant target.", ManaCost = 40f, Cooldown = 28f, CastTime = 1.5f, Selector = Near(80f) }.Add(new DamageEffect(90f)));
+
+            r.Register(new AbilityDef(AbilityIds.FortressWall, "Fortress Wall")
+            { Description = "Raise a huge wall.", ManaCost = 30f, Cooldown = 30f, CastTime = 0.5f }.Add(new WallEffect(3f, 6f, 12f)));
+
+            r.Register(new AbilityDef(AbilityIds.TitanGolem, "Titan Golem")
+            { Description = "Forge a large golem for 30 seconds.", ManaCost = 50f, Cooldown = 60f, CastTime = 1f }.Add(new GolemEffect(30f, 1.4f, 2.5f)));
+
+            r.Register(new AbilityDef(AbilityIds.Dome, "Dome")
+            { Description = "A shield that also stops projectiles around you.", ManaCost = 35f, Cooldown = 35f, CastTime = 0.4f }.Add(new ShieldEffect(80f, 10f)).Add(new WardEffect(4f, 10f, false)));
+
+            r.Register(new AbilityDef(AbilityIds.TrapField, "Trap Field")
+            { Description = "Set a ring of hidden snares.", ManaCost = 28f, Cooldown = 24f, CastTime = 0.4f }.Add(new RingEffect(ZoneKind.Snare, 3f, 6, 1f, 20f, false)));
+
+            r.Register(new AbilityDef(AbilityIds.Foundry, "Foundry")
+            { Description = "A structure that produces turrets.", ManaCost = 45f, Cooldown = 60f, CastTime = 0.8f }.Add(new PlaceEffect(ZoneKind.Foundry, 2f, 1f, 20f)));
+
+            r.Register(new AbilityDef(AbilityIds.BoundaryLine, "Boundary Line")
+            { Description = "A circle of walls around you for 5 seconds.", ManaCost = 30f, Cooldown = 30f, CastTime = 0.3f }.Add(new RingEffect(ZoneKind.Wall, 4f, 12, 1.1f, 5f, false)));
+
+            r.Register(new AbilityDef(AbilityIds.SealedRoom, "Sealed Room")
+            { Description = "Wall an enemy into a small arena.", ManaCost = 35f, Cooldown = 35f, CastTime = 0.5f, RequireTargets = true, Selector = Near(12f) }.Add(new RingEffect(ZoneKind.Wall, 4f, 12, 1.1f, 8f, true)));
+
+            r.Register(new AbilityDef(AbilityIds.DraggingSeconds, "Dragging Seconds")
+            { Description = "A target moves in slow motion for 5 seconds.", ManaCost = 18f, Cooldown = 14f, CastTime = 0.2f, Selector = Near(12f) }.Add(new InflictStatus(StatusIds.Shackled, 5f)));
+
+            r.Register(new AbilityDef(AbilityIds.Delay, "Delay")
+            { Description = "For 8 seconds, hits on you land 3 seconds late.", ManaCost = 20f, Cooldown = 25f }.Add(new InflictStatus(StatusIds.Delayed, 8f, true)));
+
+            r.Register(new AbilityDef(AbilityIds.StasisThread, "Stasis Thread")
+            { Description = "Freeze one target for 3 seconds.", ManaCost = 24f, Cooldown = 20f, CastTime = 0.2f, Selector = Near(12f) }.Add(new InflictStatus(StatusIds.Stilled, 3f)));
+
+            r.Register(new AbilityDef(AbilityIds.HeldBreath, "Held Breath")
+            { Description = "Stop an enemy's action mid-motion.", ManaCost = 12f, Cooldown = 8f, Selector = Near(12f) }.Add(new InflictStatus(StatusIds.Disarmed, 1.5f)));
+
+            r.Register(new AbilityDef(AbilityIds.BindingField, "Binding Field")
+            { Description = "Enemies in an area move 40% slower.", ManaCost = 28f, Cooldown = 24f, CastTime = 0.3f }.Add(new PlaceEffect(ZoneKind.Binding, 5f, 5f, 8f)));
+
+            r.Register(new AbilityDef(AbilityIds.FrozenInstant, "Frozen Instant")
+            { Description = "Stop all projectiles around you for 4 seconds.", ManaCost = 24f, Cooldown = 24f }.Add(new WardEffect(8f, 4f, false)));
+
+            r.Register(new AbilityDef(AbilityIds.Pause, "Pause")
+            { Description = "Stop one target for 5 seconds.", ManaCost = 35f, Cooldown = 30f, CastTime = 0.3f, Selector = Near(12f) }.Add(new InflictStatus(StatusIds.Stilled, 5f)));
+
+            r.Register(new AbilityDef(AbilityIds.UnmovingRoom, "Unmoving Room")
+            { Description = "Freeze everything close to you.", ManaCost = 45f, Cooldown = 45f, CastTime = 0.5f, Selector = new RadiusSelector(5f, TargetTeam.Enemies, true) }.Add(new InflictStatus(StatusIds.Stilled, 4f)));
+
+            r.Register(new AbilityDef(AbilityIds.QuietWorld, "Quiet World")
+            { Description = "Slow every enemy in sight to a crawl.", ManaCost = 50f, Cooldown = 60f, CastTime = 0.6f, Selector = new RadiusSelector(18f, TargetTeam.Enemies, true) }.Add(new InflictStatus(StatusIds.Hushed, 6f)));
+
+            r.Register(new AbilityDef(AbilityIds.OneHeldBreath, "One Held Breath")
+            { Description = "Full time stop on one target for 8 seconds.", ManaCost = 50f, Cooldown = 60f, CastTime = 0.6f, Selector = Near(14f) }.Add(new InflictStatus(StatusIds.Stilled, 8f)));
+
+            r.Register(new AbilityDef(AbilityIds.Horizonfall, "Horizonfall")
+            { Description = "One emission that nothing can block.", ManaCost = 80f, Cooldown = 90f, Pinnacle = true, CastTime = 1.2f, Selector = Near(200f) }.Add(new HorizonfallEffect(300f)));
+
+            r.Register(new AbilityDef(AbilityIds.DaybreakDomain, "Daybreak Domain")
+            { Description = "Forge a sealed arena with golem and turrets on your side.", ManaCost = 80f, Cooldown = 90f, Pinnacle = true, CastTime = 1f }.Add(new RingEffect(ZoneKind.Wall, 8f, 24, 1.1f, 15f, false)).Add(new PlaceEffect(ZoneKind.Binding, 0f, 8f, 15f)).Add(new PlaceEffect(ZoneKind.Turret, 5f, 9f, 15f)).Add(new GolemEffect(15f, 1f, 2f)));
+
             // ---- Dawnreach tier I: Aura Pulse -----------------------------------------------------------------------
             r.Register(new AbilityDef(AbilityIds.AuraPulse, "Aura Pulse")
             {
