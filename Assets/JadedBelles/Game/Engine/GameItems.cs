@@ -45,6 +45,7 @@ namespace GameCore
 
           RegisterDeclared(db, typeof(JourneyToTheEndModel.Items));
           RegisterDeclared(db,typeof(JourneyToTheEndModel.OneTimeItems));
+          RegisterDeclared(db, typeof(JourneyToTheEndModel.CraftableConsumables));
 
 
     }

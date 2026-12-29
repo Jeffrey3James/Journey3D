@@ -55,6 +55,40 @@ namespace Game.Combat
             f.Tick(3.1f);
             Check(f.GetStat(StatId.Defense) < 30f, "...and are removed again");
 
+            var g = new Dummy(4, 1); var h = new Dummy(5, 1);
+            var group = new System.Collections.Generic.List<ILinkable> { g, h };
+            g.Link(group, 5f); h.Link(group, 5f);
+            float hBefore = h.Health.Current;
+            g.ApplyDamage(new DamageResult { Amount = 20f });
+            Check(System.Math.Abs(h.Health.Current - (hBefore - 10f)) < 0.01f, "linked targets share half the damage");
+
+            var i = new Dummy(6, 1);
+            i.Stats.AddModifier("test", StatId.StillDefense, 100f, 0f);
+            i.Tick(2.1f);
+            float iBefore = i.Health.Current;
+            i.ApplyDamage(new DamageResult { Amount = 20f });
+            Check(System.Math.Abs(i.Health.Current - (iBefore - 10f)) < 0.01f, "standing still adds defense");
+
+            var j = new Dummy(7, 1);
+            j.Stats.AddModifier("test", StatId.ResBorrowedHurt, 1f, 0f);
+            float jBefore = j.Health.Current;
+            j.ApplyDamage(new DamageResult { Amount = 20f });
+            Check(j.Health.Current == jBefore, "Borrowed Hurt delays the damage");
+            j.Tick(3.1f);
+            Check(System.Math.Abs(j.Health.Current - (jBefore - 15f)) < 0.5f, "...and lands it 25% lighter");
+
+            var k = new Dummy(8, 1);
+            k.Stats.AddModifier("test", StatId.LastLight, 1f, 0f);
+            k.ApplyDamage(new DamageResult { Amount = 100000f });
+            Check(k.IsAlive, "Last Light survives a lethal blow");
+            k.ApplyDamage(new DamageResult { Amount = 100000f });
+            Check(!k.IsAlive, "...but only once until it recharges");
+
+            var m = new Dummy(9, 1);
+            m.Stats.AddModifier("test", StatId.Undawning, 1f, 0f);
+            m.ApplyDamage(new DamageResult { Amount = 100000f });
+            Check(System.Math.Abs(m.Health.Current - m.Health.Max * 0.5f) < 1f, "UNDAWNING rises at half health");
+
             _log.AppendLine(_failures == 0 ? "ALL PASSED" : _failures + " FAILED");
             return _log.ToString();
         }

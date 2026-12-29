@@ -153,6 +153,8 @@ public static partial class ChapterSceneBuilder
 
     static void WireCastle(Transform root)
     {
+        if (Find("CastleDungeon") != null) return;   // Build Castle Dungeon owns the castle's story objects now
+
         var square = Find("Anchor_OuterSquare");
         var court = Find("Anchor_GateCourt");
         var keep = Find("Anchor_Door_Keep");

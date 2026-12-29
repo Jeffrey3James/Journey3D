@@ -23,6 +23,21 @@ namespace Game.Abilities
         public const int Mired = 9;     // 30% slower
         public const int Shackled = 11; // half speed
         public const int Beast = 10;    // beast form: deals 25% more
+        public const int Anchored = 12; // cannot be knocked back
+        public const int Taunted = 13;  // drawn into the fight with whoever taunted it
+        public const int Disarmed = 14; // cannot attack
+        public const int Puppeted = 15; // walked about by the caster
+        public const int Feared = 16;   // runs from the caster
+        public const int Turned = 17;   // fights its own side
+        public const int Posture = 18;
+        public const int Fortress = 19;
+        public const int Colossus = 20;
+        public const int Undying = 21;
+        public const int Softened = 22;
+        public const int Unmade = 23;
+        public const int Delayed = 24;
+        public const int Bogged = 25;
+        public const int Hushed = 26;
     }
 
     /// <summary>
@@ -100,6 +115,36 @@ namespace Game.Abilities
             r.Register(new StatusDef(StatusIds.Sundered, "Sundered"));
             r.Register(new StatusDef(StatusIds.Mired, "Mired") { MoveScale = 0.7f });
             r.Register(new StatusDef(StatusIds.Beast, "Beast Form"));
+            r.Register(new StatusDef(StatusIds.Anchored, "Anchored"));
+            r.Register(new StatusDef(StatusIds.Taunted, "Taunted"));
+            r.Register(new StatusDef(StatusIds.Disarmed, "Disarmed"));
+            r.Register(new StatusDef(StatusIds.Puppeted, "Puppeted"));
+            r.Register(new StatusDef(StatusIds.Feared, "Feared"));
+            r.Register(new StatusDef(StatusIds.Turned, "Turned"));
+            var posture = new StatusDef(StatusIds.Posture, "Posture"); posture.MoveScale = 1f;
+            posture.Stats.Add(new StatusStat(StatId.DamageCut, 40f));
+            r.Register(posture);
+            var fortress = new StatusDef(StatusIds.Fortress, "Fortress"); fortress.MoveScale = 0f;
+            fortress.Stats.Add(new StatusStat(StatId.DamageCut, 70f));
+            r.Register(fortress);
+            var colossus = new StatusDef(StatusIds.Colossus, "Colossus"); colossus.MoveScale = 1f;
+            colossus.Stats.Add(new StatusStat(StatId.MaxHealthPercent, 40f));
+            colossus.Stats.Add(new StatusStat(StatId.DamageBonus, 40f));
+            r.Register(colossus);
+            var undying = new StatusDef(StatusIds.Undying, "Undying"); undying.MoveScale = 1f;
+            r.Register(undying);
+            var softened = new StatusDef(StatusIds.Softened, "Softened"); softened.MoveScale = 1f;
+            softened.Stats.Add(new StatusStat(StatId.DamageCut, -40f));
+            r.Register(softened);
+            var unmade = new StatusDef(StatusIds.Unmade, "Unmade"); unmade.MoveScale = 1f;
+            unmade.Stats.Add(new StatusStat(StatId.DamageCut, -25f));
+            r.Register(unmade);
+            var delayed = new StatusDef(StatusIds.Delayed, "Delayed"); delayed.MoveScale = 1f;
+            r.Register(delayed);
+            var bogged = new StatusDef(StatusIds.Bogged, "Bogged"); bogged.MoveScale = 0.6f;
+            r.Register(bogged);
+            var hushed = new StatusDef(StatusIds.Hushed, "Hushed"); hushed.MoveScale = 0.1f;
+            r.Register(hushed);
             r.Register(new StatusDef(StatusIds.Shackled, "Shackled") { MoveScale = 0.5f });
             r.Register(new StatusDef(StatusIds.Dulled, "Dulled"));
             r.Register(new StatusDef(StatusIds.Chilled, "Chilled") { MoveScale = 0.8f });

@@ -23,6 +23,7 @@ public static partial class ChapterSceneBuilder
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
         var scene = EditorSceneManager.OpenScene(ScenesDir + "BanyorpCastle.unity", OpenSceneMode.Single);
+        if (Find("CastleDungeon") != null) { Debug.Log("The castle dungeon already has its exit."); return; }
         var keep = Find("Anchor_Door_Keep");
         if (keep == null)
         {

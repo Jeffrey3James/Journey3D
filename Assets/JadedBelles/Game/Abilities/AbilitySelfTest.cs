@@ -120,6 +120,8 @@ namespace Game.Abilities
             CasterTest();
             StilldawnTest();
             BookAndTreeTest();
+            TierOneWaveTest();
+            TierThreeWaveTest();
             ProcAndManaTest();
             HemdawnTreeTest();
 
@@ -419,7 +421,7 @@ namespace Game.Abilities
         private static void HemdawnTreeTest()
         {
             var r = HemdawnTreeImporter.Import(HemdawnTreeSelfTest.SyntheticData(), AbilityTreeLinks.CreateDefault());
-            Check(r.Ok && r.AbilitiesLinked == 63, "the tree imports with the default ability links");
+            Check(r.Ok && r.AbilitiesLinked == 123, "the tree imports with the default ability links");
             if (!r.Ok) return;
 
             var lv = new LevelSystem(); lv.Load(50, 0, 100, 0);
@@ -438,10 +440,41 @@ namespace Game.Abilities
             Check(!book.Has(AbilityIds.Stilldawn), "...and STILLDAWN is still locked until the pinnacle itself");
             Check(state.Invest(new SkillId("dawnbind_50")), "the pinnacle node can be bought");
             Check(book.Has(AbilityIds.Stilldawn), "buying the pinnacle unlocks STILLDAWN");
-            Check(book.Unlocked.Count == 10 && book.SlotAt(0) == AbilityIds.Thread, "a full hotbar keeps the first unlocks");
+            Check(book.Unlocked.Count == 29 && book.SlotAt(0) == AbilityIds.Thread, "a full hotbar keeps the first unlocks");
+
+            var pair = System.Array.Find(Resonances.All, p => p.Stat == StatId.ResBorrowedHurt);
+            Check(!Resonances.IsActive(state, r.Tree, pair), "one branch alone gives no Resonance");
+            for (int i = 1; i <= 26; i++) state.Invest(new SkillId(HemdawnTreeSelfTest.NodeId(AuraBranch.Dawnward, i)));
+            Check(Resonances.IsActive(state, r.Tree, pair), "six Tier III nodes in both branches turns it on");
         }
 
         private sealed class Counter : IAbilityTrigger { public int Calls; public void TriggerAbility(int id, IWielder c, IDamageable t) { Calls++; } }
+
+        private static void TierOneWaveTest()
+        {
+            var reg = AbilityLibrary.CreateDefault();
+            AbilityDef anchor, taunt;
+            Check(reg.TryGet(AbilityIds.AnchorSelf, out anchor) && reg.TryGet(AbilityIds.Taunt, out taunt), "Anchor Self and Taunt are registered");
+            var links = AbilityTreeLinks.CreateDefault();
+            Check(links["dawnbind_07"] == AbilityIds.AnchorSelf && links["dawnbind_09"] == AbilityIds.Taunt, "their nodes unlock them");
+            var buffs = TierOneBuffs.CreateDefault();
+            foreach (var id in new[] { "dawnward_03", "dawnward_05", "dawnward_10", "dawnshift_07", "dawnreach_02", "dawnbind_10" })
+                Check(buffs.ContainsKey(id), id + " has a stat effect");
+        }
+
+        private static void TierThreeWaveTest()
+        {
+            var field = new AuraField(new AbilityServices());
+            field.RaiseShield(10f, 5f, 0f, true);
+            var hit = new DamageResult { Amount = 50f };
+            Check(field.TryAbsorb(hit) && field.Shield == 10f, "a layered shield takes one hit whole");
+
+            var imbue = new WeaponImbue(new AbilityServices());
+            imbue.AllowDual(10f);
+            imbue.Arm(DamageType.Fire, 5f);
+            imbue.Arm(DamageType.Ice, 5f);
+            Check(imbue.Element == DamageType.Ice && imbue.Second == DamageType.Fire, "Dual Imbue keeps both elements");
+        }
 
         private static void ProcAndManaTest()
         {

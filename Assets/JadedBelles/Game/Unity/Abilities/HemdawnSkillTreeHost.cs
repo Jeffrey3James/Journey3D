@@ -96,9 +96,17 @@ namespace GameUnity
             bound = player;
             State = new SkillTreeState(Tree, player.Levels, player.Stats);
             State.Load(ranks);   // does not touch skill points
+            WatchResonances(player);
 
             var abilities = GetComponent<PlayerAbilities>() ?? PlayerAbilities.Instance;
             if (abilities != null) abilities.Bind(State);
+        }
+
+        void WatchResonances(CombatantBase player)
+        {
+            var state = State;
+            state.Changed += () => Resonances.Apply(state, Tree, player.Stats);
+            Resonances.Apply(state, Tree, player.Stats);
         }
 
         void Build(CombatantBase player)
@@ -119,11 +127,15 @@ namespace GameUnity
             Tree = result.Tree;
             TierOneBuffs.AddTo(Tree);
 
-            var actives = new System.Collections.Generic.HashSet<string>();
-            foreach (var branch in data.branches)
-                foreach (var node in branch.nodes)
-                    if (!string.Equals(node.type, "Buff", System.StringComparison.OrdinalIgnoreCase)) actives.Add(node.id);
-            int lockedCount = ComingSoonLock.Apply(Tree, actives);
+            TierTwoBuffs.AddTo(Tree);
+            TierThreeBuffs.AddTo(Tree);
+            TierFourFiveBuffs.AddTo(Tree);
+
+            // Anything with no ability and no stat effect is locked, so a point is never spent on nothing.
+            var unbuilt = new System.Collections.Generic.HashSet<string>();
+            foreach (var node in Tree.Nodes)
+                if (node.Effects.Count == 0) unbuilt.Add(node.Id.Value);
+            int lockedCount = ComingSoonLock.Apply(Tree, unbuilt);
             bound = player;
 
             if (bonusSkillPoints > 0)
@@ -133,6 +145,7 @@ namespace GameUnity
             }
 
             State = new SkillTreeState(Tree, player.Levels, player.Stats);   // Primary null = the anomaly, all five branches
+            WatchResonances(player);
 
             var abilities = GetComponent<PlayerAbilities>() ?? PlayerAbilities.Instance;
             if (abilities != null) abilities.Bind(State);

@@ -449,6 +449,11 @@ MonoBehaviour:
   tuning:
     moveSpeed: 2.5
     sprintMultiplier: 1.6
+    sprintSpeed: 6.5
+    maxStamina: 100
+    staminaDrain: 20
+    staminaRegen: 25
+    staminaRegenDelay: 0.8
     jumpHeight: 1.3
     gravity: 28
     maxAirJumps: 0

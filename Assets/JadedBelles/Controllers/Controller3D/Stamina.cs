@@ -44,6 +44,12 @@ namespace Characters
             Max = max;
         }
 
+        public void Restore(float amount)
+        {
+            Current = Math.Min(Max, Current + Math.Max(0f, amount));
+            if (Exhausted && Current >= Max * RecoverFraction) Exhausted = false;
+        }
+
         public void Refill()
         {
             Current = Max;

@@ -292,12 +292,19 @@ namespace Game.Abilities
             if (def.Branch == AuraBranch.Dawnreach) off = _owner.GetStat(StatId.EmissionDiscount);
             else if (def.Branch == AuraBranch.Dawnbind) off = _owner.GetStat(StatId.BindDiscount);
             else if (def.Branch == AuraBranch.Dawnforge) off = _owner.GetStat(StatId.ConstructDiscount);
+            if (IsImbue(def)) off += _owner.GetStat(StatId.ImbueDiscount);
             return def.ManaCost * Math.Max(0f, 1f - off / 100f);
         }
 
         private float BranchBonus(AbilityDef def, AuraBranch branch, StatId stat)
         {
             return def.Branch == branch ? _owner.GetStat(stat) / 100f : 0f;
+        }
+
+        private static bool IsImbue(AbilityDef def)
+        {
+            for (int i = 0; i < def.Effects.Count; i++) if (def.Effects[i] is ImbueEffect) return true;
+            return false;
         }
 
         /// <summary>Why this cast would fail right now, or None. Changes nothing.</summary>
@@ -326,7 +333,8 @@ namespace Game.Abilities
             }
 
             Mana.TrySpendMana(CostOf(def));
-            _cooldowns[def.Id] = def.Cooldown * (1f - BranchBonus(def, AuraBranch.Dawnreach, StatId.ReachHaste));
+            _cooldowns[def.Id] = def.Cooldown * (1f - BranchBonus(def, AuraBranch.Dawnreach, StatId.ReachHaste))
+                               * (1f - (IsImbue(def) ? _owner.GetStat(StatId.ImbueHaste) / 100f : 0f));
 
             if (def.CastTime > 0f)
             {
@@ -414,6 +422,7 @@ namespace Game.Abilities
         {
             _ctx.Def = def;
             _ctx.RangeScale = 1f + BranchBonus(def, AuraBranch.Dawnreach, StatId.ReachRange) + BranchBonus(def, AuraBranch.Dawnbind, StatId.BindRange);
+            _ctx.ArcScale = 1f + BranchBonus(def, AuraBranch.Dawnreach, StatId.AimWidth);
             _ctx.Caster = _owner;
             _ctx.Services = _services;
             _ctx.Aim = aim.SqrLength > 0.0001f ? aim.Normalized : _owner.Facing.Normalized;
@@ -423,6 +432,7 @@ namespace Game.Abilities
         private void Execute(AbilityDef def, Vec2 aim)
         {
             Prepare(def, aim);
+            _ctx.ManaFraction = Mana.Max > 0f ? (Mana.Current + CostOf(def)) / Mana.Max : 0f;
             def.Selector.Select(_ctx, _ctx.Targets);
 
             if (def.RequireTargets && _ctx.Targets.Count == 0)

@@ -188,7 +188,7 @@ namespace GameUnity
         }
 
         /// <summary>The 3D player as a combatant: health, stats and level from CombatantBase, position on the ground plane (x, z).</summary>
-        public sealed class PlayerCombatant3D : CombatantBase
+        public sealed class PlayerCombatant3D : CombatantBase, IKnockbackable
         {
             readonly PlayerCombat3D owner;
 
@@ -197,8 +197,18 @@ namespace GameUnity
             public override Vec2 Position { get { return new Vec2(owner.transform.position.x, owner.transform.position.z); } }
             public override Vec2 Facing { get { return new Vec2(owner.player.Core.FacingX, owner.player.Core.FacingY); } }
 
+            bool hitLanded;   // a dodged, blocked or missed hit must not shove either
+
+            public void ApplyKnockback(Vec2 impulse)
+            {
+                if (!hitLanded || !CanBeShoved(impulse.Length)) return;
+                owner.player.Shove(new Vector3(impulse.X, 0f, impulse.Y));
+            }
+
             public override void ApplyDamage(DamageResult result)
             {
+                hitLanded = false;
+                if (Evades(result)) return;
                 // TakeHit returns false when the roll's dodge frames (or death) swallow the hit, and raises the quest Dodge event.
                 var enemy = result.Attacker as EnemyController3D.EnemyCombatant3D;
                 // Before TakeHit, which flinches: a blocked hit must leave the guard up.
@@ -210,6 +220,7 @@ namespace GameUnity
                 if (source != null) result.Amount *= source.DamageMultiplier;
                 if (TryGuard(result)) return;   // blocked: no damage, no flinch
                 base.ApplyDamage(result);
+                hitLanded = true;
                 owner.Puppet.PlayHurt();
             }
         }
