@@ -88,7 +88,7 @@ namespace GameUnity
                     {
                         var block = state.CanInvest(node.Id);
                         GUI.enabled = block == SkillBlock.None;
-                        if (GUILayout.Button(block == SkillBlock.None ? "Buy" : block.ToString(), GUILayout.Width(180f)))
+                        if (GUILayout.Button(block == SkillBlock.None ? "Buy" : block == SkillBlock.ComingSoon ? "Coming soon" : block.ToString(), GUILayout.Width(180f)))
                             state.Invest(node.Id);
                         GUI.enabled = true;
                     }

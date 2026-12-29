@@ -1,16 +1,17 @@
 using System.Collections;
+using FC_CutsceneSystem;
+using GameUnity;
 using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// The props and cast of the "orbs" cutscene (Fantacode graph "orbs"), driven by Trigger Event nodes in that graph.
-/// Everything here is code-driven (colour, scale, small moves), so it works with placeholder models and needs no animation clips
-/// for the orbs.
+/// The props, cast and direction of the "orb_reveal" cutscene. Trigger Event nodes in the graph call the actions; the
+/// camera follows the dialogue line by line. The player walks up to each orb and reaches for it.
 ///
 /// Orb order (index 0..4): Dawnward, Dawnshift, Dawnreach, Dawnforge, Dawnbind.
 ///
-/// The player stands in the middle of the ring. His body is the child called "Model" (the builder's player has one); if there is
-/// none, the player root is moved and its CharacterController is switched off until the cutscene ends.
+/// While the cutscene runs, PlayerController3D is switched off so it can't turn or move him; it comes back when the graph
+/// stops (finished or skipped).
 /// </summary>
 public class OrbsCutsceneStage : MonoBehaviour
 {
@@ -38,6 +39,10 @@ public class OrbsCutsceneStage : MonoBehaviour
     [Header("When it is over (hook the rematch, the skill tree and the mana bar here)")]
     public UnityEvent onFinished = new UnityEvent();
 
+    [Header("Animation (filled by Set Up Simone Cinematics)")]
+    public CineClips clips = new CineClips();
+    public float walkSpeed = 1.35f;
+
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     static readonly int ColorId = Shader.PropertyToID("_Color");
     static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
@@ -50,12 +55,20 @@ public class OrbsCutsceneStage : MonoBehaviour
     Quaternion[] castHomeRot;
 
     Transform player;
+    PlayerController3D controller;
     CharacterController playerCc;
-    bool ccWasEnabled;
-    bool ccSwitchedOff;
+    bool ccWasEnabled, controllerWasEnabled;
+    bool running;
     bool lying;
+    bool busy;                  // the walk-up owns the camera
     Quaternion standRot;
-    Quaternion lyingRot;
+
+    CineActor hero, simoneActor;
+    CineReach reach;
+    CineCamera cine;
+    CutsceneGraph graph;
+    int touching = -1;
+    int shownLine = -1;
 
     // ------------------------------------------------------------------ setup
 
@@ -86,18 +99,39 @@ public class OrbsCutsceneStage : MonoBehaviour
     void OnDisable()
     {
         StopAllCoroutines();
-        RestorePlayer();
+        End();
+    }
+
+    void Update()
+    {
+        if (!running) return;
+        float dt = Time.unscaledDeltaTime;
+        hero?.Tick(dt);
+        simoneActor?.Tick(dt);
+        cine?.Tick(dt);
+
+        int line = CineGraph.Line(graph);
+        if (line >= 0 && line != shownLine && !busy) { shownLine = line; Shoot(line); }
+    }
+
+    // After the bridge's Update, so it has already read the last camera pose before ours is destroyed.
+    void LateUpdate()
+    {
+        if (running && graph != null && !graph.IsExecuting) End();
     }
 
     // ------------------------------------------------------------------ graph entry points (Trigger Event nodes)
 
-    /// <summary>First thing in the cutscene: everything back to its starting state, the player in the middle of the ring.</summary>
+    /// <summary>First thing in the cutscene: everything back to its starting state, and the player walks into the ring.</summary>
     public void Begin()
     {
         StopAllCoroutines();
-        RestorePlayer();
+        End();
         ResetOrbs();
         ResetCast();
+        shownLine = -1;
+        touching = -1;
+        busy = false;
 
         var go = GameObject.FindGameObjectWithTag("Player");
         player = go != null ? go.transform : null;
@@ -107,25 +141,41 @@ public class OrbsCutsceneStage : MonoBehaviour
             return;
         }
 
+        graph = CineGraph.Find("orb_reveal");
+        controller = player.GetComponent<PlayerController3D>();
+        if (controller != null) { controllerWasEnabled = controller.enabled; controller.enabled = false; }
         playerCc = player.GetComponent<CharacterController>();
-        if (playerCc != null)
+        if (playerCc != null) { ccWasEnabled = playerCc.enabled; playerCc.enabled = false; }
+
+        var body = controller != null && controller.modelRoot != null ? controller.modelRoot : player;
+        var animator = player.GetComponentInChildren<Animator>();
+        hero = new CineActor(player, body, animator);
+        if (animator != null)
         {
-            ccWasEnabled = playerCc.enabled;
-            playerCc.enabled = false;                        // lets us place him; back on below unless we move the root itself
+            reach = animator.GetComponent<CineReach>();
+            if (reach == null) reach = animator.gameObject.AddComponent<CineReach>();
+            reach.weight = 0f;
         }
+        if (simone != null) simoneActor = new CineActor(simone, simone, simoneAnimator);
+        cine = new CineCamera();
+        running = true;
 
-        var spot = ringCenter != null ? ringCenter.position : transform.position;
-        player.position = spot;
-        FaceYaw(player, orbs.Length > 2 && orbs[2] != null ? orbs[2].transform.position : spot + transform.forward);
-
-        if (playerCc != null && Body() != player) playerCc.enabled = ccWasEnabled;
-        else ccSwitchedOff = playerCc != null;               // moving the root, so the controller stays off until the end
+        var centre = Centre();
+        var cast0 = carter != null && carson != null ? (carter.position + carson.position) * 0.5f : centre - transform.forward * 6f;
+        var entry = Vector3.Lerp(centre, cast0, 0.6f);
+        player.position = entry;
+        hero.Face(centre);
+        StartCoroutine(hero.Walk(centre, walkSpeed, clips.walk, clips.idle));
     }
 
-    /// <summary>He turns to orb i and touches it; the orb reacts.</summary>
+    /// <summary>He walks up to orb i, reaches out and touches it; the orb reacts.</summary>
     public void TouchOrb(int i)
     {
-        if (i < 0 || i >= orbs.Length || orbs[i] == null) return;
+        if (!running || i < 0 || i >= orbs.Length || orbs[i] == null) return;
+        StopAllCoroutines();
+        SettleActors();
+        if (touching >= 0) Spent(touching);        // the line was clicked past: finish the last orb at once
+        if (reach != null) reach.weight = 0f;
         StartCoroutine(TouchRoutine(i));
     }
 
@@ -137,7 +187,8 @@ public class OrbsCutsceneStage : MonoBehaviour
 
     public void SimoneCloser()
     {
-        if (simone != null) StartCoroutine(Step(simone, simone.forward * 1.3f, 0.9f));
+        if (simoneActor != null)
+            StartCoroutine(simoneActor.Walk(simone.position + simone.forward * 1.3f, 0.9f, clips.walkFeminine, null));
     }
 
     public void CarsonStepBack()
@@ -150,29 +201,111 @@ public class OrbsCutsceneStage : MonoBehaviour
     public void PlayCarter(string state) { Play(carterAnimator, state); }
     public void PlayCarson(string state) { Play(carsonAnimator, state); }
 
-    /// <summary>Last line: he faces the twins, they look careful, and the hook fires. Set directly (not tweened) so it holds when the cutscene closes.</summary>
+    /// <summary>Last line: the twins look careful and the hook fires. The player is handed back when the graph ends.</summary>
     public void Finish()
     {
         StopAllCoroutines();
-        if (lying) { var b = Body(); if (b != null) b.rotation = standRot; lying = false; }
-
-        var body = Body();
-        if (body != null && carter != null && carson != null)
-            FaceYaw(body, (carter.position + carson.position) * 0.5f);
-
+        SettleActors();
+        if (touching >= 0) Spent(touching);
+        busy = false;
+        if (reach != null) reach.weight = 0f;
+        if (lying) Upright();
+        if (hero != null && carter != null && carson != null) hero.Face((carter.position + carson.position) * 0.5f);
         Play(carterAnimator, "Wary");
         Play(carsonAnimator, "Wary");
-
-        RestorePlayer();
         onFinished.Invoke();
     }
 
-    // ------------------------------------------------------------------ the orbs
+    void SettleActors()
+    {
+        hero?.Settle(clips.idle);
+        simoneActor?.Settle(null);
+    }
+
+    // ------------------------------------------------------------------ the camera, line by line
+
+    Vector3 Centre() { return ringCenter != null ? ringCenter.position : transform.position; }
+
+    static Vector3 Head(Transform t) { return t.position + Vector3.up * 1.6f; }
+
+    // A shot of one person from in front of them, pushing in a little.
+    void CloseUp(Transform t, Vector3 facing, float distance, float side, float seconds = 4f)
+    {
+        var right = Vector3.Cross(Vector3.up, facing);
+        var at = Head(t) + facing * distance + right * side;
+        cine.Move(at, at - facing * 0.3f, Head(t), Head(t), 40f, 36f, seconds);
+    }
+
+    void Shoot(int line)
+    {
+        if (cine == null || player == null || simone == null || carter == null || carson == null) return;
+        var c = Centre();
+        var f = transform.forward;
+        var r = transform.right;
+        var up = Vector3.up;
+        var twins = (carter.position + carson.position) * 0.5f;
+
+        switch (line)
+        {
+            case 0: cine.Move(c - f * 14f + up * 7f, c - f * 10f + up * 2.6f, c + up, c + up, 55f, 48f, 6f); break;   // crane down
+            case 1: CloseUp(carter, carter.forward, 1.9f, 0.6f); break;
+            case 2: cine.Move(c - r * 7f + up * 2.2f, c + r * 2f - f * 9f + up * 3f, c + up, c + up, 50f, 50f, 8f); break;   // orbit the ring
+            case 4: CloseUp(carter, carter.forward, 1.6f, -0.5f); break;
+            case 6: cine.Move(twins + f * 3.2f + up * 1.6f, twins + f * 2.4f + up * 1.6f, twins + up * 1.5f, twins + up * 1.5f, 40f, 36f, 4f); break;
+            case 8: CloseUp(simone, simone.forward, 1.8f, 0.3f); break;
+            case 10: CloseUp(carson, carson.forward, 1.7f, 0.4f); break;
+            case 11: CloseUp(carson, carson.forward, 1.2f, -0.2f); break;
+            case 13: cine.Move(c - f * 11f + up * 5f, c - f * 11f + up * 6.5f, c + up, c + up, 50f, 55f, 6f); break;   // silence: pull away
+            case 14: CloseUp(carter, carter.forward, 1.3f, 0.3f); break;
+            case 15: CloseUp(simone, simone.forward, 1.6f, -0.3f, 5f); break;
+            case 16: CloseUp(simone, simone.forward, 0.9f, 0f, 2.5f); break;                                          // "Dawnbreak."
+            case 17:
+                cine.Move(player.position + r * 4f + up * 2.2f, player.position - r * 3f + up * 1.3f,
+                          player.position + up * 1.2f, player.position + up * 1.5f, 45f, 38f, 9f);                    // circle him
+                break;
+            case 18: CloseUp(carson, carson.forward, 1.5f, 0.3f); break;
+            case 19:
+                var back = (player.position - twins).normalized;
+                cine.Move(player.position + back * 1.4f + r * 0.7f + up * 1.7f, player.position + back * 2.8f + r * 1.1f + up * 2.1f,
+                          twins + up * 1.4f, twins + up * 1.4f, 38f, 42f, 5f);
+                break;
+        }
+    }
+
+    // ------------------------------------------------------------------ walking up, reaching, the orbs
 
     IEnumerator TouchRoutine(int i)
     {
+        busy = true;
+        touching = i;
         if (lying) yield return StandUp();
-        yield return TurnTo(orbs[i].transform.position, 0.4f);
+
+        var centre = Centre();
+        var orb = orbHomePos[i];
+        var outward = orb - centre;
+        outward.y = 0f;
+        outward.Normalize();
+        var side = Vector3.Cross(Vector3.up, outward);
+        var stand = orb - outward * 0.85f;
+        stand.y = player.position.y;
+
+        // The walk up: a low tracking shot beside him.
+        float seconds = Vector3.Distance(player.position, stand) / walkSpeed + 0.25f;
+        cine.Move(player.position + side * 2.4f - outward * 0.8f + Vector3.up * 1.2f, stand + side * 2f - outward * 0.6f + Vector3.up * 1.4f,
+                  player.position + Vector3.up * 1.1f, stand + Vector3.up * 1.3f, 45f, 42f, seconds);
+        yield return hero.Walk(stand, walkSpeed, clips.walk, clips.idle);
+        yield return hero.Turn(orb, 0.2f);
+
+        // The reach: over the shoulder, pushing in on the hand.
+        var shoulder = stand - outward * 1.1f + side * 0.75f + Vector3.up * 1.75f;
+        cine.Move(shoulder, shoulder + outward * 0.5f, orb, orb, 42f, 30f, 2.2f);
+        var touch = orb - outward * 0.38f;
+        if (reach != null)
+        {
+            reach.target = touch - outward * 0.04f;
+            yield return CineActor.Run(1.1f, k => reach.weight = Mathf.SmoothStep(0f, 1f, k));
+        }
+        yield return new WaitForSecondsRealtime(0.25f);
 
         switch (i)
         {
@@ -182,6 +315,14 @@ public class OrbsCutsceneStage : MonoBehaviour
             case 3: yield return Dawnforge(i); break;
             default: yield return Dawnbind(i); break;
         }
+
+        if (reach != null && reach.weight > 0f)
+        {
+            float from = reach.weight;
+            yield return CineActor.Run(0.6f, k => reach.weight = from * (1f - k));
+        }
+        touching = -1;
+        busy = false;
     }
 
     // Glow dulls, the colour goes grey-brown: stone.
@@ -214,12 +355,6 @@ public class OrbsCutsceneStage : MonoBehaviour
     // The loud one: flash, burst, throw him back; the twins flinch in the same frame.
     IEnumerator Dawnreach(int i)
     {
-        StartCoroutine(KnockPlayerBack());
-        StartCoroutine(Flinch(carter));
-        StartCoroutine(Flinch(carson));
-        Play(carterAnimator, "ScaredRight");                 // mirrored: Carter on the left, Carson on the right
-        Play(carsonAnimator, "ScaredLeft");
-
         var t = orbs[i].transform;
         yield return Run(0.15f, k =>
         {
@@ -227,6 +362,19 @@ public class OrbsCutsceneStage : MonoBehaviour
             t.localScale = orbHomeScale[i] * Mathf.Lerp(1f, 1.9f, k);
         });
         orbs[i].enabled = false;                             // gone
+
+        if (reach != null) reach.weight = 0f;
+        StartCoroutine(Flinch(carter));
+        StartCoroutine(Flinch(carson));
+        Play(carterAnimator, "ScaredRight");                 // mirrored: Carter on the left, Carson on the right
+        Play(carsonAnimator, "ScaredLeft");
+
+        var side = Vector3.Cross(Vector3.up, player.position - Centre()).normalized;
+        var low = player.position + side * 3.5f + Vector3.up * 0.6f;
+        cine.Move(low, low + side * 0.8f, player.position + Vector3.up, Centre() + Vector3.up * 0.4f, 55f, 55f, 1.2f);
+        cine.Shake(0.18f);
+        yield return KnockPlayerBack();
+        yield return new WaitForSecondsRealtime(0.8f);
     }
 
     // Goes dark and shakes, shrinking as if it is splitting.
@@ -234,6 +382,7 @@ public class OrbsCutsceneStage : MonoBehaviour
     {
         var t = orbs[i].transform;
         var home = orbHomePos[i];
+        cine.Shake(0.03f);
         yield return Run(1.8f, k =>
         {
             float shake = 0.04f * Mathf.Sin(k * 120f) * (0.4f + k);
@@ -245,21 +394,42 @@ public class OrbsCutsceneStage : MonoBehaviour
         t.position = home;
     }
 
-    // Slides away from his hand, outward from the ring centre, dimming.
+    // Slides away from his hand; the hand follows it until it is out of reach.
     IEnumerator Dawnbind(int i)
     {
         var t = orbs[i].transform;
         var home = orbHomePos[i];
-        var centre = ringCenter != null ? ringCenter.position : transform.position;
-        var away = home - centre;
-        away.y = 0f;
-        away = away.sqrMagnitude > 0.001f ? away.normalized * 1.6f : Vector3.forward * 1.6f;
+        var away = Away(i);
         yield return Run(1.5f, k =>
         {
             float e = Mathf.SmoothStep(0f, 1f, k);
             t.position = home + away * e;
             Paint(i, orbColors[i], Mathf.Lerp(2f, 0.5f, e));
+            if (reach != null) reach.target = t.position - away.normalized * 0.38f;
         });
+    }
+
+    Vector3 Away(int i)
+    {
+        var away = orbHomePos[i] - Centre();
+        away.y = 0f;
+        return away.sqrMagnitude > 0.001f ? away.normalized * 1.6f : Vector3.forward * 1.6f;
+    }
+
+    // The orb's final look, for when a line is clicked past before the walk-up is over.
+    void Spent(int i)
+    {
+        var t = orbs[i].transform;
+        t.position = orbHomePos[i];
+        switch (i)
+        {
+            case 0: Paint(i, new Color(0.36f, 0.34f, 0.33f), 0f); break;
+            case 1: Paint(i, Color.black, 0f); t.localScale = orbHomeScale[i] * 0.8f; break;
+            case 2: orbs[i].enabled = false; break;
+            case 3: Paint(i, new Color(0.12f, 0.05f, 0.04f), 0.1f); t.localScale = orbHomeScale[i] * 0.88f; break;
+            default: t.position += Away(i); Paint(i, orbColors[i], 0.5f); break;
+        }
+        touching = -1;
     }
 
     void ResetOrbs()
@@ -286,71 +456,60 @@ public class OrbsCutsceneStage : MonoBehaviour
 
     // ------------------------------------------------------------------ the player
 
-    Transform Body()
-    {
-        if (player == null) return null;
-        var model = player.Find("Model");
-        return model != null ? model : player;
-    }
-
+    // PLACEHOLDER (see the TODO list): tips the body over instead of a real knock-down clip.
     IEnumerator KnockPlayerBack()
     {
-        var b = Body();
-        if (b == null || lying) yield break;
-
-        standRot = b.rotation;
-        var from = b.position;
-        var to = from - b.forward * 1.6f;
-        lyingRot = standRot * Quaternion.Euler(-80f, 0f, 0f);   // head goes backwards, he ends up on his back
+        if (hero == null || lying) yield break;
+        var body = hero.facer;
+        standRot = body.rotation;
+        var lyingRot = standRot * Quaternion.Euler(-80f, 0f, 0f);
+        var from = player.position;
+        var to = from - body.forward * 1.6f;
         lying = true;
-
-        yield return Run(0.3f, k =>
+        hero.Play(clips.stagger, false, 0.05f);
+        yield return Run(0.45f, k =>
         {
             float e = 1f - (1f - k) * (1f - k);
-            b.position = Vector3.Lerp(from, to, e);
-            b.rotation = Quaternion.Slerp(standRot, lyingRot, e);
+            player.position = Vector3.Lerp(from, to, e) + Vector3.up * Mathf.Sin(k * Mathf.PI) * 0.35f;
+            body.rotation = Quaternion.Slerp(standRot, lyingRot, e);
         });
     }
 
     IEnumerator StandUp()
     {
-        var b = Body();
-        if (b == null) { lying = false; yield break; }
-        var from = b.rotation;
-        yield return Run(0.8f, k => b.rotation = Quaternion.Slerp(from, standRot, Mathf.SmoothStep(0f, 1f, k)));
+        if (hero == null) { lying = false; yield break; }
+        var body = hero.facer;
+        var from = body.rotation;
+        cine.Cut(player.position + standRot * new Vector3(2.2f, 0.7f, 1.2f), player.position + Vector3.up * 0.7f);
+        yield return Run(1.1f, k => body.rotation = Quaternion.Slerp(from, standRot, Mathf.SmoothStep(0f, 1f, k)));
+        lying = false;
+        hero.Play(clips.hardLanding, false);                 // reads as pushing up off a knee
+        yield return new WaitForSecondsRealtime(0.6f);
+    }
+
+    void Upright()
+    {
+        if (hero != null) hero.facer.rotation = standRot;
         lying = false;
     }
 
-    IEnumerator TurnTo(Vector3 worldTarget, float seconds)
+    // Puts everything back the way gameplay expects.
+    void End()
     {
-        var b = Body();
-        if (b == null) yield break;
-        var d = worldTarget - b.position;
-        d.y = 0f;
-        if (d.sqrMagnitude < 0.001f) yield break;
-        var from = b.rotation;
-        var to = Quaternion.LookRotation(d);
-        yield return Run(seconds, k => b.rotation = Quaternion.Slerp(from, to, Mathf.SmoothStep(0f, 1f, k)));
-    }
-
-    static void FaceYaw(Transform t, Vector3 worldTarget)
-    {
-        var d = worldTarget - t.position;
-        d.y = 0f;
-        if (d.sqrMagnitude > 0.001f) t.rotation = Quaternion.LookRotation(d);
-    }
-
-    // Puts the player back the way gameplay expects (upright, controller on).
-    void RestorePlayer()
-    {
-        if (lying)
-        {
-            var b = Body();
-            if (b != null) b.rotation = standRot;
-            lying = false;
-        }
-        if (ccSwitchedOff && playerCc != null) playerCc.enabled = ccWasEnabled;
-        ccSwitchedOff = false;
+        if (!running) return;
+        running = false;
+        busy = false;
+        StopAllCoroutines();
+        if (touching >= 0) Spent(touching);
+        if (lying) Upright();
+        if (reach != null) reach.weight = 0f;
+        hero?.Release(false);
+        simoneActor?.Release(false);
+        hero = simoneActor = null;
+        cine?.Destroy();
+        cine = null;
+        if (playerCc != null) playerCc.enabled = ccWasEnabled;
+        if (controller != null) controller.enabled = controllerWasEnabled;
     }
 
     // ------------------------------------------------------------------ the cast

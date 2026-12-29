@@ -12,8 +12,8 @@ namespace GameUnity
     /// fixed mapping, so GamepadInput and cutscenes work unchanged. No setup needed.
     ///
     /// GameCube -> game: A jump/confirm, B roll/back, X interact, R attack, L lock-on, Y next ability page,
-    /// D-pad abilities (dialogue choices, map zoom), Start bag, main stick all the way = sprint, C-stick camera.
-    /// Hold Z and press: Start map, Y next canister, L next target, X mission tab.
+    /// D-pad abilities (dialogue choices, map zoom), Start bag (hold it for the pause and save menu), C-stick camera.
+    /// Hold Z and press: L sprint (keep holding), R next target, Start map, Y next canister, X mission tab.
     /// </summary>
     public sealed class GameCubeBridge : MonoBehaviour
     {
@@ -21,7 +21,6 @@ namespace GameUnity
 
         // ---- feel: change these if a stick is off
         const float StickRange = 0.75f;     // how far the sticks physically travel; this counts as full tilt
-        const float SprintTilt = 0.95f;
         const float CStickX = 1f;           // set to -1 if the camera turns the wrong way
         const float CStickY = -1f;          // set to 1 if up and down are reversed
 
@@ -37,6 +36,7 @@ namespace GameUnity
         }
 
         readonly Dictionary<Joystick, Port> ports = new Dictionary<Joystick, Port>();
+        readonly HashSet<Joystick> sprinting = new HashSet<Joystick>();   // Z + L started a sprint; it lasts while L is held
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Create()
@@ -90,21 +90,24 @@ namespace GameUnity
                 bool shift = Down(joystick, Z);
                 if (Down(joystick, A)) state = state.WithButton(GamepadButton.South);
                 if (Down(joystick, B)) state = state.WithButton(GamepadButton.East);
-                if (Down(joystick, R)) state = state.WithButton(GamepadButton.West);                                              // attack
-                if (Down(joystick, X)) state = state.WithButton(shift ? GamepadButton.LeftStick : GamepadButton.North);          // mission tab : interact
-                if (Down(joystick, Y)) state = state.WithButton(shift ? GamepadButton.RightShoulder : GamepadButton.LeftShoulder); // canister : ability page
-                if (Down(joystick, L))
+                if (Down(joystick, R))
                 {
                     if (shift) state.rightTrigger = 1f;                                                                           // next target
-                    else state = state.WithButton(GamepadButton.RightStick);                                                      // lock-on
+                    else state = state.WithButton(GamepadButton.West);                                                            // attack
                 }
+                if (Down(joystick, X)) state = state.WithButton(shift ? GamepadButton.LeftStick : GamepadButton.North);          // mission tab : interact
+                if (Down(joystick, Y)) state = state.WithButton(shift ? GamepadButton.RightShoulder : GamepadButton.LeftShoulder); // canister : ability page
+                bool l = Down(joystick, L);
+                if (!l) sprinting.Remove(joystick);
+                else if (shift) sprinting.Add(joystick);
+                if (sprinting.Contains(joystick)) state.leftTrigger = 1f;                                                         // sprint
+                else if (l) state = state.WithButton(GamepadButton.RightStick);                                                   // lock-on
                 if (Down(joystick, Start)) state = state.WithButton(shift ? GamepadButton.Select : GamepadButton.Start);          // map : bag
                 if (Down(joystick, DUp)) state = state.WithButton(GamepadButton.DpadUp);
                 if (Down(joystick, DRight)) state = state.WithButton(GamepadButton.DpadRight);
                 if (Down(joystick, DDown)) state = state.WithButton(GamepadButton.DpadDown);
                 if (Down(joystick, DLeft)) state = state.WithButton(GamepadButton.DpadLeft);
-                bool pressed = state.buttons != 0 || state.rightTrigger > 0.5f;
-                if (state.leftStick.magnitude >= SprintTilt) state.leftTrigger = 1f;                                              // sprint
+                bool pressed = state.buttons != 0 || state.rightTrigger > 0.5f || state.leftTrigger > 0.5f;
 
                 Port port;
                 if (!ports.TryGetValue(joystick, out port))

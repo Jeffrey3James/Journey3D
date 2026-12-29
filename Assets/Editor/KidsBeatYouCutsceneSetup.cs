@@ -21,7 +21,7 @@ public static class KidsBeatYouCutsceneSetup
     {
         ("",       "You hit the dirt. You don't get back up."),
         ("Carter", "That's it? I was just warming up."),
-        ("Carson", "He never touched either of us."),
+        ("Carson", "Never laid a finger on either of us."),
         ("Simone", "See? Without your Aura, the road will finish you."),
         ("Simone", "Get up. Round the back there are five orbs. Let's find out what you are."),
     };

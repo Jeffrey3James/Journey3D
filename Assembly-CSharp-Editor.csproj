@@ -85,6 +85,7 @@
     <Compile Include="Assets\Synty\PolygonGeneric\Shaders\InterfaceOverrides\Editor\PolygonTransparencyShaderGUI.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Views\NodeWorkView.cs" />
     <Compile Include="Assets\Editor\WestRegionBuilder.cs" />
+    <Compile Include="Assets\Editor\SimoneCinematicsSetup.cs" />
     <Compile Include="Assets\BringTheCityAlive\Editor\BringTheCityAliveWindow.cs" />
     <Compile Include="Assets\Editor\ChapterSceneBuilder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\AxeShieldAnimatorBuilder.cs" />

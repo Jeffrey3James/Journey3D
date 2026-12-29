@@ -61,6 +61,9 @@ namespace GameUnity.Ui
           MapsUnity.MinimapHud.FullMapToggled += OnFullMapToggled;
         }
 
+        /// <summary>Closes the bag or whatever panels are open.</summary>
+        public void CloseAll() { if (router != null) router.CloseAll(); }
+
         void Update()
         {
             if (Time.timeScale == 0f) return;   // paused

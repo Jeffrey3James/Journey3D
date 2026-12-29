@@ -37,6 +37,7 @@ namespace GameUnity
             if (engine != null && engine.CutsceneActive) return;
             var cam = Camera.main;
             if (cam == null) return;
+            if (!Hidden(cam)) return;   // in plain view: draw nothing, so no tint can ring the hero
 
             if (Time.unscaledTime >= rescanAt)
             {
@@ -68,6 +69,29 @@ namespace GameUnity
                         Draw(filter.sharedMesh, r.localToWorldMatrix, r.gameObject.layer, cam);
                 }
             }
+        }
+
+        static readonly float[] CheckHeights = { 0.3f, 0.6f, 0.95f };
+        readonly RaycastHit[] hits = new RaycastHit[16];
+
+        /// <summary>Is there something solid between the camera and the hero's legs, chest or head?</summary>
+        bool Hidden(Camera cam)
+        {
+            var body = GetComponent<CharacterController>();
+            float height = body != null ? body.height : 1.8f;
+            var from = cam.transform.position;
+            foreach (var h in CheckHeights)
+            {
+                var to = transform.position + Vector3.up * (height * h) - from;
+                int count = Physics.RaycastNonAlloc(from, to.normalized, hits, to.magnitude, ~0, QueryTriggerInteraction.Ignore);
+                for (int i = 0; i < count; i++)
+                {
+                    var c = hits[i].collider;
+                    if (c is CharacterController || c.transform.IsChildOf(transform)) continue;   // people don't count as walls
+                    return true;
+                }
+            }
+            return false;
         }
 
         void Draw(Mesh mesh, Matrix4x4 matrix, int layer, Camera cam)

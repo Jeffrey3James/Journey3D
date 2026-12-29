@@ -13,13 +13,15 @@ namespace GameMenus
     /// <summary>
     /// The in-game Home button and pause menu (resume, save, load, settings, home). It adds itself when the
     /// Bootstrap scene loads, dresses the player as the chosen character and restores a loaded save.
-    /// Open it with the Home button, Esc, or Start + Select on a controller.
+    /// Open it with the Home button, Esc, or by holding Start on a controller.
     /// </summary>
     public sealed class GameMenu : MonoBehaviour
     {
         MenuUi ui;
         bool open, ready, busyLastFrame, blockedEngine;
         float startedAt;
+        const float HoldSeconds = 0.6f;
+        float menuHeld;          // how long Start has been down
         string notice = "";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -169,8 +171,20 @@ namespace GameMenus
         {
             var e = EngineBootstrap.Engine;
             // Esc also closes the bag, the map and the skill tree, so only pause if none of them was open a frame ago.
-            bool pad = GamepadInput.Bag && UnityEngine.InputSystem.Gamepad.current != null && UnityEngine.InputSystem.Gamepad.current.selectButton.isPressed;
-            if (Input.GetKeyDown(KeyCode.Escape) || pad)
+            // A tap on Start opens the bag, so holding it is what reaches this menu. Once per hold.
+            float before = menuHeld;
+            menuHeld = GamepadInput.MenuHeld ? menuHeld + Time.unscaledDeltaTime : 0f;
+            if (before < HoldSeconds && menuHeld >= HoldSeconds)
+            {
+                if (open) Resume();
+                else if (ready && !SkillTreeMenu.IsOpen && !StatsMenu.IsOpen)
+                {
+                    if (UiBootstrap.Instance != null) UiBootstrap.Instance.CloseAll();   // the bag the press opened
+                    MapsUnity.MinimapHud.CloseFullMap();
+                    Pause();
+                }
+            }
+            else if (Input.GetKeyDown(KeyCode.Escape))
             {
                 if (open) Resume();
                 else if (!busyLastFrame && ready) Pause();
@@ -210,6 +224,7 @@ namespace GameMenus
 
         void Resume()
         {
+            GamepadInput.ClaimConfirm();   // the A that picked Resume must not also jump
             open = false;
             Time.timeScale = 1f;
             PlayerInputSource3D.MenuOpen = false;

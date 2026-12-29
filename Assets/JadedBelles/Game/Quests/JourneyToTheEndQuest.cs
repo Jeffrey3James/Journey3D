@@ -38,7 +38,7 @@ namespace Quests {
     /// Chapter 1, in story order:
     ///   1. Dad's errand. Gather the map and list at home, and go to the end of the back rock for Dad's axe.
     ///   2. Picking up the axe sets AxeCollected, which switches on the Wolf Spawn in the DireWolfCave scene. The player has to fight.
-    ///   3. Back home: Dad sends him to make rations. Potato + rabbit meat, then cook the rabbit stew at the stove.
+    ///   3. Back home: Dad sends him to make rations. Water, potato + rabbit meat, then cook the rabbit stew at the stove.
     ///   4. Dad: "Alright, you ready?" Then chapter 2.
     /// </summary>
     public static QuestNodeDef Chapter1 () {
@@ -75,6 +75,7 @@ namespace Quests {
         .Grants(CanisterSlotOne),
 
         Q.Group(Steps.GatherFood, "Gather Ingredients").Parallel().Add(
+          Q.Leaf(Steps.GetWater, "Collect Water From The Well", JourneyEvents.Liquid, "water"),
           Q.Collect(Steps.GetPotato, "Collect A Potato", Items.potato, 3),
           Q.Collect(Steps.GetRabbitMeat, "Collect Some Rabbit Meat", Items.rabbitMeat, 1),
 
@@ -168,5 +169,6 @@ namespace Quests {
     public const string Draw = "Draw";     // finished a pattern stroke; Key = swipe | v | l | z
     public const string Cast = "Cast";     // cast an ability; Key = ability id
     public const string Craft = "Craft";   // finished crafting; Key = recipe id
+    public const string Liquid = "Liquid"; // drew liquid into a canister; Key = liquid id
   }
 }

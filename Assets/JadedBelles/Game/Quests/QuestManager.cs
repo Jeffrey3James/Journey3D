@@ -270,6 +270,17 @@ namespace Quests
             }
             SkipNewStepsAlreadyPassed(saved);
             AdoptNewGroups(saved);
+            OpenNewParallelSteps(saved);
+        }
+
+        /// <summary>A step added to a parallel group an older save is in the middle of opens now, not when a sibling finishes.</summary>
+        void OpenNewParallelSteps(HashSet<string> saved)
+        {
+            if (saved.Count == 0) return;
+            foreach (var p in all)
+                if (!p.IsLeaf && p.Ordering == Ordering.Parallel && p.State == NodeState.Active &&
+                    p.Children.Exists(c => !saved.Contains(c.Id) && c.State == NodeState.Locked))
+                    Refresh(p);
         }
 
         /// <summary>

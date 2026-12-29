@@ -16,7 +16,7 @@ namespace GameUnity
     ///   R3           lock on              L3           fold the mission tab
     ///   LB           next ability page    RB           next canister
     ///   D-pad        abilities 1-4 (up, right, down, left); in dialogue, up/down picks a choice
-    ///   Menu         bag                  View         full map (D-pad up/down zooms)
+    ///   Menu         bag (hold: pause and save menu)                  View         full map (D-pad up/down zooms)
     /// </summary>
     public static class GamepadInput
     {
@@ -53,6 +53,7 @@ namespace GameUnity
         public static bool NextAbilityPage { get { return Pad != null && Hit(Pad.leftShoulder); } }
         public static bool NextCanister { get { return Pad != null && Hit(Pad.rightShoulder); } }
         public static bool Bag { get { return Pad != null && Hit(Pad.startButton); } }
+        public static bool MenuHeld { get { return Pad != null && Pad.startButton.isPressed; } }
         public static bool Map { get { return Pad != null && Hit(Pad.selectButton); } }
         public static bool DpadUp { get { return Pad != null && Hit(Pad.dpad.up); } }
         public static bool DpadDown { get { return Pad != null && Hit(Pad.dpad.down); } }
@@ -89,6 +90,7 @@ namespace GameUnity
         public static bool NextAbilityPage { get { return false; } }
         public static bool NextCanister { get { return false; } }
         public static bool Bag { get { return false; } }
+        public static bool MenuHeld { get { return false; } }
         public static bool Map { get { return false; } }
         public static bool DpadUp { get { return false; } }
         public static bool DpadDown { get { return false; } }

@@ -853,7 +853,13 @@ namespace GameCore
             var canister = ActiveCanister;
             if (canister == null) { Refuse(it, "You have no canister selected."); return; }
             var check = canister.CanFill(supply.Liquid, supply.Quality);
-            if (check == CL.FillCheck.Full) { Refuse(it, "Your canister is full."); return; }
+            if (check == CL.FillCheck.Full)
+            {
+                // Already carrying it (filled before the step opened): that still counts as collected.
+                Quests.Raise(JourneyEvents.Liquid, canister.Liquid.Id, canister.Units);
+                Refuse(it, "Your canister is full.");
+                return;
+            }
             if (check == CL.FillCheck.Mismatch) { Refuse(it, "It won't mix with what is in your canister."); return; }
 
             CL.LiquidDraw taken;
@@ -865,6 +871,7 @@ namespace GameCore
             if (accepted < taken.Units) supply.Return(taken.Units - accepted);   // the canister only had room for part of it
 
             if (LiquidDrawn != null) LiquidDrawn(it, new CL.LiquidDraw(taken.Liquid, taken.Quality, accepted));
+            if (accepted > 0) Quests.Raise(JourneyEvents.Liquid, taken.Liquid.Id, accepted);
             Quests.Raise(ConditionTypes.Use, it.Id);   // same event Use() raises, so a quest step "use the well" works for a reservoir too
         }
 

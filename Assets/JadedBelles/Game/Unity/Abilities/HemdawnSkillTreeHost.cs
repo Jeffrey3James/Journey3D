@@ -71,6 +71,12 @@ namespace GameUnity
 
             Tree = result.Tree;
             TierOneBuffs.AddTo(Tree);
+
+            var actives = new System.Collections.Generic.HashSet<string>();
+            foreach (var branch in data.branches)
+                foreach (var node in branch.nodes)
+                    if (!string.Equals(node.type, "Buff", System.StringComparison.OrdinalIgnoreCase)) actives.Add(node.id);
+            int lockedCount = ComingSoonLock.Apply(Tree, actives);
             bound = player;
 
             if (bonusSkillPoints > 0)
@@ -92,7 +98,7 @@ namespace GameUnity
                     Debug.LogWarning("Could not buy '" + investOnStart[i] + "': " + State.CanInvest(new SkillId(investOnStart[i].Trim())), this);
             }
 
-            Debug.Log("Hemdawn tree loaded: " + Tree.Nodes.Count + " nodes, " + result.AbilitiesLinked + " linked to abilities. " + string.Join(" ", result.Notes.ToArray()));
+            Debug.Log("Hemdawn tree loaded: " + Tree.Nodes.Count + " nodes, " + result.AbilitiesLinked + " linked to abilities, " + lockedCount + " locked as coming soon.");
         }
     }
 }

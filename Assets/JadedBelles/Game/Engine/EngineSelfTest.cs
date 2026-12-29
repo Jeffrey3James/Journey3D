@@ -555,7 +555,7 @@ namespace GameCore
                 // chapter 1
                 "chapter-1", "talk_abraham", "Collect Items", "get_map",
                 "get_list", "Get Dad's Old Sword", "get_starter_sword", "defeat_dire_wolves",
-                "make_rations", "talk_abraham_rations", "gather_food", "get_potato",
+                "make_rations", "talk_abraham_rations", "gather_food", "get_water", "get_potato",
                 "get_rabbit_meat", "make_stew", "talk_abraham_ready",
                 // chapter 2
                 "chapter-2", "travel_to_capital", "bandit_ambush", "simone_wake",
@@ -942,6 +942,8 @@ namespace GameCore
 
             j.GiveLoot(JourneyToTheEndModel.Items.potato, 3);
             j.GiveLoot(JourneyToTheEndModel.Items.rabbitMeat, 1);
+            j.RaiseQuestEvent("Liquid", "water");
+            Check(j.Quests.Get("get_water").State == NodeState.Completed, "drawing water finishes its own step");
             Check(j.Quests.Get("make_stew").State == NodeState.Active, "with both gathered, the stew is next");
             j.RaiseQuestEvent("Craft", "rabbit_stew");
             Check(j.Quests.Get("talk_abraham_ready").State == NodeState.Active, "the stew made, Dad is the next step");

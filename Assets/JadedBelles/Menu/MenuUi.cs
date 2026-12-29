@@ -24,7 +24,11 @@ namespace GameMenus
             scaler.matchWidthOrHeight = 0.5f;
             Root = (RectTransform)go.transform;
             if (UnityEngine.Object.FindFirstObjectByType<EventSystem>() == null)
-                new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            {
+                // The Input System module sees every pad, including the GameCube one; the old module did not.
+                var events = new GameObject("EventSystem", typeof(EventSystem));
+                events.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>().AssignDefaultActions();
+            }
         }
 
         static bool Contrast { get { return GameSettings.Data.highContrast; } }
