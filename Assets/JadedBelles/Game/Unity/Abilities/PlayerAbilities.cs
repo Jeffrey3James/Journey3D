@@ -63,6 +63,8 @@ namespace GameUnity
         float _toastTime;
 
         [Tooltip("Testing: this key swaps the four slots to the next page of Tier I abilities.")]
+        /*[Tooltip("Testing only: ] or LB grants every ability and replaces the hotbar.")]*/
+        public bool testPages;
         public KeyCode pageKey = KeyCode.RightBracket;
         int _page = -1;
         [Tooltip("Testing: give the player every Tier I buff without buying it.")]
@@ -291,7 +293,7 @@ namespace GameUnity
             for (int i = 0; i < Book.SlotCount && i < 9; i++)
                 if (Input.GetKeyDown(KeyCode.Alpha1 + i)) KeyDown(i);
             if (_chargeSlot >= 0 && Input.GetKeyUp(KeyCode.Alpha1 + _chargeSlot)) ReleaseCharge();
-            if (Input.GetKeyDown(pageKey)) { _chargeSlot = -1; NextPage(); }
+            if (testPages && Input.GetKeyDown(pageKey)) { _chargeSlot = -1; NextPage(); }
 #endif
             if (!PlayerInputSource3D.MenuOpen)
             {
@@ -300,7 +302,7 @@ namespace GameUnity
                     if (GamepadInput.AbilityPressed(i)) KeyDown(i);
                     if (_chargeSlot == i && GamepadInput.AbilityReleased(i)) ReleaseCharge();
                 }
-                if (GamepadInput.NextAbilityPage) { _chargeSlot = -1; NextPage(); }
+                if (testPages && GamepadInput.NextAbilityPage) { _chargeSlot = -1; NextPage(); }
             }
             if (_los != null) _los.Height = eyeHeight;
         }

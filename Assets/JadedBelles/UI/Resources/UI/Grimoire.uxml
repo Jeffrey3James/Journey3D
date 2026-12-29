@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- The skill tree as a grimoire. SkillTreeMenu fills the tabs, the tier rows and the text. -->
+    <Style src="GrimoireStyle.uss" />
+    <ui:VisualElement name="scrim" class="grim-scrim">
+        <ui:VisualElement name="book" class="grim-book">
+            <ui:VisualElement name="tabs" class="grim-tabs" />
+            <ui:VisualElement class="grim-pages">
+                <ui:VisualElement name="left" class="grim-page grim-page--left">
+                    <ui:Label name="chapter" class="grim-title" />
+                    <ui:Label name="points" class="grim-sub" />
+                    <ui:VisualElement name="tiers" class="grim-tiers" />
+                </ui:VisualElement>
+                <ui:VisualElement class="grim-spine" />
+                <ui:VisualElement name="right" class="grim-page grim-page--right">
+                    <ui:Label name="name" class="grim-title" />
+                    <ui:Label name="kind" class="grim-sub" />
+                    <ui:Label name="text" class="grim-body" />
+                    <ui:Label name="state" class="grim-state" />
+                    <ui:VisualElement class="grim-rule" />
+                    <ui:Label name="prepared-title" text="Prepared Spells" class="grim-heading" />
+                    <ui:VisualElement class="grim-cross">
+                        <ui:VisualElement name="slot-0" class="grim-slot grim-slot--up" />
+                        <ui:VisualElement name="slot-1" class="grim-slot grim-slot--right" />
+                        <ui:VisualElement name="slot-2" class="grim-slot grim-slot--down" />
+                        <ui:VisualElement name="slot-3" class="grim-slot grim-slot--left" />
+                    </ui:VisualElement>
+                    <ui:Label name="bonds" class="grim-sub" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="prompts" class="grim-prompts" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

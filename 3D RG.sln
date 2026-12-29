@@ -237,6 +237,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.Collections.CodeGen",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.Services.Core.Telemetry", "Unity.Services.Core.Telemetry.csproj", "{BC846852-E55B-647A-A98E-52B2F85D9360}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Game.Core", "JadedBelles.Game.Core.csproj", "{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.Services.Core.Components", "Unity.Services.Core.Components.csproj", "{6C43044C-6D5D-5F8E-2E78-FAF14C67861E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Input.2D", "JadedBelles.Input.2D.csproj", "{261C56E5-5CD6-6B2C-6E1B-8C4419A0F715}"
@@ -298,8 +300,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.Services.Core.Analytics", "Unity.Services.Core.Analytics.csproj", "{3CEF2940-1677-BEA0-70C9-CCC6DA5BBC38}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Scenes.Flow", "JadedBelles.Scenes.Flow.csproj", "{03BCE8B1-CC3F-6A5D-DBFA-AD01B7D09977}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Game.Core", "JadedBelles.Game.Core.csproj", "{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Game.Conversation", "JadedBelles.Game.Conversation.csproj", "{F1E43317-28B2-F755-71AB-B6B436B042B8}"
 EndProject
@@ -525,6 +525,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StroTheGoat.Distraction.Uni
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.Services.Core.Telemetry", "Unity.Services.Core.Telemetry.Player.csproj", "{FAE763B8-4E78-5A1C-6894-ED9703A5F760}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Game.Core", "JadedBelles.Game.Core.Player.csproj", "{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.Services.Core.Components", "Unity.Services.Core.Components.Player.csproj", "{7A2AAB9C-7282-F496-5998-7E87922E46AC}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Input.2D", "JadedBelles.Input.2D.Player.csproj", "{FE0D2A01-71B8-98AD-02B7-9EB6FA566B40}"
@@ -560,8 +562,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.Services.Core.Analytics", "Unity.Services.Core.Analytics.Player.csproj", "{CB523E42-5826-6AF1-236B-1716A1121BCE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Scenes.Flow", "JadedBelles.Scenes.Flow.Player.csproj", "{62F55047-2389-4E0B-C7E9-59BDED8DDEF5}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Game.Core", "JadedBelles.Game.Core.Player.csproj", "{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JadedBelles.Game.Conversation", "JadedBelles.Game.Conversation.Player.csproj", "{D7AFC8AC-ECB8-A0C2-C794-00D6B2FEDA4D}"
 EndProject
@@ -1109,6 +1109,10 @@ Global
 		{BC846852-E55B-647A-A98E-52B2F85D9360}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BC846852-E55B-647A-A98E-52B2F85D9360}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BC846852-E55B-647A-A98E-52B2F85D9360}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6C43044C-6D5D-5F8E-2E78-FAF14C67861E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6C43044C-6D5D-5F8E-2E78-FAF14C67861E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6C43044C-6D5D-5F8E-2E78-FAF14C67861E}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -1233,10 +1237,6 @@ Global
 		{03BCE8B1-CC3F-6A5D-DBFA-AD01B7D09977}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{03BCE8B1-CC3F-6A5D-DBFA-AD01B7D09977}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{03BCE8B1-CC3F-6A5D-DBFA-AD01B7D09977}.Release|Any CPU.Build.0 = Release|Any CPU
-		{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{EE195EF4-08E1-7CDB-03B4-7FFE08BDE226}.Release|Any CPU.Build.0 = Release|Any CPU
 		{F1E43317-28B2-F755-71AB-B6B436B042B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F1E43317-28B2-F755-71AB-B6B436B042B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F1E43317-28B2-F755-71AB-B6B436B042B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -1685,6 +1685,10 @@ Global
 		{FAE763B8-4E78-5A1C-6894-ED9703A5F760}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FAE763B8-4E78-5A1C-6894-ED9703A5F760}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FAE763B8-4E78-5A1C-6894-ED9703A5F760}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}.Release|Any CPU.Build.0 = Release|Any CPU
 		{7A2AAB9C-7282-F496-5998-7E87922E46AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{7A2AAB9C-7282-F496-5998-7E87922E46AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7A2AAB9C-7282-F496-5998-7E87922E46AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -1757,10 +1761,6 @@ Global
 		{62F55047-2389-4E0B-C7E9-59BDED8DDEF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{62F55047-2389-4E0B-C7E9-59BDED8DDEF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{62F55047-2389-4E0B-C7E9-59BDED8DDEF5}.Release|Any CPU.Build.0 = Release|Any CPU
-		{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{81F17D43-23ED-DDE3-0F65-7B50BCDBBD39}.Release|Any CPU.Build.0 = Release|Any CPU
 		{D7AFC8AC-ECB8-A0C2-C794-00D6B2FEDA4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{D7AFC8AC-ECB8-A0C2-C794-00D6B2FEDA4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D7AFC8AC-ECB8-A0C2-C794-00D6B2FEDA4D}.Release|Any CPU.ActiveCfg = Release|Any CPU

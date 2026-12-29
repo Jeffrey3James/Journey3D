@@ -26,7 +26,9 @@ namespace Game.Weapons
         public float Knockback;
         public bool Alive = true;
         internal readonly HashSet<int> HitIds = new HashSet<int>();
-    }
+    /// <summary>Lets this shot hit targets it has already hit, e.g. after a ward turns it round.</summary>
+    public void ClearHits () { HitIds.Clear(); }
+  }
 
     /// <summary>One shared instance per world. Call Tick every frame; render from Active.</summary>
     public sealed class ProjectileManager

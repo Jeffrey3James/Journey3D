@@ -443,6 +443,21 @@ namespace Game.Abilities
             Check(book.Unlocked.Count == 29 && book.SlotAt(0) == AbilityIds.Thread, "a full hotbar keeps the first unlocks");
 
             var pair = System.Array.Find(Resonances.All, p => p.Stat == StatId.ResBorrowedHurt);
+            var grim = new GrimoireModel(state, r.Tree, book);
+            grim.Move(-1, -1);
+            Check(grim.Row == 4 && grim.Col == 9, "the grimoire cursor wraps");
+            grim.TurnTo(4);   // Dawnbind, where the path was bought
+            grim.Select(0, 0);
+            Check(grim.Mark(grim.Selected) == GrimoireMark.Inscribed, "bought pages read as inscribed");
+            int first = 0;
+            while (string.IsNullOrEmpty(grim.Selected.AbilityId) && first < 9) grim.Select(0, ++first);
+            grim.Confirm();
+            Check(grim.Preparing, "confirming an owned spell asks for a slot");
+            string spell = grim.Selected.AbilityId;
+            grim.Prepare(2);
+            Check(!grim.Preparing && book.SlotAt(2) == spell, "a direction puts the spell in that slot");
+            Check(!grim.Back(), "back with nothing open closes the book");
+
             Check(!Resonances.IsActive(state, r.Tree, pair), "one branch alone gives no Resonance");
             for (int i = 1; i <= 26; i++) state.Invest(new SkillId(HemdawnTreeSelfTest.NodeId(AuraBranch.Dawnward, i)));
             Check(Resonances.IsActive(state, r.Tree, pair), "six Tier III nodes in both branches turns it on");

@@ -135,6 +135,7 @@ namespace GameUnity
         void CinderRing()
         {
             Toast("A ring of cinders gathers. Get in close or get clear!");
+            auraOff = warnSeconds + 0.8f;
             const float inner = 2.8f, outer = 6f;
             var centre = OnGround(transform.position);
             var marks = new List<Renderer>();

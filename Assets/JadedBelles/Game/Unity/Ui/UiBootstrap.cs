@@ -75,14 +75,14 @@ namespace GameUnity.Ui
             if (router == null) return;
 
             router.Update();
-            if ((Input.GetKeyDown(bagKey) || GamepadInput.Bag) && !MapsUnity.MinimapHud.FullMapOpen) { if (router.AnyOpen) router.CloseTop(); else router.Open(UiPanelIds.Bag); }
-            else if (Input.GetKeyDown(KeyCode.Escape)) router.CloseTop();
+            if ((Input.GetKeyDown(bagKey) || GamepadInput.Bag) && !MapsUnity.MinimapHud.FullMapOpen && !GameUnity.SkillTreeMenu.IsOpen) { if (router.AnyOpen) router.CloseTop(); else router.Open(UiPanelIds.Bag); }
+            else if (Input.GetKeyDown(KeyCode.Escape) && !GameUnity.SkillTreeMenu.IsOpen) router.CloseTop();
             else if (router.AnyOpen && GamepadInput.Back) { GamepadInput.ClaimBack(); router.CloseTop(); }
 
             // Out in the world: pick which canister liquids go into (the loadout itself is only swapped at the stash).
             if (e != null && !router.AnyOpen && !MapsUnity.MinimapHud.FullMapOpen && !e.UiBlocking && !e.InteractionBusy && !e.Conversation.Active && !e.CutsceneActive)
             {
-                if (Input.GetKeyDown(cycleCanisterKey) || GamepadInput.NextCanister) e.CycleCanister();
+                if (!GameUnity.SkillTreeMenu.IsOpen && (Input.GetKeyDown(cycleCanisterKey) || GamepadInput.NextCanister)) e.CycleCanister();
                 else if (Input.GetKeyDown(KeyCode.Z)) e.SelectCanister(0);
                 else if (Input.GetKeyDown(KeyCode.X)) e.SelectCanister(1);
                 else if (Input.GetKeyDown(KeyCode.C)) e.SelectCanister(2);

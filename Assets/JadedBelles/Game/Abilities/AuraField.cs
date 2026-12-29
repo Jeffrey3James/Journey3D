@@ -95,7 +95,7 @@ namespace Game.Abilities
             p.Listener = _returned;
             p.Direction = p.Direction * -1f;
             p.RemainingRange = 15f;
-            p.HitIds.Clear();
+            p.ClearHits();
         }
 
         // ---- Glassing ----

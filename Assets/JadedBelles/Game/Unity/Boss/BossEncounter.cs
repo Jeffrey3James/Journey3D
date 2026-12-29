@@ -67,6 +67,7 @@ namespace GameUnity
         {
             if (enemy == null) return;
             TickPantry();
+            TickAura();
 
             if (enemy.Dead) { if (engaged) Disengage(); return; }
 
@@ -177,6 +178,7 @@ namespace GameUnity
             if (Current == this) Current = null;
             if (hazards != null) Destroy(hazards.gameObject);
             hazards = null;
+            if (aura != null) aura.gameObject.SetActive(false);
         }
 
         void OnEnable() { if (arena != null && hazards == null) hazards = Group("Hazards"); }

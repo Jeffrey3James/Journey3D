@@ -160,6 +160,7 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\PlacementMarker.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\WeaponSocket.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\BossHud.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Castle\CastlePuzzleRooms.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PursueAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatWorld.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\PlayerAbilities.cs" />
@@ -168,6 +169,8 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\StatusPresenter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\InteractableCues.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ControllerModeSelector.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Checkpoint.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Boss\BossEncounter.Aura.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\PlayerDollPreview.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ChapterStart.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Armor\ArmorVisualCatalog.cs" />
