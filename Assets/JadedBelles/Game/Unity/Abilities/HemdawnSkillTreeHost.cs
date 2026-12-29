@@ -11,7 +11,7 @@ namespace GameUnity
     /// so buying a node with an ability unlocks it. Put it on the same object as PlayerAbilities (or any scene object).
     ///
     /// The player is the anomaly (no primary affinity), so all five branches are open to them.
-    /// Saving the tree is not wired here yet: State.ToSave() / State.Load(save) are ready when the save system wants them.
+    /// The save system reads it with CaptureTree / CaptureBook and puts it back with Restore.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class HemdawnSkillTreeHost : MonoBehaviour
@@ -30,6 +30,8 @@ namespace GameUnity
         public SkillTreeState State { get; private set; }
 
         CombatantBase bound;
+        SkillTreeSave pendingTree;   // a loaded save waiting for the tree to be built
+        AbilityBookSave pendingBook;
 
         void Awake() { Instance = this; }
         void OnDestroy() { if (Instance == this) Instance = null; }
@@ -40,6 +42,51 @@ namespace GameUnity
             if (player == null) return;   // the player is not in the scene yet
             if (State == null) Build(player);
             else if (player != bound) Rebind(player);
+        }
+
+        /// <summary>The bought nodes, for the save file. Null when there is nothing to report yet.</summary>
+        public SkillTreeSave CaptureTree() { return pendingTree ?? (State != null ? State.ToSave() : null); }
+
+        /// <summary>The hotbar and granted abilities, for the save file. Null when there are no abilities yet.</summary>
+        public AbilityBookSave CaptureBook()
+        {
+            if (pendingBook != null) return pendingBook;
+            var abilities = Abilities;
+            return abilities != null ? abilities.Book.ToSave() : null;
+        }
+
+        /// <summary>Puts a loaded save back. Safe to call before the tree exists. Skill points are restored with the level, not here.</summary>
+        public void Restore(SkillTreeSave tree, AbilityBookSave book)
+        {
+            pendingTree = tree;
+            pendingBook = book;
+            if (State != null) ApplyPending();
+        }
+
+        PlayerAbilities Abilities
+        {
+            get
+            {
+                var own = GetComponent<PlayerAbilities>();
+                return own != null ? own : PlayerAbilities.Instance;
+            }
+        }
+
+        // The tree goes first, so the hotbar can find the abilities it gives.
+        void ApplyPending()
+        {
+            if (pendingTree != null)
+            {
+                int dropped = State.Load(pendingTree);
+                if (dropped > 0) Debug.LogWarning(dropped + " saved skills are no longer in the tree.", this);
+                pendingTree = null;
+            }
+            var abilities = Abilities;
+            if (pendingBook != null && abilities != null)
+            {
+                abilities.Book.Load(pendingBook);
+                pendingBook = null;
+            }
         }
 
         // A new gameplay scene brings a new player object: move the bought skills over so their stat bonuses follow.
@@ -97,6 +144,8 @@ namespace GameUnity
                 if (!State.Invest(new SkillId(investOnStart[i].Trim())))
                     Debug.LogWarning("Could not buy '" + investOnStart[i] + "': " + State.CanInvest(new SkillId(investOnStart[i].Trim())), this);
             }
+
+            ApplyPending();
 
             Debug.Log("Hemdawn tree loaded: " + Tree.Nodes.Count + " nodes, " + result.AbilitiesLinked + " linked to abilities, " + lockedCount + " locked as coming soon.");
         }

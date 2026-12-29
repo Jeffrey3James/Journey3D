@@ -6,7 +6,7 @@ namespace SaveSystem
     /// <summary>
     /// What the engine does not hold: where the player stands and how strong they are.
     /// Everything else (items, gold, armor, quests, flags, doors, canisters, stash, weapons) is in GameData.engine.
-    /// Spells and skills are not here: add them through SaveLoadSystem.CapturingPlayer / RestoringPlayer (store their ids in SpellIds).
+    /// The skill tree and the ability hotbar are here as plain ids, so this stays free of the game assemblies.
     /// </summary>
     [Serializable] public class PlayerSave
     {
@@ -14,6 +14,13 @@ namespace SaveSystem
         public int Level, Xp, SkillPoints, ParagonPoints;
         public float Health;
         public List<string> SpellIds = new List<string>();
+
+        // Skill tree: SkillIds[i] is owned at SkillRanks[i]. Saves made before this simply have them empty.
+        public List<string> SkillIds = new List<string>();
+        public List<int> SkillRanks = new List<int>();
+        // Ability hotbar ("" = empty slot) and abilities granted outside the tree.
+        public List<string> HotbarSlots = new List<string>();
+        public List<string> GrantedAbilities = new List<string>();
     }
 
     /// <summary>The one save file. Plain data, no engine types, so it moves with the pure C# systems.</summary>

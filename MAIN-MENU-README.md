@@ -36,7 +36,8 @@ That search only covered "son", "my boy" and "young man" in code. Check your cut
 ## Limits
 - **Color blind filter and brightness** affect the 3D picture, not screen-space overlay UI (menus and some HUD).
 - **Text size and high contrast** affect the new menus only, not the existing HUD.
-- **Not saved:** skill tree and abilities, and cooked food (none were saved before either).
+- **Saved too:** bought skill tree nodes and the ability hotbar. Skill points spent before this was added are not in old saves.
+- **Not saved:** cooked food (it was not saved before either).
 - **Sound channels:** looping sources count as Music, others as Effects. To change one, add `AudioChannel` to it.
 - **Cutscenes** that use their own actors will not show the character you built.
 - `Loose/SaveSystem/SaveLoadSystem.cs` is not used by these menus. It had saving commented out. It still compiles.

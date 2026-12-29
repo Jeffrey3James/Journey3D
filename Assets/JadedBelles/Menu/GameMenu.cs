@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using Game.Abilities;
+using Game.Progression;
 using GameCore;
 using GameUnity;
 using GameUnity.Ui;
@@ -98,8 +100,44 @@ namespace GameMenus
                 c.RefreshForLevel();
                 c.Health.SetCurrent(s.Health);
             }
+            RestoreSkills(s);
             player.Warp(new Vector3(s.PosX, s.PosY, s.PosZ));
             player.Core.FaceToward(Mathf.Sin(s.RotY * Mathf.Deg2Rad), Mathf.Cos(s.RotY * Mathf.Deg2Rad));
+        }
+
+        static void CaptureSkills(PlayerSave s)
+        {
+            var host = HemdawnSkillTreeHost.Instance;
+            if (host == null) return;
+
+            var tree = host.CaptureTree();
+            if (tree != null)
+                foreach (var r in tree.Ranks) { s.SkillIds.Add(r.Id); s.SkillRanks.Add(r.Rank); }
+
+            var book = host.CaptureBook();
+            if (book == null) return;
+            s.HotbarSlots.AddRange(book.Slots);
+            s.GrantedAbilities.AddRange(book.Granted);
+        }
+
+        static void RestoreSkills(PlayerSave s)
+        {
+            var host = HemdawnSkillTreeHost.Instance;
+            if (host == null) return;
+
+            var tree = new SkillTreeSave();
+            if (s.SkillIds != null && s.SkillRanks != null)
+                for (int i = 0; i < s.SkillIds.Count && i < s.SkillRanks.Count; i++)
+                    tree.Ranks.Add(new SkillRankSave { Id = s.SkillIds[i], Rank = s.SkillRanks[i] });
+
+            AbilityBookSave book = null;   // an older save has no hotbar: leave it alone
+            if (s.HotbarSlots != null && s.HotbarSlots.Count > 0)
+            {
+                book = new AbilityBookSave();
+                book.Slots.AddRange(s.HotbarSlots);
+                if (s.GrantedAbilities != null) book.Granted.AddRange(s.GrantedAbilities);
+            }
+            host.Restore(tree, book);
         }
 
         bool CanSave
@@ -144,6 +182,8 @@ namespace GameMenus
                         data.player.Health = c.Health.Current;
                     }
                 }
+
+                CaptureSkills(data.player);
 
                 var host = SceneFlowHost.Instance;
                 var where = host.Flow.Snapshot();
