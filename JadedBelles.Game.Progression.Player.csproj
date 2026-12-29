@@ -67,6 +67,7 @@
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\HemdawnTreeImporter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\SkillTreeState.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\AuraBranch.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\Resonances.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\SkillTreeDef.cs" />
     <Compile Include="Assets\JadedBelles\Game\Progression\SkillTree\HemdawnTreeSelfTest.cs" />
   </ItemGroup>

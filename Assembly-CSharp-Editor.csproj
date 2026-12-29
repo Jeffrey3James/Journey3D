@@ -90,6 +90,7 @@
     <Compile Include="Assets\Editor\ChapterSceneBuilder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\AxeShieldAnimatorBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\WelcomeWindow.cs" />
+    <Compile Include="Assets\Editor\CastleDungeonDresser.cs" />
     <Compile Include="Assets\Synty\SyntyPackageHelper\Editor\SyntyPackageHelperConfig.cs" />
     <Compile Include="Assets\BringTheCityAlive\Editor\CityAnimations.cs" />
     <Compile Include="Assets\Editor\ScriptedCutsceneSetup.cs" />
@@ -99,6 +100,7 @@
     <Compile Include="Assets\Editor\StormfangBuilder.cs" />
     <Compile Include="Assets\JadedBelles\Loose\StateMachine\Editor\SwordAnimatorBuilder.cs" />
     <Compile Include="Assets\Editor\RunEngineTests.cs" />
+    <Compile Include="Assets\Editor\SimoneFarmSetup.cs" />
     <Compile Include="Assets\BringTheCityAlive\Editor\CityLifeBuilder.cs" />
     <Compile Include="Assets\Fantacode Studios\Dialogue &amp; Cutscene System\Editor\Windows\NodeEditorWindow.cs" />
     <Compile Include="Assets\Editor\DadsHouseFurnisher.cs" />

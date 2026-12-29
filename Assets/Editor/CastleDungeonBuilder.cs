@@ -16,7 +16,7 @@ using Marker = MapsUnity.BuiltInMarker;
 /// Rebuilds BanyorpCastle as one greybox path under a "CastleDungeon" root: hub, up the west side, across the north,
 /// down the east side, back to the hub, then the portal to Banyorp. Everything else in the scene except lights is
 /// switched off, not deleted. Running it again replaces the CastleDungeon root only.
-/// Grey pads stand in for the braziers, lava and heat puzzles.
+/// The braziers, lava channels and cooling stones each shut a gate until solved.
 /// </summary>
 public static partial class ChapterSceneBuilder
 {
@@ -59,8 +59,10 @@ public static partial class ChapterSceneBuilder
         Respawning(root, "cinder_guard", At(6f, 5f), 30f, EnemyTier.Normal);
         FlagDoor(root, "Door_HubEast", At(12.5f, 0f), false, J.Flags.CastleInnerOpen.ToString());
 
-        // 2: braziers (placeholder pads).
-        Puzzle(root, "Braziers", Plan.Grotto, 3);
+        // 2: braziers. The gate north stays shut until all five burn.
+        PuzzleRoom<BrazierPuzzle>(root, "Braziers", Plan.Grotto, "castle_braziers",
+            "Five braziers. Step on a rune to strike one, and its neighbours answer. The rune behind starts over.");
+        FlagDoor(root, "Door_Braziers", At(-42f, 40f), true, "castle_braziers");
         Respawning(root, "ember_imp", At(Plan.Grotto.X - 6f, Plan.Grotto.Z + 4f), 12f, EnemyTier.Normal);
         Respawning(root, "ember_imp", At(Plan.Grotto.X + 6f, Plan.Grotto.Z + 4f), 12f, EnemyTier.Normal);
 
@@ -72,8 +74,10 @@ public static partial class ChapterSceneBuilder
         wardenEnemy.tier = EnemyTier.MiniBoss;
         GuardDoor(root, "Door_WestSpan", At(-37f, 64f), true, wardenEnemy);
 
-        // 4: lava redirect (placeholder pads).
-        Puzzle(root, "LavaChannels", Plan.Court, 2);
+        // 4: lava redirect. The gate east opens when lava reaches the far basin.
+        PuzzleRoom<LavaPuzzle>(root, "LavaChannels", Plan.Court, "castle_lava",
+            "Step on a rune to turn its channel. Lead the lava from the west wall to the red basin.");
+        FlagDoor(root, "Door_Lava", At(-19f, 82f), false, "castle_lava");
 
         // 5: the three elites the story counts.
         var elites = new GameObject("Elites");
@@ -82,8 +86,10 @@ public static partial class ChapterSceneBuilder
         Gated(root, J.Steps.DefeatElites, elites, false);
         FlagDoor(root, "Door_Forge", At(37f, 72f), true, J.Flags.CastleGateOpen.ToString());
 
-        // 6: heat crossing (placeholder pads), and the story's way-through pad at its far end.
-        Puzzle(root, "CoolingStones", Plan.EastSpan, 3);
+        // 6: heat crossing, and the story's way-through pad past its gate.
+        PuzzleRoom<CoolingStonesPuzzle>(root, "CoolingStones", Plan.EastSpan, "castle_stones",
+            "Cross on the grey stones. Orange ones burn, and they change in a wave.");
+        FlagDoor(root, "Door_Stones", At(42f, 44f), true, "castle_stones");
         ReachPad(root, J.Location.PenelopeChapel.Value, J.Steps.ReachChapel, At(42f, 40f), new Vector3(6f, 0.1f, 2f));
 
         // 7: Penelope.
@@ -109,6 +115,8 @@ public static partial class ChapterSceneBuilder
         Marked(exit, Marker.Gate);
         Gated(root, Den.Steps.AfterBanyorp, exit, false);
 
+        Dress(root);
+
         EditorSceneManager.MarkSceneDirty(s);
         EditorSceneManager.SaveScene(s);
         Debug.Log("Castle dungeon built in BanyorpCastle.");
@@ -126,11 +134,13 @@ public static partial class ChapterSceneBuilder
                      new Vector3(w.X1 - w.X0, 3f, w.Z1 - w.Z0), wallMat, true);
     }
 
-    static void Puzzle(Transform root, string name, Plan.Rect room, int pads)
+    static void PuzzleRoom<T>(Transform root, string name, Plan.Rect room, string flag, string hint) where T : CastlePuzzle
     {
-        for (int i = 0; i < pads; i++)
-            Kit.Prim(PrimitiveType.Cube, name + "_" + (i + 1), root,
-                     new Vector3(room.X + (i - (pads - 1) / 2f) * 5f, 0.05f, room.Z), new Vector3(2f, 0.1f, 2f), padMat, false);
+        var puzzle = new GameObject(name).AddComponent<T>();
+        puzzle.transform.SetParent(root, false);
+        puzzle.transform.position = At(room.X, room.Z);
+        puzzle.flag = flag;
+        puzzle.hint = hint;
     }
 
     static CastleDoor MakeDoor(Transform root, string name, Vector3 pos, bool eastWest)

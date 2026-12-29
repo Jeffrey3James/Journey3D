@@ -1,0 +1,37 @@
+.grim-scrim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(8, 5, 3, 0.82); }
+.grim-book { width: 1220px; height: 750px; flex-shrink: 0; padding: 14px 18px 8px 18px; background-color: rgb(58, 28, 20); border-width: 3px; border-color: rgb(150, 112, 52); border-radius: 16px; }
+.grim-tabs { flex-direction: row; height: 40px; padding-left: 30px; align-items: flex-end; }
+.grim-tab { width: 150px; height: 32px; margin-right: 6px; -unity-text-align: middle-center; font-size: 16px; color: rgb(235, 219, 180); background-color: rgb(96, 36, 30); border-top-left-radius: 8px; border-top-right-radius: 8px; border-width: 1px; border-color: rgb(150, 112, 52); }
+.grim-tab--open { height: 40px; background-color: rgb(216, 196, 154); color: rgb(62, 30, 18); -unity-font-style: bold; }
+.grim-pages { flex-direction: row; flex-grow: 1; }
+.grim-page { padding: 18px 26px; background-color: rgb(216, 196, 154); color: rgb(52, 34, 20); }
+.grim-page--left { width: 700px; border-top-left-radius: 6px; border-bottom-left-radius: 14px; }
+.grim-page--right { flex-grow: 1; border-top-right-radius: 6px; border-bottom-right-radius: 14px; }
+.grim-spine { width: 12px; background-color: rgb(120, 92, 62); }
+.grim-title { font-size: 28px; -unity-font-style: bold; color: rgb(84, 30, 20); -unity-text-align: middle-center; white-space: normal; }
+.grim-sub { font-size: 15px; -unity-font-style: italic; color: rgb(100, 74, 48); -unity-text-align: middle-center; white-space: normal; margin-bottom: 8px; }
+.grim-heading { font-size: 19px; -unity-font-style: bold; color: rgb(84, 30, 20); -unity-text-align: middle-center; }
+.grim-body { font-size: 19px; color: rgb(52, 34, 20); white-space: normal; min-height: 92px; -unity-text-align: upper-center; }
+.grim-state { font-size: 16px; color: rgb(120, 40, 24); -unity-text-align: middle-center; white-space: normal; min-height: 26px; }
+.grim-rule { height: 2px; margin: 10px 40px; background-color: rgb(140, 108, 70); }
+.grim-tiers { flex-grow: 1; justify-content: space-around; }
+.grim-tier { flex-direction: row; align-items: center; justify-content: space-between; }
+.grim-numeral { width: 38px; font-size: 20px; -unity-font-style: bold; color: rgb(84, 30, 20); }
+
+/* Sigils: round = spell, square = passive, large = pinnacle. Ink shows what you have. */
+.grim-sigil { width: 46px; height: 46px; border-width: 2px; border-color: rgb(140, 112, 80); border-radius: 23px; font-size: 14px; -unity-text-align: middle-center; color: rgb(110, 84, 58); }
+.grim-sigil--passive { border-radius: 6px; }
+.grim-sigil--pinnacle { width: 56px; height: 56px; border-radius: 28px; border-width: 5px; }
+.grim-sigil--unwritten { opacity: 0.28; }
+.grim-sigil--ready { border-color: rgb(132, 40, 24); color: rgb(132, 40, 24); background-color: rgba(255, 236, 190, 0.7); }
+.grim-sigil--inscribed { border-color: rgb(204, 160, 62); color: rgb(246, 226, 176); background-color: rgb(84, 30, 20); }
+.grim-sigil--chosen { border-color: rgb(30, 70, 140); border-width: 5px; scale: 1.18 1.18; }
+
+.grim-cross { height: 190px; margin-top: 6px; }
+.grim-slot { position: absolute; width: 180px; height: 56px; border-width: 2px; border-color: rgb(140, 108, 70); border-radius: 8px; font-size: 14px; -unity-text-align: middle-center; white-space: normal; background-color: rgba(120, 92, 62, 0.14); }
+.grim-slot--up { left: 135px; top: 0; }
+.grim-slot--right { left: 270px; top: 64px; }
+.grim-slot--down { left: 135px; top: 128px; }
+.grim-slot--left { left: 0; top: 64px; }
+.grim-slot--calling { border-color: rgb(30, 70, 140); border-width: 4px; }
+.grim-prompts { height: 30px; font-size: 15px; color: rgb(235, 219, 180); -unity-text-align: middle-center; }
