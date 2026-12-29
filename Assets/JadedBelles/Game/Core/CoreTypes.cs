@@ -5,7 +5,11 @@ namespace Game.Core
     // The 7 primary stats. Shared by every system.
     public enum StatId { Attack, Defense, Speed, CritChance, CritDamage, Block, Mana, EmissionDiscount, BindDiscount, BindDuration, ImbueDuration,
         RegenPercent, MaxHealthPercent, ReachRange, ReachHaste, BindRange, ConstructDuration, ConstructHaste, ConstructDurability, ConstructDiscount,
-        Stamina }
+        Stamina, StaminaPercent, StaminaRegenPercent, KnockbackResist, AimWidth, ImbueHaste, TetheredMiss,
+        MeleeBonusHealthy, StillDefense, ImbueCrit, ElementMemory, ElementDuration, StillDamage, LongRangeDamage, FullManaDamage, ShieldRegen, ExtraBind,
+        MeleeReflect, LastStand, DodgeChance, BeamRamp, Splinter, ShieldLayer,
+        ResHardenedHide, ResChargedRounds, ResChainedWorks, ResBorrowedHurt, ResArmoredAim, ResSharedFrame, ResMaterialCraft, ResLiveWire, ResHeldVolley,
+        DamageCut, DamageBonus, DefensePercent, HitDefenseStacks, HitPowerStacks, Regrowth, LastLight, Undawning, ElementCycle, Chimera, ImbueDiscount, StillDuration, ShotEcho, DistanceDamage, RangedCrit }
 
     /// <summary>Engine-free 2D vector so the assembly stays pure C#.</summary>
     [Serializable]

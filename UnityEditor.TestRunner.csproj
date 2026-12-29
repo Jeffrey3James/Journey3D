@@ -276,8 +276,8 @@
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\Api\ICallbacks.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\Api\TestResultAdaptor.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\CommandLineTest\RunSettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\TestRun\Tasks\PrebuildSetupTask.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\CommandLineTest\IExecuter.cs" />
+    <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\TestRun\Tasks\PrebuildSetupTask.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\TestRunner\Utils\IEditorCompilationInterfaceProxy.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\TestRunner\Utils\IEditorLoadedTestAssemblyProvider.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEditor.TestRunner\TestSettings\ITestSettings.cs" />

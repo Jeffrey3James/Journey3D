@@ -56,7 +56,10 @@ public class HarvestAuthoring : InteractableAuthoring {
     if(it.Used && !hidden) SetShown(false);
     else if(!it.Used && hidden) SetShown(true);
 
-    if(it.Used && regrowSeconds > 0f && regrowAt > 0f && Time.time >= regrowAt) {
+    // A reloaded scene restores "Used" but not the timer, so start it again.
+    if(it.Used && regrowSeconds > 0f && regrowAt <= 0f) regrowAt = Time.time + regrowSeconds;
+
+    if(it.Used && regrowSeconds > 0f && Time.time >= regrowAt) {
       it.Used = false;
       regrowAt = 0f;
     }

@@ -160,6 +160,7 @@ namespace GameCore.Ui
         public const string Workbench = "workbench";
         public const string Alchemy = "alchemy";
         public const string Armor = "armor";
+        public const string Spit = "spit";
 
         public static void RegisterAll(CraftStationBook book)
         {
@@ -167,6 +168,8 @@ namespace GameCore.Ui
             book.Register(new CraftStationDef(Stove, "Stove", "UI/CraftLayout_Cooking")
                 .WithSlots(3)
                 .Using((engine, def, id) => new StoveCraftSession(engine, def, id)));
+
+            book.Register(new CraftStationDef(Spit, "Cooking Spit", "UI/CraftLayout_Grid3x3").WithSlots(9));
 
             book.Register(new CraftStationDef(Workbench, "Workbench", "UI/CraftLayout_Grid3x3").WithSlots(9));
 

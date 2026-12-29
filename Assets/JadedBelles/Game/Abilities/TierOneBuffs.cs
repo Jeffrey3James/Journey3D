@@ -27,7 +27,13 @@ namespace Game.Abilities
                 { "dawnreach_08", new SkillStatEffect(StatId.EmissionDiscount, 10f) }, // Mana Flow
                 { "dawnreach_10", new SkillStatEffect(StatId.CritChance, 5f) },        // Clear Eye
                 { "dawnbind_02",  new SkillStatEffect(StatId.BindDuration, 15f) },     // Steady Grip
-                { "dawnbind_08",  new SkillStatEffect(StatId.BindDiscount, 10f) }      // Fine Threads
+                { "dawnbind_08",  new SkillStatEffect(StatId.BindDiscount, 10f) },     // Fine Threads
+                { "dawnward_03",  new SkillStatEffect(StatId.StaminaRegenPercent, 10f) }, // Deep Lungs
+                { "dawnward_05",  new SkillStatEffect(StatId.KnockbackResist, 2f) },    // Steady Footing: ignores shoves this weak
+                { "dawnward_10",  new SkillStatEffect(StatId.StaminaPercent, 10f) },    // Waking Body
+                { "dawnshift_07", new SkillStatEffect(StatId.ImbueHaste, 25f) },        // Quick Change
+                { "dawnreach_02", new SkillStatEffect(StatId.AimWidth, 10f) },          // Steady Aim
+                { "dawnbind_10",  new SkillStatEffect(StatId.TetheredMiss, 10f) }       // Light Touch
             };
         }
 

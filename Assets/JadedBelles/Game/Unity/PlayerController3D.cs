@@ -110,7 +110,12 @@ namespace GameUnity
         void Update()
         {
             var who = PlayerCombatLink.Combatant;
-            if (who != null) Core.Stamina.SetMax(tuning.maxStamina + who.GetStat(Game.Core.StatId.Stamina));
+            if (who != null)
+            {
+                Core.Stamina.SetMax((tuning.maxStamina + who.GetStat(Game.Core.StatId.Stamina))
+                                    * (1f + who.GetStat(Game.Core.StatId.StaminaPercent) / 100f));
+                Core.Stamina.RegenPerSecond = tuning.staminaRegen * (1f + who.GetStat(Game.Core.StatId.StaminaRegenPercent) / 100f);
+            }
 
             var engine = EngineBootstrap.Engine;
             Core.Locked = SkillTreeMenu.IsOpen || StatsMenu.IsOpen || engine != null && (engine.Conversation.Active || engine.UiBlocking || engine.InteractionBusy);
@@ -137,6 +142,9 @@ namespace GameUnity
             pi.CameraYaw = CameraYaw();
             Core.Update(Time.deltaTime, pi);
 
+            if (lightLeft > 0f) lightLeft -= Time.deltaTime;
+            Core.Gravity = lightLeft > 0f ? tuning.gravity * 0.3f : tuning.gravity;
+
             var motion = new Vector3(Core.VelocityX, Core.VelocityY, Core.VelocityZ);
             // Standing on a too-steep face: slide down it instead of sticking, so there is nothing to push up against.
             if (steep && tuning.steepSlideSpeed > 0f)
@@ -150,6 +158,14 @@ namespace GameUnity
                 dashLeft -= Time.deltaTime;
                 if (!Core.Locked) motion += dashVelocity;
             }
+
+            motion += shoveVelocity;
+
+            // Fortress: planted until it ends. Falling still works.
+            var planted = PlayerCombatLink.Combatant;
+            if (planted != null && planted.Status.Has(Game.Abilities.StatusIds.Fortress))
+                motion = new Vector3(0f, Mathf.Min(0f, motion.y), 0f);
+            shoveVelocity = Vector3.MoveTowards(shoveVelocity, Vector3.zero, shoveDecay * Time.deltaTime);
 
             groundContact = false;
             groundNormal = Vector3.up;
@@ -175,6 +191,19 @@ namespace GameUnity
             dashVelocity = direction.normalized * speed;
             dashLeft = duration;
         }
+
+        [Header("Knockback")]
+        [Tooltip("How strongly enemy hits push the player. 0 turns player knockback off.")]
+        public float shoveScale = 1f;
+        public float shoveDecay = 20f;
+        Vector3 shoveVelocity;
+
+        /// <summary>A push from an enemy hit. Walls still stop it.</summary>
+        public void Shove(Vector3 impulse) { shoveVelocity = impulse * shoveScale; }
+
+        float lightLeft;
+        public void Lighten(float seconds) { lightLeft = seconds; }
+        public void RestoreStamina(float fraction) { Core.Stamina.Restore(Core.Stamina.Max * fraction); }
 
         public void SetSpeedScale(float scale) { Core.MoveSpeed = tuning.moveSpeed * scale; }
 
@@ -212,6 +241,7 @@ namespace GameUnity
             transform.position = position;
             cc.enabled = true;
             lastPos = position;
+            shoveVelocity = Vector3.zero;
             Core.ResetMotion();
         }
 

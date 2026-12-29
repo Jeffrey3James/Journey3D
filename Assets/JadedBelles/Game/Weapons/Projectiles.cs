@@ -43,6 +43,9 @@ namespace Game.Weapons
 
         public IList<Projectile> Active { get { return _active; } }
 
+        /// <summary>Optional. Runs before each hit check; may turn a shot round or kill it.</summary>
+        public Action<Projectile> Intercept;
+
         public ProjectileManager(ITargetQuery query) { _query = query; }
 
         public Projectile Spawn(IWielder owner, WeaponInstance weapon, Vec2 pos, Vec2 dir,
@@ -83,7 +86,8 @@ namespace Game.Weapons
                     p.Position = p.Position + p.Direction * step;
                     p.RemainingRange -= step;
                     dist -= step;
-                    CheckHits(p);
+                    if (Intercept != null) Intercept(p);
+                    if (p.Alive) CheckHits(p);
                 }
 
                 if (p.RemainingRange <= 0f) p.Alive = false;

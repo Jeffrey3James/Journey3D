@@ -119,6 +119,11 @@ namespace GameUnity
             Weapon.AttackStarted += (step, comboIndex) => puppet.PlayAttack(step, comboIndex, Weapon.AttackSpeed);
             EquipWeapon();
 
+            // Taunt: engage even from outside aggro range.
+            Combatant.Status.Applied += id => { if (id == Game.Abilities.StatusIds.Taunted && brain != null) brain.Provoke(); };
+            // Disarm and Puppet Hand drop a swing already on the way.
+            Combatant.Status.Applied += id => { if (id == Game.Abilities.StatusIds.Disarmed || id == Game.Abilities.StatusIds.Puppeted
+                || id == Game.Abilities.StatusIds.Feared || id == Game.Abilities.StatusIds.Turned) Weapon.CancelAttack(); };
             if (brain != null)
             {
                 brain.AttackRequested += OnBrainAttack;
@@ -203,7 +208,20 @@ namespace GameUnity
             if (brain != null)
             {
                 brain.SelfHealth01 = Combatant.Health.Fraction;           // phases and Flee Below Health read this
-                brain.HoldPosition = Weapon.State != AttackState.Idle || GuardIsBroken;    // stand still while swinging or stunned
+                brain.HoldPosition = Weapon.State != AttackState.Idle || GuardIsBroken    // stand still while swinging or stunned
+                                     || Combatant.Status.Has(Game.Abilities.StatusIds.Puppeted) || Combatant.Status.Has(Game.Abilities.StatusIds.Feared) || Combatant.Status.Has(Game.Abilities.StatusIds.Turned);
+            }
+
+            // Puppet Hand: walk the way the player is facing.
+            var puppeteer = PlayerCombatLink.Combatant;
+            if (!frozen && puppeteer != null && !Combatant.IsStilled && cc != null && cc.enabled && Combatant.Status.Has(Game.Abilities.StatusIds.Puppeted))
+                cc.SimpleMove(new Vector3(puppeteer.Facing.X, 0f, puppeteer.Facing.Y).normalized * 2f);
+
+            // Fear Thread: run straight away from the player.
+            if (!frozen && puppeteer != null && !Combatant.IsStilled && cc != null && cc.enabled && Combatant.Status.Has(Game.Abilities.StatusIds.Feared))
+            {
+                var away = Combatant.Position - puppeteer.Position;
+                cc.SimpleMove(new Vector3(away.X, 0f, away.Y).normalized * 3f);
             }
 
             if (Combatant.IsStilled || knock.sqrMagnitude < 0.0001f) return;
@@ -282,6 +300,8 @@ namespace GameUnity
         void OnBrainAttack(Vector2 aim)
         {
             if (Dead || Weapon.State != AttackState.Idle || GuardIsBroken) return;
+            if (Combatant.Status.Has(Game.Abilities.StatusIds.Disarmed) || Combatant.Status.Has(Game.Abilities.StatusIds.Puppeted)
+                || Combatant.Status.Has(Game.Abilities.StatusIds.Feared) || Combatant.Status.Has(Game.Abilities.StatusIds.Turned)) return;
             if (Weapon.TryAttack(new Vec2(aim.x, aim.y)) && brain != null) brain.HoldPosition = true;   // this frame already
         }
 
@@ -347,7 +367,7 @@ namespace GameUnity
         }
 
         /// <summary>The enemy as a combatant. Knockback from weapon hits pushes it back; position is on the ground plane (x, z).</summary>
-        public sealed class EnemyCombatant3D : CombatantBase, IKnockbackable
+        public sealed class EnemyCombatant3D : CombatantBase, IKnockbackable, Game.Abilities.IWeak
         {
             readonly EnemyController3D owner;
 
@@ -359,6 +379,7 @@ namespace GameUnity
 
             /// <summary>The quest key. PlayerCombat3D reads this so a dodged hit raises the right Dodge event.</summary>
             public string Key { get { return owner.key; } }
+            public bool IsWeak { get { return owner.Profile.Tier == EnemyTier.Normal; } }
             public float DamageMultiplier { get { return owner.damageMultiplier; } }
 
             public override Vec2 Position { get { return new Vec2(owner.transform.position.x, owner.transform.position.z); } }

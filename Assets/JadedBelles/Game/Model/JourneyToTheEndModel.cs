@@ -24,6 +24,10 @@ namespace GameModel {
         .As(ItemKind.Consumable)
         .Worth(1);
 
+      // What wheat mills into. White flour is the existing "flour" item (GameItems).
+      public static readonly Item wholeWheatFlour = new Item("whole_wheat_flour", "Whole Wheat Flour").As(ItemKind.Material).Worth(7);
+      public static readonly Item crackedWheat = new Item("cracked_wheat", "Cracked Wheat").As(ItemKind.Material).Worth(4);
+
       public static readonly Item chickenMeat = new Item("chicken_meat","Chicken Meat")
         .As(ItemKind.Material).Worth(12);
       public static readonly Item chickenFeather = new Item("chicken_feather","Chicken Feather")
@@ -71,6 +75,13 @@ namespace GameModel {
 
       public static Item bread = new Item("bread", "Bread")
         .As(ItemKind.Consumable).Stacks(MAX_STACKS);
+
+      public static Item wholeWheatBread = new Item("whole_wheat_bread", "Whole Wheat Bread")
+        .As(ItemKind.Consumable).Stacks(MAX_STACKS).Worth(16);
+      public static Item crackedWheatBread = new Item("cracked_wheat_bread", "Cracked Wheat Bread")
+        .As(ItemKind.Consumable).Stacks(MAX_STACKS).Worth(14);
+      public static Item wheatFlatbread = new Item("wheat_flatbread", "Wheat Flatbread")
+        .As(ItemKind.Consumable).Stacks(MAX_STACKS).Worth(8);
 
       public static Item chickenNoodleSoup = new Item("chicken_noodle_soup", "Chicken Noodle Soup")
         .As(ItemKind.Consumable)
@@ -194,6 +205,11 @@ namespace GameModel {
       public static readonly InteractableId OrbDawnbind = new InteractableId("orb_dawnbind");
       public static readonly InteractableId Penelope = new InteractableId("penelope");
       public static readonly InteractableId Banyorp = new InteractableId("banyorp");
+
+      /// <summary>Simone's farm: the cooking spit, the milling table and the back well.</summary>
+      public static readonly InteractableId SimoneSpit = new InteractableId("simone_spit");
+      public static readonly InteractableId SimoneMill = new InteractableId("simone_mill");
+      public static readonly InteractableId SimoneWell = new InteractableId("simone_well");
     }
 
     [InteractableIds]

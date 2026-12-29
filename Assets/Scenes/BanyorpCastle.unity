@@ -4185,7 +4185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.EnemyController3D
   key: banyorp_elite
-  tier: 0
+  tier: 1
   maxHealth: 30
   radius: 0.4
   weaponId: 0
@@ -6880,7 +6880,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.EnemyController3D
   key: banyorp_elite
-  tier: 0
+  tier: 1
   maxHealth: 30
   radius: 0.4
   weaponId: 0
@@ -31892,7 +31892,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.EnemyController3D
   key: banyorp_elite
-  tier: 0
+  tier: 1
   maxHealth: 30
   radius: 0.4
   weaponId: 0

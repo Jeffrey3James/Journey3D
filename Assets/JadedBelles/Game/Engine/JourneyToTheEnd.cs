@@ -111,7 +111,22 @@ namespace GameCore
         .NeedLiquid(Liquid.Water, 1)
         );
 
+      AddWheatRecipes(e);
+    }
 
+    // Matching is by exact totals, so every recipe at one table needs a different mix.
+    static void AddWheatRecipes ( GameEngine e ) {
+      const string mill = GameCore.Ui.CraftStationDefaults.Workbench, spit = GameCore.Ui.CraftStationDefaults.Spit;
+      Item flour = new Item("flour", "flour");
+
+      e.Recipes.Add(new Recipe("mill_whole_wheat", "Whole Wheat Flour").Need(Items.wheat, 2).Give(Items.wholeWheatFlour, 1).At(mill));
+      e.Recipes.Add(new Recipe("mill_white_flour", "White Flour").Need(Items.wheat, 3).Give(flour, 1).At(mill));
+      e.Recipes.Add(new Recipe("crack_wheat", "Cracked Wheat").Need(Items.wheat, 1).Give(Items.crackedWheat, 1).At(mill));
+
+      e.Recipes.Add(new Recipe("white_bread", "Bread").Need(flour, 2).Give(CraftableConsumables.bread, 1).At(spit));
+      e.Recipes.Add(new Recipe("whole_wheat_bread", "Whole Wheat Bread").Need(Items.wholeWheatFlour, 2).Give(CraftableConsumables.wholeWheatBread, 1).At(spit));
+      e.Recipes.Add(new Recipe("cracked_wheat_bread", "Cracked Wheat Bread").Need(Items.wholeWheatFlour, 1).Need(Items.crackedWheat, 1).Give(CraftableConsumables.crackedWheatBread, 1).At(spit));
+      e.Recipes.Add(new Recipe("wheat_flatbread", "Wheat Flatbread").Need(Items.wholeWheatFlour, 1).Give(CraftableConsumables.wheatFlatbread, 1).At(spit));
     }
   }
 }
