@@ -116,8 +116,10 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\Spawning\SpawnWorld.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CameraFollow2D.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationLibraryAsset.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Boss\BossEncounter.Fire.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\LineAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Armor\ArmorVisuals.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Boss\BossEncounter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\HemdawnSkillTreeHost.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\GestureInput.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\EnemyController3D.cs" />
@@ -149,10 +151,12 @@
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\ConversationNodeAsset.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Ui\UiBootstrap.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\HideWhenUsed.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Boss\BossEncounter.Pantry.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\ConversationAssets\EffectSpec.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\QuestEventEmitter.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PlacementMarker.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\WeaponSocket.cs" />
+    <Compile Include="Assets\JadedBelles\Game\Unity\Ui\BossHud.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\PursueAuthoring.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\CombatWorld.cs" />
     <Compile Include="Assets\JadedBelles\Game\Unity\Abilities\PlayerAbilities.cs" />
