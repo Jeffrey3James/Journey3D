@@ -17,6 +17,8 @@ namespace Quests {
         // Opening: family business
         Q.Group(Id("sk_opening"), "Family Business").Sequential().Add(
           Q.Reach(Id("sk_home"), "Return Home", "abraham_home"),
+          Q.Talk(GameModel.JourneyToTheEndModel.Steps.TalkAbrahamHome, "Talk To Dad", GameModel.JourneyToTheEndModel.Who.Abraham)
+            .With("map_area", "Home"),
           Q.Reach(Id("sk_find_jedburg"), "Find Uncle Jedburg", "jedburg_hovel"),
           Q.Defeat(Id("sk_jedburg_spar"), "Survive Jedburg's Welcome", "jedburg_spar", 1),
           Q.Leaf(Id("sk_hunt"), "Hunt Together", "Story", "jedburg_hunt"),

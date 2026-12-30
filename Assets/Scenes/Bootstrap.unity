@@ -467,6 +467,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   useSimpleSword: 0
+  shoveScale: 1
+  shoveDecay: 20
 --- !u!143 &588312159
 CharacterController:
   m_ObjectHideFlags: 0
@@ -577,6 +579,7 @@ MonoBehaviour:
   requireLineOfSight: 1
   eyeHeight: 1
   showHotbar: 1
+  testPages: 0
   pageKey: 93
   applyTestBuffs: 0
 --- !u!114 &588312165

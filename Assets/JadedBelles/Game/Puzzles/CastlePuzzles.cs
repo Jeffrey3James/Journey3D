@@ -70,12 +70,12 @@ namespace Game.CastleRiddles
         }
     }
 
-    /// <summary>Stones over lava that cool and heat in a wave. Two of the three in any row are safe at any moment.</summary>
+    /// <summary>Stones over lava that cool and heat in a wave. A whole row changes together, and the wave runs south, away from the player.</summary>
     public static class CoolingWave
     {
         public const float Cycle = 3.6f, CoolFor = 2.4f, Step = 1.2f;
 
-        static float At(float time, int column, int row) { return (time + (column + row) * Step) % Cycle; }
+        static float At(float time, int column, int row) { return ((time - row * Step) % Cycle + Cycle) % Cycle; }
 
         public static bool IsCool(float time, int column, int row) { return At(time, column, row) < CoolFor; }
 

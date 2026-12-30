@@ -177,6 +177,7 @@ namespace GameModel {
       public static readonly QuestId BanyorpFate = new QuestId("banyorp_fate");
       public static readonly QuestId TakeTheMoney = new QuestId("take_the_money");
       public static readonly QuestId SeekTheTruth = new QuestId("seek_the_truth");
+      public static readonly QuestId TalkAbrahamHome = new QuestId("sk_talk_dad");   // the homecoming, after Banyorp
 
       //Dire Wolf Cave
       public static readonly QuestId DireWolfCave = new QuestId("dire_wolf_cave");
