@@ -24,6 +24,7 @@ namespace GameCore
   public sealed class EngineSave
     {
         public QuestSave Quests;
+        public string TrackedSideQuest;                             // empty = following the main quest
         public List<string> Flags = new List<string>();
         public List<SerializableGuid> ItemIds = new List<SerializableGuid>();       // what is in the bag: item guid ...
         public List<int> ItemCounts = new List<int>();                              // ... and how many
@@ -84,6 +85,7 @@ namespace GameCore
         /// <summary>The shop whose panel is open right now (null when none). Set when the player uses a Shop interactable.</summary>
         public InventorySystem.Market ActiveShop { get; private set; }
         public readonly QuestManager Quests;
+        public readonly QuestTracking Tracking;
         public readonly ConversationRunner Conversation;
         public readonly InteractionSystem Interactions = new InteractionSystem();
         public readonly GestureRecognizer<int> Gestures = new GestureRecognizer<int>();
@@ -124,6 +126,7 @@ namespace GameCore
             RegisterShop("blacksmith", GameItems.CreateBlacksmith(ItemDb));
 
             Quests = new QuestManager(rootQuest);
+            Tracking = new QuestTracking(Quests);
             Quests.StateChanged += OnQuestStateChanged;
             Conversation = new ConversationRunner(new Host(this));
 
@@ -640,7 +643,7 @@ namespace GameCore
 
         public EngineSave Save()
         {
-            var s = new EngineSave { Quests = Quests.Save() };
+            var s = new EngineSave { Quests = Quests.Save(), TrackedSideQuest = Tracking.SideId };
             foreach (var f in Facts.Flags) s.Flags.Add(f);
             foreach (var kv in Facts.Items) { s.ItemIds.Add(kv.Key.Uid); s.ItemCounts.Add(kv.Value); }
             foreach (var kv in Facts.Pending) { s.PendingIds.Add(kv.Key.Uid); s.PendingCounts.Add(kv.Value); }
@@ -700,6 +703,7 @@ namespace GameCore
             CancelInteraction();
             SkippedOnLoad.Clear();
             Quests.Load(s.Quests);
+            Tracking.SideId = string.IsNullOrEmpty(s.TrackedSideQuest) ? null : s.TrackedSideQuest;
             Facts.Clear();
             for (int i = 0; i < s.Flags.Count; i++) Facts.SetFlag(s.Flags[i]);
       UnlockSkillPointsIfOpen();

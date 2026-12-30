@@ -92,8 +92,14 @@ namespace Conversations {
       // 4. Nudge while the player is between quests
       var idle = Line.Of(abraham, "The road won't walk itself.");
 
+      // 5. Back from Banyorp ("sk_home", Return Home). Talking to him completes it. DRAFT lines.
+      var homecoming = Line.Of(abraham, "Son! You made it home.")
+        .Enter(Effect.Raise(ConditionTypes.Reach, "abraham_home"));
+      homecoming.Say(abraham, "Your Uncle Jedburg will want to hear about this. Go and find him.");
+
       // ---- Entry point: picks the line that matches the player's progress, first match wins ----
       var start = new Branch()
+        .If(Condition.QuestActive("sk_home"), homecoming)
         .If(Condition.QuestActive(Steps.TalkAbraham), abrahamIntro)
         .If(Condition.QuestActive(Steps.TalkAbrahamRations), rations)
         .If(Condition.QuestActive(Steps.TalkAbrahamReady), ready)

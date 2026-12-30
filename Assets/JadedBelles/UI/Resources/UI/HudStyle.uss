@@ -149,3 +149,10 @@
     font-size: 13px;
     margin-top: 6px;
 }
+
+/* Main / Side tabs on the mission tab, and the side quests listed under Side. */
+.hud-tabs { flex-direction: row; margin-bottom: 4px; }
+.hud-tab { flex-grow: 1; font-size: 14px; margin: 0 2px; opacity: 0.55; }
+.hud-tab.open { opacity: 1; }
+.hud-quest { -unity-text-align: middle-left; white-space: normal; font-size: 16px; margin: 4px 0 0 0; }
+.hud-quest.tracked { color: rgb(255, 89, 191); }
