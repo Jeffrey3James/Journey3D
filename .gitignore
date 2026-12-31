@@ -17,3 +17,22 @@
 
 *.csproj
 *.sln
+
+# Store asset packs
+/AssetLibrary/
+/Assets/Synty/
+/Assets/Synty.meta
+/Assets/PolygonDarkFantasy/
+/Assets/PolygonDarkFantasy.meta
+/Assets/Art/
+/Assets/Art.meta
+/Assets/Animations/Locomotion/
+/Assets/Animations/Locomotion.meta
+/Assets/Animations/SwordAttack/
+/Assets/Animations/SwordAttack.meta
+/Assets/Plugins/AllIn1Assets/
+/Assets/Plugins/AllIn1Assets.meta
+/Assets/Fantacode Studios/
+/Assets/Fantacode Studios.meta
+/Assets/DownloadCache/
+/Assets/DownloadCache.meta
