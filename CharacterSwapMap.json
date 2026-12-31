@@ -1,0 +1,97 @@
+{
+    "folder": "Assets/Christian",
+    "male": "",
+    "female": "",
+    "matches": [
+        {
+            "oldGuid": "b483452accc2f0e4d905f130aaa38390",
+            "mesh": "SM_Gen_Chr_Attach_Hair_01",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "c75009d75a4e3b44cbb3790162d25d8b",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "5c93c808e1c8a6445924e912ddf5e34c",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "48e71803e3dc7e248a1a532cdef1be17",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "6f84430900ee9f246aa877a58c0085a0",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "986e018360fad2141a3487eee6ecd1c1",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "7472f1051c156254781f50ed411e09f1",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "05a0515d31796fe49b7e662dc6ad6acb",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "20d542776ec1c654e9ac1fa0b28352fc",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "0a84514f554d6724098bbb2bd951d28b",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "34e0c0478273ba845ab029d21cb52a79",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "3c469630796c82c4387e97ea9923fb5c",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "89e401adace34884084d47323dfed9fc",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "2d07864ce16f5e042a9bb64e7d61d8ff",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "253e338a5c21f2d4691b62c2411dbf0d",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "0f895ab6fa2a7e9419ef17d25c18bf9c",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "875a2010d705b604f8a5d36dd1a8b485",
+            "mesh": "",
+            "newGuid": ""
+        },
+        {
+            "oldGuid": "36763523c31ee7840bfd9fe0473b5259",
+            "mesh": "",
+            "newGuid": ""
+        }
+    ]
+}

@@ -86,6 +86,8 @@ namespace GameUnity {
 
     /// <summary>Weapon id of the built-in "Beast Claw" that enemies use by default.</summary>
     public const int BeastClawId = EnemyWeapons.BeastClaw;
+    /// <summary>Jedburg's quick, light swings.</summary>
+    public const int FrenzyId = 190;   // 100-105 are EnemyWeapons
 
     public static CombatWorld Instance { get; private set; }
     public static WeaponServices Services { get { return Instance != null ? Instance.services : null; } }
@@ -178,6 +180,26 @@ namespace GameUnity {
       EnemyWeapons.RegisterTiered(engine.WeaponDb);
 
       WeaponData existing;
+      if(!engine.WeaponDb.TryGet(FrenzyId, out existing)) {
+        // A short wind-up and almost no rest: about two and a half swings for every one Beast Claw makes.
+        engine.WeaponDb.Register(new WeaponData {
+          Id = FrenzyId,
+          DisplayName = "Frenzy",
+          Type = WeaponType.Dagger,
+          BaseDamage = 4f,
+          DamagePerLevel = 1f,
+          AttackSpeed = 1f,
+          Combo = new List<AttackStep>
+            {
+              new AttackStep
+              {
+                Style = AttackStyle.Swing, DamageMultiplier = 1f, WindUp = 0.25f, Recovery = 0.2f, ComboWindow = 0f,
+                Shape = new AttackShape { Kind = ShapeKind.Cone, Range = 1.3f, ArcDegrees = 110f }
+              }
+            }
+        });
+      }
+
       if(engine.WeaponDb.TryGet(BeastClawId, out existing)) return;
 
       // One slow, telegraphed swipe: long wind-up so the player has time to roll through it.
