@@ -181,6 +181,9 @@ namespace GameUnity
             respawnYaw = yaw;
         }
 
+        /// <summary>Puts the player back at the last checkpoint without hurting them (being seen while sneaking).</summary>
+        public void ReturnToCheckpoint() { player.Warp(new Vector3(respawn.X, respawn.Y, respawn.Z)); }
+
         void OnSwingStarted(float facingX, float facingZ)
         {
             // The core's swing starts now; the weapon resolves the hit after its own wind-up. (x, z) is the ground plane.

@@ -30,10 +30,13 @@ namespace Conversations {
     }
 
     public static ConversationDef GateConversation () {
-      var start = Line.Of(Speaker.Narrator, "The gate swings open and Berber leads the eight through.");
-      var line = start;
-      for (int i = 1; i <= 8; i++)   // PLACEHOLDER: the doc has no names or traits yet
-        line = line.Say(Berber, "PLACEHOLDER fighter " + i + ": name and one trait.");
+      var start = Line.Of(Speaker.Narrator, "The gate swings open and Berber leads the team through.");
+      start.Say(Speaker.Narrator, "Christian: a smaller man.")
+        .Say(Speaker.Narrator, "Berber: a large woman, built like an Amazon.")
+        .Say(Speaker.Narrator, "Jebediah: gung-ho.")
+        .Say(new Speaker("Jebediah"), "DRAFT: Finally! Point me at something.")
+        .Say(Speaker.Narrator, "Two more fighters slip in behind them.")
+        .Say(Berber, "DRAFT: I'll hold the atrium. Go.");
       return Make(Convos.Gate, start);
     }
 

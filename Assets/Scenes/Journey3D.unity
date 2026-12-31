@@ -7713,7 +7713,7 @@ MonoBehaviour:
         localization: []
         localizationTemp: []
         wantToPlayAnm: 1
-        animator: {fileID: 960120116}
+        animator: {fileID: 34144253}
         anmName: Greet
         anmLayerIndex: 0
         crossFadeTime: 0.25
@@ -7794,7 +7794,7 @@ MonoBehaviour:
         localization: []
         localizationTemp: []
         wantToPlayAnm: 1
-        animator: {fileID: 960120116}
+        animator: {fileID: 34144253}
         anmName: NodSmall
         anmLayerIndex: 0
         crossFadeTime: 0.25
@@ -7875,7 +7875,7 @@ MonoBehaviour:
         localization: []
         localizationTemp: []
         wantToPlayAnm: 1
-        animator: {fileID: 960120116}
+        animator: {fileID: 34144253}
         anmName: PointRight
         anmLayerIndex: 0
         crossFadeTime: 0.25
@@ -7958,7 +7958,7 @@ MonoBehaviour:
         localization: []
         localizationTemp: []
         wantToPlayAnm: 1
-        animator: {fileID: 960120116}
+        animator: {fileID: 34144253}
         anmName: ShakeSmall
         anmLayerIndex: 0
         crossFadeTime: 0.25
@@ -8042,7 +8042,7 @@ MonoBehaviour:
         localization: []
         localizationTemp: []
         wantToPlayAnm: 1
-        animator: {fileID: 960120116}
+        animator: {fileID: 34144253}
         anmName: LookRight
         anmLayerIndex: 0
         crossFadeTime: 0.25
@@ -8122,7 +8122,7 @@ MonoBehaviour:
         localization: []
         localizationTemp: []
         wantToPlayAnm: 1
-        animator: {fileID: 960120116}
+        animator: {fileID: 34144253}
         anmName: PointForward
         anmLayerIndex: 0
         crossFadeTime: 0.25

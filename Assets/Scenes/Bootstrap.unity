@@ -259,6 +259,8 @@ MonoBehaviour:
   missionTabKey: 106
   bagKey: 105
   cycleCanisterKey: 113
+  quickHealKey: 104
+  quickHealCooldown: 1
 --- !u!114 &389919523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -489,7 +491,7 @@ CharacterController:
   serializedVersion: 3
   m_Height: 1.8
   m_Radius: 0.35
-  m_SlopeLimit: 25
+  m_SlopeLimit: 50
   m_StepOffset: 0.4
   m_SkinWidth: 0.035
   m_MinMoveDistance: 0.001
@@ -595,7 +597,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.ArmorVisuals
   catalog: {fileID: 11400000, guid: e1b9b8e01cee6ae4498da23f24f82d8d, type: 2}
-  model: {fileID: 405260806}
+  model: {fileID: 1372149307}
 --- !u!114 &588312166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -611,6 +613,67 @@ MonoBehaviour:
   plane: 0
   headingSource: {fileID: 1027099026}
   useHeading: 1
+--- !u!1001 &615807029
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 864396917}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_Name
+      value: Abraham
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
 --- !u!1 &644808807
 GameObject:
   m_ObjectHideFlags: 0
@@ -771,6 +834,7 @@ Transform:
   m_Children:
   - {fileID: 405260806}
   - {fileID: 1477467135}
+  - {fileID: 1372149307}
   m_Father: {fileID: 588312156}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &864396918
@@ -1214,6 +1278,11 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!4 &1372149307 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 178cd49538cb66f4088f6206a8845e54, type: 3}
+  m_PrefabInstance: {fileID: 615807029}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1377942824
 GameObject:
   m_ObjectHideFlags: 0
@@ -1348,17 +1417,11 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 26ec7c47defff9a45a753736875d2611, type: 2}
     - target: {fileID: 4470224562400980863, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'Root'\n\tTransform 'Hips'\n\tTransform 'Elbow_R'\n\tTransform
-        'Ball_L'\n\tTransform 'Ball_R'\n\tTransform 'Clavicle_L'\n\tTransform 'Neck'\n\tTransform
-        'Elbow_L'\n\tTransform 'Head'\n\tTransform 'UpperLeg_L'\n\tand more ...\n\tFrom
-        animation clip 'A_Idle_Base_Sword'\n\tFrom animation clip 'A_Run_F_Masc'\n\tFrom
-        animation clip 'A_Sprint_F_Masc'\n\tFrom animation clip 'A_Jump_Idle_Masc'\n\tFrom
-        animation clip 'A_InAIr_FallShort_Masc'\n\tFrom animation clip 'A_Attack_LightCombo01A_Sword'\n\tFrom
-        animation clip 'A_Attack_LightCombo01A_ReturnToIdle_Sword'\n\tFrom animation
-        clip 'A_Attack_LightCombo01B_Sword'\n\tFrom animation clip 'A_Attack_LightCombo01B_ReturnToIdle_Sword'\n\tFrom
-        animation clip 'A_Attack_LightCombo01C_Sword'\n\tand more ..."
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4470224562400980863, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7179461242735521727, guid: 36763523c31ee7840bfd9fe0473b5259, type: 3}
       propertyPath: m_Name

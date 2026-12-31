@@ -22,7 +22,7 @@ namespace Quests {
           Q.Reach(Id("sk_find_jedburg"), "Find Uncle Jedburg", "jedburg_hovel"),
           Q.Defeat(Id("sk_jedburg_spar"), "Survive Jedburg's Welcome", "jedburg_spar", 1),
           Q.Leaf(Id("sk_hunt"), "Hunt Together", "Story", "jedburg_hunt"),
-          Q.Reach(Id("sk_hall"), "Take the Secret Passage", "skojoldborg_passage"),
+          Q.Reach(Id("sk_hall"), "Find the Secret Passage", "skojoldborg_passage"),
           Q.Reach(Id("sk_camp"), "Meet Christian at the Camp", "hrafsnby_camp"),
           Q.Talk(Id("sk_plan"), "Hear Berber's Plan", MainStoryModel.Who.Berber)),
 
@@ -31,9 +31,9 @@ namespace Quests {
           Q.Leaf(Steps.LibraryPuzzles, "Solve the Library Puzzles", StoryEvents.Puzzle, "library", LibraryPuzzleCount),
           Q.Defeat(Steps.ClearAtrium, "Clear the Atrium", EnemyKeys.AtriumGuard, 1)),   // PLACEHOLDER count
 
-        // Part 1.2: defeat Lt. Thornyell, then Christian points to the four towers
-        Q.Group(Steps.Part12, "Lt. Thornyell").Sequential().Add(
-          Q.Defeat(Steps.DefeatThornyell, "Defeat Lt. Thornyell", EnemyKeys.Thornyell, 1)
+        // Part 1.2: defeat Captain Thornyell, then Christian points to the four towers
+        Q.Group(Steps.Part12, "Captain Thornyell").Sequential().Add(
+          Q.Defeat(Steps.DefeatThornyell, "Defeat Captain Thornyell", EnemyKeys.Thornyell, 1)
             .Sets(Flags.ThornyellDefeated),
           Q.Leaf(Id("sk_gate"), "Open the Gate", "Story", "skojoldborg_gate"),
           Q.Talk(Steps.TalkChristianTowers, "Talk to Christian", Who.Christian)),
@@ -57,7 +57,8 @@ namespace Quests {
     static QuestNodeDef Tower (int i) {
       return Q.Group(Steps.TowerGroup[i], TowerNames[i] + " Tower").Sequential().Add(
         Q.Leaf(Steps.TowerPuzzleIn[i], "Open the Tower", StoryEvents.Puzzle, "tower_" + (i + 1) + "_in"),
-        Q.Defeat(Steps.TowerElites[i], "Defeat the Elites", EnemyKeys.TowerElite, ElitesPerTower),
+        Q.Defeat(Steps.TowerElites[i], i == 3 ? "Defeat Captain Thornyell" : "Drive Off Thornyell's Officers",
+          EnemyKeys.Squad(i), i == 3 ? 1 : OfficersPerTower),
         Q.Leaf(Steps.TowerPuzzleOut[i], "Find the Way Out", StoryEvents.Puzzle, "tower_" + (i + 1) + "_out"));
     }
 

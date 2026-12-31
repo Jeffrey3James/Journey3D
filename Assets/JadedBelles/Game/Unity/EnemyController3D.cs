@@ -350,6 +350,19 @@ namespace GameUnity
                 }
             }
 
+            AwardXp();
+
+            // It stays in the scene while the death plays, but can't be hit, bumped or walked into any more.
+            Weapon.CancelAttack();
+            if (brain != null) { brain.enabled = false; brain.HoldPosition = false; }
+            foreach (var c in GetComponentsInChildren<Collider>()) c.enabled = false;
+            StartCoroutine(ReleaseAfter(puppet.PlayDeath(true)));
+        }
+
+        /// <summary>Gives the player this enemy's XP. Also used by enemies that retreat instead of dying.</summary>
+        public void AwardXp()
+        {
+            var engine = EngineBootstrap.Engine;
             var player = PlayerCombatLink.Combatant;
             int award = Mathf.RoundToInt(xp * Profile.XpMultiplier);
             award = Mathf.Max(award, XpRewards.Floor(key));
@@ -359,12 +372,6 @@ namespace GameUnity
                 if (engine != null)
                     engine.ShowToast("+" + award + " XP" + (gained > 0 ? "  Level " + player.Levels.Level + "!" : "  (" + player.Levels.CurrentXp + " / " + player.Levels.XpToNext + ")"));
             }
-
-            // It stays in the scene while the death plays, but can't be hit, bumped or walked into any more.
-            Weapon.CancelAttack();
-            if (brain != null) { brain.enabled = false; brain.HoldPosition = false; }
-            foreach (var c in GetComponentsInChildren<Collider>()) c.enabled = false;
-            StartCoroutine(ReleaseAfter(puppet.PlayDeath(true)));
         }
 
         void Drop(GameEngine engine, Item item, int amount)

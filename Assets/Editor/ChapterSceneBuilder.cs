@@ -77,25 +77,105 @@ public static partial class ChapterSceneBuilder
     [MenuItem(Menu + "Build Regain Skojoldborg Reach")]
     static void RegainReach()
     {
-        if (!Begin(SceneId.RegainSkojoldborgReach, S.Steps.RegainReach, 200f)) return;
+        // Starts at the library: the opening (home, Jedburg, the camp) is played in the open world.
+        if (!Begin(SceneId.RegainSkojoldborgReach, S.Steps.LibraryPuzzles, 180f)) return;
 
-        for (int i = 0; i < S.LibraryPuzzleCount; i++)
-            Pad(S.Steps.LibraryPuzzles, S.StoryEvents.Puzzle, "library", (i - 1) * 4f, false);
-        z += 8f;
-        Fight(S.Steps.ClearAtrium, S.EnemyKeys.AtriumGuard, 1, 30f);
-        Fight(S.Steps.DefeatThornyell, S.EnemyKeys.Thornyell, 1, 90f);
+        // 1.1 The library: three puzzles for the key, walked past patrols.
+        Check(4f, 0f);
+        Wall(-12f, 30f, 0.6f, 44f);
+        Wall(12f, 30f, 0.6f, 44f);
+        Wall(-7f, 19f, 10f, 0.6f);      // either side of the stacks door
+        Wall(7f, 19f, 10f, 0.6f);
+        Wall(-8.4f, 29.5f, 7.2f, 5.8f);   // either side of the rolling cases
+        Wall(8.4f, 29.5f, 7.2f, 5.8f);
+
+        var library = Group("Library");
+        Puzzle(library.transform, ReachPuzzle.Books, "library", 0f, 14f);
+        Puzzle(library.transform, ReachPuzzle.Stacks, "library", 0f, 27f);
+        Puzzle(library.transform, ReachPuzzle.Lamps, "library", 0f, 43f);
+        Gate(S.Steps.LibraryPuzzles, library);
+
+        var patrols = Group("Patrols");
+        Patrol(patrols.transform, -9f, 22f, 18f);
+        Patrol(patrols.transform, 9f, 37f, -18f);
+        Patrol(patrols.transform, -9f, 48f, 18f);
+        Gate(S.Steps.LibraryPuzzles, patrols, true);
+
+        // 1.2 The atrium. Its pantry (built by Mary's fight) sits just before it.
+        Check(53f, 0f);
+        const float atrium = 68f;
+        z = atrium;
+        Fight(S.Steps.ClearAtrium, S.EnemyKeys.AtriumGuard, 1, 30f);   // PLACEHOLDER count: "to decide"
+
+        var captain = Group("Captain Thornyell");
+        var thornyell = Enemy(captain.transform, S.EnemyKeys.Thornyell, new Vector3(0f, 0f, atrium + 5f), 90f);
+        thornyell.gameObject.AddComponent<Retreater>().line = "Thornyell retreats: \"Mary will finish you!\"";
+        Gate(S.Steps.DefeatThornyell, captain);
+
+        z = atrium + 10f;
+        Pad(new Quest("sk_gate"), "Story", "skojoldborg_gate");
         Npc(S.Who.Christian.Value, "Christian", "christian_towers", S.Steps.TalkChristianTowers, 0f);
-        z += 8f;
+        Check(atrium + 12f, 3f);
 
-        for (int t = 0; t < 4; t++)
-        {
-            string tower = "tower_" + (t + 1);
-            Pad(S.Steps.TowerPuzzleIn[t], S.StoryEvents.Puzzle, tower + "_in");
-            Fight(S.Steps.TowerElites[t], S.EnemyKeys.TowerElite, S.ElitesPerTower, 25f);
-            Pad(S.Steps.TowerPuzzleOut[t], S.StoryEvents.Puzzle, tower + "_out");
-        }
-        Fight(S.Steps.DefeatMary, S.EnemyKeys.Mary, 1, 200f);
+        // 1.3 The towers. Signal, Prison and Granary side by side (any order); Weather behind them.
+        Tower(0, -13f, 92f, ReachPuzzle.Bells, ReachPuzzle.Beacon);
+        Tower(1, 0f, 92f, ReachPuzzle.Levers, ReachPuzzle.Captives);
+        Tower(2, 13f, 92f, ReachPuzzle.GrainLift, ReachPuzzle.Chutes);
+        Tower(3, 0f, 134f, ReachPuzzle.Vanes, ReachPuzzle.FogCubes);
+
+        // 1.4 Mary cuts the player off back in the atrium.
+        var fogger = Group("Mary the Fogger");
+        var mary = Enemy(fogger.transform, S.EnemyKeys.Mary, new Vector3(0f, 0f, atrium), 200f);
+        mary.weaponId = Game.Combat.EnemyWeapons.TitanCleave;   // simple, big attacks
+        Gate(S.Steps.DefeatMary, fogger);
         End();
+    }
+
+    static void Tower(int t, float x, float at, ReachPuzzle puzzleIn, ReachPuzzle puzzleOut)
+    {
+        string key = "tower_" + (t + 1);
+        var first = Group(key + "_in");
+        Puzzle(first.transform, puzzleIn, key + "_in", x, at);
+        Gate(S.Steps.TowerPuzzleIn[t], first);
+
+        var fight = Group(key + "_squad");
+        fight.transform.position = new Vector3(x, 0f, at + 13f);
+        fight.AddComponent<TowerSquadFight>().tower = t;
+        Gate(S.Steps.TowerElites[t], fight);
+
+        var last = Group(key + "_out");
+        Puzzle(last.transform, puzzleOut, key + "_out", x, at + 24f);
+        Gate(S.Steps.TowerPuzzleOut[t], last);
+        Check(at + 29f, x);
+    }
+
+    static void Puzzle(Transform parent, ReachPuzzle kind, string key, float x, float at)
+    {
+        var go = new GameObject(kind.ToString());
+        go.transform.SetParent(parent, true);
+        go.transform.position = new Vector3(x, 0f, at);
+        var puzzle = go.AddComponent<SkojoldborgPuzzle>();
+        puzzle.kind = kind;
+        puzzle.eventKey = key;
+    }
+
+    static void Patrol(Transform parent, float x, float at, float walk)
+    {
+        var go = new GameObject("LibraryGuard");
+        go.transform.SetParent(parent, true);
+        go.transform.position = new Vector3(x, 1f, at);
+        Kit.Prim(PrimitiveType.Capsule, "Body", go.transform, Vector3.zero, new Vector3(0.8f, 1f, 0.8f), npcMat, false);
+        go.AddComponent<SightPatrol>().travel = new Vector3(walk, 0f, 0f);
+    }
+
+    static void Check(float at, float x)
+    {
+        new GameObject("Checkpoint").AddComponent<Checkpoint>().transform.position = new Vector3(x, 0.05f, at);
+    }
+
+    static void Wall(float x, float at, float width, float depth)
+    {
+        Kit.Prim(PrimitiveType.Cube, "Wall", null, new Vector3(x, 1.5f, at), new Vector3(width, 3f, depth), padMat, true);
     }
 
     [MenuItem(Menu + "Build Reign of Glory")]
@@ -266,7 +346,7 @@ public static partial class ChapterSceneBuilder
         z += 10f;
     }
 
-    static void Enemy(Transform parent, string key, Vector3 pos, float health)
+    static EnemyController3D Enemy(Transform parent, string key, Vector3 pos, float health)
     {
         var go = new GameObject(key);
         go.transform.SetParent(parent, true);
@@ -284,6 +364,7 @@ public static partial class ChapterSceneBuilder
         enemy.maxHealth = health;
         enemy.lootItemId = "";
         enemy.brain = brain;
+        return enemy;
     }
 
     static void Npc(string id, string name, string conversation, Quest step, float x)
