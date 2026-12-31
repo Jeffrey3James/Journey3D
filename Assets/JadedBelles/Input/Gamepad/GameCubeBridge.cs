@@ -12,8 +12,9 @@ namespace GameUnity
     /// fixed mapping, so GamepadInput and cutscenes work unchanged. No setup needed.
     ///
     /// GameCube -> game: A jump/confirm, B roll/back, X interact, R attack, L lock-on, Y next ability page,
-    /// D-pad abilities (dialogue choices, map zoom), Start bag (hold it for the pause and save menu), C-stick camera.
-    /// Hold Z and press: L sprint (keep holding), R next target, Start map, Y next canister, X mission tab.
+    /// D-pad menus (dialogue choices, map zoom), Start bag (hold it for the pause and save menu), C-stick camera.
+    /// Hold Z and press: Y / X / A / B abilities 1-4, L sprint (keep holding), R next target, Start map,
+    /// D-pad left mission tab. Tap Z for the next canister.
     /// </summary>
     public sealed class GameCubeBridge : MonoBehaviour
     {
@@ -88,15 +89,17 @@ namespace GameUnity
                   rightStick = Vector2.ClampMagnitude(new Vector2(Read(joystick, "rz") * CStickX, Read(joystick, "z") * CStickY) / StickRange, 1f)
                 };
                 bool shift = Down(joystick, Z);
+                if (shift) state = state.WithButton(GamepadButton.RightShoulder);
+                // With Z held the face buttons are sent by where they sit: Y top, X right, A bottom, B left.
                 if (Down(joystick, A)) state = state.WithButton(GamepadButton.South);
-                if (Down(joystick, B)) state = state.WithButton(GamepadButton.East);
+                if (Down(joystick, B)) state = state.WithButton(shift ? GamepadButton.West : GamepadButton.East);
                 if (Down(joystick, R))
                 {
                     if (shift) state.rightTrigger = 1f;                                                                           // next target
                     else state = state.WithButton(GamepadButton.West);                                                            // attack
                 }
-                if (Down(joystick, X)) state = state.WithButton(shift ? GamepadButton.LeftStick : GamepadButton.North);          // mission tab : interact
-                if (Down(joystick, Y)) state = state.WithButton(shift ? GamepadButton.RightShoulder : GamepadButton.LeftShoulder); // canister : ability page
+                if (Down(joystick, X)) state = state.WithButton(shift ? GamepadButton.East : GamepadButton.North);                // ability 2 : interact
+                if (Down(joystick, Y)) state = state.WithButton(shift ? GamepadButton.North : GamepadButton.LeftShoulder);        // ability 1 : ability page
                 bool l = Down(joystick, L);
                 if (!l) sprinting.Remove(joystick);
                 else if (shift) sprinting.Add(joystick);
@@ -106,7 +109,7 @@ namespace GameUnity
                 if (Down(joystick, DUp)) state = state.WithButton(GamepadButton.DpadUp);
                 if (Down(joystick, DRight)) state = state.WithButton(GamepadButton.DpadRight);
                 if (Down(joystick, DDown)) state = state.WithButton(GamepadButton.DpadDown);
-                if (Down(joystick, DLeft)) state = state.WithButton(GamepadButton.DpadLeft);
+                if (Down(joystick, DLeft)) state = state.WithButton(shift ? GamepadButton.LeftStick : GamepadButton.DpadLeft);     // mission tab : d-pad
                 bool pressed = state.buttons != 0 || state.rightTrigger > 0.5f || state.leftTrigger > 0.5f;
 
                 Port port;

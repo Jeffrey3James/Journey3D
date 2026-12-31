@@ -134,6 +134,12 @@ namespace Game.Abilities
         public const string OneHeldBreath = "ability.one_held_breath";
         public const string Horizonfall = "ability.horizonfall";
         public const string DaybreakDomain = "ability.daybreak_domain";
+        public const string CinderPalm = "ability.cinder_palm";
+        public const string Sunfall = "ability.sunfall";
+        public const string FireNova = "ability.fire_nova";
+        public const string Fireball = "ability.fireball";
+        public const string AuraCleaver = "ability.aura_cleaver";
+        public const string BindingLash = "ability.binding_lash";
         public const string AuraPulse = "ability.aura_pulse";   // Dawnreach tier I
     }
 

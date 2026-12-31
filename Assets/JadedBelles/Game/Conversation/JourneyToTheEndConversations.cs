@@ -83,14 +83,28 @@ namespace Conversations {
       var ready = Line.Of(abraham, "Mmm, that smells wonderful. Alright, you ready?")
         .Enter(Effect.SetFlag(Flags.AbrahamThanked));   // fires when this line is shown
 
+      // Homecoming after Banyorp ("sk_talk_dad"). DRAFT lines: replace with the story doc's.
+      var homeWithGold = Line.Of(abraham, "Son, you're home. That is a lot of gold for one boy to carry.");
+      homeWithGold.Say(abraham, "Sit a while and tell me about it. Then go and find your Uncle Jedburg.");
+      var homeWithQuestions = Line.Of(abraham, "Son, you're home. You have the look of someone with more questions than he left with.");
+      homeWithQuestions.Say(abraham, "Go and find your Uncle Jedburg. He may have some of the answers.");
+
       // 4. Nudge while the player is between quests
       var idle = Line.Of(abraham, "The road won't walk itself.");
 
+      // 5. Back from Banyorp ("sk_home", Return Home). Talking to him completes it. DRAFT lines.
+      var homecoming = Line.Of(abraham, "Son! You made it home.")
+        .Enter(Effect.Raise(ConditionTypes.Reach, "abraham_home"));
+      homecoming.Say(abraham, "Your Uncle Jedburg will want to hear about this. Go and find him.");
+
       // ---- Entry point: picks the line that matches the player's progress, first match wins ----
       var start = new Branch()
+        .If(Condition.QuestActive("sk_home"), homecoming)
         .If(Condition.QuestActive(Steps.TalkAbraham), abrahamIntro)
         .If(Condition.QuestActive(Steps.TalkAbrahamRations), rations)
         .If(Condition.QuestActive(Steps.TalkAbrahamReady), ready)
+        .If(Condition.QuestActive(Steps.TalkAbrahamHome) & Condition.HasFlag(Flags.TookTheMoney), homeWithGold)
+        .If(Condition.QuestActive(Steps.TalkAbrahamHome), homeWithQuestions)
         .Else(idle);
 
       return new ConversationDef(Convos.Abraham, start)

@@ -73,14 +73,16 @@ namespace GameMenus
 
             var hair = FindHair(profile.hairId);
             if (hair == null || hair.prefab == null) return model;
+            Transform head = null;
             foreach (var bone in model.GetComponentsInChildren<Transform>())
-            {
-                if (bone.name != "Head") continue;
-                var h = Instantiate(hair.prefab, bone);
-                h.transform.localPosition = hair.position;
-                h.transform.localRotation = Quaternion.Euler(hair.rotation);
-                break;
-            }
+                if (bone.name == "Head") { head = bone; break; }
+            var rig = model.GetComponentInChildren<Animator>();
+            if (head == null && rig != null && rig.isHuman) head = rig.GetBoneTransform(HumanBodyBones.Head);
+            if (head == null) return model;
+
+            var h = Instantiate(hair.prefab, head);
+            h.transform.localPosition = hair.position;
+            h.transform.localRotation = Quaternion.Euler(hair.rotation);
             return model;
         }
 

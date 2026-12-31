@@ -12,6 +12,7 @@ namespace GameCore.Ui
         public WaterQuality Quality;
         public int Heal;
         public int Quantity;
+        public bool IsQuickHeal;
         public string Detail;        // "Clean  -  heals 30"
     }
 
@@ -47,6 +48,7 @@ namespace GameCore.Ui
                         Name = dish.Name,
                         Quality = dish.Quality,
                         Heal = dish.Heal,
+                        IsQuickHeal = e.IsQuickHeal(dish.RecipeId, dish.Quality),
                         Detail = dish.Quality + "  -  heals " + dish.Heal
                     };
                     byKey[key] = row;
@@ -66,6 +68,14 @@ namespace GameCore.Ui
 
             if (found == null || !e.EatDish(found)) { Say("There is nothing like that left."); return; }
             Say("You ate " + found.Name + " (heals " + found.Heal + ").");
+        }
+
+        /// <summary>Puts that stack in the quick heal slot, or takes it out if it is already there.</summary>
+        public void ToggleQuickHeal(string recipeId, string name, WaterQuality quality)
+        {
+            if (e.IsQuickHeal(recipeId, quality)) { e.ClearQuickHeal(); Say(name + " removed from quick heal."); return; }
+            e.SetQuickHeal(recipeId, name, quality);
+            Say(name + " set as your quick heal.");
         }
 
         void Say(string message) { Message = message ?? ""; Raise(); }

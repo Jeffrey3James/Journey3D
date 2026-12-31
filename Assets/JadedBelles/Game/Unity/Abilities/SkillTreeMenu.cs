@@ -101,12 +101,12 @@ namespace GameUnity
                 if (Mathf.Abs(stick.x) > Mathf.Abs(stick.y)) dx = stick.x > 0 ? 1 : -1; else dy = stick.y > 0 ? -1 : 1;
             }
 
-            // While preparing, a direction picks the slot, the same direction that casts it in play.
+            // While preparing, the same buttons that cast in play pick the slot.
             int slot = -1;
-            if (GamepadInput.DpadUp || Input.GetKeyDown(KeyCode.Alpha1)) slot = 0;
-            else if (GamepadInput.DpadRight || Input.GetKeyDown(KeyCode.Alpha2)) slot = 1;
-            else if (GamepadInput.DpadDown || Input.GetKeyDown(KeyCode.Alpha3)) slot = 2;
-            else if (GamepadInput.DpadLeft || Input.GetKeyDown(KeyCode.Alpha4)) slot = 3;
+            if (GamepadInput.AbilityPressed(0) || Input.GetKeyDown(KeyCode.Alpha1)) slot = 0;
+            else if (GamepadInput.AbilityPressed(1) || Input.GetKeyDown(KeyCode.Alpha2)) slot = 1;
+            else if (GamepadInput.AbilityPressed(2) || Input.GetKeyDown(KeyCode.Alpha3)) slot = 2;
+            else if (GamepadInput.AbilityPressed(3) || Input.GetKeyDown(KeyCode.Alpha4)) slot = 3;
 
             if (slot >= 0 && model.Preparing) { model.Prepare(slot); changed = true; }
             else
@@ -257,7 +257,7 @@ namespace GameUnity
                 Set("name", chosen.Name);
                 Set("kind", isSpell ? "Spell · " + spell.ManaCost.ToString("0") + " mana · " + spell.Cooldown.ToString("0") + "s" : "Passive");
                 Set("text", chosen.Description);
-                Set("state", model.Preparing ? "Choose a slot: press a D-pad direction (or 1-4)" : model.Explain(chosen));
+                Set("state", model.Preparing ? "Choose a slot: hold RB (Z) and press a face button (or 1-4)" : model.Explain(chosen));
             }
 
             for (int i = 0; i < slots.Length; i++)

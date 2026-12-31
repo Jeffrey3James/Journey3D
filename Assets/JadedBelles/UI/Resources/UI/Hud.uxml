@@ -8,6 +8,10 @@
         <ui:VisualElement name="tracker" class="hud-tracker hidden" picking-mode="Ignore">
             <ui:Button name="tracker-handle" text="&gt;" class="hud-handle" />
             <ui:VisualElement name="tracker-body" class="hud-tracker-body hud-small synty-plate" picking-mode="Ignore">
+                <ui:VisualElement name="tracker-tabs" class="hud-tabs" picking-mode="Ignore">
+                    <ui:Button name="tab-main" text="Main" class="hud-tab" />
+                    <ui:Button name="tab-side" text="Side" class="hud-tab" />
+                </ui:VisualElement>
                 <ui:Label name="tracker-title" text="" class="hud-title" picking-mode="Ignore" />
                 <ui:VisualElement name="tracker-lines" picking-mode="Ignore" />
             </ui:VisualElement>
@@ -20,6 +24,7 @@
             </ui:VisualElement>
             <ui:Label name="meta-line" text="" class="hud-meta" picking-mode="Ignore" />
             <ui:Label name="canister-line" text="" class="hud-meta" picking-mode="Ignore" />
+            <ui:Label name="quickheal-line" text="" class="hud-meta hidden" picking-mode="Ignore" />
         </ui:VisualElement>
 
         <ui:VisualElement name="bottom" class="hud-bottom" picking-mode="Ignore">

@@ -101,6 +101,7 @@ namespace GameUnity
 
             if (GetComponent<StatusPresenter>() == null) gameObject.AddComponent<StatusPresenter>();   // shows time stop, holds the resistance
             Profile = EnemyTiers.Get(tier);
+            if (key == "jedburg_spar") BecomeRelentless();   // before the weapon is equipped and the brain rebuilt
 
             Combatant = new EnemyCombatant3D(this);
             Combatant.Health.BaseMax = maxHealth * Profile.HealthMultiplier;
@@ -154,6 +155,25 @@ namespace GameUnity
                 if (loot == null)
                     Debug.LogError("'" + name + "' has lootItemId '" + lootItemId + "', but no Item with that id is declared (see JourneyToTheEndModel.Items).", this);
             }
+        }
+
+        // Aggressive, not strong: he charges from anywhere near, never gives up and swings far more often, for a little
+        // less per hit. Set here rather than in the scene, so rebuilding the open world keeps it. Tune him with these numbers
+        // and with his weapon in CombatWorld.
+        void BecomeRelentless()
+        {
+            weaponId = CombatWorld.FrenzyId;
+            knockbackSpeed = 2f;             // hard to shove off you
+            if (brain == null) return;
+            brain.aggroRange = 45f;          // covers the whole of his trigger
+            brain.loseAggroRange = 80f;
+            brain.leashRange = 0f;           // 0 = follows you as far as you run
+            brain.reactionTime = 0f;
+            brain.usesVision = false;        // no sneaking past his eyes
+            brain.fleeBelowHealth = 0f;
+            brain.runSpeed = 5.5f;           // faster than your walk (2.5), slower than your sprint (6.5)
+            brain.turnSpeed = 1080f;
+            brain.Rebuild();
         }
 
         void Start()
@@ -330,6 +350,19 @@ namespace GameUnity
                 }
             }
 
+            AwardXp();
+
+            // It stays in the scene while the death plays, but can't be hit, bumped or walked into any more.
+            Weapon.CancelAttack();
+            if (brain != null) { brain.enabled = false; brain.HoldPosition = false; }
+            foreach (var c in GetComponentsInChildren<Collider>()) c.enabled = false;
+            StartCoroutine(ReleaseAfter(puppet.PlayDeath(true)));
+        }
+
+        /// <summary>Gives the player this enemy's XP. Also used by enemies that retreat instead of dying.</summary>
+        public void AwardXp()
+        {
+            var engine = EngineBootstrap.Engine;
             var player = PlayerCombatLink.Combatant;
             int award = Mathf.RoundToInt(xp * Profile.XpMultiplier);
             award = Mathf.Max(award, XpRewards.Floor(key));
@@ -339,12 +372,6 @@ namespace GameUnity
                 if (engine != null)
                     engine.ShowToast("+" + award + " XP" + (gained > 0 ? "  Level " + player.Levels.Level + "!" : "  (" + player.Levels.CurrentXp + " / " + player.Levels.XpToNext + ")"));
             }
-
-            // It stays in the scene while the death plays, but can't be hit, bumped or walked into any more.
-            Weapon.CancelAttack();
-            if (brain != null) { brain.enabled = false; brain.HoldPosition = false; }
-            foreach (var c in GetComponentsInChildren<Collider>()) c.enabled = false;
-            StartCoroutine(ReleaseAfter(puppet.PlayDeath(true)));
         }
 
         void Drop(GameEngine engine, Item item, int amount)

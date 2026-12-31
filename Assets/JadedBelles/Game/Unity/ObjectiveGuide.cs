@@ -25,6 +25,17 @@ namespace GameUnity
 
         readonly List<Target> targets = new List<Target>();
         readonly List<MapMarker> markers = new List<MapMarker>();
+        static readonly Color MainColour = new Color(1f, 0.85f, 0.2f);
+        static readonly Color SideColour = new Color(1f, 0.35f, 0.75f);
+        static readonly MarkerType SideMarker = MakeSideMarker();
+        bool side;
+
+        static MarkerType MakeSideMarker()
+        {
+            var t = MarkerType.Define("Side Quest", new MapColor(1f, 0.35f, 0.75f), MarkerShape.Diamond, 90);
+            t.PinToEdge = true;
+            return t;
+        }
         readonly List<Transform> glows = new List<Transform>();
         MapSystem map;
         float nextRefresh;
@@ -54,13 +65,19 @@ namespace GameUnity
             var engine = EngineBootstrap.Engine;
             if (engine == null) return;
 
-            foreach (var node in engine.Quests.ActiveLeaves())
+            side = engine.Tracking.Tracked() != null;
+            foreach (var node in engine.Tracking.TrackedLeaves())
             {
                 var condition = node.Def.Condition;
                 if (condition == null) continue;
 
                 int before = targets.Count;
-                if (condition.Type == ConditionTypes.Collect)
+                if (condition.Type == ConditionTypes.Use)
+                {
+                    foreach (var u in FindObjectsOfType<InteractableAuthoring>())
+                        if (u.id == condition.Key) targets.Add(new Target { At = u.transform });
+                }
+                else if (condition.Type == ConditionTypes.Collect)
                 {
                     foreach (var p in FindObjectsOfType<PickAuthoring>())
                         if (p.itemId == condition.Key && !IsUsed(engine, p.id)) targets.Add(new Target { At = p.transform, Glow = true });
@@ -86,8 +103,6 @@ namespace GameUnity
             SceneId scene;
             if (!meta.TryGetValue("map_area", out name) || !Enum.TryParse(name, out scene)) return;
 
-            foreach (var t in FindObjectsOfType<SceneTransitionTrigger>())
-                if (t.Target == scene) targets.Add(new Target { At = t.transform });
             foreach (var t in FindObjectsOfType<SceneTransitionTrigger>())
                 if (t.Target == scene) targets.Add(new Target { At = t.transform });
         }
@@ -121,6 +136,7 @@ namespace GameUnity
                         map.Registry.Add(m);
                         markers.Add(m);
                     }
+                    markers[i].Type = side ? SideMarker : MarkerType.Quest;
                     markers[i].IsVisible = alive;
                     if (alive) markers[i].Position = at.position.ToMap(MapPlane.XZ_3D);
                 }
@@ -145,6 +161,7 @@ namespace GameUnity
             }
 
             var glow = glows[index];
+            glow.GetComponent<SpriteRenderer>().color = side ? SideColour : MainColour;
             glow.gameObject.SetActive(true);
             glow.position = at + Vector3.up * (GlowHeight + Mathf.Sin(Time.time * 3f) * 0.12f);
             glow.localScale = Vector3.one * (0.6f + Mathf.Sin(Time.time * 5f) * 0.05f);

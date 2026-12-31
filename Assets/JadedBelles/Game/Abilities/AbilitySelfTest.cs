@@ -421,7 +421,7 @@ namespace Game.Abilities
         private static void HemdawnTreeTest()
         {
             var r = HemdawnTreeImporter.Import(HemdawnTreeSelfTest.SyntheticData(), AbilityTreeLinks.CreateDefault());
-            Check(r.Ok && r.AbilitiesLinked == 123, "the tree imports with the default ability links");
+            Check(r.Ok && r.AbilitiesLinked == 129, "the tree imports with the default ability links");
             if (!r.Ok) return;
 
             var lv = new LevelSystem(); lv.Load(50, 0, 100, 0);
@@ -440,7 +440,7 @@ namespace Game.Abilities
             Check(!book.Has(AbilityIds.Stilldawn), "...and STILLDAWN is still locked until the pinnacle itself");
             Check(state.Invest(new SkillId("dawnbind_50")), "the pinnacle node can be bought");
             Check(book.Has(AbilityIds.Stilldawn), "buying the pinnacle unlocks STILLDAWN");
-            Check(book.Unlocked.Count == 29 && book.SlotAt(0) == AbilityIds.Thread, "a full hotbar keeps the first unlocks");
+            Check(book.Unlocked.Count == 30 && book.SlotAt(0) == AbilityIds.Thread, "a full hotbar keeps the first unlocks");
 
             var pair = System.Array.Find(Resonances.All, p => p.Stat == StatId.ResBorrowedHurt);
             var grim = new GrimoireModel(state, r.Tree, book);

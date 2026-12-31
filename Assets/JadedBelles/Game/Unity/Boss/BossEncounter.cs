@@ -94,6 +94,7 @@ namespace GameUnity
                 return;
             }
 
+            if (Def.Key == "mary_the_fogger") { TickMary(); return; }
             if (Def.Key != "banyorp" || enemy.Combatant.IsStilled) return;
             nextAction -= Time.deltaTime;
             if (nextAction > 0f) return;
@@ -119,9 +120,9 @@ namespace GameUnity
             enemy.Weapon.CancelAttack();
             if (enemy.brain != null) enemy.brain.enabled = false;
             if (Transforming != null) Transforming();
-            Toast(Def.Name + " transforms!");
+            Toast(Def.Name + (Def.Key == "mary_the_fogger" ? " changes her attack!" : " transforms!"));
 
-            var target = homeScale * (1f + 0.3f * (Phase + 1));
+            var target = homeScale * (Def.Key == "mary_the_fogger" ? 1f : 1f + 0.3f * (Phase + 1));
             var from = transform.localScale;
             for (float t = 0f; t < 2.5f; t += Time.deltaTime)
             {
@@ -138,6 +139,7 @@ namespace GameUnity
             nextAction = 2.5f;
             actions = 0;
             transforming = false;
+            if (Def.Key == "mary_the_fogger") EnterMaryPhase();
         }
 
         void ResetFight()
@@ -161,6 +163,7 @@ namespace GameUnity
             if (cc != null) cc.enabled = false;
             transform.position = home;
             if (cc != null) cc.enabled = true;
+            if (Def.Key == "mary_the_fogger") ResetMary();
         }
 
         void Disengage()
@@ -169,11 +172,13 @@ namespace GameUnity
             StopAllCoroutines();
             ClearHazards();
             if (Current == this) Current = null;
+            if (Def.Key == "mary_the_fogger") ClearMary();
         }
 
         // Switched off mid-fight (a step ended, the zone is unloading): drop the bar and the fire.
         void OnDisable()
         {
+            if (Def != null && Def.Key == "mary_the_fogger") ClearMary();
             engaged = transforming = false;
             if (Current == this) Current = null;
             if (hazards != null) Destroy(hazards.gameObject);

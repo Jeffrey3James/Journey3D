@@ -12,7 +12,7 @@ namespace Game.Combat
     /// Optional glue: stats + health + level wired together and already implementing the weapon system's
     /// interfaces. Subclass it, supply Position/Facing, and you can wield weapons and be hit.
     /// </summary>
-    public abstract class CombatantBase : IWielder, IDamageable, IHealthPool, IStatusReceiver, IStatusReadout, IImbueWielder, ILinkable, IDamageMemory
+    public abstract class CombatantBase : IWielder, IDamageable, IHealthPool, IStatusReceiver, IStatusReadout, IImbueWielder, ILinkable, IDamageMemory, IGuarded
     {
         public readonly StatSheet Stats = new StatSheet();
         public readonly Health Health = new Health();
@@ -75,6 +75,7 @@ namespace Game.Combat
         public ShieldGuard Shield;
 
         // ---- Tier II passives ----
+        private int _corrosion;
         private readonly object _imbueStats = new object();
         private float _imbueLeft, _stillTime, _linkLeft;
         private DamageType? _lastElement;
@@ -237,10 +238,12 @@ namespace Game.Combat
             return tethered && _evadeRng.NextDouble() * 100.0 < chance;
         }
 
+        public void BreakGuard() { if (Shield != null) Shield.Break(); }
+
         /// <summary>False when a shove of this strength should not move the character.</summary>
         public bool CanBeShoved(float strength)
         {
-            return !IsStilled && !Status.Has(StatusIds.Anchored) && !Status.Has(StatusIds.Fortress) && strength > Stats.GetStat(StatId.KnockbackResist);
+            return !IsStilled && !Status.Has(StatusIds.Anchored) && !Status.Has(StatusIds.Braced) && !Status.Has(StatusIds.Fortress) && strength > Stats.GetStat(StatId.KnockbackResist);
         }
 
         public virtual void ApplyDamage(DamageResult result)
@@ -249,7 +252,12 @@ namespace Game.Combat
             if (source != null && source.Status.Has(StatusIds.Dulled)) result.Amount *= 0.8f;
             if (source != null && source.Status.Has(StatusIds.Beast)) result.Amount *= 1.25f;
             if (Status.Has(StatusIds.Stoneskin)) result.Amount *= 0.75f;
-            if (Status.Has(StatusIds.Sundered)) result.Amount *= 1.1f;
+            // Corrosion eats 10% per application, up to three.
+            if (Status.Has(StatusIds.Sundered)) result.Amount *= 1f + 0.1f * Math.Max(1, _corrosion);
+            bool blunt = result.Weapon != null
+                ? result.Weapon.Data.Type == WeaponType.Hammer || result.Weapon.Data.Type == WeaponType.Staff
+                : result.Type == DamageType.Physical;
+            if (blunt && Status.Has(StatusIds.Brittle)) result.Amount *= 1.25f;
             if (TryGuard(result)) return;
             if (Shield != null && source != null && !IsStilled && Shield.TryBlock(Position, Facing, source.Position, result.Amount)) return;
             if (source != null) result.Amount *= source.OutgoingScale(this, result);
@@ -275,7 +283,11 @@ namespace Game.Combat
 
         public bool IsStilled { get { return Status.IsStilled; } }
         public float MoveScale { get { return Status.MoveScale; } }
-        public void ApplyStatus(int statusId, float duration, int sourceEntityId) { Status.ApplyStatus(statusId, duration, sourceEntityId); }
+        public void ApplyStatus(int statusId, float duration, int sourceEntityId)
+        {
+            if (statusId == StatusIds.Sundered) _corrosion = Status.Has(StatusIds.Sundered) ? Math.Min(3, _corrosion + 1) : 1;
+            Status.ApplyStatus(statusId, duration, sourceEntityId);
+        }
         public void Heal(float amount) { Health.Heal(amount); }
 
         /// <summary>Call after Load() or when you change Growth/Health scaling so everything matches the current level.</summary>

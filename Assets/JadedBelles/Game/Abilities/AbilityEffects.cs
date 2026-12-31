@@ -129,7 +129,7 @@ namespace Game.Abilities
             if (cast != null && !cast.Pinnacle && cast.Branch == Game.Progression.AuraBranch.Dawnbind)
                 duration *= 1f + ctx.Caster.GetStat(StatId.BindDuration) / 100f;
             if (StatusId == StatusIds.Stilled) duration *= 1f + ctx.Caster.GetStat(StatId.StillDuration) / 100f;
-            if (StatusId == StatusIds.Chilled || (cast != null && cast.Id == AbilityIds.BrittleFrost))
+            if (StatusId == StatusIds.Chilled || (cast != null && cast.Id == AbilityIds.BrittleFrost && StatusId != StatusIds.Chilled))
                 duration *= 1f + ctx.Caster.GetStat(StatId.ElementDuration) / 100f;
             if (OnSelf)
             {

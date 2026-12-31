@@ -14,6 +14,7 @@ namespace Game.Vfx
             switch (abilityId)
             {
                 case "ability.aura_shot":
+                case "ability.fireball":
                 case "ability.thread":
                 case "ability.twin_shot":
                 case "ability.snap_fire":
@@ -42,6 +43,22 @@ namespace Game.Vfx
             {
                 case "ability.aura_pulse":
                 case "ability.aura_blade":
+                case "ability.ground_slam":
+                case "ability.sunfall":
+                case "ability.fire_nova":
+                case "ability.fireball":
+                case "ability.aura_cleaver":
+                case "ability.rooting_cord":
+                case "ability.link_damage":
+                case "ability.binding_lash":
+                case "ability.disarm_thread":
+                case "ability.sapping_cord":
+                case "ability.shoulder_charge":
+                case "ability.guard_break":
+                case "ability.pull":
+                case "ability.tangle":
+                case "ability.taunt":
+                case "ability.cinder_palm":
                 case "ability.sticky_palm":
                 case "ability.dull_the_edge":
                 case "ability.flame_wave":

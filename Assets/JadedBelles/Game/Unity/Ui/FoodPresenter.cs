@@ -63,7 +63,7 @@ namespace GameUnity.Ui
                 var row = food;
                 var el = rowTemplate.Instantiate();
                 el.Q<Label>("row-name").text = row.Name;
-                el.Q<Label>("row-detail").text = row.Detail;
+                el.Q<Label>("row-detail").text = row.IsQuickHeal ? row.Detail + "  -  QUICK HEAL" : row.Detail;
                 el.Q<Label>("row-qty").text = row.Quantity > 1 ? "x" + row.Quantity : "";
 
                 var eat = el.Q<Button>("row-action");
@@ -71,7 +71,10 @@ namespace GameUnity.Ui
                 eat.style.display = DisplayStyle.Flex;
                 eat.clicked += () => m.Eat(row.RecipeId, row.Quality);
 
-                el.Q<Button>("row-action2").style.display = DisplayStyle.None;
+                var quick = el.Q<Button>("row-action2");
+                quick.text = row.IsQuickHeal ? "Unset" : "Quick";
+                quick.style.display = DisplayStyle.Flex;
+                quick.clicked += () => m.ToggleQuickHeal(row.RecipeId, row.Name, row.Quality);
                 list.Add(el);
             }
         }

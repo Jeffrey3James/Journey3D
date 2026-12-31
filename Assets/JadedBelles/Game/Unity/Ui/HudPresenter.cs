@@ -30,11 +30,14 @@ namespace GameUnity.Ui
         VisualElement root, tracker, trackerLines, status, healthBox, healthFill, toast, prompt, dialogue, choicesBox;
         Button trackerHandle;
         Label trackerTitle, healthText, metaLine, canisterLine, toastText, promptText, speaker, line, continueHint;
+        Label quickHealLine;
 
         string toastMessage;
         float toastUntil;
         float nextSlow;
         string trackerKey;
+        Button mainTab, sideTab;
+        bool showSide;
         Line shownLine;
         int shownChoices = -1;
         int shownFrame = -1;
@@ -64,6 +67,7 @@ namespace GameUnity.Ui
             healthText = root.Q<Label>("health-text");
             metaLine = root.Q<Label>("meta-line");
             canisterLine = root.Q<Label>("canister-line");
+            quickHealLine = root.Q<Label>("quickheal-line");
             toast = root.Q<VisualElement>("toast");
             toastText = root.Q<Label>("toast-text");
             prompt = root.Q<VisualElement>("prompt");
@@ -77,6 +81,12 @@ namespace GameUnity.Ui
             collapsed = PlayerPrefs.GetInt(CollapsedPref, 0) == 1;
             tracker.EnableInClassList("collapsed", collapsed);
             trackerHandle.clicked += ToggleMissionTab;
+            mainTab = root.Q<Button>("tab-main");
+            sideTab = root.Q<Button>("tab-side");
+            mainTab.focusable = sideTab.focusable = false;
+            mainTab.clicked += OpenMain;
+            sideTab.clicked += OpenSide;
+            trackerKey = null;
             Layout();
 
             e.Toast += OnToast;
@@ -87,6 +97,8 @@ namespace GameUnity.Ui
         {
             if (e != null) e.Toast -= OnToast;
             if (trackerHandle != null) trackerHandle.clicked -= ToggleMissionTab;
+            if (mainTab != null) mainTab.clicked -= OpenMain;
+            if (sideTab != null) sideTab.clicked -= OpenSide;
             if (dialogue != null) dialogue.UnregisterCallback<ClickEvent>(OnDialogueClick);
             e = null;
         }
@@ -107,7 +119,13 @@ namespace GameUnity.Ui
             root.style.display = cutscene ? DisplayStyle.None : DisplayStyle.Flex;
             if (cutscene) return;
 
-            if ((Input.GetKeyDown(missionTabKey) || GamepadInput.MissionTab) && !e.Conversation.Active && !e.UiBlocking) ToggleMissionTab();
+            if (!e.Conversation.Active && !e.UiBlocking)
+            {
+                // N, or hold LT and click L3: follow the next quest.
+                bool padCycle = GamepadInput.MissionTab && GamepadInput.SprintHeld;
+                if (Input.GetKeyDown(KeyCode.N) || padCycle) Track(null, true);
+                else if (Input.GetKeyDown(missionTabKey) || GamepadInput.MissionTab) ToggleMissionTab();
+            }
 
             RefreshDialogue();
             RefreshPrompt();
@@ -279,35 +297,90 @@ namespace GameUnity.Ui
 
         // ------------------------------------------------------------------ tracker and status (a few times a second)
 
+        void OpenMain() { showSide = false; Track(null, false); }     // the Main tab follows the main quest again
+        void OpenSide() { showSide = true; nextSlow = 0f; }
+
+        void Track(string sideId, bool cycle)
+        {
+            if (cycle)
+            {
+                e.Tracking.Next();
+                showSide = e.Tracking.SideId != null;
+            }
+            else e.Tracking.SideId = sideId;
+            nextSlow = 0f;
+        }
+
+        string StepText(QuestNode n)
+        {
+            var sb = new StringBuilder(n.Def.Title);
+            if (n.Target > 1) sb.Append(" (").Append(n.Progress).Append("/").Append(n.Target).Append(")");
+            if (n.Def.Condition != null && n.Def.Condition.Type == TutorialEvents.Draw)
+                sb.Append("   draw: ").Append(n.Def.Condition.Key);
+            return sb.ToString();
+        }
+
         void RefreshTracker()
         {
-            var entries = new List<string>();
+            var tracking = e.Tracking;
+            var tracked = tracking.Tracked();
+            var sides = tracking.ActiveSideQuests();
+            var leaves = e.Quests.ActiveLeaves();
+
+            // Each row: side quest id (null for a plain line) and its text.
+            var rows = new List<KeyValuePair<string, string>>();
             string head = null;
-            foreach (var n in e.Quests.ActiveLeaves())
+            if (showSide)
             {
-                var chore = n;
-                while (chore.Parent != null && chore.Parent.Parent != null) chore = chore.Parent;
-                if (head == null) head = chore.Def.Title;
-
-                var sb = new StringBuilder(n.Def.Title);
-                if (n.Target > 1) sb.Append(" (").Append(n.Progress).Append("/").Append(n.Target).Append(")");
-                if (n.Def.Condition != null && n.Def.Condition.Type == TutorialEvents.Draw)
-                    sb.Append("   draw: ").Append(n.Def.Condition.Key);
-                entries.Add(sb.ToString());
+                foreach (var q in sides)
+                {
+                    rows.Add(new KeyValuePair<string, string>(q.Id, q.Def.Title));
+                    foreach (var n in leaves)
+                        if (tracking.SideOf(n) == q) rows.Add(new KeyValuePair<string, string>(null, "-  " + StepText(n)));
+                }
+                if (sides.Count == 0) rows.Add(new KeyValuePair<string, string>(null, "No side quests yet."));
             }
-            foreach (var c in e.Quests.Choices()) entries.Add(c.Def.Title + " (pick one)");
+            else
+            {
+                foreach (var n in leaves)
+                {
+                    if (tracking.SideOf(n) != null) continue;
+                    var chore = n;
+                    while (chore.Parent != null && chore.Parent.Parent != null) chore = chore.Parent;
+                    if (head == null) head = chore.Def.Title;
+                    rows.Add(new KeyValuePair<string, string>(null, "-  " + StepText(n)));
+                }
+                foreach (var c in e.Quests.Choices()) rows.Add(new KeyValuePair<string, string>(null, "-  " + c.Def.Title + " (pick one)"));
+            }
 
-            string key = head + "|" + string.Join("|", entries.ToArray());
-            if (key == trackerKey) return;
-            trackerKey = key;
+            var key = new StringBuilder().Append(showSide).Append(tracked != null ? tracked.Id : "").Append(sides.Count).Append(head);
+            foreach (var r in rows) key.Append('|').Append(r.Key).Append(r.Value);
+            if (key.ToString() == trackerKey) return;
+            trackerKey = key.ToString();
 
-            SetShown(tracker, entries.Count > 0);
+            SetShown(tracker, leaves.Count > 0 || rows.Count > 0 && !showSide);
+            mainTab.EnableInClassList("open", !showSide);
+            sideTab.EnableInClassList("open", showSide);
+            sideTab.text = "Side (" + sides.Count + ")";
             trackerTitle.text = head ?? "";
             SetShown(trackerTitle, !string.IsNullOrEmpty(head));
             trackerLines.Clear();
-            foreach (var text in entries)
+            foreach (var r in rows)
             {
-                var l = new Label("-  " + text);
+                if (r.Key != null)
+                {
+                    string id = r.Key;
+                    bool on = tracked != null && tracked.Id == id;
+                    var button = new Button { text = (on ? "[Tracking] " : "") + r.Value };
+                    button.AddToClassList("btn");
+                    button.AddToClassList("hud-quest");
+                    button.EnableInClassList("tracked", on);
+                    button.focusable = false;
+                    button.clicked += () => Track(on ? null : id, false);
+                    trackerLines.Add(button);
+                    continue;
+                }
+                var l = new Label(r.Value);
                 l.AddToClassList("hud-line-item");
                 l.pickingMode = PickingMode.Ignore;
                 trackerLines.Add(l);
@@ -321,11 +394,14 @@ namespace GameUnity.Ui
             bool showCanister = canister != null && !e.Conversation.Active;
             bool showHealth = p != null && (string.IsNullOrEmpty(healthFlag) || e.Facts.HasFlag(healthFlag));
 
-            SetShown(status, p != null || showCanister);
+            SetShown(status, p != null || showCanister || (e.HasQuickHeal && !e.Conversation.Active));
             SetShown(healthBox, showHealth);
             SetShown(metaLine, p != null);
             SetShown(canisterLine, showCanister);
             if (showCanister) canisterLine.text = canister;
+            bool showQuick = e.HasQuickHeal && !e.Conversation.Active;
+            SetShown(quickHealLine, showQuick);
+            if (showQuick) quickHealLine.text = "[H / D-pad down]  " + e.QuickHealName + "  x" + e.QuickHealCount;
             if (p == null) return;
 
             var health = p.Health;

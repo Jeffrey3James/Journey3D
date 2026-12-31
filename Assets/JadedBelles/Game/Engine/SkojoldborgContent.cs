@@ -1,5 +1,6 @@
 using Conversations;
 using GameModel;
+using Quests;
 
 namespace GameCore
 {
@@ -16,10 +17,29 @@ namespace GameCore
       e.Register(SkojoldborgConversations.AnslyShedsPackConversation());
       e.Register(SkojoldborgConversations.AnslyDefeatedConversation());
 
+      AddReach(e);
+
       e.Register(BouncingBobbiConversations.JedburgBoardConversation());
       e.Register(BouncingBobbiConversations.MoleLetterConversation());
       e.Register(BouncingBobbiConversations.DropOffConversation());
       e.Register(BouncingBobbiConversations.BobbyCellConversation());
+    }
+
+    static void AddReach ( GameEngine e ) {
+      e.Register(ReachConversations.Passage());
+      e.Register(ReachConversations.Library());
+      e.Register(ReachConversations.Result());
+      On(e, new QuestId("sk_hall"), ReachConversations.Convos.Passage);
+      On(e, SkojoldborgModel.Steps.LibraryPuzzles, ReachConversations.Convos.Library);
+      for (int i = 0; i < 4; i++) {
+        e.Register(ReachConversations.Report(i));
+        On(e, SkojoldborgModel.Steps.TowerGroup[i], ReachConversations.Convos.Reports[i]);
+      }
+      On(e, SkojoldborgModel.Steps.DefeatMary, ReachConversations.Convos.Result);
+    }
+
+    static void On ( GameEngine e, QuestId step, ConversationId id ) {
+      if (e.Quests.Get(step) != null) e.InterruptWhen(step, NodeState.Completed, id);
     }
   }
 }

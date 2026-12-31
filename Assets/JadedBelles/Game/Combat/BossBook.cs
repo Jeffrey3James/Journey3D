@@ -25,12 +25,23 @@ namespace Game.Combat
         /// <summary>Which phase (0 first) a health fraction belongs to.</summary>
         public int PhaseFor(float fraction)
         {
-            int phase = (int)((1f - fraction) * Sections + 0.0001f);
-            return Math.Max(0, Math.Min(Sections - 1, phase));
+            int phase = 0;
+            while (phase < Sections - 1 && fraction <= FloorOf(phase) + 0.0001f) phase++;
+            return phase;
         }
 
         /// <summary>The health fraction where this phase ends. 0 for the last one.</summary>
-        public float FloorOf(int phase) { return Math.Max(0f, 1f - (phase + 1f) / Sections); }
+        public float FloorOf(int phase)
+        {
+            if (floors != null) return phase >= 0 && phase < floors.Length ? floors[phase] : 0f;
+            return Math.Max(0f, 1f - (phase + 1f) / Sections);
+        }
+
+        readonly float[] floors;
+
+        /// <summary>Uneven phases: the health fraction where each phase but the last ends, highest first.</summary>
+        public BossDef(string key, string name, float[] phaseFloors, float health, string pantry, string pantryLine)
+            : this(key, name, phaseFloors.Length + 1, health, pantry, pantryLine) { floors = (float[])phaseFloors.Clone(); }
     }
 
     public static class BossBook
@@ -40,7 +51,7 @@ namespace Game.Combat
         static BossBook()
         {
             Add(new BossDef("banyorp", "Banyorp", 2, 600f, "The Keep Larder", "Salt pork and black bread from Banyorp's own stores."));
-            Add(new BossDef("mary_the_fogger", "Mary the Fogger", 3, 0f, "The Atrium Pantry", "What the old Reach put by for winter."));
+            Add(new BossDef("mary_the_fogger", "Mary the Fogger", new[] { 0.75f, 0.25f }, 0f, "The Atrium Pantry", "What the old Reach put by for winter."));
             Add(new BossDef("antzy_ansly", "Antzy Ansly", 3, 0f, "The Gatewatch Mess", "The night shift's supper, still warm."));
             Add(new BossDef("dire_wolf_boss", "Dire Wolf Alpha", 3, 0f, "The Hunter's Cache", "Smoked meat a hunter never came back for."));
         }
@@ -70,7 +81,7 @@ namespace Game.Combat
                 case "penelope": case "valeria": return 150;
                 case "thornyell": return 200;
                 case "banyorp": return 300;
-                case "mary_the_fogger": return 400;
+                case "mary_the_fogger": return 700;
                 case "antzy_ansly": return 500;
                 default: return 0;
             }

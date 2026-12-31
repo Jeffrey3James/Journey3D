@@ -50,6 +50,15 @@ namespace Game.Combat
             return true;
         }
 
+        /// <summary>Shatters the shield whether or not it is worn down, stunning the holder.</summary>
+        public void Break()
+        {
+            _worn = 0f;
+            _broken = BreakSeconds;
+            Raised = false;
+            if (GuardBroken != null) GuardBroken();
+        }
+
         public void Reset() { _worn = _delay = _broken = 0f; Raised = false; }
     }
 }

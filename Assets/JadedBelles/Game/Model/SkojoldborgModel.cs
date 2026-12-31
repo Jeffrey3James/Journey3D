@@ -95,7 +95,17 @@ namespace GameModel {
       public const string Mary = "mary_the_fogger";
       public const string AntzyAnsly = "antzy_ansly";
       public const string AtriumGuard = "atrium_guard";
-      public const string TowerElite = "tower_elite";   // PLACEHOLDER: one key for all four towers; give each tower its own if needed
+      public const string Cyprysis = "cyprysis";      // LT
+      public const string Plavetus = "plavetus";      // SGT
+      public const string Mes = "mes";                // SGT
+      public const string ThornyellEmpowered = "thornyell_empowered";   // the Weather tower
+      public const string ThornyellAlly = "thornyell_ally";             // returns in Mary's phase 2
+      public const string MaryMinion = "mary_minion";
+      public const string CloudMonster = "cloud_monster";
+      public const string FogCube = "fog_cube";
+
+      /// <summary>Quest event for one officer (or the empowered Thornyell) beaten at tower 0-3.</summary>
+      public static string Squad (int tower) { return "tower_" + (tower + 1) + "_squad"; }
     }
 
     public static class CutsceneIds {
@@ -117,7 +127,7 @@ namespace GameModel {
 
     // PLACEHOLDER counts: design has not fixed these yet.
     public const int LibraryPuzzleCount = 3;
-    public const int ElitesPerTower = 4;
+    public const int OfficersPerTower = 3;    // Cyprysis, Plavetus, Mes
     public const int MunitionsCacheCount = 8;   // the "8 locations"
   }
 }

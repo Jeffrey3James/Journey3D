@@ -19,6 +19,7 @@ namespace GameUnity
         static readonly Color Fire = new Color(1f, 0.3f, 0f);
 
         Transform mouths, vents, hazards;
+        Color warnColor = Warn, flameColor = Fire;   // Mary's are ice
         readonly float[] laneZ = new float[Lanes], left = new float[Lanes], right = new float[Lanes];
         readonly Renderer[,] mouthGlow = new Renderer[Lanes, 2];
         readonly List<Vector3> ventSpots = new List<Vector3>();
@@ -158,7 +159,7 @@ namespace GameUnity
 
         void Circle(Vector3 centre, float radius, float damage)
         {
-            var mark = Disc(hazards, centre, radius, Warn, 0.07f);
+            var mark = Disc(hazards, centre, radius, warnColor, 0.07f);
             StartCoroutine(Burn(new[] { mark }, new List<Vector3> { centre }, damage,
                 p => new Vector2(p.x - centre.x, p.z - centre.z).magnitude <= radius, null));
         }
@@ -168,13 +169,13 @@ namespace GameUnity
         {
             for (float t = 0f; t < warnSeconds; t += Frozen ? 0f : Time.deltaTime)
             {
-                foreach (var m in marks) Paint(m, Mathf.PingPong(t * 6f, 1f) > 0.5f ? Warn : Fire);
+                foreach (var m in marks) Paint(m, Mathf.PingPong(t * 6f, 1f) > 0.5f ? warnColor : flameColor);
                 yield return null;
             }
 
             var flames = new List<Renderer>();
             foreach (var spot in at)
-                flames.Add(Shape(PrimitiveType.Capsule, hazards, spot + Vector3.up, new Vector3(0.9f, 1.2f, 0.9f), Fire, false));
+                flames.Add(Shape(PrimitiveType.Capsule, hazards, spot + Vector3.up, new Vector3(0.9f, 1.2f, 0.9f), flameColor, false));
 
             var burnt = new HashSet<PlayerCombat3D>();
             for (float t = 0f; t < 0.8f; t += Frozen ? 0f : Time.deltaTime)

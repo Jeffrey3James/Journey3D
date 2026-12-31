@@ -51,9 +51,9 @@ namespace Conversations {
         .Then(Effect.Raise(ConditionTypes.Talk, SkojoldborgModel.Who.Jedburg));
     }
 
-    /// <summary>PLACEHOLDER line: Christian points to the four towers.</summary>
+    /// <summary>DRAFT line: Christian points to the four towers.</summary>
     public static ConversationDef ChristianTowersConversation () {
-      var line = Line.Of(new Speaker("Christian"), "PLACEHOLDER: Four towers. Clear every one of them.");
+      var line = Line.Of(new Speaker("Christian"), "DRAFT: See those four towers? The rest of our army can't move until they're ours. Take Signal, Prison and Granary in any order. Weather comes last.");
       return new ConversationDef(Convos.ChristianTowers, line)
         .Then(Effect.Raise(ConditionTypes.Talk, SkojoldborgModel.Who.Christian));
     }

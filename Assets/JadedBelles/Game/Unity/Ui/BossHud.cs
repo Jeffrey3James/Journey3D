@@ -46,6 +46,9 @@ namespace GameUnity.Ui
                     var fill = new VisualElement();
                     fill.AddToClassList("boss-fill");
                     section.Add(fill);
+                    // Left to right is last phase to first, each as wide as its share of the health.
+                    section.style.flexBasis = 0f;
+                    section.style.flexGrow = Top(boss, boss.Def.Sections - 1 - i) - boss.Def.FloorOf(boss.Def.Sections - 1 - i);
                     track.Add(section);
                     fills.Add(fill);
                 }
@@ -53,8 +56,14 @@ namespace GameUnity.Ui
 
             // The bar empties from the right, so the rightmost section is phase 1.
             for (int i = 0; i < fills.Count; i++)
-                fills[i].style.width = Length.Percent(Mathf.Clamp01(boss.Fraction * fills.Count - i) * 100f);
+            {
+                int phase = fills.Count - 1 - i;
+                float lo = boss.Def.FloorOf(phase), hi = Top(boss, phase);
+                fills[i].style.width = Length.Percent(Mathf.Clamp01((boss.Fraction - lo) / (hi - lo)) * 100f);
+            }
         }
+
+        static float Top(BossEncounter boss, int phase) { return phase == 0 ? 1f : boss.Def.FloorOf(phase - 1); }
 
         void OnDisable() { if (root != null) backend.UnmountHud(root); root = null; }
     }

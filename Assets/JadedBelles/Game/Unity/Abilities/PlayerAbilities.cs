@@ -103,6 +103,8 @@ namespace GameUnity
             new[] { AbilityIds.MirrorSurface, AbilityIds.Glassing, AbilityIds.GolemShell, AbilityIds.AuraBridge },
             new[] { AbilityIds.MirrorShield, AbilityIds.PillarCage, AbilityIds.Puppetmaster, AbilityIds.HoldFast },
             new[] { AbilityIds.FearThread },
+            new[] { AbilityIds.CinderPalm, AbilityIds.Fireball, AbilityIds.FireNova, AbilityIds.Sunfall },
+            new[] { AbilityIds.AuraCleaver, AbilityIds.BindingLash },
             new[] { AbilityIds.MountainPosture, AbilityIds.Rebound, AbilityIds.Fortress, AbilityIds.Colossus },
             new[] { AbilityIds.StandingDead, AbilityIds.FlashFreeze, AbilityIds.LivingLightning, AbilityIds.MakeWeightless },
             new[] { AbilityIds.Overweight, AbilityIds.UnmakeArmor, AbilityIds.Soften, AbilityIds.Skyfall },
