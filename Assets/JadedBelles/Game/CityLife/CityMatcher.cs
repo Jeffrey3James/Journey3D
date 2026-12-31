@@ -48,6 +48,14 @@ namespace CityLife {
   public static class CityMatcher {
     public static IEnumerable<WorldSites.Site> Cities { get { return WorldSites.All.Where(s => s.Kind == WorldSites.SiteKind.City); } }
 
+    // Story steps staged somewhere other than the city their names suggest: step id -> city id.
+    // The Skojoldborg Reach raid, from the secret passage through Mary, is fought in Hrafnsby village.
+    static readonly Dictionary<string, string> StagedAt = new[] {
+        "sk_hall", "sk_camp", "sk_plan",
+        SkojoldborgModel.Steps.Part11.Value, SkojoldborgModel.Steps.Part12.Value,
+        SkojoldborgModel.Steps.Part13.Value, SkojoldborgModel.Steps.Part14.Value,
+      }.ToDictionary(id => id, id => BouncingBobbiModel.Location.HrafsnbyVillage.Value);
+
     static string Norm (string s) { return new string((s ?? "").ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray()); }
 
     /// <summary>The word that identifies a city in story text: "Winthorpe Valley" is "winthorpe".</summary>
@@ -94,10 +102,17 @@ namespace CityLife {
 
     // A node belongs to the city when its title or id names it, or when it is a Reach step for the city's marker.
     static void Walk (QuestNodeDef node, CityPlan plan, bool inside) {
-      var named = Cities.Where(c => Norm(node.Title).Contains(Token(c)) || Norm(node.Id).Contains(Token(c))).ToList();
-      bool mine = named.Any(c => c.Id == plan.Site.Id);
-      if (inside && named.Count > 0 && !mine) inside = false;        // a nested mission that belongs to another city
-      if (!inside && (mine || (node.Condition != null && node.Condition.Type == ConditionTypes.Reach && node.Condition.Key == plan.Site.Id))) {
+      bool enters;
+      if (StagedAt.TryGetValue(node.Id, out var stage)) {             // the table wins over names
+        inside = false;
+        enters = stage == plan.Site.Id;
+      } else {
+        var named = Cities.Where(c => Norm(node.Title).Contains(Token(c)) || Norm(node.Id).Contains(Token(c))).ToList();
+        bool mine = named.Any(c => c.Id == plan.Site.Id);
+        if (inside && named.Count > 0 && !mine) inside = false;        // a nested mission that belongs to another city
+        enters = !inside && (mine || (node.Condition != null && node.Condition.Type == ConditionTypes.Reach && node.Condition.Key == plan.Site.Id));
+      }
+      if (enters) {
         inside = true;
         plan.Missions.Add(node.Title);
         plan.MissionIds.Add(node.Id);
