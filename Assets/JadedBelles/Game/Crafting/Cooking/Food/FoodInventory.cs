@@ -28,6 +28,8 @@ namespace CraftingSystem.Cooking.Food
             return true;
         }
 
+        public void Clear() { _items.Clear(); }
+
         public bool Remove(Dish dish)
         {
             return _items.Remove(dish);

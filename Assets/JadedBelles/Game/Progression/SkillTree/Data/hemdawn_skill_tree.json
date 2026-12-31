@@ -176,9 +176,9 @@
           "id": "dawnward_20",
           "index": 20,
           "tier": 2,
-          "name": "Dawn Bulwark",
-          "type": "Buff",
-          "effect": "Blocking costs 20% less stamina."
+          "name": "Sunfall",
+          "type": "Active",
+          "effect": "Bring both fists down: damage and briefly pin everything around you."
         },
         {
           "id": "dawnward_21",
@@ -488,9 +488,9 @@
           "id": "dawnshift_08",
           "index": 8,
           "tier": 1,
-          "name": "Warm Hands",
-          "type": "Buff",
-          "effect": "Take 10% less damage from the last element you imbued."
+          "name": "Cinder Palm",
+          "type": "Active",
+          "effect": "A burst of fire from your hand."
         },
         {
           "id": "dawnshift_09",
@@ -576,9 +576,9 @@
           "id": "dawnshift_19",
           "index": 19,
           "tier": 2,
-          "name": "Conductive",
-          "type": "Buff",
-          "effect": "Shock spreads to wet targets."
+          "name": "Fire Nova",
+          "type": "Active",
+          "effect": "A ring of fire around you."
         },
         {
           "id": "dawnshift_20",
@@ -952,9 +952,9 @@
           "id": "dawnreach_15",
           "index": 15,
           "tier": 2,
-          "name": "Swift Bolts",
-          "type": "Buff",
-          "effect": "Projectile speed +20%."
+          "name": "Fireball",
+          "type": "Active",
+          "effect": "A heavy shot of fire."
         },
         {
           "id": "dawnreach_16",
@@ -1344,9 +1344,9 @@
           "id": "dawnforge_13",
           "index": 13,
           "tier": 2,
-          "name": "Twin Blades",
-          "type": "Buff",
-          "effect": "Wield two forged weapons at once."
+          "name": "Aura Cleaver",
+          "type": "Active",
+          "effect": "A wide swing with a great blade of aura."
         },
         {
           "id": "dawnforge_14",
@@ -1768,9 +1768,9 @@
           "id": "dawnbind_15",
           "index": 15,
           "tier": 2,
-          "name": "Strained Bind",
-          "type": "Buff",
-          "effect": "Targets who struggle against a bind take damage."
+          "name": "Binding Lash",
+          "type": "Active",
+          "effect": "Lash up to three enemies and hold them."
         },
         {
           "id": "dawnbind_16",

@@ -47,6 +47,13 @@ namespace GameCore
         public List<int> CanisterUnits = new List<int>();              // ... and how many units
         public List<SerializableGuid> StashItems = new List<SerializableGuid>();   // stash contents: item guid ...
         public List<int> StashCounts = new List<int>();            // ... and how many
+        public List<string> FoodRecipes = new List<string>();      // carried dishes: recipe id ...
+        public List<string> FoodNames = new List<string>();        // ... name ...
+        public List<int> FoodQualities = new List<int>();          // ... WaterQuality as a number ...
+        public List<int> FoodHeals = new List<int>();              // ... and how much it heals
+        public string QuickHealRecipe;                             // empty = nothing in the quick heal slot
+        public string QuickHealName;
+        public int QuickHealQuality;
     }
 
     /// <summary>
@@ -80,7 +87,7 @@ namespace GameCore
         public string ActiveStationType { get; private set; }
         /// <summary>The kinds of crafting table: their layout, slots and rules. Register your own; see GameCore.Ui.CraftStationDefaults.</summary>
         public readonly GameCore.Ui.CraftStationBook Stations = new GameCore.Ui.CraftStationBook();
-        /// <summary>Cooked dishes the player carries (each keeps its quality). Not saved yet.</summary>
+        /// <summary>Cooked dishes the player carries (each keeps its quality).</summary>
         public readonly CF.FoodInventory Food = new CF.FoodInventory(30);
         /// <summary>The shop whose panel is open right now (null when none). Set when the player uses a Shop interactable.</summary>
         public InventorySystem.Market ActiveShop { get; private set; }
@@ -693,6 +700,14 @@ namespace GameCore
                 s.OpeningOpen.Add(kv.Value.IsOpen);
                 s.OpeningLocked.Add(kv.Value.IsLocked);
             }
+            foreach (var dish in Food.Items)
+            {
+                s.FoodRecipes.Add(dish.RecipeId); s.FoodNames.Add(dish.Name);
+                s.FoodQualities.Add((int)dish.Quality); s.FoodHeals.Add(dish.Heal);
+            }
+            s.QuickHealRecipe = QuickHealRecipeId;
+            s.QuickHealName = QuickHealName;
+            s.QuickHealQuality = (int)QuickHealQuality;
             return s;
         }
 
@@ -764,6 +779,10 @@ namespace GameCore
                 if (ItemDb.TryGetId(s.StashItems[i], out stashId)) Inventory.Stash.Add(stashId, s.StashCounts[i]);
                 else SkippedOnLoad.Add(s.StashItems[i]);   // an item that is no longer registered cannot come back
             }
+            Food.Clear();
+            for (int i = 0; i < s.FoodRecipes.Count && i < s.FoodNames.Count && i < s.FoodQualities.Count && i < s.FoodHeals.Count; i++)
+                Food.TryAdd(new CK.Dish(s.FoodRecipes[i], s.FoodNames[i], (CL.WaterQuality)s.FoodQualities[i], s.FoodHeals[i]));
+            SetQuickHeal(s.QuickHealRecipe, s.QuickHealName, (CL.WaterQuality)s.QuickHealQuality);
             usedWhileAway.Clear();
             for (int i = 0; i < s.UsedInteractables.Count; i++)
             {

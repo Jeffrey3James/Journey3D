@@ -23,7 +23,7 @@ namespace GameUnity
         readonly List<GameObject> spawned = new List<GameObject>();
         readonly Dictionary<string, Transform> bonesByPath = new Dictionary<string, Transform>();
         readonly Dictionary<string, Transform> bonesByName = new Dictionary<string, Transform>();
-        Transform hips;
+        Transform hips, headBone;
         Equipment equipment;
         bool ready;
 
@@ -111,6 +111,11 @@ namespace GameUnity
                 else if (animator != null) model = animator.transform;
             }
             hips = model != null ? FindDeep(model, "Hips") : null;
+            // Rigs that name bones differently (Synty Sidekick) are found through the humanoid avatar.
+            var rig = model != null ? model.GetComponentInChildren<Animator>() : null;
+            if (rig == null && model != null) rig = model.GetComponentInParent<Animator>();
+            bool human = rig != null && rig.isHuman;
+            if (hips == null && human) hips = rig.GetBoneTransform(HumanBodyBones.Hips);
             if (hips == null)
             {
                 Debug.LogError("[Armor] No 'Hips' bone found. Assign the character model on ArmorVisuals.", this);
@@ -118,8 +123,9 @@ namespace GameUnity
             }
 
             baseScale = model.localScale;
-            var head = FindDeep(hips, "Head");
-            if (head != null) headMeshes.AddRange(head.GetComponentsInChildren<MeshRenderer>());
+            headBone = FindDeep(hips, "Head");
+            if (headBone == null && human) headBone = rig.GetBoneTransform(HumanBodyBones.Head);
+            if (headBone != null) headMeshes.AddRange(headBone.GetComponentsInChildren<MeshRenderer>());
 
             foreach (var r in model.GetComponentsInChildren<SkinnedMeshRenderer>())
                 if (r.enabled) baseBody.Add(r);
@@ -161,7 +167,22 @@ namespace GameUnity
                 Debug.LogWarning("[Armor] '" + source.name + "' has no active SkinnedMeshRenderer.", source);
                 return false;
             }
-            Copy(body, material);
+            // A mesh made for another skeleton would collapse onto the hips, so leave the base body on.
+            var sourceBones = body.bones;
+            int known = 0;
+            foreach (var bone in sourceBones) if (bone != null && bonesByName.ContainsKey(bone.name)) known++;
+            if (known * 2 < sourceBones.Length)
+            {
+                Debug.LogWarning("[Armor] '" + source.name + "' is built for a different skeleton than the player.", source);
+                return false;
+            }
+
+            bool polygon = false;
+            foreach (var bone in sourceBones) if (bone != null && bone.name == "Hips") polygon = true;
+            if (polygon) Copy(body, material);
+            else   // Sidekick characters are made of several parts: wear them all
+                foreach (var part in source.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                    if (part.sharedMesh != null && IsOn(part.transform, source.transform)) Copy(part, material);
             return true;
         }
 
@@ -178,7 +199,8 @@ namespace GameUnity
             }
 
             Transform bone;
-            if (!bonesByName.TryGetValue(part.bone, out bone))
+            if (!bonesByName.TryGetValue(part.bone, out bone) && part.bone == "Head") bone = headBone;
+            if (bone == null)
             {
                 Debug.LogWarning("[Armor] No bone named '" + part.bone + "' for " + part.prefab.name + ".", this);
                 return;

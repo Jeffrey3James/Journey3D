@@ -38,6 +38,7 @@ namespace Game.Abilities
         public const int Delayed = 24;
         public const int Bogged = 25;
         public const int Hushed = 26;
+        public const int Brittle = 27;   // blunt hits land 25% harder
     }
 
     /// <summary>
@@ -121,6 +122,7 @@ namespace Game.Abilities
             r.Register(new StatusDef(StatusIds.Puppeted, "Puppeted"));
             r.Register(new StatusDef(StatusIds.Feared, "Feared"));
             r.Register(new StatusDef(StatusIds.Turned, "Turned"));
+            r.Register(new StatusDef(StatusIds.Brittle, "Brittle"));
             var posture = new StatusDef(StatusIds.Posture, "Posture"); posture.MoveScale = 1f;
             posture.Stats.Add(new StatusStat(StatId.DamageCut, 40f));
             r.Register(posture);

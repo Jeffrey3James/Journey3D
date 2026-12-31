@@ -146,6 +146,25 @@ namespace Game.Abilities
             r.Register(new AbilityDef(AbilityIds.FearThread, "Fear Thread")
             { Description = "Send an enemy fleeing for 4 seconds.", ManaCost = 18f, Cooldown = 16f, CastTime = 0.15f, RequireTargets = true, Selector = Near(9f) }.Add(new InflictStatus(StatusIds.Feared, 4f)));
 
+            // ---- Added after playtesting --------------------------------------------------------------------
+            r.Register(new AbilityDef(AbilityIds.CinderPalm, "Cinder Palm")
+            { Description = "A burst of fire from your hand.", ManaCost = 8f, Cooldown = 3f, CastTime = 0.1f, RequireTargets = true, Selector = Cone(5f, 60f) }.Add(new DamageEffect(18f, DamageType.Fire)));
+
+            r.Register(new AbilityDef(AbilityIds.Sunfall, "Sunfall")
+            { Description = "Bring both fists down: damage and briefly pin everything around you.", ManaCost = 18f, Cooldown = 10f, CastTime = 0.3f, RequireTargets = true, Selector = Cone(5f, 360f) }.Add(new DamageEffect(22f, DamageType.Physical)).Add(new InflictStatus(StatusIds.Rooted, 1f)));
+
+            r.Register(new AbilityDef(AbilityIds.FireNova, "Fire Nova")
+            { Description = "A ring of fire around you.", ManaCost = 22f, Cooldown = 12f, CastTime = 0.25f, RequireTargets = true, Selector = Cone(6f, 360f) }.Add(new DamageEffect(28f, DamageType.Fire)));
+
+            r.Register(new AbilityDef(AbilityIds.Fireball, "Fireball")
+            { Description = "A heavy shot of fire.", ManaCost = 16f, Cooldown = 6f, CastTime = 0.4f, RequireTargets = true, Selector = Cone(14f, 30f, 1) }.Add(new DamageEffect(32f, DamageType.Fire)));
+
+            r.Register(new AbilityDef(AbilityIds.AuraCleaver, "Aura Cleaver")
+            { Description = "A wide swing with a great blade of aura.", ManaCost = 14f, Cooldown = 5f, CastTime = 0.25f, RequireTargets = true, Selector = Cone(4.5f, 150f) }.Add(new DamageEffect(34f)));
+
+            r.Register(new AbilityDef(AbilityIds.BindingLash, "Binding Lash")
+            { Description = "Lash up to three enemies and hold them.", ManaCost = 18f, Cooldown = 10f, CastTime = 0.2f, RequireTargets = true, Selector = Cone(10f, 90f, 3) }.Add(new DamageEffect(14f)).Add(new InflictStatus(StatusIds.Rooted, 2f)));
+
             // ---- Tiers IV and V ---------------------------------------------------------------------------------
             r.Register(new AbilityDef(AbilityIds.MountainPosture, "Mountain Posture")
             { Description = "Nearby enemies come for you and you take 40% less damage for 10 seconds.", ManaCost = 24f, Cooldown = 35f, CastTime = 0.2f, Selector = new RadiusSelector(10f, TargetTeam.Enemies, false) }.Add(new InflictStatus(StatusIds.Posture, 10f, true)).Add(new InflictStatus(StatusIds.Taunted, 10f)));
@@ -277,7 +296,7 @@ namespace Game.Abilities
                 CastTime = 0.3f,
                 RequireTargets = true,
                 Selector = Cone(2.5f, 70f)
-            }.Add(new DamageEffect(18f, DamageType.Physical)));
+            }.Add(new BreakGuardEffect()).Add(new DamageEffect(18f, DamageType.Physical)));
 
             // dawnshift_06
             r.Register(new AbilityDef(AbilityIds.StickyPalm, "Sticky Palm")
@@ -327,12 +346,12 @@ namespace Game.Abilities
             r.Register(new AbilityDef(AbilityIds.AuraBlade, "Aura Blade")
             {
                 Description = "Slash with a dagger of aura.",
-                ManaCost = 7f,
-                Cooldown = 2f,
+                ManaCost = 6f,
+                Cooldown = 1.5f,
                 CastTime = 0.05f,
                 RequireTargets = true,
-                Selector = Cone(2f, 90f)
-            }.Add(new DamageEffect(9f)));
+                Selector = Cone(3f, 120f)
+            }.Add(new DamageEffect(24f)));
 
             // dawnforge_07
             r.Register(new AbilityDef(AbilityIds.HammerStrike, "Hammer Strike")
@@ -460,13 +479,12 @@ namespace Game.Abilities
             // dawnforge_06
             r.Register(new AbilityDef(AbilityIds.AuraRope, "Aura Rope")
             {
-                Description = "Drag a distant enemy toward you.",
+                Description = "Pull an enemy to you. With nothing to catch, haul yourself forward.",
                 ManaCost = 12f,
                 Cooldown = 9f,
                 CastTime = 0.2f,
-                RequireTargets = true,
                 Selector = Cone(14f, 30f, 1)
-            }.Add(new PushEffect(-9f)));
+            }.Add(new PushEffect(-9f)).Add(new GrappleEffect(18f, 0.35f)));
 
             // dawnforge_09
             r.Register(new AbilityDef(AbilityIds.SteppingStone, "Stepping Stone")
@@ -548,7 +566,7 @@ namespace Game.Abilities
                 Cooldown = 12f,
                 RequireTargets = true,
                 Selector = Near(6f)
-            }.Add(new InflictStatus(StatusIds.Rooted, 3f)));
+            }.Add(new InflictStatus(StatusIds.Rooted, 3f)).Add(new InflictStatus(StatusIds.Brittle, 3f)));
 
             // dawnshift_14
             r.Register(new AbilityDef(AbilityIds.CorrosionTouch, "Corrosion Touch")

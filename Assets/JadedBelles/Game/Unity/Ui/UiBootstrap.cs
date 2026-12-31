@@ -36,6 +36,11 @@ namespace GameUnity.Ui
         public KeyCode bagKey = KeyCode.I;
         [Tooltip("Switches to the next equipped canister. Keys 1, 2 and 3 pick a canister slot directly.")]
         public KeyCode cycleCanisterKey = KeyCode.Q;
+        [Tooltip("Eats one of the food in the quick heal slot. On a controller this is D-pad down.")]
+        public KeyCode quickHealKey = KeyCode.H;
+        [Tooltip("Shortest time between two quick heals, so a double press doesn't eat two.")]
+        public float quickHealCooldown = 1f;
+        float nextQuickHeal;
 
         UiToolkitBackend backend;
         UiRouter router;
@@ -86,7 +91,22 @@ namespace GameUnity.Ui
                 else if (Input.GetKeyDown(KeyCode.Z)) e.SelectCanister(0);
                 else if (Input.GetKeyDown(KeyCode.X)) e.SelectCanister(1);
                 else if (Input.GetKeyDown(KeyCode.C)) e.SelectCanister(2);
+
+                if (!GameUnity.SkillTreeMenu.IsOpen && (Input.GetKeyDown(quickHealKey) || GamepadInput.QuickHeal)) QuickHeal(e);
             }
+        }
+
+        // Checks health first, so a press at full health doesn't waste food. The heal itself happens in OnDishEaten.
+        void QuickHeal(GameEngine e)
+        {
+            if (Time.time < nextQuickHeal) return;
+            var player = PlayerCombatLink.Combatant;
+            if (player == null || !player.Health.IsAlive) return;
+            if (!e.HasQuickHeal) { e.ShowToast("Pick a quick heal in your Bag, Food tab."); return; }
+            if (player.Health.Fraction >= 1f) { e.ShowToast("You're already at full health."); return; }
+            if (!e.EatQuickHeal()) { e.ShowToast("You're out of " + e.QuickHealName + "."); return; }
+            nextQuickHeal = Time.time + quickHealCooldown;
+            e.ShowToast("Ate " + e.QuickHealName + " (" + e.QuickHealCount + " left).");
         }
 
         // The HUD is mounted once per engine, and again if the UIDocument rebuilt its root (the old HUD went with it).

@@ -16,7 +16,7 @@ namespace GameUnity
     ///   R3           lock on              L3           fold the mission tab (hold: grimoire)
     ///   LB           next ability page    RB (tap)     next canister
     ///   RB (hold)    + Y / B / A / X = abilities 1-4 (top, right, bottom, left)
-    ///   D-pad        menus; in dialogue, up/down picks a choice
+    ///   D-pad        menus; in dialogue, up/down picks a choice; down = quick heal out in the world
     ///   Menu         bag (hold: pause and save menu)                  View         full map (D-pad up/down zooms)
     /// </summary>
     public static class GamepadInput
@@ -88,6 +88,7 @@ namespace GameUnity
         public static bool DpadDown { get { return Pad != null && Hit(Pad.dpad.down); } }
         public static bool DpadLeft { get { return Pad != null && Hit(Pad.dpad.left); } }
         public static bool DpadRight { get { return Pad != null && Hit(Pad.dpad.right); } }
+        public static bool QuickHeal { get { return DpadDown; } }
 
         static ButtonControl Slot(int slot)
         {
@@ -127,6 +128,7 @@ namespace GameUnity
         public static bool DpadDown { get { return false; } }
         public static bool DpadLeft { get { return false; } }
         public static bool DpadRight { get { return false; } }
+        public static bool QuickHeal { get { return false; } }
         public static bool AbilityPressed(int slot) { return false; }
         public static bool AbilityReleased(int slot) { return false; }
 #endif

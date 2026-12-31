@@ -89,6 +89,28 @@ namespace Game.Combat
             m.ApplyDamage(new DamageResult { Amount = 100000f });
             Check(System.Math.Abs(m.Health.Current - m.Health.Max * 0.5f) < 1f, "UNDAWNING rises at half health");
 
+            var guard = new ShieldGuard { RaiseDelay = 0f };
+            guard.Tick(0.1f, true);
+            guard.Break();
+            Check(guard.Broken && !guard.TryBlock(new Vec2(0f, 0f), new Vec2(1f, 0f), new Vec2(1f, 0f), 5f), "a broken guard blocks nothing");
+
+            var braced = new Dummy(10, 1);
+            braced.ApplyStatus(StatusIds.Braced, 3f, 0);
+            Check(!braced.CanBeShoved(8f), "Iron Stance holds against knockback");
+
+            var rusty = new Dummy(11, 1);
+            rusty.ApplyStatus(StatusIds.Sundered, 8f, 0);
+            rusty.ApplyStatus(StatusIds.Sundered, 8f, 0);
+            float wasRusty = rusty.Health.Current;
+            rusty.ApplyDamage(new DamageResult { Amount = 10f, Type = DamageType.Magic });
+            Check(System.Math.Abs(rusty.Health.Current - (wasRusty - 12f)) < 0.01f, "Corrosion stacks");
+
+            var brittle = new Dummy(12, 1);
+            brittle.ApplyStatus(StatusIds.Brittle, 3f, 0);
+            float was = brittle.Health.Current;
+            brittle.ApplyDamage(new DamageResult { Amount = 20f, Type = DamageType.Physical });
+            Check(System.Math.Abs(brittle.Health.Current - (was - 25f)) < 0.01f, "Brittle takes more blunt damage");
+
             _log.AppendLine(_failures == 0 ? "ALL PASSED" : _failures + " FAILED");
             return _log.ToString();
         }

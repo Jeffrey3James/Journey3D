@@ -30,6 +30,7 @@ namespace GameUnity.Ui
         VisualElement root, tracker, trackerLines, status, healthBox, healthFill, toast, prompt, dialogue, choicesBox;
         Button trackerHandle;
         Label trackerTitle, healthText, metaLine, canisterLine, toastText, promptText, speaker, line, continueHint;
+        Label quickHealLine;
 
         string toastMessage;
         float toastUntil;
@@ -66,6 +67,7 @@ namespace GameUnity.Ui
             healthText = root.Q<Label>("health-text");
             metaLine = root.Q<Label>("meta-line");
             canisterLine = root.Q<Label>("canister-line");
+            quickHealLine = root.Q<Label>("quickheal-line");
             toast = root.Q<VisualElement>("toast");
             toastText = root.Q<Label>("toast-text");
             prompt = root.Q<VisualElement>("prompt");
@@ -392,11 +394,14 @@ namespace GameUnity.Ui
             bool showCanister = canister != null && !e.Conversation.Active;
             bool showHealth = p != null && (string.IsNullOrEmpty(healthFlag) || e.Facts.HasFlag(healthFlag));
 
-            SetShown(status, p != null || showCanister);
+            SetShown(status, p != null || showCanister || (e.HasQuickHeal && !e.Conversation.Active));
             SetShown(healthBox, showHealth);
             SetShown(metaLine, p != null);
             SetShown(canisterLine, showCanister);
             if (showCanister) canisterLine.text = canister;
+            bool showQuick = e.HasQuickHeal && !e.Conversation.Active;
+            SetShown(quickHealLine, showQuick);
+            if (showQuick) quickHealLine.text = "[H / D-pad down]  " + e.QuickHealName + "  x" + e.QuickHealCount;
             if (p == null) return;
 
             var health = p.Health;

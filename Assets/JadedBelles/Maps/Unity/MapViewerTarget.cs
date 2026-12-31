@@ -17,6 +17,7 @@ namespace MapsUnity
         [SerializeField] bool useHeading = true;
 
         bool attached;
+        bool yields;   // a child has its own: that one draws the arrow, so there is only one
 
         public MapAreaId Area { get { return MapHost.Instance != null ? MapHost.Instance.PlayerArea : MapAreaId.None; } }
         public MapVec Position { get { return transform.position.ToMap(plane); } }
@@ -27,16 +28,23 @@ namespace MapsUnity
         public MarkerType Type { get { return MarkerType.Player; } }
         public bool IsVisible { get { return true; } }
 
-        void OnEnable() { TryAttach(); }
+        void OnEnable()
+        {
+            // The player root never turns but its model does, so when both carry this the model's wins.
+            yields = false;
+            foreach (var other in GetComponentsInChildren<MapViewerTarget>())
+                if (other != this && other.enabled) yields = true;
+            TryAttach();
+        }
 
-        void Update() { if (!attached) TryAttach(); }
+        void Update() { if (!attached && !yields) TryAttach(); }
 
         void OnDisable() { Detach(); }
 
         void TryAttach()
         {
             var map = MapHost.Map;
-            if (map == null) return;
+            if (map == null || yields) return;
             map.Viewer = this;
             map.Registry.Add(this);
             attached = true;

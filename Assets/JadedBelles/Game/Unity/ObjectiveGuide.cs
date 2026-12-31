@@ -105,8 +105,6 @@ namespace GameUnity
 
             foreach (var t in FindObjectsOfType<SceneTransitionTrigger>())
                 if (t.Target == scene) targets.Add(new Target { At = t.transform });
-            foreach (var t in FindObjectsOfType<SceneTransitionTrigger>())
-                if (t.Target == scene) targets.Add(new Target { At = t.transform });
         }
 
         static bool IsUsed(GameEngine engine, string id)

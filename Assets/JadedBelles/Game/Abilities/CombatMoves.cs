@@ -30,6 +30,30 @@ namespace Game.Abilities
         }
     }
 
+    /// <summary>Something holding a shield that can be shattered.</summary>
+    public interface IGuarded { void BreakGuard(); }
+
+    public sealed class BreakGuardEffect : IAbilityEffect
+    {
+        public void Apply(AbilityContext ctx)
+        {
+            foreach (var target in ctx.Targets)
+                if (target is IGuarded) ((IGuarded)target).BreakGuard();
+        }
+    }
+
+    /// <summary>With nothing to pull, the line catches the world and pulls you instead.</summary>
+    public sealed class GrappleEffect : IAbilityEffect
+    {
+        public readonly float Speed, Duration;
+        public GrappleEffect(float speed, float duration) { Speed = speed; Duration = duration; }
+
+        public void Apply(AbilityContext ctx)
+        {
+            if (ctx.Targets.Count == 0) new DashEffect(Speed, Duration).Apply(ctx);
+        }
+    }
+
     /// <summary>Answering Block: a short window in which the next hit is stopped and part of it goes back.</summary>
     public sealed class PerfectGuard
     {

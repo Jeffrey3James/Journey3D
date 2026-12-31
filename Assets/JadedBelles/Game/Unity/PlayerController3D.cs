@@ -153,6 +153,14 @@ namespace GameUnity
                 if (slide.sqrMagnitude > 0.0001f) motion += slide.normalized * tuning.steepSlideSpeed;
             }
 
+            // Slows on the player (Stoneskin) scale walking. Dashes and shoves are not slowed.
+            var slowed = PlayerCombatLink.Combatant;
+            if (slowed != null)
+            {
+                motion.x *= slowed.Status.MoveScale;
+                motion.z *= slowed.Status.MoveScale;
+            }
+
             if (dashLeft > 0f)
             {
                 dashLeft -= Time.deltaTime;
