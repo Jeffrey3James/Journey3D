@@ -1,5 +1,5 @@
 {
-    "folder": "Assets/Christian",
+    "folder": "",
     "male": "",
     "female": "",
     "matches": [
@@ -21,7 +21,7 @@
         {
             "oldGuid": "48e71803e3dc7e248a1a532cdef1be17",
             "mesh": "",
-            "newGuid": ""
+            "newGuid": "246401688924997488362363a925af8d"
         },
         {
             "oldGuid": "6f84430900ee9f246aa877a58c0085a0",
