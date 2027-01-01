@@ -143,6 +143,7 @@ namespace GameCore
 
             Quests.StateChanged += OnQuestState;
             Quests.RewardGranted += OnReward;
+            Quests.StateChanged += OnQuestStepXp;
             InitInterrupts();
 
             GameCore.Ui.CraftStationDefaults.RegisterAll(Stations);
@@ -516,6 +517,7 @@ namespace GameCore
                 case CK.PourResult.CanisterEmpty: ShowToast("Your canister is empty."); break;
                 case CK.PourResult.Busy: ShowToast("The stove is busy."); break;
                 case CK.PourResult.Mismatch: ShowToast("That won't mix with what is already in the pot."); break;
+                case CK.PourResult.Enough: ShowToast("The pot has enough liquid."); break;
             }
             return result;
         }
@@ -1019,8 +1021,27 @@ namespace GameCore
                 ShowToast("Skill tree unlocked. " + StartingSkillPoints + " skill points (K).");
         }
 
+        /// <summary>XP for finishing a quest step that doesn't name its own amount with .Grants(Experience.XP, n).</summary>
+        public const int QuestStepXp = 25;
+
+        void OnQuestStepXp(QuestNode node, NodeState old, NodeState now)
+        {
+            if (now != NodeState.Completed || !node.Def.IsLeaf) return;
+            foreach (var r in node.Def.Rewards)
+                if (r.Type == Experience.XP) return;   // OnReward pays that one
+            GrantXp(QuestStepXp);
+        }
+
+        void GrantXp(int amount)
+        {
+            if (amount <= 0 || PlayerLevels.IsMaxLevel) return;
+            int gained = PlayerLevels.AddXp(amount);
+            ShowToast("+" + amount + " XP" + (gained > 0 ? "  Level " + PlayerLevels.Level + "!" : ""));
+        }
+
         void OnReward(QuestNode node, Reward reward)
         {
+            if (reward.Type == Experience.XP) GrantXp(reward.Amount);
             // Items go straight into the bag; everything else is the game's to interpret via RewardGranted.
             var item = reward.Type as Item;
             if (item != null) GrantItem(item, reward.Amount);

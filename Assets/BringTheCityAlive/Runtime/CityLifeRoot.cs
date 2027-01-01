@@ -30,8 +30,46 @@ public sealed class CityLifeRoot : MonoBehaviour {
     if (e == null || e == registered) return e;
     if (content == null) content = new CityContent(CityMatcher.Plan(cityName, JourneyToTheEndQuest.JourneyToTheCapital()));   // same as the builder
     content.Register(e);
+    AddTowerFights();
     registered = e;
     return e;
+  }
+
+  bool towersAdded;
+
+  // The built city has the tower puzzles but not every officer fight. Add the missing ones beside each tower's entry.
+  // A city rebuilt with its own officers keeps those, so nothing spawns twice.
+  void AddTowerFights () {
+    if (towersAdded) return;
+    towersAdded = true;
+
+    var enemies = GetComponentsInChildren<EnemyController3D>(true);
+    var talks = GetComponentsInChildren<CityTalkAuthoring>(true);
+
+    for (int i = 0; i < 4; i++) {
+      string key = GameModel.SkojoldborgModel.EnemyKeys.Squad(i);
+      if (System.Array.Exists(enemies, x => x.key == key)) continue;
+
+      string propId = "_prop_tower_" + (i + 1) + "_in";
+      var entry = System.Array.Find(talks, t => t.id.EndsWith(propId));
+      if (entry == null) continue;   // not the city with the towers
+
+      var gate = new GameObject("While tower " + (i + 1) + " officers");
+      gate.transform.SetParent(transform, false);
+      // A few steps from the entry, toward the middle of the city.
+      var at = entry.transform.position;
+      var middle = new Vector3(transform.position.x, at.y, transform.position.z);
+      gate.transform.position = Vector3.MoveTowards(at, middle, 4f);
+
+      var fight = new GameObject("Tower " + (i + 1) + " officers");
+      fight.SetActive(false);
+      fight.transform.SetParent(gate.transform, false);
+      fight.AddComponent<TowerSquadFight>().tower = i;
+
+      var sleeper = gate.AddComponent<ActivateWhileStep>();
+      sleeper.stepId = GameModel.SkojoldborgModel.Steps.TowerElites[i].Value;
+      sleeper.target = fight;
+    }
   }
 
   void Update () {

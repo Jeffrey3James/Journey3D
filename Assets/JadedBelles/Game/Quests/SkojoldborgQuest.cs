@@ -12,7 +12,7 @@ namespace Quests {
     }
 
     public static QuestNodeDef RegainSkojoldborgReach () {
-      return Q.Group(Steps.RegainReach, "Regain Skojoldborg Reach").Sequential().Add(
+      return Q.Group(Steps.RegainReach, "Liberate Hrafsnby Village").Sequential().Add(
 
         // Opening: family business
         Q.Group(Id("sk_opening"), "Family Business").Sequential().Add(

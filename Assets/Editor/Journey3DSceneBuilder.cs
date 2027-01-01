@@ -20,7 +20,7 @@ public static class Journey3DSceneBuilder
     const string ScenePath = "Assets/Scenes/Journey3D.unity";
     const string MatDir = "Assets/Journey3D/Materials";
 
-    [MenuItem("Tools/Journey To The End/Build 3D Scene")]
+    // [MenuItem("Tools/Journey To The End/Build 3D Scene")]
     public static void Build()
     {
 #if !ENABLE_LEGACY_INPUT_MANAGER

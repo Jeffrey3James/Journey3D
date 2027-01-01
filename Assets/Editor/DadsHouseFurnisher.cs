@@ -28,7 +28,7 @@ public static class DadsHouseFurnisher
     static readonly Dictionary<string, GameObject> cache = new Dictionary<string, GameObject>();
     static readonly List<string> missing = new List<string>();
 
-    [MenuItem("Tools/Journey To The End/Furnish Dad's House")]
+    // [MenuItem("Tools/Journey To The End/Furnish Dad's House")]
     public static void Run()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)

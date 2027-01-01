@@ -20,7 +20,7 @@ public static partial class ChapterSceneBuilder
     const string Root = "PrologueStory";
     const string ScenesDir = "Assets/Scenes/";
 
-    [MenuItem("Tools/Journey To The End/Wire Prologue")]
+    // [MenuItem("Tools/Journey To The End/Wire Prologue")]
     static void WirePrologue()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;

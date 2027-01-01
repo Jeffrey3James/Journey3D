@@ -61,6 +61,12 @@ namespace CityLife {
     /// <summary>The word that identifies a city in story text: "Winthorpe Valley" is "winthorpe".</summary>
     public static string Token (WorldSites.Site s) { return Norm(s.Name.Split(' ')[0]); }
 
+    // Whole words only: "Ice" must not match "Officers", "notice" or "choice".
+    static bool Names (string text, string token) {
+      var words = new string((text ?? "").ToLowerInvariant().Select(ch => char.IsLetterOrDigit(ch) ? ch : ' ').ToArray());
+      return words.Split(' ').Contains(token);
+    }
+
     public static WorldSites.Site Resolve (string name) {
       string q = Norm(name);
       if (q.Length < 3) return null;
@@ -107,7 +113,7 @@ namespace CityLife {
         inside = false;
         enters = stage == plan.Site.Id;
       } else {
-        var named = Cities.Where(c => Norm(node.Title).Contains(Token(c)) || Norm(node.Id).Contains(Token(c))).ToList();
+        var named = Cities.Where(c => Names(node.Title, Token(c)) || Names(node.Id, Token(c))).ToList();
         bool mine = named.Any(c => c.Id == plan.Site.Id);
         if (inside && named.Count > 0 && !mine) inside = false;        // a nested mission that belongs to another city
         enters = !inside && (mine || (node.Condition != null && node.Condition.Type == ConditionTypes.Reach && node.Condition.Key == plan.Site.Id));
@@ -141,7 +147,7 @@ namespace CityLife {
           QuestNodeDef def;
           try { def = (QuestNodeDef)method.Invoke(null, null); }
           catch (TargetInvocationException) { continue; }
-          if (Norm(def.Title).Contains(token) || Norm(def.Id).Contains(token)) plan.Unhooked.Add(type.Name + "." + method.Name + " (" + def.Title + ")");
+          if (Names(def.Title, token) || Names(def.Id, token)) plan.Unhooked.Add(type.Name + "." + method.Name + " (" + def.Title + ")");
         }
     }
 

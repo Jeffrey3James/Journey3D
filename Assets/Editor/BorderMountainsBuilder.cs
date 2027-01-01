@@ -20,7 +20,7 @@ public static class BorderMountainsBuilder {
     158,760, 148,800, 143,845, 200,848, 260,850, 305,858, 350,880, 400,908, 440,935, 500,962, 560,977,
     640,974, 700,970, 760,978, 830,998, 890,1014, 940,1022 };
 
-  [MenuItem("Tools/Journey3D/Build Border Mountains")]
+  // [MenuItem("Tools/Journey3D/Build Border Mountains")]
   public static void Build() {
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
     var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);

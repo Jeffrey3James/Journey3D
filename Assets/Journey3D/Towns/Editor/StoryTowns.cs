@@ -194,7 +194,7 @@ namespace Journey3D.Towns.EditorTools
 
         // ---------------------------------------------------------------- menus
 
-        [MenuItem("Journey3D/Towns/Build Wolfmoor and Ironfjord")]
+        // [MenuItem("Journey3D/Towns/Build Wolfmoor and Ironfjord")]
         public static void Build()
         {
             Directory.CreateDirectory(TownKit.OutDir);
@@ -207,7 +207,7 @@ namespace Journey3D.Towns.EditorTools
             else Debug.Log("[Towns] Built Wolfmoor and Ironfjord into " + TownKit.OutDir);
         }
 
-        [MenuItem("Journey3D/Towns/Place Wolfmoor and Ironfjord in OpenWorld")]
+        // [MenuItem("Journey3D/Towns/Place Wolfmoor and Ironfjord in OpenWorld")]
         public static void Place()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

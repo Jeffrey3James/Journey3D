@@ -19,7 +19,7 @@ public static class ThornwatchRegionBuilder {
   static Vector3 centre;
   static Vector2 size;
 
-  [MenuItem("Tools/Journey3D/Build Thornwatch Region")]
+  // [MenuItem("Tools/Journey3D/Build Thornwatch Region")]
   public static void Build() {
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
     var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);

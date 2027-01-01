@@ -15,7 +15,7 @@ public static partial class ChapterSceneBuilder
     const string Pack = "Assets/PolygonDarkFantasy/Prefabs";
     static Dictionary<string, GameObject> pack;
 
-    [MenuItem("Tools/Journey To The End/Dress Castle Dungeon")]
+    // [MenuItem("Tools/Journey To The End/Dress Castle Dungeon")]
     static void DressCastleDungeon()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;

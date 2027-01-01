@@ -18,7 +18,7 @@ public static class MainMenuSetup
     const string Generic = "Assets/Synty/PolygonGeneric/Prefabs/Characters/";
     const string Idles = "Assets/Synty/AnimationIdles/Animations/Polygon/";
 
-    [MenuItem("JadedBelles/Menu/Set Up Main Menu")]
+    // [MenuItem("JadedBelles/Menu/Set Up Main Menu")]
     static void SetUp()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

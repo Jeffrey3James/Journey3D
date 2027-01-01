@@ -8,7 +8,7 @@ public static class AmbushAnimationSetup
 {
     const string Sword = "Assets/Animations/SwordAttack/Polygon/";
 
-    [MenuItem("Tools/Journey To The End/Set Up Ambush Animations")]
+    // [MenuItem("Tools/Journey To The End/Set Up Ambush Animations")]
     public static void Run()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;

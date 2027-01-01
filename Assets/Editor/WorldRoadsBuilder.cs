@@ -16,7 +16,7 @@ public static class WorldRoadsBuilder {
   const float RoadWidth = 5f;
   const float CityHalf = 12f, DenHalf = 5f;
 
-  [MenuItem("Tools/Journey3D/Build Roads And Triggers")]
+  // [MenuItem("Tools/Journey3D/Build Roads And Triggers")]
   public static void Build() {
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
     var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);

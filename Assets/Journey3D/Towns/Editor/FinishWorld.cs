@@ -39,7 +39,7 @@ namespace Journey3D.Towns.EditorTools
             new Vector2(470, 945), new Vector2(700, 985), new Vector2(1024, 1024), new Vector2(0, 1024),
         };
 
-        [MenuItem("Tools/Journey3D/Finish World")]
+        // [MenuItem("Tools/Journey3D/Finish World")]
         public static void Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;

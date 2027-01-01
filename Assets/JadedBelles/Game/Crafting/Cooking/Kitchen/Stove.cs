@@ -14,7 +14,7 @@ namespace CraftingSystem.Cooking.Kitchen
         Burnt     // too late
     }
 
-    public enum PourResult { Poured, CanisterEmpty, Busy, Mismatch }
+    public enum PourResult { Poured, CanisterEmpty, Busy, Mismatch, Enough }
     public enum AddResult { Added, NoWater, NotAllowed }
     public enum TakeResult { Nothing, NotReady, Served, Burnt }
 
@@ -98,6 +98,9 @@ namespace CraftingSystem.Cooking.Kitchen
             if (!canister.TryPeek(out liquid, out quality)) return PourResult.CanisterEmpty;
             if (_liquidUnits > 0 && (!liquid.Equals(_liquid) || quality != _quality)) return PourResult.Mismatch;
 
+            // Recipes match the liquid amount exactly, so a pour no recipe can use would make every ingredient get refused.
+            if (_liquidUnits > 0 && !AnyRecipeTakes(liquid, _liquidUnits + 1)) return PourResult.Enough;
+
             canister.TryDraw(out liquid, out quality);
             _liquid = liquid;
             _quality = quality;
@@ -109,6 +112,16 @@ namespace CraftingSystem.Cooking.Kitchen
                 SetPhase(StovePhase.Liquid);
             }
             return PourResult.Poured;
+        }
+
+        bool AnyRecipeTakes(GameModel.Liquid liquid, int units)
+        {
+            foreach (RecipeBase any in _book.All)
+            {
+                int need;
+                if (any is CookedRecipe r && r.LiquidNeeds.TryGetValue(liquid, out need) && need >= units) return true;
+            }
+            return false;
         }
 
         public AddResult TryAddIngredient(string id)

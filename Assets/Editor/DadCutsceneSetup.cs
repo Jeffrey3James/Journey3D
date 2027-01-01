@@ -63,7 +63,7 @@ public static class DadCutsceneSetup
         new[] { "PointForward",      "Go to the very end of it. There is something there for you." },
     };
 
-    [MenuItem("Tools/Journey To The End/Set Up Dad Cutscene")]
+    // [MenuItem("Tools/Journey To The End/Set Up Dad Cutscene")]
     public static void Run()
     {
        /* if (EditorApplication.isPlayingOrWillEnterPlayMode)

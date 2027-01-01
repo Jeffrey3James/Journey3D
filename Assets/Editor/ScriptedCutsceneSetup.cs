@@ -38,10 +38,10 @@ public static class ScriptedCutsceneSetup
         new[] { "ChinScratch", "A_POLY_IDL_Thoughtful_R_ChinScratch_Masc", "return" },
     };
 
-    [MenuItem("Tools/Journey To The End/Build Cutscene From Script")]
+    // [MenuItem("Tools/Journey To The End/Build Cutscene From Script")]
     public static void BuildStormfangToBobbi() { Build(DefaultScript); }
 
-    [MenuItem("Tools/Journey To The End/Build Cutscene From Another Script...")]
+    // [MenuItem("Tools/Journey To The End/Build Cutscene From Another Script...")]
     public static void BuildOther()
     {
         var path = EditorUtility.OpenFilePanel("Cutscene script", ScriptFolder, "txt");

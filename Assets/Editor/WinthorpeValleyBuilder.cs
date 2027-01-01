@@ -35,7 +35,7 @@ public static class WinthorpeValleyBuilder {
   static List<string> missing;
   static Vector3 den;          // A-11 in valley space; kept clear
 
-  [MenuItem("Tools/Journey To The End/Build Winthorpe Valley")]
+  // [MenuItem("Tools/Journey To The End/Build Winthorpe Valley")]
   public static void Build () {
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
     var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);

@@ -26,7 +26,7 @@ public static class KidsBeatYouCutsceneSetup
         ("Simone", "Get up. Round the back there are five orbs. Let's find out what you are."),
     };
 
-    [MenuItem("Tools/Journey To The End/Set Up Beaten Cutscene")]
+    // [MenuItem("Tools/Journey To The End/Set Up Beaten Cutscene")]
     public static void Run()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;

@@ -13,7 +13,7 @@ public static class IceOutpostBuilder {
   const string RootName = "Region_IceOutpost";
   const float Radius = 24f;
 
-  [MenuItem("Tools/Journey3D/Build Ice Outpost")]
+  // [MenuItem("Tools/Journey3D/Build Ice Outpost")]
   public static void Build() {
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
     var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);

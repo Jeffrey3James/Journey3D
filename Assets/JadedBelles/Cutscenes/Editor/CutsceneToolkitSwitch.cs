@@ -13,7 +13,7 @@ namespace Cutscenes.EditorTools
     /// </summary>
     public static class CutsceneToolkitSwitch
     {
-        [MenuItem("Tools/Journey3D/Cutscenes/Use UI Toolkit Cutscene View (Open Scenes)")]
+        // [MenuItem("Tools/Journey3D/Cutscenes/Use UI Toolkit Cutscene View (Open Scenes)")]
         public static void Switch()
         {
             var panelSettings = FindPanelSettings();

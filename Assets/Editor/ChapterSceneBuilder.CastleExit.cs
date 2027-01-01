@@ -16,7 +16,7 @@ public static partial class ChapterSceneBuilder
 {
     const string ExitRoot = "CastleExit";
 
-    [MenuItem("Tools/Journey To The End/Add Castle Exit")]
+    // [MenuItem("Tools/Journey To The End/Add Castle Exit")]
     static void AddCastleExit()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;
