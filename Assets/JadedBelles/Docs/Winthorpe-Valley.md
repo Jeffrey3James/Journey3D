@@ -18,7 +18,7 @@ Two missions, built in the same style as Skojoldborg and Bouncing Bobbi. Everyth
 
 ## Mission 1: Embers on the Road
 
-Bobbi spots smoke while you escape Hrafsnby. Six puzzles, then she opens up, then Jedburg sends everyone home.
+Bobbi spots smoke while you escape Wolfmoor. Six puzzles, then she opens up, then Jedburg sends everyone home.
 
 | Step id | Kind | What completes it |
 |---|---|---|

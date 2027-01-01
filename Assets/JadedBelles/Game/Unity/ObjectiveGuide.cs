@@ -72,6 +72,16 @@ namespace GameUnity
                 if (condition == null) continue;
 
                 int before = targets.Count;
+
+                // The prison knows where its own steps happen.
+                var prison = new List<Transform>();
+                PrisonBreak.AddMarkers(node.Id, prison);
+                if (prison.Count > 0)
+                {
+                    foreach (var t in prison) targets.Add(new Target { At = t });
+                    continue;
+                }
+
                 if (condition.Type == ConditionTypes.Use)
                 {
                     foreach (var u in FindObjectsOfType<InteractableAuthoring>())

@@ -1,6 +1,6 @@
 namespace GameModel {
   /// <summary>
-  /// Handles for the "Bouncing Bobbi" mission (Hrafsnby Village prison break) and Jedburg's board of 12 founders.
+  /// Handles for the "Bouncing Bobbi" mission (Wolfmoor prison break) and Jedburg's board of 12 founders.
   /// Reuses Jedburg from SkojoldborgModel.Who rather than declaring him again.
   /// Content files bring these names in with:  using static GameModel.BouncingBobbiModel;
   /// </summary>
@@ -69,11 +69,12 @@ namespace GameModel {
     [InteractableIds]
     public static class Location {
       public static readonly InteractableId HrafsnbyVillage = new InteractableId("hrafsnby_village");
-      public static readonly InteractableId PrisonFrontDoor = new InteractableId("hrafsnby_prison_front_door");
+      public static readonly InteractableId Wolfmoor = new InteractableId("wolfmoor");
+      public static readonly InteractableId PrisonFrontDoor = new InteractableId("wolfmoor_prison_front_door");
     }
 
     public static class EnemyKeys {
-      public const string PrisonGuard = "hrafsnby_guard";
+      public const string PrisonGuard = "wolfmoor_guard";
     }
 
     public static class CutsceneIds {

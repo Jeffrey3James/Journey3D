@@ -33,8 +33,8 @@ MonoBehaviour:
   m_Name: 01 A ragged coat, a patched hood, and a cup
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.LineAsset
   speaker: {fileID: 0}
-  text: A ragged coat, a patched hood, and a cup of coins that aren't yours. Hrafsnby's
-    walls are just ahead.
+  text: A ragged coat, a patched hood, and a cup of coins that aren't yours. Wolfmoor
+    is just ahead.
   next: {fileID: -5737162579180560494}
   showIf:
     combine: 0

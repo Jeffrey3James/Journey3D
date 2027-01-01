@@ -10,7 +10,7 @@ namespace Quests {
         Q.Cutscene(Steps.RoadFromStormfang, "The Road from Stormfang", CutsceneIds.RoadFromStormfang),
         Q.Talk(Steps.TalkJedburgBoard, "Talk to Jedburg", SkojoldborgModel.Who.Jedburg),
         Q.Leaf(Steps.ReadMoleLetter, "Read the Mole's Letter", StoryEvents.Letter, StoryEvents.MoleLetter),
-        Q.Reach(Steps.TravelToHrafsnby, "Travel to Hrafsnby Village", Location.HrafsnbyVillage.Value),
+        Q.Reach(Steps.TravelToHrafsnby, "Travel to Wolfmoor", Location.Wolfmoor.Value),
 
         // Part 1.1: get arrested. Any one route is enough; the others lock out.
         // A minigame raises Arrest/<key> whether it was passed or failed (the flag records which way). Failed ones can't be retried.

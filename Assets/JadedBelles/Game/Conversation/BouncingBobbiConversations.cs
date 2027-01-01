@@ -47,15 +47,15 @@ namespace Conversations {
       var start = Line.Of(Speaker.Narrator, "A folded letter, unsigned. The handwriting is cramped, and the ink smears where it was written in a hurry.");
       start
         .Say(Speaker.Narrator, "\"Bobby has been moved again. They shift Bobby every few days. Too volatile to keep in one place.\"")
-        .Say(Speaker.Narrator, "\"This time it's Hrafsnby Village, in the jail. Jedburg doesn't have the men to take that place. You'll have to go in yourselves and break Bobby out.\"");
+        .Say(Speaker.Narrator, "\"This time it's Wolfmoor, in the jail. Jedburg doesn't have the men to take that place. You'll have to go in yourselves and break Bobby out.\"");
       return new ConversationDef(Convos.MoleLetter, start)
         .Then(Effect.Raise(StoryEvents.Letter, StoryEvents.MoleLetter));
     }
 
-    /// <summary>Jedburg drops the player just outside Hrafsnby, dressed as a beggar.</summary>
+    /// <summary>Jedburg drops the player just outside Wolfmoor, dressed as a beggar.</summary>
     public static ConversationDef DropOffConversation () {
       var jed = Jedburg;
-      var start = Line.Of(Speaker.Narrator, "A ragged coat, a patched hood, and a cup of coins that aren't yours. Hrafsnby's walls are just ahead.");
+      var start = Line.Of(Speaker.Narrator, "A ragged coat, a patched hood, and a cup of coins that aren't yours. Wolfmoor is just ahead.");
       start.Say(jed, "This is as close as we can get. If they see us with you, it's over.")
         .Say(jed, "Don't come back without Bobby.");
       return new ConversationDef(Convos.DropOff, start);
