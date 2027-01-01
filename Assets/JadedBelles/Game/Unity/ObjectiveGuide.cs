@@ -93,6 +93,14 @@ namespace GameUnity
                         if (q.eventType == condition.Type && q.eventKey == condition.Key) targets.Add(new Target { At = q.transform });
                 }
 
+                else
+                {
+                    // Story steps done at a city prop ("Hunt Together"): the builder names it <city>_prop_<key>.
+                    foreach (var a in FindObjectsOfType<InteractableAuthoring>())
+                        if (a.id != null && a.id.EndsWith("_prop_" + condition.Key, StringComparison.Ordinal))
+                            targets.Add(new Target { At = a.transform, Glow = true });
+                }
+
                 if (targets.Count == before) AddWayIn(node.Def.Meta);
             }
         }
