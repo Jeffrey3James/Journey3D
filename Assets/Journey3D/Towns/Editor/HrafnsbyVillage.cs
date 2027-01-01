@@ -21,7 +21,7 @@ namespace Journey3D.Towns.EditorTools
 
         static Vector3 V(float x, float z) { return new Vector3(x, 0f, z); }
 
-        [MenuItem("Tools/Journey3D/Build Hrafnsby Village")]
+        // [MenuItem("Tools/Journey3D/Build Hrafnsby Village")]
         public static void Build()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

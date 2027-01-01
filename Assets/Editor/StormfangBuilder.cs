@@ -30,7 +30,7 @@ public static class StormfangBuilder
     static readonly HashSet<string> missing = new HashSet<string>();
     static Material stone, wood, roof, straw, iron, glow;
 
-    [MenuItem("Tools/Journey3D/Build Stormfang")]
+    // [MenuItem("Tools/Journey3D/Build Stormfang")]
     public static void Build()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

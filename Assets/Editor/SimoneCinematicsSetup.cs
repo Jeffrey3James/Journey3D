@@ -51,7 +51,7 @@ public static class SimoneCinematicsSetup
         ("Simone", "Get up. Round the back there are five orbs. Let's find out what you are."),
     };
 
-    [MenuItem("Tools/Journey To The End/Set Up Simone Cinematics")]
+    // [MenuItem("Tools/Journey To The End/Set Up Simone Cinematics")]
     public static void Run()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;

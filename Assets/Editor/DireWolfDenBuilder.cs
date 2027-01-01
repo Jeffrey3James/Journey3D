@@ -29,7 +29,7 @@ public static class DireWolfDenBuilder {
   static System.Random rng;
   static List<string> missing;
 
-  [MenuItem("Tools/Journey To The End/Build Dire Wolf Den")]
+  // [MenuItem("Tools/Journey To The End/Build Dire Wolf Den")]
   public static void Build () {
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
     var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);

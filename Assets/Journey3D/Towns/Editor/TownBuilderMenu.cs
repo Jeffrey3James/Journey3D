@@ -13,7 +13,7 @@ namespace Journey3D.Towns.EditorTools
     /// </summary>
     public static class TownBuilderMenu
     {
-        [MenuItem("Journey3D/Towns/Build All 12 Towns")]
+        // [MenuItem("Journey3D/Towns/Build All 12 Towns")]
         public static void BuildAll()
         {
             Directory.CreateDirectory(TownKit.OutDir);
@@ -76,7 +76,7 @@ namespace Journey3D.Towns.EditorTools
             }
         }
 
-        [MenuItem("Journey3D/Towns/Create Preview Scene (all towns)")]
+        // [MenuItem("Journey3D/Towns/Create Preview Scene (all towns)")]
         public static void PreviewScene()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

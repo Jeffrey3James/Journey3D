@@ -23,7 +23,7 @@ public static partial class ChapterSceneBuilder
     const string DungeonRoot = "CastleDungeon";
     static Material wallMat, floorMat;
 
-    [MenuItem("Tools/Journey To The End/Build Castle Dungeon")]
+    // [MenuItem("Tools/Journey To The End/Build Castle Dungeon")]
     static void BuildCastleDungeon()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;

@@ -27,7 +27,7 @@ public static class CityLifeBuilder {
   static Transform root;
   static List<string> missing;
 
-  [MenuItem("Tools/Journey To The End/Bring Stormfang Alive")]
+  // [MenuItem("Tools/Journey To The End/Bring Stormfang Alive")]
   static void Stormfang () { Build("Stormfang", true); }
 
   public static void Build (string cityName, bool approachRoad) {

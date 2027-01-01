@@ -40,7 +40,7 @@ public static class OpenWorldBuilder {
   static Vector2 size;
   static float[,] open; // 0 = keep flat and clear, 1 = wild. Indexed [z, x].
 
-  [MenuItem("Tools/Journey3D/Build Open World")]
+  // [MenuItem("Tools/Journey3D/Build Open World")]
   public static void Build() {
     WorldRoadsBuilder.Build();
     var scene = EditorSceneManager.GetActiveScene();

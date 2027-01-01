@@ -30,7 +30,7 @@ public static class DenSceneBuilder {
   static SceneId Id (int n) { return (SceneId)System.Enum.Parse(typeof(SceneId), "DenA" + n.ToString("00")); }
   static SpawnId Return (int n) { return (SpawnId)System.Enum.Parse(typeof(SpawnId), "FromDenA" + n.ToString("00")); }
 
-  [MenuItem("Tools/Journey3D/Build Den Scenes")]
+  // [MenuItem("Tools/Journey3D/Build Den Scenes")]
   public static void Build () {
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
     if (AssetDatabase.LoadAssetAtPath<SceneAsset>(Template) == null) { Debug.LogError("Den Scenes: missing " + Template); return; }

@@ -29,7 +29,7 @@ public static class WestRegionBuilder {
   static Vector2 size;
   static List<string> missing;
 
-  [MenuItem("Tools/Journey3D/Build West Region")]
+  // [MenuItem("Tools/Journey3D/Build West Region")]
   public static void Build () {
     if (EditorApplication.isPlayingOrWillChangePlaymode) return;
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

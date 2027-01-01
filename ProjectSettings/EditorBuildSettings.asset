@@ -18,7 +18,7 @@ EditorBuildSettings:
     path: Assets/Scenes/OpenWorld.unity
     guid: cea42066a5fb6154dbcd402abaa2c1e6
   - enabled: 1
-    path: Assets/Scenes/DireWolfCave.unity
+    path: Assets/Scenes/Dens/DireWolfCave.unity
     guid: 9111edf48d5856f4a946d670cc15bdb4
   - enabled: 1
     path: Assets/Scenes/SimoneProperty.unity

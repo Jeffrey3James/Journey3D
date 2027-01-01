@@ -40,7 +40,7 @@ public static class SimoneRanchBuilder {
   static List<string> missing;
   static List<Vector3> keepClear;       // x, z, radius: scatter stays out of these
 
-  [MenuItem("Tools/Journey To The End/Build Simone's Ranch")]
+  // [MenuItem("Tools/Journey To The End/Build Simone's Ranch")]
   public static void Build () {
     if (EditorApplication.isPlayingOrWillChangePlaymode) return;
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

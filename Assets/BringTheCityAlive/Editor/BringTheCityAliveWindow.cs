@@ -11,7 +11,7 @@ public sealed class BringTheCityAliveWindow : EditorWindow {
   string report = "";
   Vector2 scroll;
 
-  [MenuItem("Tools/Journey To The End/Bring The City Alive...")]
+  // [MenuItem("Tools/Journey To The End/Bring The City Alive...")]
   static void Open () { GetWindow<BringTheCityAliveWindow>("Bring The City Alive"); }
 
   void OnGUI () {

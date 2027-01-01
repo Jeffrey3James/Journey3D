@@ -142,7 +142,7 @@ public static class OrbsCutsceneSetup
 
     // ------------------------------------------------------------------ entry points
 
-    [MenuItem("Tools/Journey To The End/Set Up Orbs Cutscene")]
+    // [MenuItem("Tools/Journey To The End/Set Up Orbs Cutscene")]
     public static void Run()
     {
         // In Play mode Bootstrap and other scenes are loaded too, so Fantacode's FindObjectOfType could pick a Cutscene Graph Editor

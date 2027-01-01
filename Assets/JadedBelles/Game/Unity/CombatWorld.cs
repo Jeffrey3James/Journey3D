@@ -193,7 +193,7 @@ namespace GameUnity {
             {
               new AttackStep
               {
-                Style = AttackStyle.Swing, DamageMultiplier = 1f, WindUp = 0.25f, Recovery = 0.2f, ComboWindow = 0f,
+                Style = AttackStyle.Swing, DamageMultiplier = 1f, WindUp = 0.25f, Recovery = 0.9f, ComboWindow = 0f,
                 Shape = new AttackShape { Kind = ShapeKind.Cone, Range = 1.3f, ArcDegrees = 110f }
               }
             }

@@ -17,7 +17,7 @@ public static class AmbushActionSetup {
   const string Weapons = "Assets/PolygonDarkFantasy/Prefabs/Weapons/";
   static List<string> missing;
 
-  [MenuItem("Tools/Journey To The End/Add Ambush Action")]
+  // [MenuItem("Tools/Journey To The End/Add Ambush Action")]
   public static void Run () {
     if (EditorApplication.isPlayingOrWillChangePlaymode) return;
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

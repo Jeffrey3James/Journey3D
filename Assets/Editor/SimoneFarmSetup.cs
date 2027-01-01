@@ -21,7 +21,7 @@ public static class SimoneFarmSetup {
   static readonly Color Gold = new Color(1f, 0.78f, 0.25f);
   const float RegrowSeconds = 90f;
 
-  [MenuItem("Tools/Journey To The End/Set Up Simone's Farm")]
+  // [MenuItem("Tools/Journey To The End/Set Up Simone's Farm")]
   public static void Run () {
     if (EditorApplication.isPlayingOrWillChangePlaymode) return;
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

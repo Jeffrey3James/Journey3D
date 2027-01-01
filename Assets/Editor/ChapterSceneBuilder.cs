@@ -28,7 +28,7 @@ public static partial class ChapterSceneBuilder
 
     // ------------------------------------------------------------------ chapters
 
-    [MenuItem(Menu + "Build Chapter 2")]
+    // [MenuItem(Menu + "Build Chapter 2")]
     static void Chapter2()
     {
         if (!Begin(SceneId.Chapter2, J.Steps.Chapter2, 110f)) return;
@@ -59,7 +59,7 @@ public static partial class ChapterSceneBuilder
         End();
     }
 
-    [MenuItem(Menu + "Build Chapter 3")]
+    // [MenuItem(Menu + "Build Chapter 3")]
     static void Chapter3()
     {
         if (!Begin(SceneId.Chapter3, J.Steps.Chapter3, 80f)) return;
@@ -74,7 +74,7 @@ public static partial class ChapterSceneBuilder
         End();
     }
 
-    [MenuItem(Menu + "Build Regain Skojoldborg Reach")]
+    // [MenuItem(Menu + "Build Regain Skojoldborg Reach")]
     static void RegainReach()
     {
         // Starts at the library: the opening (home, Jedburg, the camp) is played in the open world.
@@ -178,7 +178,7 @@ public static partial class ChapterSceneBuilder
         Kit.Prim(PrimitiveType.Cube, "Wall", null, new Vector3(x, 1.5f, at), new Vector3(width, 3f, depth), padMat, true);
     }
 
-    [MenuItem(Menu + "Build Reign of Glory")]
+    // [MenuItem(Menu + "Build Reign of Glory")]
     static void ReignOfGlory()
     {
         if (!Begin(SceneId.ReignOfGlory, S.Steps.ReignOfGlory, 140f)) return;

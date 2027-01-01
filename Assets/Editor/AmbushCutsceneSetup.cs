@@ -51,7 +51,7 @@ public static class AmbushCutsceneSetup
         Say("Narrator", "Something hard meets the back of his head.", null, false),
     };
 
-    [MenuItem("Tools/Journey To The End/Set Up Ambush Cutscene")]
+    // [MenuItem("Tools/Journey To The End/Set Up Ambush Cutscene")]
     public static void Run()
     {/*
         if (EditorApplication.isPlayingOrWillEnterPlayMode)

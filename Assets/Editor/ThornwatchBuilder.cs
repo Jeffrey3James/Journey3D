@@ -27,7 +27,7 @@ public static class ThornwatchBuilder {
   static System.Random rng;
   static List<string> missing;
 
-  [MenuItem("Tools/Journey To The End/Build North (Thornwatch)")]
+  // [MenuItem("Tools/Journey To The End/Build North (Thornwatch)")]
   public static void Build () {
     if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
     var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);

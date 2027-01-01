@@ -43,7 +43,7 @@ public static class SimoneWakeCutsceneSetup
         Say("Simone", "Come outside. Meet my kids.", RoomCam),
     };
 
-    [MenuItem("Tools/Journey To The End/Set Up Simone Wake Cutscene")]
+    // [MenuItem("Tools/Journey To The End/Set Up Simone Wake Cutscene")]
     public static void Run()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
