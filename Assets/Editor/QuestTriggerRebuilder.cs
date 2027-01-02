@@ -29,11 +29,11 @@ public static class QuestTriggerRebuilder {
     new Spot("ravnholm_castle", "Towns/City_Ravnholm Castle", 0, 0, 24),
     new Spot("ironroth", "Towns/City_Ironroth", 0, 0, 24),
     new Spot("ironfjord", "Towns/City_Ironfjord", 0, 0, 24),
-    new Spot("wolfmoor", "Towns/Wolfmoor", 0, 0, 24),   // the prison is built here too
+    new Spot("wolfmoor", "Towns/City_Wolfmoor", 0, 0, 24),   // the prison is built here too
     new Spot("thornwatch", "Towns/City_Thornwatch", 0, 0, 24),
     new Spot("ice_outpost", "Towns/City_Ice Outpost", 0, 0, 24),
     new Spot("fjordgate", "Towns/Fjordgate", 0, 0, 24),
-    new Spot("skojoldborg_hall", "Skojolfbord Hall/City_Skojoldborg Hall", 0, 0, 24),
+    new Spot("skojoldborg_hall", "Towns/City_Skojoldborg Hall", 0, 0, 24),
     new Spot("stormfang_city", "Towns/City_Stormfang", 0, 0, 24),
     new Spot("hrafsnby_village", "Towns/City_Hrafnsby", 0, 0, 24),
 

@@ -782,7 +782,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8edd3cf7a6515f2449806938f5c52d59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: JadedBelles.Game.Unity::GameUnity.SpawnWorld
-  player: {fileID: 0}
+  player: {fileID: 588312156}
   plane: 0
   globalMaxAlive: 0
   cullInterval: 0.5

@@ -33,6 +33,8 @@ namespace GameUnity
         BookReturn books;
         bool built, hinted, solved;
 
+        public bool Solved { get { return solved; } }
+
         string Flag { get { return "reach_puzzle_" + kind.ToString().ToLowerInvariant(); } }
 
         void Update()

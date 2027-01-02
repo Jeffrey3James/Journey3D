@@ -82,6 +82,14 @@ namespace GameUnity
                     continue;
                 }
 
+                // Library puzzles: mark each one that is still unsolved.
+                if (node.Id == SkojoldborgModel.Steps.LibraryPuzzles.Value)
+                {
+                    foreach (var p in FindObjectsOfType<SkojoldborgPuzzle>())
+                        if (p.eventKey == condition.Key && !p.Solved) targets.Add(new Target { At = p.transform, Glow = true });
+                    if (targets.Count > before) continue;
+                }
+
                 if (condition.Type == ConditionTypes.Use)
                 {
                     foreach (var u in FindObjectsOfType<InteractableAuthoring>())
@@ -96,6 +104,18 @@ namespace GameUnity
                 {
                     foreach (var t in FindObjectsOfType<TalkAuthoring>())
                         if (t.id == condition.Key) targets.Add(new Target { At = t.transform });
+
+                    // The tower talk is with the Christian standing in Hrafnsby. City people aren't TalkAuthoring.
+                    if (node.Id == SkojoldborgModel.Steps.TalkChristianTowers.Value)
+                        foreach (var a in FindObjectsOfType<InteractableAuthoring>())
+                            if (a.id == condition.Key && a.transform.parent != null
+                                && a.transform.parent.name == "CityLife_hrafsnby_village")
+                                targets.Add(new Target { At = a.transform });
+                }
+                else if (condition.Type == ConditionTypes.Defeat)
+                {
+                    foreach (var enemy in FindObjectsOfType<EnemyController3D>())
+                        if (enemy.key == condition.Key && !enemy.Dead) targets.Add(new Target { At = enemy.transform });
                 }
                 else if (condition.Type == ConditionTypes.Reach)
                 {
@@ -107,7 +127,8 @@ namespace GameUnity
                 {
                     // Story steps done at a city prop ("Hunt Together"): the builder names it <city>_prop_<key>.
                     foreach (var a in FindObjectsOfType<InteractableAuthoring>())
-                        if (a.id != null && a.id.EndsWith("_prop_" + condition.Key, StringComparison.Ordinal))
+                        if (a.id != null && a.id.EndsWith("_prop_" + condition.Key, StringComparison.Ordinal)
+                            && IsStagedHere(condition.Key, a.id))
                             targets.Add(new Target { At = a.transform, Glow = true });
                 }
 
@@ -123,6 +144,14 @@ namespace GameUnity
 
             foreach (var t in FindObjectsOfType<SceneTransitionTrigger>())
                 if (t.Target == scene) targets.Add(new Target { At = t.transform });
+        }
+
+        // The gate and towers of the Reach raid are fought in Hrafnsby. Skojoldborg Hall still has old copies of
+        // those props, which must not take the marker.
+        static bool IsStagedHere(string key, string propId)
+        {
+            bool raid = key == "skojoldborg_gate" || key.StartsWith("tower_", StringComparison.Ordinal);
+            return !raid || propId.StartsWith("city_hrafsnby_village_", StringComparison.Ordinal);
         }
 
         static bool IsUsed(GameEngine engine, string id)

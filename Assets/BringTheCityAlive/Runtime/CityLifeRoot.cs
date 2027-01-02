@@ -22,7 +22,15 @@ public sealed class CityLifeRoot : MonoBehaviour {
   CityContent content;
   GameEngine registered;
 
-  void Awake () { Ensure(); }
+  void Awake () { HideSpareChristian(); Ensure(); }
+
+  // Ids must be unique, and only the first object with one gets a Talk prompt. The tower talk is staged in
+  // Hrafnsby, so switch off the leftover Christian in any other city before the scene's people are registered.
+  void HideSpareChristian () {
+    if (name == "CityLife_hrafsnby_village") return;
+    foreach (var t in GetComponentsInChildren<CityTalkAuthoring>(true))
+      if (t.id == "christian") t.gameObject.SetActive(false);
+  }
   void Start () { Ensure(); }
 
   GameEngine Ensure () {
@@ -72,9 +80,62 @@ public sealed class CityLifeRoot : MonoBehaviour {
     }
   }
 
+  bool libraryAdded;
+
+  // The city builder's stand-in for the library is three crate stacks. Swap them for the real puzzles.
+  // Only Hrafnsby has these crates, so every other city is left alone.
+  void AddLibraryPuzzles () {
+    if (libraryAdded) return;
+    libraryAdded = true;
+
+    var crates = System.Array.FindAll(GetComponentsInChildren<CityTalkAuthoring>(true),
+      t => t.id.StartsWith("city_hrafsnby_village_cache_"));
+    if (crates.Length == 0) return;
+    foreach (var c in crates) c.gameObject.SetActive(false);
+
+    var gate = new GameObject("While library puzzles");
+    gate.transform.SetParent(transform, false);
+    var puzzles = new GameObject("Library puzzles");
+    puzzles.SetActive(false);
+    puzzles.transform.SetParent(gate.transform, false);
+
+    var kinds = new[] { ReachPuzzle.Books, ReachPuzzle.Stacks, ReachPuzzle.Lamps };
+    var taken = new List<Vector3>();
+    for (int i = 0; i < kinds.Length; i++) {
+      var go = new GameObject(kinds[i].ToString());
+      go.transform.SetParent(puzzles.transform, false);
+      go.transform.SetPositionAndRotation(ClearSpot(crates[i % crates.Length].transform.position, taken), Quaternion.identity);
+      taken.Add(go.transform.position);
+      var puzzle = go.AddComponent<SkojoldborgPuzzle>();
+      puzzle.kind = kinds[i];
+      puzzle.eventKey = "library";
+    }
+
+    var sleeper = gate.AddComponent<ActivateWhileStep>();
+    sleeper.stepId = GameModel.SkojoldborgModel.Steps.LibraryPuzzles.Value;
+    sleeper.target = puzzles;
+  }
+
+  // The nearest open patch to a crate that a whole puzzle fits in. Falls back to the crate's own spot.
+  static Vector3 ClearSpot (Vector3 from, List<Vector3> taken) {
+    for (float radius = 0f; radius <= 30f; radius += 3f)
+      for (int step = 0; step < 16; step++) {
+        var at = from + Quaternion.Euler(0f, step * 22.5f, 0f) * Vector3.forward * radius;
+        if (taken.Exists(t => Vector3.Distance(t, at) < 13f)) continue;
+        // The box starts above the ground and covers the plates, bookcases and door.
+        var hits = Physics.OverlapBox(at + new Vector3(0f, 1.6f, 1f), new Vector3(6f, 1f, 5f), Quaternion.identity,
+          Physics.AllLayers, QueryTriggerInteraction.Ignore);
+        if (System.Array.TrueForAll(hits, h => h.GetComponentInParent<Animator>() != null || h.GetComponentInParent<CharacterController>() != null))
+          return at;
+      }
+    Debug.LogWarning("[Library] No clear space near " + from + "; the puzzle is on the crate's spot.");
+    return from;
+  }
+
   void Update () {
     var e = Ensure();
     if (e == null) return;
+    AddLibraryPuzzles();
 
     foreach (var h in hideWhenFlag)
       if (h.target != null && h.target.activeSelf && e.Facts.HasFlag(new GameModel.Flag(h.flag))) h.target.SetActive(false);
